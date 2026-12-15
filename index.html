@@ -2,70 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GAEL TECH</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#071426;
- color:white;
-}
-.container{max-width:480px;margin:auto;padding:22px}
-.logo{
- text-align:center;
- font-size:30px;
- font-weight:bold;
- color:#29a9ff;
- margin:25px 0;
-}
-.subtitle{text-align:center;color:#a8b8cc}
-.card{
- background:#10243d;
- padding:22px;
- border-radius:16px;
- margin:18px 0;
-}
-input{
- width:100%;
- padding:14px;
- margin:9px 0;
- border:1px solid #294766;
- border-radius:9px;
- background:#071426;
- color:white;
- font-size:15px;
-}
-button{
- width:100%;
- padding:14px;
- margin-top:10px;
- border:0;
- border-radius:9px;
- background:#168cff;
- color:white;
- font-weight:bold;
- font-size:15px;
-}
-button.secondary{background:#263f5d}
-button:disabled{opacity:.5}
+body{margin:0;background:#071426;color:white;font-family:Arial}
+.container{max-width:480px;margin:auto;padding:20px}
+.logo{text-align:center;color:#29a9ff;font-size:30px;font-weight:bold;margin:25px}
+.card{background:#10243d;padding:20px;border-radius:15px;margin:15px 0}
+input{width:100%;padding:14px;margin:8px 0;background:#071426;color:white;border:1px solid #294766;border-radius:8px}
+button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:8px;background:#168cff;color:white;font-weight:bold}
+.secondary{background:#28435f}
 .hidden{display:none}
 .small{text-align:center;color:#a8b8cc;font-size:13px}
-.blue{color:#29a9ff}
-.stat{
- background:#173451;
- padding:16px;
- border-radius:12px;
- margin:10px 0;
-}
-.value{font-size:25px;font-weight:bold;margin-top:8px}
-.notice{
- color:#ffdc70;
- font-size:13px;
- line-height:1.5;
-}
+.value{font-size:24px;font-weight:bold;color:#29a9ff;overflow-wrap:anywhere}
+.notice{color:#ffdc70;font-size:13px}
 </style>
 </head>
 
@@ -73,32 +25,25 @@ button:disabled{opacity:.5}
 <div class="container">
 
 <div class="logo">⚡ GAEL TECH</div>
-<p class="subtitle">Refer • Earn • Grow</p>
+<p class="small">REFER • EARN • GROW</p>
 
-<!-- AUTHENTICATION -->
 <div id="authSection">
-
 <div class="card">
 <h2 id="formTitle">Welcome Back</h2>
 
 <div id="nameField" class="hidden">
-<input id="name" placeholder="Your full name">
+<input id="name" placeholder="Full name">
 </div>
 
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
 
 <button id="mainButton" onclick="handleAuth()">LOGIN</button>
-
-<button class="secondary" onclick="toggleMode()"
-id="switchButton">CREATE ACCOUNT</button>
-
+<button class="secondary" onclick="toggleMode()" id="switchButton">CREATE ACCOUNT</button>
 <p id="message" class="small"></p>
 </div>
-
 </div>
 
-<!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
 
 <div class="card">
@@ -106,20 +51,29 @@ id="switchButton">CREATE ACCOUNT</button>
 <p class="small">Your GAEL TECH dashboard</p>
 </div>
 
-<div class="stat">
+<div class="card">
 <p>Available balance</p>
 <div class="value"><span id="balance">0</span> FC</div>
 </div>
 
-<div class="stat">
+<div class="card">
 <p>Your referral code</p>
-<div class="value blue" id="referralCode">---</div>
-<button onclick="copyReferral()">COPY REFERRAL CODE</button>
+<div class="value" id="referralCode">---</div>
+<button onclick="copyCode()">COPY CODE</button>
 </div>
 
-<div class="stat">
-<p>Total referrals</p>
-<div class="value">0</div>
+<div class="card">
+<h3>Your personal referral link</h3>
+<input id="referralLink" readonly>
+<button onclick="copyLink()">COPY REFERRAL LINK</button>
+<button onclick="shareWhatsApp()">SHARE ON WHATSAPP</button>
+<p class="notice">Referral tracking is currently in testing mode.</p>
+</div>
+
+<div class="card">
+<h3>Referral information</h3>
+<p>Referral code used: <span id="referredBy">None</span></p>
+<p class="notice">Verified referral counts and rewards are not active yet.</p>
 </div>
 
 <div class="card">
@@ -127,42 +81,30 @@ id="switchButton">CREATE ACCOUNT</button>
 <p>Orange Money</p>
 <p>Airtel Money</p>
 <p>M-Pesa</p>
-<p class="notice">
-Withdrawals are disabled during testing. No real payments are processed.
-</p>
-<button disabled>WITHDRAW — COMING LATER</button>
+<button disabled>WITHDRAW — DISABLED</button>
+<p class="notice">No real payments are processed.</p>
 </div>
 
 <div class="card">
-<h3>Account information</h3>
 <p>Email: <span id="accountEmail"></span></p>
-<p>Account ID: <span id="accountId"></span></p>
 <button class="secondary" onclick="logout()">LOG OUT</button>
 </div>
 
 </div>
-
 </div>
 
 <script type="module">
 
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
- getFirestore,
- doc,
- getDoc,
- setDoc,
- serverTimestamp
+getFirestore,doc,getDoc,setDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -175,176 +117,153 @@ const firebaseConfig = {
  measurementId: "G-7RVJGGXPD1"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let registerMode = false;
+let registerMode=false;
 
-function showMessage(message){
- document.getElementById("message").textContent = message;
+function message(t){
+document.getElementById("message").textContent=t;
 }
 
-window.toggleMode = function(){
- registerMode = !registerMode;
-
- document.getElementById("nameField").classList.toggle("hidden",!registerMode);
- document.getElementById("formTitle").textContent =
- registerMode ? "Create Account" : "Welcome Back";
-
- document.getElementById("mainButton").textContent =
- registerMode ? "REGISTER" : "LOGIN";
-
- document.getElementById("switchButton").textContent =
- registerMode ? "BACK TO LOGIN" : "CREATE ACCOUNT";
-
- showMessage("");
+window.toggleMode=function(){
+registerMode=!registerMode;
+document.getElementById("nameField").classList.toggle("hidden",!registerMode);
+document.getElementById("formTitle").textContent=registerMode?"Create Account":"Welcome Back";
+document.getElementById("mainButton").textContent=registerMode?"REGISTER":"LOGIN";
+document.getElementById("switchButton").textContent=registerMode?"BACK TO LOGIN":"CREATE ACCOUNT";
+message("");
 };
 
-window.handleAuth = async function(){
+window.handleAuth=async function(){
 
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const name = document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const name=document.getElementById("name").value.trim();
 
- if(!email || !password){
- showMessage("Enter your email and password.");
- return;
- }
+if(!email||!password){
+message("Enter your email and password.");
+return;
+}
 
- if(registerMode && !name){
- showMessage("Enter your full name.");
- return;
- }
+if(registerMode&&!name){
+message("Enter your full name.");
+return;
+}
 
- const button = document.getElementById("mainButton");
- button.disabled = true;
- showMessage("Please wait...");
+try{
 
- try{
+document.getElementById("mainButton").disabled=true;
+message("Please wait...");
 
- if(registerMode){
+if(registerMode){
 
- const result = await createUserWithEmailAndPassword(
- auth,email,password
- );
+const result=await createUserWithEmailAndPassword(auth,email,password);
 
- const user = result.user;
+const referral=new URLSearchParams(location.search).get("ref")||"";
 
- await createUserProfile(user,name);
+await createUserProfile(result.user,name,referral);
 
- }else{
+}else{
 
- await signInWithEmailAndPassword(auth,email,password);
-
- }
-
- showMessage("");
-
- }catch(error){
-
- showMessage(error.message);
-
- }finally{
-
- button.disabled = false;
-
- }
-
-};
-
-async function createUserProfile(user,name){
-
- const userRef = doc(db,"users",user.uid);
- const snapshot = await getDoc(userRef);
-
- if(snapshot.exists()) return;
-
- const code = "GT" + user.uid.substring(0,10).toUpperCase();
-
- await setDoc(userRef,{
- uid:user.uid,
- email:user.email,
- displayName:name,
- referralCode:code,
- referredBy:"",
- balanceFc:0,
- createdAt:serverTimestamp()
- });
+await signInWithEmailAndPassword(auth,email,password);
 
 }
 
-onAuthStateChanged(auth,async(user)=>{
+message("");
 
- const authSection = document.getElementById("authSection");
- const dashboard = document.getElementById("dashboard");
+}catch(error){
+message(error.message);
+}finally{
+document.getElementById("mainButton").disabled=false;
+}
 
- if(user){
+};
 
- try{
+async function createUserProfile(user,name,referral){
 
- const userRef = doc(db,"users",user.uid);
- let snapshot = await getDoc(userRef);
+const userRef=doc(db,"users",user.uid);
 
- if(!snapshot.exists()){
+const snapshot=await getDoc(userRef);
 
- await createUserProfile(user,user.displayName || "User");
- snapshot = await getDoc(userRef);
+if(snapshot.exists())return;
 
- }
+const code="GT"+user.uid.substring(0,10).toUpperCase();
 
- const data = snapshot.data();
+await setDoc(userRef,{
+uid:user.uid,
+email:user.email,
+displayName:name,
+referralCode:code,
+referredBy:referral,
+balanceFc:0,
+createdAt:serverTimestamp()
+});
 
- authSection.classList.add("hidden");
- dashboard.classList.remove("hidden");
+}
 
- document.getElementById("userName").textContent =
- data.displayName || "User";
+onAuthStateChanged(auth,async user=>{
 
- document.getElementById("balance").textContent =
- data.balanceFc ?? 0;
+if(user){
 
- document.getElementById("referralCode").textContent =
- data.referralCode || "---";
+try{
 
- document.getElementById("accountEmail").textContent =
- user.email || "";
+const userRef=doc(db,"users",user.uid);
+let snapshot=await getDoc(userRef);
 
- document.getElementById("accountId").textContent =
- user.uid;
+if(!snapshot.exists()){
+await createUserProfile(user,user.displayName||"User","");
+snapshot=await getDoc(userRef);
+}
 
- }catch(error){
+const data=snapshot.data();
 
- showMessage("Profile error: " + error.message);
+document.getElementById("authSection").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
 
- }
+document.getElementById("userName").textContent=data.displayName||"User";
+document.getElementById("balance").textContent=data.balanceFc??0;
+document.getElementById("referralCode").textContent=data.referralCode||"---";
+document.getElementById("referredBy").textContent=data.referredBy||"None";
+document.getElementById("accountEmail").textContent=user.email||"";
 
- }else{
+const link=location.origin+location.pathname+"?ref="+encodeURIComponent(data.referralCode||"");
+document.getElementById("referralLink").value=link;
 
- dashboard.classList.add("hidden");
- authSection.classList.remove("hidden");
+}catch(error){
+alert("Profile error: "+error.message);
+}
 
- }
+}else{
+
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("authSection").classList.remove("hidden");
+
+}
 
 });
 
-window.copyReferral = async function(){
-
- const code = document.getElementById("referralCode").textContent;
-
- try{
- await navigator.clipboard.writeText(code);
- alert("Referral code copied!");
- }catch(error){
- alert("Your referral code is: " + code);
- }
-
+window.copyCode=async function(){
+const code=document.getElementById("referralCode").textContent;
+await navigator.clipboard.writeText(code);
+alert("Referral code copied!");
 };
 
-window.logout = async function(){
+window.copyLink=async function(){
+const link=document.getElementById("referralLink").value;
+await navigator.clipboard.writeText(link);
+alert("Referral link copied!");
+};
 
- await signOut(auth);
+window.shareWhatsApp=function(){
+const link=document.getElementById("referralLink").value;
+const text="Join me on GAEL TECH! Register using my referral link: "+link;
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
 
+window.logout=async function(){
+await signOut(auth);
 };
 
 </script>
