@@ -4,56 +4,106 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GAEL TECH Admin</title>
+
 <style>
+*{box-sizing:border-box}
 body{margin:0;background:#071426;color:white;font-family:Arial}
-main{max-width:500px;margin:auto;padding:20px}
-h1{color:#29a9ff;text-align:center}
-.card{background:#10243d;padding:20px;border-radius:14px;margin:15px 0}
-.number{font-size:28px;color:#29a9ff;font-weight:bold}
+header{background:#10243d;padding:20px;text-align:center}
+header h2{color:#29a9ff;margin:0}
+.container{max-width:700px;margin:auto;padding:18px}
+.card{background:#10243d;padding:20px;border-radius:14px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.number{font-size:27px;color:#29a9ff;font-weight:bold;margin-top:10px}
 small{color:#a8b8cc}
-button{background:#168cff;color:white;border:0;padding:13px;border-radius:8px;width:100%}
-.warning{color:#ffdc70;line-height:1.5}
+button{padding:13px;background:#168cff;border:0;border-radius:8px;color:white;width:100%;font-weight:bold}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{background:#193c5d}
+.warning{color:#ffdc70;font-size:13px;line-height:1.5}
+.status{color:#55d99b}
+footer{text-align:center;color:#8295aa;padding:20px;font-size:12px}
 </style>
 </head>
+
 <body>
-<main>
-<h1>⚡ GAEL TECH</h1>
-<p style="text-align:center">ADMIN DASHBOARD</p>
+
+<header>
+<h2>⚡ GAEL TECH</h2>
+<small>ADMIN CONTROL CENTER</small>
+</header>
+
+<div class="container">
 
 <div class="card">
-<small>Total registered users</small>
+<h2>Dashboard Overview</h2>
+<p>Welcome to GAEL TECH administration.</p>
+<p class="status">● Demo dashboard active</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<small>Total Users</small>
 <div class="number">DEMO</div>
 </div>
 
 <div class="card">
-<small>Total referrals</small>
+<small>Total Referrals</small>
 <div class="number">DEMO</div>
 </div>
 
 <div class="card">
-<small>Withdrawal requests</small>
+<small>Total Balance</small>
+<div class="number">DEMO FC</div>
+</div>
+
+<div class="card">
+<small>Withdrawals</small>
 <div class="number">DEMO</div>
 </div>
 
-<div class="card">
-<h3>Account management</h3>
-<p>Real account management is not connected yet.</p>
 </div>
 
 <div class="card">
-<h3>Payment management</h3>
-<p>Orange Money</p>
-<p>Airtel Money</p>
-<p>M-Pesa</p>
-<p class="warning">Real payments and withdrawals are disabled.</p>
+<h3>Account Management</h3>
+<div class="menu">
+<button disabled>All Users</button>
+<button disabled>User Details</button>
+<button disabled>Referral History</button>
+<button disabled>Account Status</button>
+</div>
+<p class="warning">Account management is not connected.</p>
 </div>
 
 <div class="card">
-<h3>Security status</h3>
-<p>Administrator authentication: Not configured</p>
-<p>Backend: Not connected</p>
+<h3>Payment Management</h3>
+<div class="menu">
+<button disabled>Orange Money</button>
+<button disabled>Airtel Money</button>
+<button disabled>M-Pesa</button>
+<button disabled>Withdrawal History</button>
+</div>
+<p class="warning">Real payment processing is disabled.</p>
 </div>
 
-</main>
+<div class="card">
+<h3>System Information</h3>
+<p>Project: GAEL TECH</p>
+<p>Currency: FC</p>
+<p>Database: Firebase Firestore</p>
+<p>Hosting: GitHub Pages</p>
+<p>Admin authentication: Not configured</p>
+</div>
+
+<div class="card">
+<h3>Security Notice</h3>
+<p class="warning">
+This is a demonstration dashboard. It does not provide administrator access or modify user accounts.
+</p>
+</div>
+
+</div>
+
+<footer>GAEL TECH © 2026</footer>
+
 </body>
 </html>
