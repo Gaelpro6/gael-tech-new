@@ -1,60 +1,41 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH Dashboard</title>
+<title>GAEL TECH | Dashboard</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;background:#050d32;color:white;
- font-family:Arial,sans-serif;padding-bottom:85px
+ background:#07112d;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
-header{padding:22px;display:flex;justify-content:space-between;
- align-items:center;background:#071443}
-.logo{font-size:27px;font-weight:bold}
+
+header{
+ background:#0b1940;
+ padding:22px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{font-size:25px;font-weight:bold}
 .logo span{color:#ffca05}
-.subtitle{color:#c9d5ff;font-size:13px}
-.container{padding:15px}
-.card{
- padding:20px;border-radius:23px;margin-bottom:15px;
- background:linear-gradient(120deg,#075bff,#101c85);
-}
-.welcome{font-size:21px;font-weight:bold}
-.balance{font-size:34px;font-weight:bold;margin:10px 0}
-button{
- border:0;border-radius:12px;padding:13px 18px;
- background:#ffca05;color:#10132e;font-weight:bold;
- cursor:pointer
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{padding:18px;border-radius:20px;background:#087dca}
-.stat strong{display:block;font-size:23px;margin-top:10px}
-.green{background:#00a85a}
-.purple{background:#5524d9}
-.orange{background:#ef7109}
-.cyan{background:#008cba}
-h3{margin-top:5px}
-input{width:100%;padding:13px;border-radius:10px;
- border:0;margin:8px 0}
-.payment{
- background:white;color:#111;padding:17px;
- border-radius:15px;text-align:center;font-weight:bold
-}
-.activity{padding:12px;border-bottom:1px solid #31416f}
-nav{
- position:fixed;bottom:0;left:0;width:100%;
- background:#071443;display:flex;justify-content:space-around;
- padding:15px 5px
-}
-nav a{color:white;text-decoration:none;font-size:13px}
-.small{color:#bdc9ed;font-size:13px}
-</style>
-</head>
+.subtitle{font-size:12px;color:#aebde4;margin-top:5px}
 
-<body>
+.profile{
+ background:#1264e8;
+ width:42px;height:42px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+}
 
-<header>
- <div>
-  <div class="logo
+.container{padding:18px}
+
+.welcome
