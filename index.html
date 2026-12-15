@@ -1051,24 +1051,36 @@ alert("Copy failed.");
 
 window.copyLink = async function(){
 
-const link =
-document.getElementById("referralLink").value;
+const input = document.getElementById("referralLink");
+const link = input.value;
 
-try{
+try {
 
-await navigator.clipboard.writeText(link);
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(link);
+  } else {
+    input.focus();
+    input.select();
 
-alert("Referral link copied!");
+    const success = document.execCommand("copy");
 
-}catch{
+    if (!success) {
+      throw new Error("Copy failed");
+    }
+  }
 
-alert("Copy failed.");
+  alert("GAEL TECH referral link copied successfully!");
+
+} catch(error) {
+
+  input.focus();
+  input.select();
+
+  alert("Your referral link is selected. Copy it manually.");
 
 }
 
 };
-
-
 // WHATSAPP
 
 window.shareWhatsApp = function(){
