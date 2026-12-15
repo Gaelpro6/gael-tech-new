@@ -2,150 +2,147 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GAEL TECH</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#07112d;color:white;
+ margin:0;
  font-family:Arial,sans-serif;
+ background:#071426;
+ color:white;
 }
-header{
- padding:22px;background:#0b1940;
- display:flex;justify-content:space-between;
- align-items:center;
+.container{max-width:480px;margin:auto;padding:22px}
+.logo{
+ text-align:center;
+ font-size:30px;
+ font-weight:bold;
+ color:#29a9ff;
+ margin:25px 0;
 }
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#ffca05}
-.container{padding:20px;max-width:600px;margin:auto}
+.subtitle{text-align:center;color:#a8b8cc}
 .card{
- background:#112957;padding:22px;
- border-radius:18px;margin:18px 0;
+ background:#10243d;
+ padding:22px;
+ border-radius:16px;
+ margin:18px 0;
 }
 input{
- width:100%;padding:14px;margin:9px 0;
- border:0;border-radius:10px;
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ border:1px solid #294766;
+ border-radius:9px;
+ background:#071426;
+ color:white;
+ font-size:15px;
 }
 button{
- background:#ffca05;color:#07112d;
- padding:13px 18px;border:0;
- border-radius:10px;font-weight:bold;
- cursor:pointer;
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:0;
+ border-radius:9px;
+ background:#168cff;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
 }
-.full{width:100%;margin-top:10px}
+button.secondary{background:#263f5d}
+button:disabled{opacity:.5}
 .hidden{display:none}
-.muted{color:#aebde4;font-size:13px}
-.balance{
- background:linear-gradient(120deg,#1265f4,#172b91);
- padding:25px;border-radius:20px;margin-top:20px;
+.small{text-align:center;color:#a8b8cc;font-size:13px}
+.blue{color:#29a9ff}
+.stat{
+ background:#173451;
+ padding:16px;
+ border-radius:12px;
+ margin:10px 0;
 }
-.balance strong{font-size:32px;display:block;margin:15px 0}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
+.value{font-size:25px;font-weight:bold;margin-top:8px}
+.notice{
+ color:#ffdc70;
+ font-size:13px;
+ line-height:1.5;
 }
-.stat{background:#112957;padding:18px;border-radius:15px}
-.stat strong{display:block;font-size:21px;margin-top:10px}
-h2{margin-top:25px}
-.error{color:#ff8585;font-size:13px}
-nav{
- position:fixed;bottom:0;left:0;width:100%;
- background:#0b1940;padding:17px;
- display:flex;justify-content:space-around;
-}
-nav a{color:white;text-decoration:none;font-size:12px}
-main{padding-bottom:80px}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
- <div>
-  <div class="logo">GAEL <span>TECH</span></div>
-  <div class="muted">REFER • EARN • GROW</div>
- </div>
- <div>👑</div>
-</header>
+<div class="logo">⚡ GAEL TECH</div>
+<p class="subtitle">Refer • Earn • Grow</p>
 
-<main class="container">
+<!-- AUTHENTICATION -->
+<div id="authSection">
 
-<!-- LOGIN -->
-<section id="authSection">
- <div class="card">
-  <h2>Welcome to GAEL TECH</h2>
-  <p class="muted">Login to your account</p>
+<div class="card">
+<h2 id="formTitle">Welcome Back</h2>
 
-  <input id="email" type="email"
-   placeholder="Email address">
+<div id="nameField" class="hidden">
+<input id="name" placeholder="Your full name">
+</div>
 
-  <input id="password" type="password"
-   placeholder="Password">
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
 
-  <button class="full" onclick="login()">LOGIN</button>
+<button id="mainButton" onclick="handleAuth()">LOGIN</button>
 
-  <button class="full" onclick="register()">
-   CREATE ACCOUNT
-  </button>
+<button class="secondary" onclick="toggleMode()"
+id="switchButton">CREATE ACCOUNT</button>
 
-  <p id="message" class="error"></p>
- </div>
-</section>
+<p id="message" class="small"></p>
+</div>
+
+</div>
 
 <!-- DASHBOARD -->
-<section id="dashboard" class="hidden">
+<div id="dashboard" class="hidden">
 
- <h2>Welcome 👋</h2>
- <p class="muted" id="userEmail"></p>
+<div class="card">
+<h2>Welcome, <span id="userName">User</span> 👋</h2>
+<p class="small">Your GAEL TECH dashboard</p>
+</div>
 
- <div class="balance">
-  <p>Available balance</p>
-  <strong>0 FC</strong>
-  <p class="muted">Demo balance — no real funds</p>
- </div>
+<div class="stat">
+<p>Available balance</p>
+<div class="value"><span id="balance">0</span> FC</div>
+</div>
 
- <div class="grid">
-  <div class="stat">
-   <p>Total referrals</p>
-   <strong>0</strong>
-  </div>
+<div class="stat">
+<p>Your referral code</p>
+<div class="value blue" id="referralCode">---</div>
+<button onclick="copyReferral()">COPY REFERRAL CODE</button>
+</div>
 
-  <div class="stat">
-   <p>Total earnings</p>
-   <strong>0 FC</strong>
-  </div>
- </div>
+<div class="stat">
+<p>Total referrals</p>
+<div class="value">0</div>
+</div>
 
- <h2>My referral code</h2>
- <div class="card">
-  <strong>GAEL123</strong>
-  <p class="muted">
-   Referral tracking will be connected in a later step.
-  </p>
- </div>
+<div class="card">
+<h3>Payment methods</h3>
+<p>Orange Money</p>
+<p>Airtel Money</p>
+<p>M-Pesa</p>
+<p class="notice">
+Withdrawals are disabled during testing. No real payments are processed.
+</p>
+<button disabled>WITHDRAW — COMING LATER</button>
+</div>
 
- <h2>Payment methods</h2>
- <div class="card">
-  Orange Money<br><br>
-  Airtel Money<br><br>
-  M-Pesa
-  <p class="muted">
-   Payment and withdrawal features are not activated.
-  </p>
- </div>
+<div class="card">
+<h3>Account information</h3>
+<p>Email: <span id="accountEmail"></span></p>
+<p>Account ID: <span id="accountId"></span></p>
+<button class="secondary" onclick="logout()">LOG OUT</button>
+</div>
 
- <button class="full" onclick="logout()">LOG OUT</button>
+</div>
 
-</section>
-
-</main>
-
-<nav>
- <a href="#">🏠 Home</a>
- <a href="#">🔗 Invite</a>
- <a href="#">💰 Balance</a>
- <a href="#">👤 Profile</a>
-</nav>
+</div>
 
 <script type="module">
 
@@ -156,10 +153,17 @@ import {
  getAuth,
  createUserWithEmailAndPassword,
  signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
@@ -173,61 +177,176 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-const authSection =
- document.getElementById("authSection");
+let registerMode = false;
 
-const dashboard =
- document.getElementById("dashboard");
-
-const message =
- document.getElementById("message");
-
-function showError(error){
- message.textContent = error.message;
+function showMessage(message){
+ document.getElementById("message").textContent = message;
 }
 
-window.login = async function(){
- const email = document.getElementById("email").value;
- const password = document.getElementById("password").value;
+window.toggleMode = function(){
+ registerMode = !registerMode;
 
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  message.textContent = "";
- }catch(error){
-  showError(error);
- }
+ document.getElementById("nameField").classList.toggle("hidden",!registerMode);
+ document.getElementById("formTitle").textContent =
+ registerMode ? "Create Account" : "Welcome Back";
+
+ document.getElementById("mainButton").textContent =
+ registerMode ? "REGISTER" : "LOGIN";
+
+ document.getElementById("switchButton").textContent =
+ registerMode ? "BACK TO LOGIN" : "CREATE ACCOUNT";
+
+ showMessage("");
 };
 
-window.register = async function(){
- const email = document.getElementById("email").value;
+window.handleAuth = async function(){
+
+ const email = document.getElementById("email").value.trim();
  const password = document.getElementById("password").value;
+ const name = document.getElementById("name").value.trim();
+
+ if(!email || !password){
+ showMessage("Enter your email and password.");
+ return;
+ }
+
+ if(registerMode && !name){
+ showMessage("Enter your full name.");
+ return;
+ }
+
+ const button = document.getElementById("mainButton");
+ button.disabled = true;
+ showMessage("Please wait...");
 
  try{
-  await createUserWithEmailAndPassword(auth,email,password);
-  message.textContent = "";
- }catch(error){
-  showError(error);
+
+ if(registerMode){
+
+ const result = await createUserWithEmailAndPassword(
+ auth,email,password
+ );
+
+ const user = result.user;
+
+ await createUserProfile(user,name);
+
+ }else{
+
+ await signInWithEmailAndPassword(auth,email,password);
+
  }
+
+ showMessage("");
+
+ }catch(error){
+
+ showMessage(error.message);
+
+ }finally{
+
+ button.disabled = false;
+
+ }
+
+};
+
+async function createUserProfile(user,name){
+
+ const userRef = doc(db,"users",user.uid);
+ const snapshot = await getDoc(userRef);
+
+ if(snapshot.exists()) return;
+
+ const code = "GT" + user.uid.substring(0,10).toUpperCase();
+
+ await setDoc(userRef,{
+ uid:user.uid,
+ email:user.email,
+ displayName:name,
+ referralCode:code,
+ referredBy:"",
+ balanceFc:0,
+ createdAt:serverTimestamp()
+ });
+
+}
+
+onAuthStateChanged(auth,async(user)=>{
+
+ const authSection = document.getElementById("authSection");
+ const dashboard = document.getElementById("dashboard");
+
+ if(user){
+
+ try{
+
+ const userRef = doc(db,"users",user.uid);
+ let snapshot = await getDoc(userRef);
+
+ if(!snapshot.exists()){
+
+ await createUserProfile(user,user.displayName || "User");
+ snapshot = await getDoc(userRef);
+
+ }
+
+ const data = snapshot.data();
+
+ authSection.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+
+ document.getElementById("userName").textContent =
+ data.displayName || "User";
+
+ document.getElementById("balance").textContent =
+ data.balanceFc ?? 0;
+
+ document.getElementById("referralCode").textContent =
+ data.referralCode || "---";
+
+ document.getElementById("accountEmail").textContent =
+ user.email || "";
+
+ document.getElementById("accountId").textContent =
+ user.uid;
+
+ }catch(error){
+
+ showMessage("Profile error: " + error.message);
+
+ }
+
+ }else{
+
+ dashboard.classList.add("hidden");
+ authSection.classList.remove("hidden");
+
+ }
+
+});
+
+window.copyReferral = async function(){
+
+ const code = document.getElementById("referralCode").textContent;
+
+ try{
+ await navigator.clipboard.writeText(code);
+ alert("Referral code copied!");
+ }catch(error){
+ alert("Your referral code is: " + code);
+ }
+
 };
 
 window.logout = async function(){
+
  await signOut(auth);
+
 };
 
-onAuthStateChanged(auth,user=>{
- if(user){
-  authSection.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  document.getElementById("userEmail").textContent =
-   user.email;
- }else{
-  dashboard.classList.add("hidden");
-  authSection.classList.remove("hidden");
- }
-});
-
 </script>
-
 </body>
 </html>
