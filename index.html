@@ -3,147 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH | Dashboard</title>
+<title>GAEL TECH</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
+*{box-sizing:border-box}
 body{
- background:#07112d;
- color:white;
+ margin:0;background:#07112d;color:white;
  font-family:Arial,sans-serif;
- padding-bottom:85px;
 }
-
 header{
- background:#0b1940;
- padding:22px 18px;
- display:flex;
- justify-content:space-between;
+ padding:22px;background:#0b1940;
+ display:flex;justify-content:space-between;
  align-items:center;
 }
-
 .logo{font-size:25px;font-weight:bold}
 .logo span{color:#ffca05}
-.subtitle{font-size:12px;color:#aebde4;margin-top:5px}
-
-.profile{
- background:#1264e8;
- width:42px;height:42px;
- border-radius:50%;
- display:grid;
- place-items:center;
- font-weight:bold;
-}
-
-.container{padding:18px}
-
-.welcome{font-size:22px;font-weight:bold;margin-bottom:7px}
-.muted{color:#aebde4;font-size:13px}
-
+.container{padding:20px;max-width:600px;margin:auto}
 .card{
- background:linear-gradient(130deg,#1265f4,#172b91);
- padding:22px;
- border-radius:20px;
- margin:18px 0;
+ background:#112957;padding:22px;
+ border-radius:18px;margin:18px 0;
 }
-
-.balance-title{font-size:14px;color:#dce6ff}
-.balance{font-size:34px;font-weight:bold;margin:12px 0}
-
+input{
+ width:100%;padding:14px;margin:9px 0;
+ border:0;border-radius:10px;
+}
 button{
- border:0;
- padding:13px 18px;
- border-radius:12px;
- background:#ffca05;
- color:#101b3c;
- font-weight:bold;
+ background:#ffca05;color:#07112d;
+ padding:13px 18px;border:0;
+ border-radius:10px;font-weight:bold;
  cursor:pointer;
 }
-
+.full{width:100%;margin-top:10px}
+.hidden{display:none}
+.muted{color:#aebde4;font-size:13px}
+.balance{
+ background:linear-gradient(120deg,#1265f4,#172b91);
+ padding:25px;border-radius:20px;margin-top:20px;
+}
+.balance strong{font-size:32px;display:block;margin:15px 0}
 .grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:18px 0;
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-
-.stat{
- background:#112957;
- padding:17px;
- border-radius:16px;
-}
-
-.stat p{font-size:13px;color:#b8c8ec}
-.stat strong{font-size:23px;display:block;margin-top:12px}
-
-h3{margin:25px 0 12px;font-size:18px}
-
-.referral{
- background:#112957;
- padding:18px;
- border-radius:18px;
-}
-
-.link{
- background:#07112d;
- padding:13px;
- border-radius:10px;
- margin:12px 0;
- font-size:12px;
- overflow-wrap:anywhere;
- color:#a9d4ff;
-}
-
-.payments{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.payment{
- background:white;
- color:#101b3c;
- padding:20px 10px;
- border-radius:15px;
- text-align:center;
- font-weight:bold;
-}
-
-.activity{
- background:#112957;
- padding:17px;
- border-radius:15px;
- color:#aebde4;
- font-size:13px;
-}
-
+.stat{background:#112957;padding:18px;border-radius:15px}
+.stat strong{display:block;font-size:21px;margin-top:10px}
+h2{margin-top:25px}
+.error{color:#ff8585;font-size:13px}
 nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:#0b1940;
- display:flex;
- justify-content:space-around;
- padding:17px 5px;
- border-top:1px solid #203968;
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#0b1940;padding:17px;
+ display:flex;justify-content:space-around;
 }
-
-nav a{
- color:white;
- text-decoration:none;
- font-size:12px;
-}
-
-button:active{transform:scale(.97)}
-
-footer{
- text-align:center;
- color:#7185b5;
- font-size:11px;
- margin-top:25px;
-}
+nav a{color:white;text-decoration:none;font-size:12px}
+main{padding-bottom:80px}
 </style>
 </head>
 
@@ -152,24 +63,45 @@ footer{
 <header>
  <div>
   <div class="logo">GAEL <span>TECH</span></div>
-  <div class="subtitle">REFER • EARN • GROW</div>
+  <div class="muted">REFER • EARN • GROW</div>
  </div>
- <div class="profile">GT</div>
+ <div>👑</div>
 </header>
 
-<div class="container">
+<main class="container">
 
- <div class="welcome">Welcome to GAEL TECH 👋</div>
- <p class="muted">Your referral dashboard</p>
-
+<!-- LOGIN -->
+<section id="authSection">
  <div class="card">
-  <div class="balance-title">Available balance</div>
-  <div class="balance">0 FC</div>
-  <p class="muted">Demo account — no real funds</p>
-  <br>
-  <button onclick="alert('Withdrawals are not activated yet.')">
-   Withdraw
+  <h2>Welcome to GAEL TECH</h2>
+  <p class="muted">Login to your account</p>
+
+  <input id="email" type="email"
+   placeholder="Email address">
+
+  <input id="password" type="password"
+   placeholder="Password">
+
+  <button class="full" onclick="login()">LOGIN</button>
+
+  <button class="full" onclick="register()">
+   CREATE ACCOUNT
   </button>
+
+  <p id="message" class="error"></p>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+ <h2>Welcome 👋</h2>
+ <p class="muted" id="userEmail"></p>
+
+ <div class="balance">
+  <p>Available balance</p>
+  <strong>0 FC</strong>
+  <p class="muted">Demo balance — no real funds</p>
  </div>
 
  <div class="grid">
@@ -182,69 +114,119 @@ footer{
    <p>Total earnings</p>
    <strong>0 FC</strong>
   </div>
-
-  <div class="stat">
-   <p>Withdrawals</p>
-   <strong>0 FC</strong>
-  </div>
-
-  <div class="stat">
-   <p>Your referral code</p>
-   <strong>GAEL123</strong>
-  </div>
  </div>
 
- <h3>My referral link</h3>
-
- <div class="referral">
-  <p class="muted">Invite friends to GAEL TECH</p>
-
-  <div class="link" id="refLink">
-   Your referral link will appear here.
-  </div>
-
-  <button onclick="copyLink()">Copy referral link</button>
+ <h2>My referral code</h2>
+ <div class="card">
+  <strong>GAEL123</strong>
+  <p class="muted">
+   Referral tracking will be connected in a later step.
+  </p>
  </div>
 
- <h3>Payment methods</h3>
-
- <div class="payments">
-  <div class="payment">🟠<br><br>Orange Money</div>
-  <div class="payment">🔴<br><br>Airtel Money</div>
-  <div class="payment">💚<br><br>M-Pesa</div>
-  <div class="payment">🔵<br><br>Mobile Money</div>
+ <h2>Payment methods</h2>
+ <div class="card">
+  Orange Money<br><br>
+  Airtel Money<br><br>
+  M-Pesa
+  <p class="muted">
+   Payment and withdrawal features are not activated.
+  </p>
  </div>
 
- <h3>Recent activity</h3>
+ <button class="full" onclick="logout()">LOG OUT</button>
 
- <div class="activity">
-  No activity yet.<br><br>
-  Your referral activities will appear here when the service is connected.
- </div>
+</section>
 
- <footer>
-  GAEL TECH © 2026<br>
-  Contact: gaelmpango080@gmail.com
- </footer>
-
-</div>
+</main>
 
 <nav>
  <a href="#">🏠 Home</a>
- <a href="#refLink">🔗 Invite</a>
+ <a href="#">🔗 Invite</a>
  <a href="#">💰 Balance</a>
  <a href="#">👤 Profile</a>
 </nav>
 
-<script>
-function copyLink(){
- const link = window.location.origin +
- window.location.pathname + "?ref=GAEL123";
+<script type="module">
 
- navigator.clipboard.writeText(link)
- .then(()=>alert("Referral link copied!"))
- .catch(()=>alert("Please copy the link from your browser."));
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
 }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+ authDomain: "gael-tech.firebaseapp.com",
+ projectId: "gael-tech",
+ storageBucket: "gael-tech.firebasestorage.app",
+ messagingSenderId: "530378369290",
+ appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+ measurementId: "G-7RVJGGXPD1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const authSection =
+ document.getElementById("authSection");
+
+const dashboard =
+ document.getElementById("dashboard");
+
+const message =
+ document.getElementById("message");
+
+function showError(error){
+ message.textContent = error.message;
+}
+
+window.login = async function(){
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message.textContent = "";
+ }catch(error){
+  showError(error);
+ }
+};
+
+window.register = async function(){
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+  message.textContent = "";
+ }catch(error){
+  showError(error);
+ }
+};
+
+window.logout = async function(){
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  authSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("userEmail").textContent =
+   user.email;
+ }else{
+  dashboard.classList.add("hidden");
+  authSection.classList.remove("hidden");
+ }
+});
+
 </script>
 
 </body>
