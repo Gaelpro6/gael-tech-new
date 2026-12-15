@@ -225,10 +225,25 @@ Already have an account? Login
 <!-- DASHBOARD -->
 
 <div id="dashboard" class="hidden">
+<div class="card">
+  <h3>GAEL TECH MENU</h3>
 
+  <button onclick="document.getElementById('balance').scrollIntoView({behavior:'smooth'})">
+    My Balance
+  </button>
+
+  <button onclick="document.getElementById('referralCode').scrollIntoView({behavior:'smooth'})">
+    My Referrals
+  </button>
+
+  <button onclick="document.getElementById('referralLink').scrollIntoView({behavior:'smooth'})">
+    Invite Friends
+  </button>
+</div>
 <div class="card">
 
-<h2>Welcome to GAEL TECH</h2>
+<h2>Welcome to GAEL TECH 👑</h2>
+<p class="label">Your journey to rewards starts here.</p>
 
 <p class="label">Your demo balance</p>
 
@@ -304,6 +319,9 @@ Share on WhatsApp
 
 <p class="label">Phone</p>
 <div class="value" id="accountPhone">-</div>
+ <br>
+<p class="label">Registration Date</p>
+<div class="value" id="accountDate">Loading...</div>
 
 <br>
 
@@ -326,8 +344,26 @@ Withdraw
 
 </div>
 
+<div class="card">
+  <h3>Customer Support</h3>
+  <p class="label">Need help with your account?</p>
+
+  <p>Contact our support team:</p>
+
+  <a href="mailto:gaelmpango080@gmail.com">
+    Email Support
+  </a>
+
+  <button onclick="window.open(
+    'https://wa.me/243844972304',
+    '_blank'
+  )">
+    WhatsApp Support
+  </button>
+</div>
+
 <button class="secondary" onclick="logout()">
-Logout
+  Logout
 </button>
 
 </div>
@@ -532,6 +568,14 @@ onAuthStateChanged(auth, async (user)=>{
 
     document.getElementById("accountName").textContent =
     data.displayName || "User";
+    document.getElementById("accountDate").textContent =
+data.createdAt && data.createdAt.seconds
+? new Date(data.createdAt.seconds * 1000).toLocaleDateString()
+: "Not available";
+    document.getElementById("accountDate").textContent =
+data.createdAt
+? new Date(data.createdAt.seconds * 1000).toLocaleDateString()
+: "Not available";
 
     document.getElementById("accountEmail").textContent =
     data.email || user.email || "-";
