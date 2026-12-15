@@ -838,39 +838,6 @@ async function initializeReferral(user, data) {
 
 // REPAIR PENDING REFERRAL RECORD
 
-if(data.referredBy){
-
-const referralRef = doc(db,"referrals",user.uid);
-
-const referralSnap = await getDoc(referralRef);
-
-if(!referralSnap.exists()){
-
-const inviterSnap = await getDoc(
-doc(db,"referralCodes",data.referredBy)
-);
-
-if(inviterSnap.exists()){
-
-await setDoc(referralRef,{
-
-inviterUid:inviterSnap.data().uid,
-
-invitedUid:user.uid,
-
-referralCode:data.referredBy,
-
-createdAt:serverTimestamp()
-
-});
-
-}
-
-}
-
-}
-
-}
 
 
 // LOAD REFERRAL STATISTICS
