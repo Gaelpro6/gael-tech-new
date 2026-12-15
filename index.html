@@ -796,22 +796,43 @@ button.disabled = false;
 
 // REFERRAL INITIALIZATION
 
-async function initializeReferral(user,data){
+async function initializeReferral(user, data) {
+  const code = data.referralCode;
 
-const code = data.referralCode;
+  if (!code) return;
 
-if(!code) return;
+  const codeRef = doc(db, "referralCodes", code);
+  const existing = await getDoc(codeRef);
 
-const codeRef = doc(db,"referralCodes",code);
+  if (!existing.exists()) {
+    await setDoc(codeRef, {
+      uid: user.uid
+    });
+  }
 
-const existing = await getDoc(codeRef);
+  const referredBy = data.referredBy;
 
-if(!existing.exists()){
+  if (!referredBy) return;
 
-await setDoc(codeRef,{
-uid:user.uid
-});
+  const inviterRef = doc(db, "referralCodes", referredBy);
+  const inviterSnap = await getDoc(inviterRef);
 
+  if (!inviterSnap.exists()) {
+    console.error("Inviter referral code not found");
+    return;
+  }
+
+  const referralRef = doc(db, "referrals", user.uid);
+  const referralSnap = await getDoc(referralRef);
+
+  if (!referralSnap.exists()) {
+    await setDoc(referralRef, {
+      inviterUid: inviterSnap.data().uid,
+      invitedUid: user.uid,
+      referralCode: referredBy,
+      createdAt: serverTimestamp()
+    });
+  }
 }
 
 
