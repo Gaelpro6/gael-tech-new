@@ -7,17 +7,35 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial}
+body{
+ margin:0;background:#071426;color:white;
+ font-family:Arial,sans-serif
+}
 .container{max-width:480px;margin:auto;padding:20px}
-.logo{text-align:center;color:#29a9ff;font-size:30px;font-weight:bold;margin:25px}
-.card{background:#10243d;padding:20px;border-radius:15px;margin:15px 0}
-input{width:100%;padding:14px;margin:8px 0;background:#071426;color:white;border:1px solid #294766;border-radius:8px}
-button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:8px;background:#168cff;color:white;font-weight:bold}
+.logo{
+ text-align:center;color:#29a9ff;
+ font-size:30px;font-weight:bold;margin:25px
+}
+.card{
+ background:#10243d;padding:20px;
+ border-radius:15px;margin:15px 0
+}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ background:#071426;color:white;
+ border:1px solid #294766;border-radius:8px
+}
+button{
+ width:100%;padding:14px;margin-top:10px;
+ border:0;border-radius:8px;
+ background:#168cff;color:white;font-weight:bold
+}
 .secondary{background:#28435f}
 .hidden{display:none}
 .small{text-align:center;color:#a8b8cc;font-size:13px}
-.value{font-size:24px;font-weight:bold;color:#29a9ff;overflow-wrap:anywhere}
-.notice{color:#ffdc70;font-size:13px}
+.value{font-size:23px;font-weight:bold;color:#29a9ff;overflow-wrap:anywhere}
+.notice{color:#ffdc70;font-size:13px;line-height:1.5}
+label{font-size:13px;color:#a8b8cc}
 </style>
 </head>
 
@@ -29,18 +47,44 @@ button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:8px;backgr
 
 <div id="authSection">
 <div class="card">
+
 <h2 id="formTitle">Welcome Back</h2>
 
-<div id="nameField" class="hidden">
-<input id="name" placeholder="Full name">
+<div id="registrationFields" class="hidden">
+
+<label>Full name</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Email address</label>
+<input id="email" type="email" placeholder="Enter your email">
+
+<label>Phone number</label>
+<input id="phone" type="tel" value="+243" placeholder="+243XXXXXXXXX">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Create a password">
+
+<label>Referral code (optional)</label>
+<input id="referralInput" placeholder="Enter referral code">
+
 </div>
 
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
+<div id="loginFields">
+<label>Email address</label>
+<input id="loginEmail" type="email" placeholder="Enter your email">
+
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter your password">
+</div>
 
 <button id="mainButton" onclick="handleAuth()">LOGIN</button>
-<button class="secondary" onclick="toggleMode()" id="switchButton">CREATE ACCOUNT</button>
+
+<button class="secondary" onclick="toggleMode()" id="switchButton">
+CREATE ACCOUNT
+</button>
+
 <p id="message" class="small"></p>
+
 </div>
 </div>
 
@@ -63,17 +107,17 @@ button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:8px;backgr
 </div>
 
 <div class="card">
-<h3>Your personal referral link</h3>
+<h3>Your referral link</h3>
 <input id="referralLink" readonly>
 <button onclick="copyLink()">COPY REFERRAL LINK</button>
 <button onclick="shareWhatsApp()">SHARE ON WHATSAPP</button>
-<p class="notice">Referral tracking is currently in testing mode.</p>
 </div>
 
 <div class="card">
-<h3>Referral information</h3>
-<p>Referral code used: <span id="referredBy">None</span></p>
-<p class="notice">Verified referral counts and rewards are not active yet.</p>
+<h3>Account information</h3>
+<p>Email: <span id="accountEmail"></span></p>
+<p>Phone: <span id="accountPhone"></span></p>
+<p>Invited by: <span id="referredBy"></span></p>
 </div>
 
 <div class="card">
@@ -82,11 +126,12 @@ button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:8px;backgr
 <p>Airtel Money</p>
 <p>M-Pesa</p>
 <button disabled>WITHDRAW — DISABLED</button>
-<p class="notice">No real payments are processed.</p>
+<p class="notice">
+Testing mode. No real money or withdrawals are processed.
+</p>
 </div>
 
 <div class="card">
-<p>Email: <span id="accountEmail"></span></p>
 <button class="secondary" onclick="logout()">LOG OUT</button>
 </div>
 
@@ -99,12 +144,19 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
-getAuth,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,onAuthStateChanged,signOut
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
-getFirestore,doc,getDoc,setDoc,serverTimestamp
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -117,153 +169,230 @@ const firebaseConfig = {
  measurementId: "G-7RVJGGXPD1"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-let registerMode=false;
+let registerMode = false;
 
-function message(t){
-document.getElementById("message").textContent=t;
+function showMessage(text){
+ document.getElementById("message").textContent = text;
 }
 
-window.toggleMode=function(){
-registerMode=!registerMode;
-document.getElementById("nameField").classList.toggle("hidden",!registerMode);
-document.getElementById("formTitle").textContent=registerMode?"Create Account":"Welcome Back";
-document.getElementById("mainButton").textContent=registerMode?"REGISTER":"LOGIN";
-document.getElementById("switchButton").textContent=registerMode?"BACK TO LOGIN":"CREATE ACCOUNT";
-message("");
+const referralFromLink =
+ new URLSearchParams(location.search).get("ref");
+
+if(referralFromLink){
+ document.getElementById("referralInput").value =
+ referralFromLink.toUpperCase();
+}
+
+window.toggleMode = function(){
+
+ registerMode = !registerMode;
+
+ document.getElementById("registrationFields")
+ .classList.toggle("hidden",!registerMode);
+
+ document.getElementById("loginFields")
+ .classList.toggle("hidden",registerMode);
+
+ document.getElementById("formTitle").textContent =
+ registerMode ? "Create Account" : "Welcome Back";
+
+ document.getElementById("mainButton").textContent =
+ registerMode ? "REGISTER" : "LOGIN";
+
+ document.getElementById("switchButton").textContent =
+ registerMode ? "BACK TO LOGIN" : "CREATE ACCOUNT";
+
+ showMessage("");
 };
 
-window.handleAuth=async function(){
+window.handleAuth = async function(){
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const name=document.getElementById("name").value.trim();
+ const button = document.getElementById("mainButton");
 
-if(!email||!password){
-message("Enter your email and password.");
-return;
-}
+ try{
 
-if(registerMode&&!name){
-message("Enter your full name.");
-return;
-}
+ button.disabled = true;
+ showMessage("Please wait...");
 
-try{
+ if(registerMode){
 
-document.getElementById("mainButton").disabled=true;
-message("Please wait...");
+ const name =
+ document.getElementById("name").value.trim();
 
-if(registerMode){
+ const email =
+ document.getElementById("email").value.trim();
 
-const result=await createUserWithEmailAndPassword(auth,email,password);
+ const phone =
+ document.getElementById("phone").value.trim();
 
-const referral=new URLSearchParams(location.search).get("ref")||"";
+ const password =
+ document.getElementById("password").value;
 
-await createUserProfile(result.user,name,referral);
+ const referral =
+ document.getElementById("referralInput").value
+ .trim().toUpperCase();
 
-}else{
+ if(!name || !email || !phone || !password){
+ throw new Error("Please complete all required fields.");
+ }
 
-await signInWithEmailAndPassword(auth,email,password);
+ if(!phone.startsWith("+")){
+ throw new Error("Include your country code, for example +243.");
+ }
 
-}
+ if(password.length < 6){
+ throw new Error("Password must have at least 6 characters.");
+ }
 
-message("");
+ const result = await createUserWithEmailAndPassword(
+ auth,email,password
+ );
 
-}catch(error){
-message(error.message);
-}finally{
-document.getElementById("mainButton").disabled=false;
-}
+ const user = result.user;
+
+ const code =
+ "GT" + user.uid.substring(0,10).toUpperCase();
+
+ await setDoc(doc(db,"users",user.uid),{
+ uid:user.uid,
+ email:user.email,
+ displayName:name,
+ phone:phone,
+ referralCode:code,
+ referredBy:referral,
+ balanceFc:0,
+ createdAt:serverTimestamp()
+ });
+
+ showMessage("Account created successfully!");
+
+ }else{
+
+ const email =
+ document.getElementById("loginEmail").value.trim();
+
+ const password =
+ document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+ throw new Error("Enter your email and password.");
+ }
+
+ await signInWithEmailAndPassword(auth,email,password);
+
+ }
+
+ }catch(error){
+
+ showMessage(error.message);
+
+ }finally{
+
+ button.disabled = false;
+
+ }
 
 };
-
-async function createUserProfile(user,name,referral){
-
-const userRef=doc(db,"users",user.uid);
-
-const snapshot=await getDoc(userRef);
-
-if(snapshot.exists())return;
-
-const code="GT"+user.uid.substring(0,10).toUpperCase();
-
-await setDoc(userRef,{
-uid:user.uid,
-email:user.email,
-displayName:name,
-referralCode:code,
-referredBy:referral,
-balanceFc:0,
-createdAt:serverTimestamp()
-});
-
-}
 
 onAuthStateChanged(auth,async user=>{
 
-if(user){
+ if(!user){
 
-try{
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("authSection").classList.remove("hidden");
+ return;
 
-const userRef=doc(db,"users",user.uid);
-let snapshot=await getDoc(userRef);
+ }
 
-if(!snapshot.exists()){
-await createUserProfile(user,user.displayName||"User","");
-snapshot=await getDoc(userRef);
-}
+ try{
 
-const data=snapshot.data();
+ const userRef = doc(db,"users",user.uid);
+ const snapshot = await getDoc(userRef);
 
-document.getElementById("authSection").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
+ if(!snapshot.exists()){
 
-document.getElementById("userName").textContent=data.displayName||"User";
-document.getElementById("balance").textContent=data.balanceFc??0;
-document.getElementById("referralCode").textContent=data.referralCode||"---";
-document.getElementById("referredBy").textContent=data.referredBy||"None";
-document.getElementById("accountEmail").textContent=user.email||"";
+ await signOut(auth);
+ showMessage("User profile not found. Please contact support.");
+ return;
 
-const link=location.origin+location.pathname+"?ref="+encodeURIComponent(data.referralCode||"");
-document.getElementById("referralLink").value=link;
+ }
 
-}catch(error){
-alert("Profile error: "+error.message);
-}
+ const data = snapshot.data();
 
-}else{
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
 
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("authSection").classList.remove("hidden");
+ document.getElementById("userName").textContent =
+ data.displayName || "User";
 
-}
+ document.getElementById("balance").textContent =
+ data.balanceFc ?? 0;
+
+ document.getElementById("referralCode").textContent =
+ data.referralCode || "---";
+
+ document.getElementById("accountEmail").textContent =
+ user.email || "";
+
+ document.getElementById("accountPhone").textContent =
+ data.phone || "";
+
+ document.getElementById("referredBy").textContent =
+ data.referredBy || "None";
+
+ const link =
+ location.origin + location.pathname +
+ "?ref=" + encodeURIComponent(data.referralCode || "");
+
+ document.getElementById("referralLink").value = link;
+
+ }catch(error){
+
+ alert("Dashboard error: " + error.message);
+
+ }
 
 });
 
-window.copyCode=async function(){
-const code=document.getElementById("referralCode").textContent;
-await navigator.clipboard.writeText(code);
-alert("Referral code copied!");
+async function copyText(value){
+
+ try{
+ await navigator.clipboard.writeText(value);
+ alert("Copied successfully!");
+ }catch(error){
+ alert("Copy unavailable. Please copy it manually.");
+ }
+
+}
+
+window.copyCode = function(){
+ copyText(document.getElementById("referralCode").textContent);
 };
 
-window.copyLink=async function(){
-const link=document.getElementById("referralLink").value;
-await navigator.clipboard.writeText(link);
-alert("Referral link copied!");
+window.copyLink = function(){
+ copyText(document.getElementById("referralLink").value);
 };
 
-window.shareWhatsApp=function(){
-const link=document.getElementById("referralLink").value;
-const text="Join me on GAEL TECH! Register using my referral link: "+link;
-window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+window.shareWhatsApp = function(){
+
+ const link = document.getElementById("referralLink").value;
+
+ const text =
+ "Join me on GAEL TECH! Register here: " + link;
+
+ window.open(
+ "https://wa.me/?text=" + encodeURIComponent(text),
+ "_blank"
+ );
+
 };
 
-window.logout=async function(){
-await signOut(auth);
+window.logout = async function(){
+ await signOut(auth);
 };
 
 </script>
