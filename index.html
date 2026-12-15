@@ -352,6 +352,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+ // AUTOMATIC REFERRAL DETECTION
+const urlParams = new URLSearchParams(window.location.search);
+const referralFromLink = urlParams.get("ref");
+
+if (referralFromLink) {
+  document.getElementById("referralInput").value =
+    referralFromLink.toUpperCase();
+}
 
 let registerMode = true;
 
