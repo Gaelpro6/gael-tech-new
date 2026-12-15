@@ -1,346 +1,210 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-.container{max-width:480px;margin:auto;padding:18px}
-.logo{text-align:center;color:#29a9ff;font-size:32px;font-weight:bold;margin:25px 0 5px}
-.subtitle{text-align:center;color:#9db3ca;margin-bottom:25px}
-.card{background:#10243c;border:1px solid #1d3b5c;border-radius:16px;padding:20px;margin-bottom:17px}
-h2,h3{margin-top:0}
-input{width:100%;padding:14px;margin:8px 0;border-radius:9px;border:1px solid #294866;background:#071426;color:white;font-size:15px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#168cff;color:white;font-size:15px;font-weight:bold;margin-top:10px;cursor:pointer}
-button:disabled{opacity:.5}
-.secondary{background:#263f5b}
-.hidden{display:none}
-.label{color:#9db3ca;font-size:13px}
-.value{font-size:17px;font-weight:bold;overflow-wrap:anywhere}
-.balance{color:#ffd34e;font-size:29px;font-weight:bold}
-.message{color:#ffd34e;font-size:14px;margin-top:12px;overflow-wrap:anywhere}
-.method{padding:13px;background:#071426;border-radius:9px;margin-top:9px}
-.stat{background:#071426;padding:16px;border-radius:10px;margin-top:10px}
-.stat strong{color:#29a9ff;font-size:25px}
-.demo{color:#ffd34e;font-size:12px;line-height:1.5}
-a{color:#39b5ff}
-hr{border-color:#294866;margin:18px 0}
-</style>
-</head>
-<body>
-<div class="container">
-<div class="logo">GAEL TECH</div>
-<div class="subtitle">REFER • EARN • GROW</div>
 
-<div id="authSection">
-  <div class="card">
-    <h2 id="formTitle">Create Account</h2>
-    <div id="registrationFields">
-      <input id="fullName" placeholder="Full Name">
-      <input id="email" type="email" placeholder="Email Address">
-      <input id="phone" type="tel" value="+243" placeholder="Phone Number">
-      <input id="password" type="password" placeholder="Create Password">
-      <input id="referralInput" placeholder="Referral Code (Optional)">
-      <div class="card">
-        <h3>Registration Information</h3>
-        <p class="label">Registration fee</p>
-        <div class="balance">15,000 FC</div>
-        <p class="demo">Displayed as a proposed fee only. Registration in this test version is free. Do not send money.</p>
-        <h3>Payment Methods</h3>
-        <div class="method">Orange Money</div>
-        <div class="method">Airtel Money</div>
-        <div class="method">M-Pesa</div>
-      </div>
-    </div>
-    <div id="loginFields" class="hidden">
-      <input id="loginEmail" type="email" placeholder="Email Address">
-      <input id="loginPassword" type="password" placeholder="Password">
-    </div>
-    <button id="mainButton" onclick="handleAuth()">Create Account</button>
-    <button class="secondary" onclick="switchMode()" id="switchButton">Already have an account? Login</button>
-    <div id="authMessage" class="message"></div>
-  </div>
-</div>
-
-<div id="dashboard" class="hidden">
-  <div class="card">
-    <h3>GAEL TECH MENU</h3>
-    <button onclick="go('balanceCard')">My Balance</button>
-    <button onclick="go('referralStats')">My Referrals</button>
-    <button onclick="go('inviteCard')">Invite Friends</button>
-    <button onclick="go('accountCard')">My Account</button>
-  </div>
-
-  <div class="card" style="text-align:center">
-    <div style="width:75px;height:75px;border-radius:50%;background:#168cff;margin:auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold">GT</div>
-    <h2>Welcome to GAEL TECH 👑</h2>
-    <p class="label" id="welcomeName">Welcome User</p>
-    <p class="label">Your journey to rewards starts here.</p>
-  </div>
-
-  <div class="card" id="balanceCard">
-    <h3>My Balance</h3>
-    <div class="balance" id="balance">0 FC</div>
-    <p class="demo">Demo balance only. Real earnings and withdrawals are not activated.</p>
-  </div>
-
-  <div class="card" id="referralStats">
-    <h3>Referral Statistics</h3>
-    <div class="stat"><p class="label">Total Invited Users</p><strong id="totalReferrals">0</strong></div>
-    <div class="stat"><p class="label">Referral Status</p><strong style="font-size:16px" id="referralStatus">Active</strong></div>
-    <hr>
-    <h3>Referral History</h3>
-    <div id="referralHistory"><p class="demo">Referral history is not loaded in this diagnostic version.</p></div>
-  </div>
-
-  <div class="card">
-    <h3>Your Referral Code</h3>
-    <div class="value" id="referralCode">Loading...</div>
-    <button onclick="copyReferral()">Copy Referral Code</button>
-  </div>
-
-  <div class="card" id="inviteCard">
-    <h3>Invite Friends</h3>
-    <p class="label">Share your referral link with friends.</p>
-    <input id="referralLink" readonly>
-    <button onclick="copyLink()">Copy Referral Link</button>
-    <button onclick="shareWhatsApp()">Share on WhatsApp</button>
-  </div>
-
-  <div class="card" id="accountCard">
-    <h3>Account Information</h3>
-    <p class="label">Full Name</p><div class="value" id="accountName">-</div><br>
-    <p class="label">Email</p><div class="value" id="accountEmail">-</div><br>
-    <p class="label">Phone</p><div class="value" id="accountPhone">-</div><br>
-    <p class="label">Registration Date</p><div class="value" id="accountDate">-</div><br>
-    <p class="label">Invited By</p><div class="value" id="invitedBy">None</div>
-  </div>
-
-  <div class="card">
-    <h3>Notifications 🔔</h3>
-    <div class="method"><strong>Welcome to GAEL TECH!</strong><p class="demo">Your account is ready.</p></div>
-    <div class="method"><strong>Referral Updates</strong><p class="demo">Referral information will appear when the referral system is enabled.</p></div>
-  </div>
-
-  <div class="card">
-    <h3>Transaction History</h3>
-    <div class="method"><strong>No transactions yet</strong><p class="demo">Verified transactions are not activated in this test version.</p></div>
-  </div>
-
-  <div class="card">
-    <h3>Withdrawals</h3>
-    <p class="demo">Withdrawals are currently disabled.</p>
-    <button disabled>Withdraw</button>
-  </div>
-
-  <div class="card">
-    <h3>Customer Support</h3>
-    <p class="label">Need help with your account?</p>
-    <p>Email:</p>
-    <a href="mailto:gaelmpango080@gmail.com">gaelmpango080@gmail.com</a>
-    <button onclick="window.open('https://wa.me/243844127359','_blank')">WhatsApp Support</button>
-  </div>
-
-  <button class="secondary" onclick="logout()">Logout</button>
-</div>
-
-<footer style="text-align:center;padding:25px 10px;color:#8da6c0;font-size:13px">
-<strong style="color:#29a9ff">GAEL TECH</strong>
-<p>Refer • Earn • Grow</p>
-<p>© 2026 GAEL TECH</p>
-<p>Support: gaelmpango080@gmail.com</p>
-</footer>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {
-  getAuth, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {
-  getFirestore, doc, setDoc, getDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
-  authDomain: "gael-tech.firebaseapp.com",
-  projectId: "gael-tech",
-  storageBucket: "gael-tech.firebasestorage.app",
-  messagingSenderId: "530378369290",
-  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
-  measurementId: "G-7RVJGGXPD1"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-let registerMode = true;
-
-const params = new URLSearchParams(location.search);
-const referralFromLink = params.get("ref");
-if (referralFromLink) {
-  document.getElementById("referralInput").value = referralFromLink.toUpperCase();
+:root{
+  --black:#080808;
+  --panel:#151515;
+  --gold:#d6ad55;
+  --lightgold:#f5d98b;
+  --muted:#aaa;
+  --border:#39301e;
 }
 
-window.switchMode = function () {
-  registerMode = !registerMode;
-  document.getElementById("registrationFields").classList.toggle("hidden", !registerMode);
-  document.getElementById("loginFields").classList.toggle("hidden", registerMode);
-  document.getElementById("formTitle").textContent = registerMode ? "Create Account" : "Login";
-  document.getElementById("mainButton").textContent = registerMode ? "Create Account" : "Login";
-  document.getElementById("switchButton").textContent = registerMode
-    ? "Already have an account? Login"
-    : "Don't have an account? Register";
-  document.getElementById("authMessage").textContent = "";
-};
+body{
+  margin:0;
+  background:var(--black);
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
 
-window.handleAuth = async function () {
-  const message = document.getElementById("authMessage");
-  const button = document.getElementById("mainButton");
-  button.disabled = true;
-  message.textContent = "";
-  try {
-    if (registerMode) {
-      const name = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const password = document.getElementById("password").value;
-      const referral = document.getElementById("referralInput").value.trim().toUpperCase();
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:18px;
+}
 
-      if (!name || !email || !phone || !password) throw new Error("Complete all required fields.");
-      if (password.length < 6) throw new Error("Password must contain at least 6 characters.");
+.logo{
+  text-align:center;
+  color:var(--gold);
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin:25px 0 5px;
+  text-shadow:0 0 15px #d6ad5544;
+}
 
-      let inviterUid = null;
-      if (referral) {
-        const codeSnap = await getDoc(doc(db, "referralCodes", referral));
-        if (!codeSnap.exists()) throw new Error("Invalid referral code.");
-        inviterUid = codeSnap.data().uid;
-      }
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  letter-spacing:3px;
+  font-size:11px;
+  margin-bottom:25px;
+}
 
-      const result = await createUserWithEmailAndPassword(auth, email, password);
-      const user = result.user;
-      const myCode = "GT" + user.uid.substring(0, 10).toUpperCase();
+.card{
+  background:linear-gradient(145deg,#1b1b1b,#101010);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 8px 25px #0008;
+}
 
-      await setDoc(doc(db, "users", user.uid), {
-        uid: user.uid,
-        email: user.email,
-        displayName: name,
-        phone: phone,
-        referralCode: myCode,
-        referredBy: referral,
-        balanceFc: 0,
-        createdAt: serverTimestamp()
-      });
+h2,h3{
+  margin-top:0;
+  color:var(--lightgold);
+}
 
-      await setDoc(doc(db, "referralCodes", myCode), { uid: user.uid });
+input{
+  width:100%;
+  padding:15px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #514326;
+  background:#090909;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
 
-      // Referral-record creation is intentionally paused for this login diagnostic.
-      // The referral code remains saved in the user's profile for later repair.
-      message.textContent = "Account created successfully!";
-    } else {
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      if (!email || !password) throw new Error("Enter your email and password.");
-      await signInWithEmailAndPassword(auth, email, password);
-    }
-  } catch (error) {
-    console.error("Authentication error:", error);
-    message.textContent = error.message || "Something went wrong. Please try again.";
-  } finally {
-    button.disabled = false;
-  }
-};
+input:focus{
+  border-color:var(--gold);
+}
 
-onAuthStateChanged(auth, async user => {
-  const authSection = document.getElementById("authSection");
-  const dashboard = document.getElementById("dashboard");
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,#f5d98b,#b78a35);
+  color:#17120a;
+  font-size:15px;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
+}
 
-  if (!user) {
-    dashboard.classList.add("hidden");
-    authSection.classList.remove("hidden");
-    return;
-  }
+button:active{
+  transform:scale(.98);
+}
 
-  authSection.classList.add("hidden");
-  dashboard.classList.remove("hidden");
+button:disabled{
+  opacity:.5;
+}
 
-  // Diagnostic version: deliberately skips referral initialization and
-  // referrals collection reads so we can verify the core login/dashboard.
-  try {
-    const userSnap = await getDoc(doc(db, "users", user.uid));
-    if (!userSnap.exists()) throw new Error("Your account profile was not found.");
+.secondary{
+  background:#292929;
+  color:var(--lightgold);
+  border:1px solid var(--gold);
+}
 
-    const data = userSnap.data();
-    document.getElementById("welcomeName").textContent = data.displayName || "User";
-    document.getElementById("accountName").textContent = data.displayName || "-";
-    document.getElementById("accountEmail").textContent = data.email || user.email || "-";
-    document.getElementById("accountPhone").textContent = data.phone || "-";
-    document.getElementById("accountDate").textContent = data.createdAt?.seconds
-      ? new Date(data.createdAt.seconds * 1000).toLocaleDateString()
-      : "Not available";
-    document.getElementById("invitedBy").textContent = data.referredBy || "None";
-    document.getElementById("balance").textContent =
-      (Number(data.balanceFc) || 0).toLocaleString() + " FC";
-    document.getElementById("referralCode").textContent = data.referralCode || "Not available";
+.hidden{
+  display:none;
+}
 
-    const link = location.origin + location.pathname + "?ref=" +
-      encodeURIComponent(data.referralCode || "");
-    document.getElementById("referralLink").value = link;
-    document.getElementById("totalReferrals").textContent = "—";
-    document.getElementById("referralHistory").innerHTML =
-      '<p class="demo">Referral history is temporarily paused while we test login.</p>';
-  } catch (error) {
-    console.error("Dashboard profile error:", error);
-    alert("Dashboard error: " + (error.message || "Unable to load your profile."));
-  }
-});
+.label{
+  color:var(--muted);
+  font-size:13px;
+}
 
-window.copyReferral = async function () {
-  const code = document.getElementById("referralCode").textContent;
-  try {
-    await navigator.clipboard.writeText(code);
-    alert("Referral code copied!");
-  } catch {
-    alert("Copy is unavailable in this browser. Please select the code and copy it.");
-  }
-};
+.value{
+  font-size:17px;
+  font-weight:bold;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
 
-window.copyLink = async function () {
-  const input = document.getElementById("referralLink");
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(input.value);
-      alert("GAEL TECH referral link copied successfully!");
-    } else {
-      input.focus();
-      input.select();
-      const copied = document.execCommand("copy");
-      if (!copied) throw new Error("Copy failed");
-      alert("GAEL TECH referral link copied successfully!");
-    }
-  } catch {
-    input.focus();
-    input.select();
-    alert("Your referral link is selected. Copy it manually.");
-  }
-};
+.balance{
+  color:var(--lightgold);
+  font-size:32px;
+  font-weight:900;
+}
 
-window.shareWhatsApp = function () {
-  const link = document.getElementById("referralLink").value;
-  const message = "Join GAEL TECH using my referral link: " + link;
-  window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
-};
+#balanceCard{
+  background:linear-gradient(135deg,#342711,#15120b);
+  border:1px solid var(--gold);
+}
 
-window.go = function (id) {
-  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
-};
+.message{
+  color:var(--lightgold);
+  font-size:14px;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
 
-window.logout = async function () {
-  await signOut(auth);
-};
-</script>
-</body>
-</html>
+.method{
+  padding:14px;
+  background:#0c0c0c;
+  border:1px solid #302719;
+  border-radius:10px;
+  margin-top:9px;
+}
+
+.stat{
+  background:#0c0c0c;
+  border:1px solid #44371f;
+  padding:17px;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+.stat strong{
+  color:var(--gold);
+  font-size:26px;
+}
+
+.demo{
+  color:#c4a967;
+  font-size:12px;
+  line-height:1.6;
+}
+
+a{
+  color:var(--lightgold);
+}
+
+hr{
+  border-color:#40351f;
+  margin:20px 0;
+}
+
+footer{
+  color:#777!important;
+}
+
+footer strong{
+  color:var(--gold)!important;
+}
+
+#dashboard>.card:first-child{
+  border-color:var(--gold);
+}
+
+#dashboard>.card:first-child button{
+  background:#211c12;
+  color:var(--lightgold);
+  border:1px solid #66512b;
+}
+
+#dashboard>.card:nth-child(2){
+  text-align:center;
+  padding:28px 20px;
+}
+
+#dashboard>.card:nth-child(2) div:first-child{
+  background:linear-gradient(135deg,#f5d98b,#9e762e)!important;
+  color:#17120a;
+  box-shadow:0 0 20px #d6ad5544;
+}
+
+#referralLink{
+  color:var(--lightgold);
+  font-size:13px;
+}
+
+@media(max-width:360px){
+  .logo{font-size:28px}
+  .container{padding:12px}
+  .card{padding:16px}
+}
+</style>
