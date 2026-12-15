@@ -2,108 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAEL TECH | Admin Dashboard</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial}
-header{background:#10243d;padding:20px;text-align:center}
-header h2{color:#29a9ff;margin:0}
-.container{max-width:700px;margin:auto;padding:18px}
-.card{background:#10243d;padding:20px;border-radius:14px;margin:14px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.number{font-size:27px;color:#29a9ff;font-weight:bold;margin-top:10px}
-small{color:#a8b8cc}
-button{padding:13px;background:#168cff;border:0;border-radius:8px;color:white;width:100%;font-weight:bold}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu button{background:#193c5d}
-.warning{color:#ffdc70;font-size:13px;line-height:1.5}
-.status{color:#55d99b}
-footer{text-align:center;color:#8295aa;padding:20px;font-size:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#07111f;
+ color:white;
+ padding:20px;
+}
+header{
+ background:#101f35;
+ padding:22px;
+ border-radius:16px;
+ border:1px solid #193b61;
+ margin-bottom:20px;
+}
+.logo{color:#35aaff;font-size:25px;font-weight:bold}
+.subtitle{color:#9bb1ca;margin-top:7px}
+h2{margin:22px 0 15px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.card{
+ background:#10233b;
+ padding:20px;
+ border-radius:14px;
+ border:1px solid #1d4269;
+}
+.card p{color:#9bb1ca;font-size:13px}
+.card h3{font-size:25px;margin-top:12px;color:#36aaff}
+.panel{
+ background:#10233b;
+ border-radius:14px;
+ padding:20px;
+ margin-top:18px;
+ border:1px solid #1d4269;
+}
+button{
+ background:#1679d3;
+ color:white;
+ border:0;
+ padding:13px;
+ border-radius:9px;
+ width:100%;
+ margin-top:12px;
+ font-weight:bold;
+}
+button:disabled{background:#35465a;color:#b7c2ce}
+.notice{
+ background:#302b16;
+ color:#ffdf75;
+ padding:14px;
+ border-radius:10px;
+ margin-top:18px;
+ font-size:13px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ color:#71869e;
+ font-size:12px;
+ margin-top:30px;
+}
+@media(max-width:400px){
+ body{padding:12px}
+ .card{padding:15px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>⚡ GAEL TECH</h2>
-<small>ADMIN CONTROL CENTER</small>
+ <div class="logo">👑 GAEL TECH</div>
+ <div class="subtitle">ADMIN CONTROL CENTER</div>
 </header>
 
-<div class="container">
-
-<div class="card">
 <h2>Dashboard Overview</h2>
-<p>Welcome to GAEL TECH administration.</p>
-<p class="status">● Demo dashboard active</p>
-</div>
 
 <div class="grid">
+ <div class="card">
+  <p>Total Users</p>
+  <h3>DEMO</h3>
+ </div>
 
-<div class="card">
-<small>Total Users</small>
-<div class="number">DEMO</div>
-</div>
+ <div class="card">
+  <p>Total Referrals</p>
+  <h3>DEMO</h3>
+ </div>
 
-<div class="card">
-<small>Total Referrals</small>
-<div class="number">DEMO</div>
-</div>
+ <div class="card">
+  <p>Total Balance</p>
+  <h3>0 FC</h3>
+ </div>
 
-<div class="card">
-<small>Total Balance</small>
-<div class="number">DEMO FC</div>
-</div>
-
-<div class="card">
-<small>Withdrawals</small>
-<div class="number">DEMO</div>
-</div>
-
+ <div class="card">
+  <p>Withdrawals</p>
+  <h3>0 FC</h3>
+ </div>
 </div>
 
-<div class="card">
-<h3>Account Management</h3>
-<div class="menu">
-<button disabled>All Users</button>
-<button disabled>User Details</button>
-<button disabled>Referral History</button>
-<button disabled>Account Status</button>
-</div>
-<p class="warning">Account management is not connected.</p>
+<div class="panel">
+ <h2>Account Management</h2>
+ <button disabled>View All Users</button>
+ <button disabled>Manage Referrals</button>
 </div>
 
-<div class="card">
-<h3>Payment Management</h3>
-<div class="menu">
-<button disabled>Orange Money</button>
-<button disabled>Airtel Money</button>
-<button disabled>M-Pesa</button>
-<button disabled>Withdrawal History</button>
-</div>
-<p class="warning">Real payment processing is disabled.</p>
+<div class="panel">
+ <h2>Payment Management</h2>
+ <button disabled>Withdrawal Requests</button>
+ <button disabled>Payment History</button>
 </div>
 
-<div class="card">
-<h3>System Information</h3>
-<p>Project: GAEL TECH</p>
-<p>Currency: FC</p>
-<p>Database: Firebase Firestore</p>
-<p>Hosting: GitHub Pages</p>
-<p>Admin authentication: Not configured</p>
+<div class="panel">
+ <h2>System Information</h2>
+ <p>Platform: GAEL TECH</p><br>
+ <p>Currency: Congolese Franc (FC)</p><br>
+ <p>Region: Democratic Republic of Congo</p><br>
+ <p>Mode: Development Demo</p>
 </div>
 
-<div class="card">
-<h3>Security Notice</h3>
-<p class="warning">
-This is a demonstration dashboard. It does not provide administrator access or modify user accounts.
-</p>
+<div class="notice">
+ <strong>Security Notice</strong><br>
+ This is a demonstration dashboard. It does not access live user accounts, balances, referrals or payments. Admin authentication and trusted backend services must be configured before enabling management features.
 </div>
 
-</div>
-
-<footer>GAEL TECH © 2026</footer>
+<footer>
+GAEL TECH © 2026 — All Rights Reserved
+</footer>
 
 </body>
 </html>
