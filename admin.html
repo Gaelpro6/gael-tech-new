@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH Admin Dashboard</title>
+<title>GAEL TECH Admin</title>
 
 <style>
 *{box-sizing:border-box}
@@ -13,17 +13,18 @@ body{
  background:#07111f;
  color:white;
  font-family:Arial,sans-serif;
+ padding:20px;
 }
 
 .box{
  max-width:480px;
- margin:60px auto;
+ margin:50px auto;
  background:#10233b;
  padding:25px;
  border-radius:18px;
 }
 
-h1{color:#35aaff}
+h1{color:#d8b45a}
 
 input,button{
  width:100%;
@@ -31,35 +32,35 @@ input,button{
  margin:9px 0;
  border:0;
  border-radius:9px;
- box-sizing:border-box;
 }
 
-input{background:#eaf1ff;color:#111}
+input{
+ background:#eaf1ff;
+ color:#111;
+}
 
 button{
- background:#1679d3;
- color:white;
+ background:#c49a36;
+ color:#07111f;
  font-weight:bold;
  cursor:pointer;
 }
 
 button:disabled{
  opacity:.5;
- cursor:not-allowed;
 }
 
-#status{
- margin-top:15px;
- line-height:1.5;
+#dashboard{
+ display:none;
+ max-width:700px;
+ margin:auto;
 }
-
-#dashboard{display:none;padding:20px}
 
 .header{
  display:flex;
  justify-content:space-between;
  align-items:center;
- flex-wrap:wrap;
+ gap:15px;
 }
 
 .card{
@@ -67,11 +68,11 @@ button:disabled{
  padding:22px;
  border-radius:14px;
  margin:15px 0;
- border:1px solid #234361;
+ border:1px solid #80652c;
 }
 
 .number{
- color:#35aaff;
+ color:#d8b45a;
  font-size:28px;
  font-weight:bold;
 }
@@ -87,8 +88,9 @@ button:disabled{
  padding:12px 20px;
 }
 
-@media(max-width:500px){
- .box{margin:25px 15px}
+#status{
+ margin-top:15px;
+ line-height:1.5;
 }
 </style>
 </head>
@@ -96,84 +98,76 @@ button:disabled{
 <body>
 
 <div class="box" id="loginBox">
+ <h1>👑 GAEL TECH</h1>
+ <h2>Admin Login</h2>
 
-<h1>👑 GAEL TECH</h1>
-<h2>Admin Login</h2>
+ <input id="email" type="email" placeholder="Admin email">
+ <input id="password" type="password" placeholder="Password">
 
-<input id="email" type="email"
-placeholder="Admin email">
+ <button id="login">Login as Admin</button>
 
-<input id="password" type="password"
-placeholder="Password">
-
-<button id="login">Login as Admin</button>
-
-<div id="status">Please sign in.</div>
-
+ <div id="status">Please sign in.</div>
 </div>
 
 <div id="dashboard">
 
-<div class="header">
-<h1>👑 GAEL TECH</h1>
-<button class="logout" id="logout">Logout</button>
-</div>
+ <div class="header">
+  <h1>👑 GAEL TECH</h1>
+  <button class="logout" id="logout">Logout</button>
+ </div>
 
-<h2>Admin Dashboard</h2>
+ <h2>Admin Dashboard</h2>
+ <p id="adminEmail"></p>
 
-<p id="adminEmail"></p>
+ <div class="card">
+  <h3>Total Users</h3>
+  <div class="number">DEMO</div>
+ </div>
 
-<div class="card">
-<h3>Total Users</h3>
-<div class="number">DEMO</div>
-</div>
+ <div class="card">
+  <h3>Total Referrals</h3>
+  <div class="number">DEMO</div>
+ </div>
 
-<div class="card">
-<h3>Total Referrals</h3>
-<div class="number">DEMO</div>
-</div>
+ <div class="card">
+  <h3>Total Balance</h3>
+  <div class="number">DEMO</div>
+ </div>
 
-<div class="card">
-<h3>Total Balance</h3>
-<div class="number">DEMO</div>
-</div>
+ <div class="card">
+  <h3>Withdrawal Requests</h3>
+  <div class="number">DEMO</div>
+ </div>
 
-<div class="card">
-<h3>Withdrawal Requests</h3>
-<div class="number">DEMO</div>
-</div>
+ <div class="card">
+  <h3>Account Management</h3>
+  <button disabled>View Users</button>
+  <button disabled>Manage Referrals</button>
+  <button disabled>Manage Withdrawals</button>
 
-<div class="card">
-<h3>Account Management</h3>
-<button disabled>View Users</button>
-<button disabled>Manage Referrals</button>
-<button disabled>Manage Withdrawals</button>
-
-<p class="note">
-These controls are not connected yet.
-Statistics are demonstration placeholders,
-not real account or payment data.
-</p>
-</div>
+  <p class="note">
+   These features are not connected yet.
+   Statistics are demonstration placeholders,
+   not real account or payment data.
+  </p>
+ </div>
 
 </div>
 
 <script type="module">
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
  signInWithEmailAndPassword,
  signOut
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
  authDomain: "gael-tech.firebaseapp.com",
- databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
  projectId: "gael-tech",
  storageBucket: "gael-tech.firebasestorage.app",
  messagingSenderId: "530378369290",
@@ -184,29 +178,25 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const status = document.getElementById("status");
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
+const status = document.getElementById("status");
+const loginButton = document.getElementById("login");
 
-document.getElementById("login").onclick =
-async function(){
+loginButton.addEventListener("click", async () => {
 
- const email =
- document.getElementById("email").value.trim();
-
- const password =
- document.getElementById("password").value;
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
  if(!email || !password){
   status.textContent = "Enter your email and password.";
   return;
  }
 
+ loginButton.disabled = true;
+ status.textContent = "Checking your account...";
+
  try{
-
-  status.textContent = "Checking your account...";
-
-  document.getElementById("login").disabled = true;
 
   const result = await signInWithEmailAndPassword(
    auth,email,password
@@ -219,7 +209,7 @@ async function(){
    {
     method:"GET",
     headers:{
-     Authorization:"Bearer "+token
+     Authorization:"Bearer " + token
     }
    }
   );
@@ -227,10 +217,8 @@ async function(){
   const data = await response.json();
 
   if(!response.ok){
-   throw new Error(data.error || "Admin access denied");
+   throw new Error(data.error || "Admin access denied.");
   }
-
-  // Show dashboard after successful verification
 
   document.getElementById("adminEmail").textContent =
    "Verified admin: " + (data.email || result.user.email);
@@ -241,32 +229,33 @@ async function(){
  }catch(error){
 
   status.textContent = "Error: " + error.message;
-
-  document.getElementById("login").disabled = false;
+  loginButton.disabled = false;
 
  }
 
-};
+});
 
-document.getElementById("logout").onclick =
-async function(){
+document.getElementById("logout").addEventListener("click", async () => {
 
  try{
+
   await signOut(auth);
 
   dashboard.style.display = "none";
   loginBox.style.display = "block";
 
   document.getElementById("password").value = "";
-  document.getElementById("login").disabled = false;
+  loginButton.disabled = false;
 
   status.textContent = "You have logged out.";
 
  }catch(error){
+
   alert(error.message);
+
  }
 
-};
+});
 
 </script>
 
