@@ -38,4 +38,214 @@ header{
 
 .container{padding:18px}
 
-.welcome
+.welcome{font-size:22px;font-weight:bold;margin-bottom:7px}
+.muted{color:#aebde4;font-size:13px}
+
+.card{
+ background:linear-gradient(130deg,#1265f4,#172b91);
+ padding:22px;
+ border-radius:20px;
+ margin:18px 0;
+}
+
+.balance-title{font-size:14px;color:#dce6ff}
+.balance{font-size:34px;font-weight:bold;margin:12px 0}
+
+button{
+ border:0;
+ padding:13px 18px;
+ border-radius:12px;
+ background:#ffca05;
+ color:#101b3c;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:18px 0;
+}
+
+.stat{
+ background:#112957;
+ padding:17px;
+ border-radius:16px;
+}
+
+.stat p{font-size:13px;color:#b8c8ec}
+.stat strong{font-size:23px;display:block;margin-top:12px}
+
+h3{margin:25px 0 12px;font-size:18px}
+
+.referral{
+ background:#112957;
+ padding:18px;
+ border-radius:18px;
+}
+
+.link{
+ background:#07112d;
+ padding:13px;
+ border-radius:10px;
+ margin:12px 0;
+ font-size:12px;
+ overflow-wrap:anywhere;
+ color:#a9d4ff;
+}
+
+.payments{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.payment{
+ background:white;
+ color:#101b3c;
+ padding:20px 10px;
+ border-radius:15px;
+ text-align:center;
+ font-weight:bold;
+}
+
+.activity{
+ background:#112957;
+ padding:17px;
+ border-radius:15px;
+ color:#aebde4;
+ font-size:13px;
+}
+
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#0b1940;
+ display:flex;
+ justify-content:space-around;
+ padding:17px 5px;
+ border-top:1px solid #203968;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:12px;
+}
+
+button:active{transform:scale(.97)}
+
+footer{
+ text-align:center;
+ color:#7185b5;
+ font-size:11px;
+ margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">GAEL <span>TECH</span></div>
+  <div class="subtitle">REFER • EARN • GROW</div>
+ </div>
+ <div class="profile">GT</div>
+</header>
+
+<div class="container">
+
+ <div class="welcome">Welcome to GAEL TECH 👋</div>
+ <p class="muted">Your referral dashboard</p>
+
+ <div class="card">
+  <div class="balance-title">Available balance</div>
+  <div class="balance">0 FC</div>
+  <p class="muted">Demo account — no real funds</p>
+  <br>
+  <button onclick="alert('Withdrawals are not activated yet.')">
+   Withdraw
+  </button>
+ </div>
+
+ <div class="grid">
+  <div class="stat">
+   <p>Total referrals</p>
+   <strong>0</strong>
+  </div>
+
+  <div class="stat">
+   <p>Total earnings</p>
+   <strong>0 FC</strong>
+  </div>
+
+  <div class="stat">
+   <p>Withdrawals</p>
+   <strong>0 FC</strong>
+  </div>
+
+  <div class="stat">
+   <p>Your referral code</p>
+   <strong>GAEL123</strong>
+  </div>
+ </div>
+
+ <h3>My referral link</h3>
+
+ <div class="referral">
+  <p class="muted">Invite friends to GAEL TECH</p>
+
+  <div class="link" id="refLink">
+   Your referral link will appear here.
+  </div>
+
+  <button onclick="copyLink()">Copy referral link</button>
+ </div>
+
+ <h3>Payment methods</h3>
+
+ <div class="payments">
+  <div class="payment">🟠<br><br>Orange Money</div>
+  <div class="payment">🔴<br><br>Airtel Money</div>
+  <div class="payment">💚<br><br>M-Pesa</div>
+  <div class="payment">🔵<br><br>Mobile Money</div>
+ </div>
+
+ <h3>Recent activity</h3>
+
+ <div class="activity">
+  No activity yet.<br><br>
+  Your referral activities will appear here when the service is connected.
+ </div>
+
+ <footer>
+  GAEL TECH © 2026<br>
+  Contact: gaelmpango080@gmail.com
+ </footer>
+
+</div>
+
+<nav>
+ <a href="#">🏠 Home</a>
+ <a href="#refLink">🔗 Invite</a>
+ <a href="#">💰 Balance</a>
+ <a href="#">👤 Profile</a>
+</nav>
+
+<script>
+function copyLink(){
+ const link = window.location.origin +
+ window.location.pathname + "?ref=GAEL123";
+
+ navigator.clipboard.writeText(link)
+ .then(()=>alert("Referral link copied!"))
+ .catch(()=>alert("Please copy the link from your browser."));
+}
+</script>
+
+</body>
+</html>
