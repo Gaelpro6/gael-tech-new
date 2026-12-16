@@ -1125,4 +1125,37 @@ showDetails(button.dataset.uid);
 });
 
 $("closeDetails").addEventListener("click",()=>{
-$("userDetails").st
+$("userDetails").style.display="none";
+currentUser=null;
+});
+
+$("logout").addEventListener("click",async()=>{
+
+clearInterval(refreshTimer);
+
+await signOut(auth);
+
+allUsers=[];
+allReferrals=[];
+allLogs=[];
+allWithdrawals=[];
+currentUser=null;
+
+$("dashboard").style.display="none";
+$("loginBox").style.display="block";
+
+$("password").value="";
+$("usersList").innerHTML="";
+$("userDetails").style.display="none";
+
+$("login").disabled=false;
+$("status").textContent="You have logged out.";
+
+$("lastUpdated").textContent="";
+
+});
+
+</script>
+
+</body>
+</html>
