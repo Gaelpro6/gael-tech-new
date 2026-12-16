@@ -967,8 +967,8 @@ $("login").addEventListener("click", async () => {
 
     await signInWithEmailAndPassword(auth, email, password);
 
-    $("loginBox").style.display = "none";
-    $("dashboard").style.display = "block";
+    $("dashboard").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
 
     await loadData();
 
