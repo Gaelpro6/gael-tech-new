@@ -1014,6 +1014,7 @@ function renderReferrals(){
 /* WITHDRAWALS */
 
 function renderWithdrawals(){
+function renderWithdrawals(){
 
  const search=$("withdrawalSearch").value.trim().toLowerCase();
 
@@ -1035,23 +1036,41 @@ function renderWithdrawals(){
  if(!filtered.length){
 
   $("withdrawalsList").innerHTML=
-   `<tr><td colspan="5" class="empty">No matching withdrawals.</td></tr>`;
+   `<tr><td colspan="6" class="empty">No matching withdrawals.</td></tr>`;
 
   return;
  }
 
- $("withdrawalsList").innerHTML=filtered.map(item=>`
+ $("withdrawalsList").innerHTML=filtered.map(item=>{
 
-  <tr>
-   <td>${escapeHTML(item.id || "—")}</td>
-   <td>${escapeHTML(item.uid || item.userId || "—")}</td>
-   <td>${escapeHTML(item.amount ?? "—")}</td>
-   <td>${badge(item.status || "pending")}</td>
-   <td>${formatDate(item.createdAt || item.date)}</td>
-  </tr>
+  const status=String(item.status || "pending").toLowerCase();
 
- `).join("");
+  const id=escapeHTML(item.id || "");
 
+  const actions=status==="pending" ? `
+   <button class="approve-btn"
+    data-withdrawal-action="approve"
+    data-id="${id}">Approve</button>
+
+   <button class="reject-btn"
+    data-withdrawal-action="reject"
+    data-id="${id}">Reject</button>
+  ` : "Reviewed";
+
+  return `
+   <tr>
+    <td>${escapeHTML(item.id || "—")}</td>
+    <td>${escapeHTML(item.uid || item.userId || "—")}</td>
+    <td>${escapeHTML(item.amount ?? "—")}</td>
+    <td>${badge(status)}</td>
+    <td>${formatDate(item.createdAt || item.date)}</td>
+    <td>${actions}</td>
+   </tr>
+  `;
+
+ }).join("");
+
+         }
 }
 
 
