@@ -219,6 +219,18 @@ loginButton.addEventListener("click", async () => {
   if(!response.ok){
    throw new Error(data.error || "Admin access denied.");
   }
+  // Update live dashboard statistics
+document.getElementById("totalUsers").textContent =
+  data.stats.totalUsers.toLocaleString();
+
+document.getElementById("totalReferrals").textContent =
+  data.stats.totalReferrals.toLocaleString();
+
+document.getElementById("totalBalance").textContent =
+  data.stats.totalBalance.toLocaleString() + " FC";
+
+document.getElementById("withdrawalRequests").textContent =
+  data.stats.withdrawalRequests.toLocaleString();
 
   document.getElementById("adminEmail").textContent =
    "Verified admin: " + (data.email || result.user.email);
