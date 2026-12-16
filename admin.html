@@ -141,9 +141,16 @@ button:disabled{
 
  <div class="card">
   <h3>Account Management</h3>
-  <button disabled>View Users</button>
-  <button disabled>Manage Referrals</button>
-  <button disabled>Manage Withdrawals</button>
+<input
+  type="text"
+  id="userSearch"
+  placeholder="Search users by name, email or phone..."
+  oninput="searchUsers()"
+>
+
+<button onclick="showUsers()">View All Users</button>
+
+<div id="usersList"></div>
 
   <p class="note">
    These features are not connected yet.
