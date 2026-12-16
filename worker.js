@@ -302,3 +302,374 @@ async function getGoogleAccessToken(env) {
 
   return result.access_token;
 }
+async function firestoreRequest(env, path, options = {}) {
+  const accessToken = await getGoogleAccessToken(env);
+
+  const response = await fetch(
+    `${FIRESTORE_URL}${path}`,
+    {
+      ...options,
+      headers: {
+        "Authorization": `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      }
+    }
+  );
+
+  const raw = await response.text();
+
+  let result;
+
+  try {
+    result = raw ? JSON.parse(raw) : {};
+  } catch {
+    throw new Error("Invalid Firestore response: " + raw.substring(0, 300));
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      result.error?.message || "Firestore request failed."
+    );
+  }
+
+  return result;
+}
+
+async function getCollection(env, collection) {
+  let documents = [];
+  let pageToken = "";
+
+  do {
+    let path = `/${collection}?pageSize=100`;
+
+    if (pageToken) {
+      path += `&pageToken=${encodeURIComponent(pageToken)}`;
+    }
+
+    const result = await firestoreRequest(env, path);
+
+    for (const document of result.documents || []) {
+      const id = document.name.split("/").pop();
+
+      documents.push({
+        id,
+        ...decodeFields(document.fields || {})
+      });
+    }
+
+    pageToken = result.nextPageToken || "";
+  } while (pageToken);
+
+  return documents;
+}
+
+async function getDocument(env, collection, documentId) {
+  return await firestoreRequest(
+    env,
+    `/${collection}/${encodeURIComponent(documentId)}`
+  );
+}
+
+async function writeAdminLog(env, action, targetId, adminEmail) {
+  const logId = crypto.randomUUID();
+
+  const logData = {
+    action,
+    targetId: targetId || "",
+    adminEmail,
+    createdAt: new Date().toISOString()
+  };
+
+  await firestoreRequest(
+    env,
+    `/adminLogs?documentId=${encodeURIComponent(logId)}`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        fields: encodeFields(logData)
+      })
+    }
+  );
+}
+
+async function updateUserStatus(env, uid, status, adminEmail) {
+  if (!uid) {
+    throw new Error("User ID is missing.");
+  }
+
+  const document = await getDocument(env, "users", uid);
+
+  const fields = {
+    status,
+    updatedAt: new Date().toISOString()
+  };
+
+  await firestoreRequest(
+    env,
+    `/users/${encodeURIComponent(uid)}?updateMask.fieldPaths=status&updateMask.fieldPaths=updatedAt`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({
+        fields: encodeFields(fields)
+      })
+    }
+  );
+
+  await writeAdminLog(
+    env,
+    status === "suspended" ? "suspendUser" : "activateUser",
+    uid,
+    adminEmail
+  );
+
+  return {
+    success: true,
+    message: `User ${status} successfully.`
+  };
+}
+
+async function setWithdrawalStatus(
+  env,
+  withdrawalId,
+  status,
+  adminEmail
+) {
+  if (!withdrawalId) {
+    throw new Error("Withdrawal ID is missing.");
+  }
+
+  if (!["approved", "rejected"].includes(status)) {
+    throw new Error("Invalid withdrawal status.");
+  }
+
+  const existing = await getDocument(
+    env,
+    "withdrawals",
+    withdrawalId
+  );
+
+  const current = decodeFields(existing.fields || {});
+
+  if (String(current.status || "").toLowerCase() !== "pending") {
+    throw new Error("This withdrawal has already been reviewed.");
+  }
+
+  const updateTime = existing.updateTime;
+
+  if (!updateTime) {
+    throw new Error("Could not verify withdrawal update time.");
+  }
+
+  const fields = {
+    status,
+    reviewedAt: new Date().toISOString(),
+    reviewedBy: adminEmail
+  };
+
+  const path =
+    `/withdrawals/${encodeURIComponent(withdrawalId)}` +
+    `?updateMask.fieldPaths=status` +
+    `&updateMask.fieldPaths=reviewedAt` +
+    `&updateMask.fieldPaths=reviewedBy`;
+
+  await firestoreRequest(env, path, {
+    method: "PATCH",
+    body: JSON.stringify({
+      fields: encodeFields(fields),
+      currentDocument: {
+        updateTime
+      }
+    })
+  });
+
+  await writeAdminLog(
+    env,
+    status === "approved"
+      ? "approveWithdrawal"
+      : "rejectWithdrawal",
+    withdrawalId,
+    adminEmail
+  );
+
+  return {
+    success: true,
+    message: `Withdrawal ${status} successfully.`
+  };
+}async function handleAdminRequest(request, env) {
+  const authorization = request.headers.get("Authorization") || "";
+
+  if (!authorization.startsWith("Bearer ")) {
+    return json({
+      success: false,
+      error: "Authentication required."
+    }, 401);
+  }
+
+  const token = authorization.slice(7);
+
+  let claims;
+
+  try {
+    claims = await verifyFirebaseToken(token);
+  } catch (error) {
+    return json({
+      success: false,
+      error: error.message
+    }, 401);
+  }
+
+  const adminEmail = claims.email;
+
+  if (request.method === "GET") {
+    try {
+      const [
+        users,
+        referrals,
+        withdrawals,
+        adminLogs
+      ] = await Promise.all([
+        getCollection(env, "users"),
+        getCollection(env, "referrals"),
+        getCollection(env, "withdrawals"),
+        getCollection(env, "adminLogs")
+      ]);
+
+      return json({
+        success: true,
+        users,
+        referrals,
+        withdrawals,
+        adminLogs
+      });
+    } catch (error) {
+      return json({
+        success: false,
+        error: error.message
+      }, 500);
+    }
+  }
+
+  if (request.method === "POST") {
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return json({
+        success: false,
+        error: "Invalid JSON request."
+      }, 400);
+    }
+
+    try {
+      let result;
+
+      switch (body.action) {
+        case "suspend":
+          result = await updateUserStatus(
+            env,
+            body.uid,
+            "suspended",
+            adminEmail
+          );
+          break;
+
+        case "activate":
+          result = await updateUserStatus(
+            env,
+            body.uid,
+            "active",
+            adminEmail
+          );
+          break;
+
+        case "approveWithdrawal":
+          result = await setWithdrawalStatus(
+            env,
+            body.withdrawalId,
+            "approved",
+            adminEmail
+          );
+          break;
+
+        case "rejectWithdrawal":
+          result = await setWithdrawalStatus(
+            env,
+            body.withdrawalId,
+            "rejected",
+            adminEmail
+          );
+          break;
+
+        default:
+          return json({
+            success: false,
+            error: "Unknown admin action."
+          }, 400);
+      }
+
+      return json(result);
+    } catch (error) {
+      return json({
+        success: false,
+        error: error.message
+      }, 400);
+    }
+  }
+
+  return json({
+    success: false,
+    error: "Method not allowed."
+  }, 405);
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+
+    const allowedOrigin =
+      origin === ALLOWED_ORIGIN
+        ? origin
+        : ALLOWED_ORIGIN;
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": allowedOrigin,
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Authorization, Content-Type",
+          "Access-Control-Max-Age": "86400"
+        }
+      });
+    }
+
+    const url = new URL(request.url);
+
+    if (url.pathname === "/health") {
+      return json({
+        success: true,
+        service: "GAEL TECH Admin API",
+        version: "2.1"
+      }, 200, allowedOrigin);
+    }
+
+    if (url.pathname === "/admin") {
+      const response = await handleAdminRequest(request, env);
+      const headers = new Headers(response.headers);
+
+      headers.set("Access-Control-Allow-Origin", allowedOrigin);
+
+      return new Response(response.body, {
+        status: response.status,
+        headers
+      });
+    }
+
+    return json({
+      success: false,
+      error: "Endpoint not found."
+    }, 404, allowedOrigin);
+  }
+};
