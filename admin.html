@@ -326,6 +326,8 @@ function escapeHTML(value) {
     "'": "&#39;"
   })[char]);
 }
+ window.showUsers = showUsers;
+window.searchUsers = searchUsers;
 document.getElementById("logout").addEventListener("click", async () => {
 
  try{
