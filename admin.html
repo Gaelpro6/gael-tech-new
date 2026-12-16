@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH | Admin Panel</title>
+<title>GAEL TECH | Admin Control Center</title>
 
 <style>
 *{box-sizing:border-box}
@@ -16,6 +16,8 @@
 --text:#fff;
 --muted:#aaa;
 --border:#39301e;
+--green:#237a48;
+--red:#a83232;
 }
 
 body{
@@ -83,7 +85,7 @@ overflow-wrap:anywhere;
 
 #dashboard{
 display:none;
-max-width:1100px;
+max-width:1150px;
 margin:auto;
 padding:18px;
 }
@@ -108,7 +110,10 @@ color:white;
 
 .welcome h2,.section-title{color:var(--lightgold)}
 
-.muted{color:var(--muted);font-size:13px}
+.muted{
+color:var(--muted);
+font-size:13px;
+}
 
 .stats{
 display:grid;
@@ -140,7 +145,16 @@ font-weight:bold;
 
 .full{width:100%;margin-top:10px}
 
-.user-card,.log-card,.referral-card{
+.secondary{
+background:#333;
+color:white;
+}
+
+.danger{background:var(--red);color:white}
+.success{background:var(--green);color:white}
+
+.user-card,.log-card,.referral-card,
+.notification-card,.withdrawal-card{
 background:#1b1b1b;
 border:1px solid var(--border);
 padding:16px;
@@ -151,7 +165,9 @@ overflow-wrap:anywhere;
 
 .user-card h3{color:var(--gold)}
 
-.user-card p,.log-card p,.referral-card p{
+.user-card p,.log-card p,
+.referral-card p,.notification-card p,
+.withdrawal-card p{
 font-size:13px;
 color:#ddd;
 line-height:1.6;
@@ -165,10 +181,6 @@ grid-template-columns:1fr 1fr;
 gap:9px;
 margin-top:10px;
 }
-
-.danger{background:#a83232;color:white}
-.success{background:#237a48;color:white}
-.secondary{background:#333;color:white}
 
 #userDetails{display:none}
 
@@ -196,6 +208,7 @@ font-weight:bold;
 
 .active{background:#174e31;color:#8cffb2}
 .suspended{background:#602020;color:#ffaaaa}
+.pending{background:#554017;color:#ffe0a0}
 
 .panel-message{
 color:var(--muted);
@@ -210,9 +223,26 @@ line-height:1.6;
 margin-top:25px;
 }
 
+.status-line{
+color:var(--lightgold);
+font-size:12px;
+margin-top:10px;
+}
+
+.grid-two{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+@media(max-width:650px){
+.grid-two{grid-template-columns:1fr}
+}
+
 @media(max-width:500px){
 .stats{grid-template-columns:1fr}
 #dashboard{padding:13px}
+.header h1{font-size:19px}
 }
 </style>
 </head>
@@ -243,16 +273,21 @@ margin-top:25px;
 </div>
 
 <div class="welcome">
-<h2>Admin Dashboard</h2>
+<h2>Admin Control Center</h2>
 <p class="muted" id="adminEmail"></p>
+<div class="status-line" id="lastUpdated">
+Waiting for dashboard data...
 </div>
+</div>
+
+<!-- PLATFORM STATISTICS -->
 
 <h2 class="section-title">Platform Overview</h2>
 
 <div class="stats">
 
 <div class="card">
-<h3>Total Users</h3>
+<h3>Total Registered Users</h3>
 <div class="number" id="totalUsers">0</div>
 </div>
 
@@ -262,7 +297,7 @@ margin-top:25px;
 </div>
 
 <div class="card">
-<h3>Total Balance</h3>
+<h3>Total Recorded Balance</h3>
 <div class="number" id="totalBalance">0 FC</div>
 </div>
 
@@ -273,18 +308,38 @@ margin-top:25px;
 
 </div>
 
-<h2 class="section-title">User Management</h2>
+<button class="full" id="refresh">↻ REFRESH ALL DATA</button>
+
+<!-- NOTIFICATIONS -->
+
+<h2 class="section-title">🔔 System Notifications</h2>
+
+<div class="card">
+<div id="notifications"></div>
+</div>
+
+<!-- REGISTRATIONS -->
+
+<h2 class="section-title">🆕 Recent Registrations</h2>
+
+<div class="card">
+<div id="recentRegistrations"></div>
+</div>
+
+<!-- USER MANAGEMENT -->
+
+<h2 class="section-title">👥 User Management</h2>
 
 <div class="card">
 
 <input id="userSearch"
-placeholder="Search name, email, phone or referral code...">
-
-<button class="full" id="refresh">REFRESH DATA</button>
+placeholder="Search name, email, phone, referral code or ID...">
 
 <div id="usersList"></div>
 
 </div>
+
+<!-- USER DETAILS -->
 
 <div class="card" id="userDetails">
 
@@ -295,7 +350,7 @@ placeholder="Search name, email, phone or referral code...">
 <h3 class="section-title">Referral History</h3>
 <div id="userReferrals"></div>
 
-<h3 class="section-title">Account Activity</h3>
+<h3 class="section-title">Administrative Activity</h3>
 <div id="userActivity"></div>
 
 <button class="full secondary" id="closeDetails">
@@ -304,7 +359,31 @@ CLOSE DETAILS
 
 </div>
 
-<h2 class="section-title">Administrative Activity Logs</h2>
+<!-- REFERRAL MONITORING -->
+
+<h2 class="section-title">🔗 Referral Monitoring</h2>
+
+<div class="card">
+<div id="referralList"></div>
+</div>
+
+<!-- WITHDRAWAL MONITORING -->
+
+<h2 class="section-title">💳 Withdrawal Monitoring</h2>
+
+<div class="card">
+
+<p class="muted">
+Read-only monitoring. Withdrawals and payments are not activated.
+</p>
+
+<div id="withdrawalList"></div>
+
+</div>
+
+<!-- AUDIT LOGS -->
+
+<h2 class="section-title">📋 Administrative Activity Logs</h2>
 
 <div class="card">
 <div id="auditLogs"></div>
@@ -312,10 +391,16 @@ CLOSE DETAILS
 
 <p class="note">
 GAEL TECH Administration System.
+
 Only verified administrators can manage accounts.
+
 Financial transactions and withdrawals are not activated.
+
 Balance figures are informational and do not represent
 verified available funds.
+
+Dashboard information refreshes automatically every
+30 seconds while the administrator is logged in.
 </p>
 
 </div>
@@ -353,9 +438,13 @@ const $=id=>document.getElementById(id);
 let allUsers=[];
 let allReferrals=[];
 let allLogs=[];
+let allWithdrawals=[];
 let currentUser=null;
+let refreshing=false;
+let refreshTimer=null;
 
 function escapeHTML(value){
+
 return String(value??"").replace(/[&<>"']/g,char=>({
 "&":"&amp;",
 "<":"&lt;",
@@ -363,19 +452,36 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 '"':"&quot;",
 "'":"&#39;"
 })[char]);
+
+}
+
+function dateValue(value){
+
+if(!value)return 0;
+
+if(typeof value==="object"&&value.seconds){
+return value.seconds*1000;
+}
+
+const parsed=new Date(value).getTime();
+
+return Number.isNaN(parsed)?0:parsed;
+
 }
 
 function formatDate(value){
 
-if(!value)return "Not available";
+const timestamp=dateValue(value);
 
-const date=new Date(
-value.seconds ? value.seconds*1000 : value
-);
+return timestamp
+?new Date(timestamp).toLocaleString()
+:"Not available";
 
-return isNaN(date.getTime())
-?"Not available"
-:date.toLocaleString();
+}
+
+function formatNumber(value){
+
+return Number(value||0).toLocaleString();
 
 }
 
@@ -417,21 +523,25 @@ return data;
 
 }
 
+/* STATISTICS */
+
 function updateStatistics(stats){
 
 $("totalUsers").textContent=
-Number(stats.totalUsers||0).toLocaleString();
+formatNumber(stats.totalUsers);
 
 $("totalReferrals").textContent=
-Number(stats.totalReferrals||0).toLocaleString();
+formatNumber(stats.totalReferrals);
 
 $("totalBalance").textContent=
-Number(stats.totalBalance||0).toLocaleString()+" FC";
+formatNumber(stats.totalBalance)+" FC";
 
 $("withdrawalRequests").textContent=
-Number(stats.withdrawalRequests||0).toLocaleString();
+formatNumber(stats.withdrawalRequests);
 
 }
+
+/* USER MANAGEMENT */
 
 function renderUsers(){
 
@@ -443,7 +553,8 @@ user.displayName,
 user.email,
 user.phone,
 user.referralCode,
-user.uid
+user.uid,
+user.id
 ].some(value=>
 String(value||"").toLowerCase().includes(query)
 )
@@ -473,7 +584,7 @@ ${escapeHTML(user.phone||"Not provided")}</p>
 ${escapeHTML(user.referralCode||"None")}</p>
 
 <p><strong>Balance:</strong>
-${Number(user.balanceFc||0).toLocaleString()} FC</p>
+${formatNumber(user.balanceFc)} FC</p>
 
 <p>
 <span class="badge ${suspended?"suspended":"active"}">
@@ -494,6 +605,167 @@ VIEW USER DETAILS
 
 }
 
+/* REGISTRATION MONITORING */
+
+function renderRegistrations(){
+
+const recent=allUsers.slice().sort((a,b)=>
+dateValue(b.createdAt)-dateValue(a.createdAt)
+).slice(0,10);
+
+if(!recent.length){
+$("recentRegistrations").innerHTML=
+"<div class='panel-message'>No registrations found.</div>";
+return;
+}
+
+$("recentRegistrations").innerHTML=recent.map(user=>`
+
+<div class="user-card">
+
+<h3>${escapeHTML(user.displayName||"Unnamed User")}</h3>
+
+<p>Email: ${escapeHTML(user.email||"Not provided")}</p>
+
+<p>Phone: ${escapeHTML(user.phone||"Not provided")}</p>
+
+<p>Registered: ${escapeHTML(formatDate(user.createdAt))}</p>
+
+</div>
+
+`).join("");
+
+}
+
+/* REFERRAL MONITORING */
+
+function renderReferrals(){
+
+if(!allReferrals.length){
+$("referralList").innerHTML=
+"<div class='panel-message'>No referral records found.</div>";
+return;
+}
+
+$("referralList").innerHTML=allReferrals.slice(0,50).map(ref=>`
+
+<div class="referral-card">
+
+<p><strong>Inviter:</strong>
+${escapeHTML(ref.inviterUid)}</p>
+
+<p><strong>Invited User:</strong>
+${escapeHTML(ref.invitedUid)}</p>
+
+<p><strong>Referral Code:</strong>
+${escapeHTML(ref.referralCode)}</p>
+
+<p><strong>Date:</strong>
+${escapeHTML(formatDate(ref.createdAt))}</p>
+
+</div>
+
+`).join("");
+
+}
+
+/* WITHDRAWAL MONITORING */
+
+function renderWithdrawals(){
+
+if(!allWithdrawals.length){
+$("withdrawalList").innerHTML=
+"<div class='panel-message'>No withdrawal records found.</div>";
+return;
+}
+
+$("withdrawalList").innerHTML=allWithdrawals.slice(0,50).map(item=>`
+
+<div class="withdrawal-card">
+
+<p><strong>User ID:</strong>
+${escapeHTML(item.uid||item.userId||"Not available")}</p>
+
+<p><strong>Amount:</strong>
+${escapeHTML(item.amount??item.amountFc??"Not available")} FC</p>
+
+<p><strong>Status:</strong>
+<span class="badge pending">
+${escapeHTML(item.status||"STATUS NOT VERIFIED")}
+</span>
+</p>
+
+<p><strong>Date:</strong>
+${escapeHTML(formatDate(item.createdAt))}</p>
+
+<p class="muted">Read-only record. No payment action available.</p>
+
+</div>
+
+`).join("");
+
+}
+
+/* SYSTEM NOTIFICATIONS */
+
+function renderNotifications(){
+
+const notifications=[];
+
+const recentUsers=allUsers.slice().sort((a,b)=>
+dateValue(b.createdAt)-dateValue(a.createdAt)
+).slice(0,5);
+
+recentUsers.forEach(user=>{
+
+notifications.push({
+date:dateValue(user.createdAt),
+text:"New registration: "+(user.displayName||user.email||"New user"),
+type:"REGISTRATION"
+});
+
+});
+
+allLogs.slice().sort((a,b)=>
+dateValue(b.createdAt)-dateValue(a.createdAt)
+).slice(0,5).forEach(log=>{
+
+notifications.push({
+date:dateValue(log.createdAt),
+text:"Admin action: "+(log.action||"Activity recorded"),
+type:"ADMIN ACTIVITY"
+});
+
+});
+
+notifications.sort((a,b)=>b.date-a.date);
+
+if(!notifications.length){
+$("notifications").innerHTML=
+"<div class='panel-message'>No system notifications available.</div>";
+return;
+}
+
+$("notifications").innerHTML=notifications.slice(0,10).map(item=>`
+
+<div class="notification-card">
+
+<span class="badge pending">${escapeHTML(item.type)}</span>
+
+<p>${escapeHTML(item.text)}</p>
+
+<p class="muted">
+${item.date?escapeHTML(formatDate(item.date)):"Date not available"}
+</p>
+
+</div>
+
+`).join("");
+
+}
+
+/* AUDIT LOGS */
+
 function renderLogs(){
 
 if(!allLogs.length){
@@ -502,20 +774,39 @@ $("auditLogs").textContent=
 return;
 }
 
-$("auditLogs").innerHTML=allLogs.slice().reverse().map(log=>`
+$("auditLogs").innerHTML=allLogs.slice().sort((a,b)=>
+dateValue(b.createdAt)-dateValue(a.createdAt)
+).slice(0,50).map(log=>`
+
 <div class="log-card">
-<p><strong>Action:</strong> ${escapeHTML(log.action)}</p>
-<p><strong>Administrator:</strong> ${escapeHTML(log.adminEmail)}</p>
-<p><strong>User ID:</strong> ${escapeHTML(log.targetUid)}</p>
-<p><strong>Date:</strong> ${escapeHTML(formatDate(log.createdAt))}</p>
+
+<p><strong>Action:</strong>
+${escapeHTML(log.action)}</p>
+
+<p><strong>Administrator:</strong>
+${escapeHTML(log.adminEmail)}</p>
+
+<p><strong>User ID:</strong>
+${escapeHTML(log.targetUid)}</p>
+
+<p><strong>Date:</strong>
+${escapeHTML(formatDate(log.createdAt))}</p>
+
 </div>
+
 `).join("");
 
 }
 
+/* LOAD ALL DATA */
+
 async function loadData(){
 
-$("usersList").textContent="Loading data...";
+if(refreshing||!auth.currentUser)return;
+
+refreshing=true;
+
+$("lastUpdated").textContent="Updating dashboard...";
 
 try{
 
@@ -524,6 +815,7 @@ const data=await apiRequest();
 allUsers=Array.isArray(data.users)?data.users:[];
 allReferrals=Array.isArray(data.referrals)?data.referrals:[];
 allLogs=Array.isArray(data.logs)?data.logs:[];
+allWithdrawals=Array.isArray(data.withdrawals)?data.withdrawals:[];
 
 updateStatistics(data.stats||{});
 
@@ -531,15 +823,31 @@ $("adminEmail").textContent=
 "Verified admin: "+(data.email||auth.currentUser.email);
 
 renderUsers();
+renderRegistrations();
+renderReferrals();
+renderWithdrawals();
+renderNotifications();
 renderLogs();
+
+$("lastUpdated").textContent=
+"Last updated: "+new Date().toLocaleTimeString();
 
 }catch(error){
 
-$("usersList").textContent=error.message;
+$("lastUpdated").textContent=
+"Update failed: "+error.message;
+
+console.error("Dashboard update:",error);
+
+}finally{
+
+refreshing=false;
 
 }
 
 }
+
+/* USER DETAILS */
 
 function showDetails(uid){
 
@@ -558,16 +866,23 @@ const fields=[
 ["User ID",user.uid||user.id],
 ["Referral Code",user.referralCode],
 ["Referred By",user.referredBy],
-["Balance",Number(user.balanceFc||0).toLocaleString()+" FC"],
+["Balance",formatNumber(user.balanceFc)+" FC"],
 ["Account Created",formatDate(user.createdAt)],
 ["Account Status",user.status||"Not recorded"]
 ];
 
 $("userDetailsContent").innerHTML=fields.map(([label,value])=>`
+
 <div class="detail-row">
+
 <div class="detail-label">${escapeHTML(label)}</div>
-<div class="detail-value">${escapeHTML(value||"Not available")}</div>
+
+<div class="detail-value">
+${escapeHTML(value||"Not available")}
 </div>
+
+</div>
+
 `).join("");
 
 const uidValue=String(user.uid||user.id);
@@ -579,12 +894,23 @@ ref.invitedUid===uidValue
 
 $("userReferrals").innerHTML=related.length
 ?related.map(ref=>`
+
 <div class="referral-card">
-<p><strong>Inviter:</strong> ${escapeHTML(ref.inviterUid)}</p>
-<p><strong>Invited User:</strong> ${escapeHTML(ref.invitedUid)}</p>
-<p><strong>Referral Code:</strong> ${escapeHTML(ref.referralCode)}</p>
-<p><strong>Date:</strong> ${escapeHTML(formatDate(ref.createdAt))}</p>
+
+<p><strong>Inviter:</strong>
+${escapeHTML(ref.inviterUid)}</p>
+
+<p><strong>Invited User:</strong>
+${escapeHTML(ref.invitedUid)}</p>
+
+<p><strong>Referral Code:</strong>
+${escapeHTML(ref.referralCode)}</p>
+
+<p><strong>Date:</strong>
+${escapeHTML(formatDate(ref.createdAt))}</p>
+
 </div>
+
 `).join("")
 :"<div class='panel-message'>No referral records found.</div>";
 
@@ -594,22 +920,34 @@ log.targetUid===uidValue
 
 $("userActivity").innerHTML=activity.length
 ?activity.map(log=>`
+
 <div class="log-card">
-<p><strong>Action:</strong> ${escapeHTML(log.action)}</p>
-<p><strong>Admin:</strong> ${escapeHTML(log.adminEmail)}</p>
-<p><strong>Date:</strong> ${escapeHTML(formatDate(log.createdAt))}</p>
+
+<p><strong>Action:</strong>
+${escapeHTML(log.action)}</p>
+
+<p><strong>Admin:</strong>
+${escapeHTML(log.adminEmail)}</p>
+
+<p><strong>Date:</strong>
+${escapeHTML(formatDate(log.createdAt))}</p>
+
 </div>
+
 `).join("")
 :"<div class='panel-message'>No administrative activity recorded.</div>";
 
 const suspended=user.status==="suspended";
 
 $("userDetailsContent").insertAdjacentHTML("beforeend",`
+
 <div class="action-row">
 
 <button class="${suspended?"success":"danger"}"
 id="statusAction">
+
 ${suspended?"ACTIVATE USER":"SUSPEND USER"}
+
 </button>
 
 <button class="secondary" id="refreshDetails">
@@ -618,9 +956,6 @@ REFRESH
 
 </div>
 
-<p class="muted">
-Account controls require the appropriate Firebase permissions.
-</p>
 `);
 
 $("userDetails").style.display="block";
@@ -631,9 +966,14 @@ block:"start"
 });
 
 $("statusAction").addEventListener("click",changeStatus);
-$("refreshDetails").addEventListener("click",loadData);
+$("refreshDetails").addEventListener("click",async()=>{
+await loadData();
+if(currentUser)showDetails(uidValue);
+});
 
 }
+
+/* ACCOUNT STATUS */
 
 async function changeStatus(){
 
@@ -645,7 +985,6 @@ const suspended=currentUser.status!=="suspended";
 
 const action=suspended?"suspend":"activate";
 
-/* FIXED CONFIRMATION CODE */
 const confirmed=confirm(
 suspended
 ?"Are you sure you want to suspend this user?"
@@ -686,11 +1025,11 @@ button.disabled=false;
 
 }
 
-}
-
 /* LOGIN */
 
-$("login").addEventListener("click",async()=>{
+}
+
+async function login(){
 
 const email=$("email").value.trim();
 const password=$("password").value;
@@ -717,6 +1056,7 @@ $("dashboard").style.display="block";
 allUsers=Array.isArray(data.users)?data.users:[];
 allReferrals=Array.isArray(data.referrals)?data.referrals:[];
 allLogs=Array.isArray(data.logs)?data.logs:[];
+allWithdrawals=Array.isArray(data.withdrawals)?data.withdrawals:[];
 
 updateStatistics(data.stats||{});
 
@@ -724,7 +1064,25 @@ $("adminEmail").textContent=
 "Verified admin: "+(data.email||auth.currentUser.email);
 
 renderUsers();
+renderRegistrations();
+renderReferrals();
+renderWithdrawals();
+renderNotifications();
 renderLogs();
+
+$("lastUpdated").textContent=
+"Last updated: "+new Date().toLocaleTimeString();
+
+/* AUTOMATIC REFRESH */
+
+clearInterval(refreshTimer);
+
+refreshTimer=setInterval(()=>{
+if(auth.currentUser&&
+$("dashboard").style.display!=="none"){
+loadData();
+}
+},30000);
 
 }catch(error){
 
@@ -738,17 +1096,23 @@ $("login").disabled=false;
 
 }
 
+}
+
+/* EVENT LISTENERS */
+
+$("login").addEventListener("click",login);
+
+$("password").addEventListener("keydown",event=>{
+if(event.key==="Enter")login();
 });
 
-/* SEARCH */
+$("email").addEventListener("keydown",event=>{
+if(event.key==="Enter")login();
+});
 
 $("userSearch").addEventListener("input",renderUsers);
 
-/* REFRESH */
-
 $("refresh").addEventListener("click",loadData);
-
-/* USER DETAILS */
 
 $("usersList").addEventListener("click",event=>{
 
@@ -760,36 +1124,5 @@ showDetails(button.dataset.uid);
 
 });
 
-/* CLOSE DETAILS */
-
 $("closeDetails").addEventListener("click",()=>{
-$("userDetails").style.display="none";
-});
-
-/* LOGOUT */
-
-$("logout").addEventListener("click",async()=>{
-
-await signOut(auth);
-
-allUsers=[];
-allReferrals=[];
-allLogs=[];
-currentUser=null;
-
-$("dashboard").style.display="none";
-$("loginBox").style.display="block";
-
-$("password").value="";
-$("usersList").innerHTML="";
-$("userDetails").style.display="none";
-
-$("login").disabled=false;
-$("status").textContent="You have logged out.";
-
-});
-
-</script>
-
-</body>
-</html>
+$("userDetails").st
