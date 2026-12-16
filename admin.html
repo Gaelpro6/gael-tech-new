@@ -1,8 +1,11 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH | Admin Panel</title><style>
+<title>GAEL TECH | Admin Panel</title>
+
+<style>
 *{box-sizing:border-box}
 
 :root{
@@ -75,6 +78,7 @@ color:var(--muted);
 color:var(--lightgold);
 font-size:13px;
 margin-top:15px;
+overflow-wrap:anywhere;
 }
 
 #dashboard{
@@ -162,20 +166,9 @@ gap:9px;
 margin-top:10px;
 }
 
-.danger{
-background:#a83232;
-color:white;
-}
-
-.success{
-background:#237a48;
-color:white;
-}
-
-.secondary{
-background:#333;
-color:white;
-}
+.danger{background:#a83232;color:white}
+.success{background:#237a48;color:white}
+.secondary{background:#333;color:white}
 
 #userDetails{display:none}
 
@@ -191,9 +184,7 @@ font-size:12px;
 margin-bottom:5px;
 }
 
-.detail-value{
-font-size:14px;
-}
+.detail-value{font-size:14px}
 
 .badge{
 display:inline-block;
@@ -223,46 +214,113 @@ margin-top:25px;
 .stats{grid-template-columns:1fr}
 #dashboard{padding:13px}
 }
-</style></head><body><div id="loginBox"><div class="logo">👑 GAEL TECH</div>
-<p class="subtitle">SECURE ADMINISTRATION PANEL</p><h2>Admin Login</h2><input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password"><button id="login">LOGIN AS ADMIN</button>
+</style>
+</head>
 
-<div id="status">Please sign in.</div></div><div id="dashboard"><div class="header">
+<body>
+
+<div id="loginBox">
+
+<div class="logo">👑 GAEL TECH</div>
+<p class="subtitle">SECURE ADMINISTRATION PANEL</p>
+
+<h2>Admin Login</h2>
+
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+
+<button type="button" id="login">LOGIN AS ADMIN</button>
+
+<div id="status">Please sign in.</div>
+
+</div>
+
+<div id="dashboard">
+
+<div class="header">
 <h1>👑 GAEL TECH</h1>
 <button class="logout" id="logout">LOGOUT</button>
-</div><div class="welcome">
+</div>
+
+<div class="welcome">
 <h2>Admin Dashboard</h2>
 <p class="muted" id="adminEmail"></p>
-</div><h2 class="section-title">Platform Overview</h2><div class="stats"><div class="card">
+</div>
+
+<h2 class="section-title">Platform Overview</h2>
+
+<div class="stats">
+
+<div class="card">
 <h3>Total Users</h3>
 <div class="number" id="totalUsers">0</div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h3>Total Referrals</h3>
 <div class="number" id="totalReferrals">0</div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h3>Total Balance</h3>
 <div class="number" id="totalBalance">0 FC</div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h3>Withdrawal Requests</h3>
 <div class="number" id="withdrawalRequests">0</div>
-</div></div><h2 class="section-title">User Management</h2><div class="card"><input id="userSearch"
+</div>
+
+</div>
+
+<h2 class="section-title">User Management</h2>
+
+<div class="card">
+
+<input id="userSearch"
 placeholder="Search name, email, phone or referral code...">
 
 <button class="full" id="refresh">REFRESH DATA</button>
 
-<div id="usersList"></div></div><div class="card" id="userDetails"><h2 style="color:#d6ad55">👤 User Details</h2><div id="userDetailsContent"></div><h3 class="section-title">Referral History</h3>
-<div id="userReferrals"></div><h3 class="section-title">Account Activity</h3>
-<div id="userActivity"></div><button class="full secondary" id="closeDetails">
+<div id="usersList"></div>
+
+</div>
+
+<div class="card" id="userDetails">
+
+<h2 style="color:#d6ad55">👤 User Details</h2>
+
+<div id="userDetailsContent"></div>
+
+<h3 class="section-title">Referral History</h3>
+<div id="userReferrals"></div>
+
+<h3 class="section-title">Account Activity</h3>
+<div id="userActivity"></div>
+
+<button class="full secondary" id="closeDetails">
 CLOSE DETAILS
-</button></div><h2 class="section-title">Administrative Activity Logs</h2><div class="card">
+</button>
+
+</div>
+
+<h2 class="section-title">Administrative Activity Logs</h2>
+
+<div class="card">
 <div id="auditLogs"></div>
-</div><p class="note">
+</div>
+
+<p class="note">
 GAEL TECH Administration System.
 Only verified administrators can manage accounts.
 Financial transactions and withdrawals are not activated.
 Balance figures are informational and do not represent
 verified available funds.
-</p></div><script type="module">
+</p>
+
+</div>
+
+<script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -311,9 +369,9 @@ function formatDate(value){
 
 if(!value)return "Not available";
 
-const date=new Date(value.seconds
-?value.seconds*1000
-:value);
+const date=new Date(
+value.seconds ? value.seconds*1000 : value
+);
 
 return isNaN(date.getTime())
 ?"Not available"
@@ -342,7 +400,14 @@ options.body=JSON.stringify(body);
 }
 
 const response=await fetch(API,options);
-const data=await response.json();
+
+let data;
+
+try{
+data=await response.json();
+}catch{
+throw new Error("The Admin API returned an invalid response.");
+}
 
 if(!response.ok||!data.success){
 throw new Error(data.error||"API request failed.");
@@ -365,34 +430,6 @@ Number(stats.totalBalance||0).toLocaleString()+" FC";
 
 $("withdrawalRequests").textContent=
 Number(stats.withdrawalRequests||0).toLocaleString();
-
-}
-
-async function loadData(){
-
-$("usersList").textContent="Loading data...";
-
-try{
-
-const data=await apiRequest();
-
-allUsers=Array.isArray(data.users)?data.users:[];
-allReferrals=Array.isArray(data.referrals)?data.referrals:[];
-allLogs=Array.isArray(data.logs)?data.logs:[];
-
-updateStatistics(data.stats||{});
-
-$("adminEmail").textContent=
-"Verified admin: "+(data.email||auth.currentUser.email);
-
-renderUsers();
-renderLogs();
-
-}catch(error){
-
-$("usersList").textContent=error.message;
-
-}
 
 }
 
@@ -454,6 +491,53 @@ VIEW USER DETAILS
 `;
 
 }).join("");
+
+}
+
+function renderLogs(){
+
+if(!allLogs.length){
+$("auditLogs").textContent=
+"No administrative activity recorded yet.";
+return;
+}
+
+$("auditLogs").innerHTML=allLogs.slice().reverse().map(log=>`
+<div class="log-card">
+<p><strong>Action:</strong> ${escapeHTML(log.action)}</p>
+<p><strong>Administrator:</strong> ${escapeHTML(log.adminEmail)}</p>
+<p><strong>User ID:</strong> ${escapeHTML(log.targetUid)}</p>
+<p><strong>Date:</strong> ${escapeHTML(formatDate(log.createdAt))}</p>
+</div>
+`).join("");
+
+}
+
+async function loadData(){
+
+$("usersList").textContent="Loading data...";
+
+try{
+
+const data=await apiRequest();
+
+allUsers=Array.isArray(data.users)?data.users:[];
+allReferrals=Array.isArray(data.referrals)?data.referrals:[];
+allLogs=Array.isArray(data.logs)?data.logs:[];
+
+updateStatistics(data.stats||{});
+
+$("adminEmail").textContent=
+"Verified admin: "+(data.email||auth.currentUser.email);
+
+renderUsers();
+renderLogs();
+
+}catch(error){
+
+$("usersList").textContent=error.message;
+
+}
 
 }
 
@@ -520,21 +604,22 @@ $("userActivity").innerHTML=activity.length
 
 const suspended=user.status==="suspended";
 
-const actions=$("userDetailsContent");
-
-actions.insertAdjacentHTML("beforeend",`
+$("userDetailsContent").insertAdjacentHTML("beforeend",`
 <div class="action-row">
+
 <button class="${suspended?"success":"danger"}"
 id="statusAction">
 ${suspended?"ACTIVATE USER":"SUSPEND USER"}
 </button>
+
 <button class="secondary" id="refreshDetails">
 REFRESH
 </button>
+
 </div>
+
 <p class="muted">
-Account controls change Firebase Authentication and the user
-status record when the required permissions are available.
+Account controls require the appropriate Firebase permissions.
 </p>
 `);
 
@@ -560,11 +645,11 @@ const suspended=currentUser.status!=="suspended";
 
 const action=suspended?"suspend":"activate";
 
+/* FIXED CONFIRMATION CODE */
 const confirmed=confirm(
 suspended
 ?"Are you sure you want to suspend this user?"
-?""
-:""
+:"Are you sure you want to activate this user?"
 );
 
 if(!confirmed)return;
@@ -579,7 +664,7 @@ action,
 uid
 });
 
-alert(result.message);
+alert(result.message||"Request completed.");
 
 await loadData();
 
@@ -595,29 +680,15 @@ alert("Action failed: "+error.message);
 
 }finally{
 
+if(button.isConnected){
 button.disabled=false;
-
 }
 
 }
 
-function renderLogs(){
-
-if(!allLogs.length){
-$("auditLogs").textContent="No administrative activity recorded yet.";
-return;
 }
 
-$("auditLogs").innerHTML=allLogs.slice().reverse().map(log=>`
-<div class="log-card">
-<p><strong>Action:</strong> ${escapeHTML(log.action)}</p>
-<p><strong>Administrator:</strong> ${escapeHTML(log.adminEmail)}</p>
-<p><strong>User ID:</strong> ${escapeHTML(log.targetUid)}</p>
-<p><strong>Date:</strong> ${escapeHTML(formatDate(log.createdAt))}</p>
-</div>
-`).join("");
-
-}
+/* LOGIN */
 
 $("login").addEventListener("click",async()=>{
 
@@ -636,19 +707,21 @@ try{
 
 await signInWithEmailAndPassword(auth,email,password);
 
+$("status").textContent="Checking administrator access...";
+
 const data=await apiRequest();
 
 $("loginBox").style.display="none";
 $("dashboard").style.display="block";
 
-allUsers=data.users||[];
-allReferrals=data.referrals||[];
-allLogs=data.logs||[];
+allUsers=Array.isArray(data.users)?data.users:[];
+allReferrals=Array.isArray(data.referrals)?data.referrals:[];
+allLogs=Array.isArray(data.logs)?data.logs:[];
 
 updateStatistics(data.stats||{});
 
 $("adminEmail").textContent=
-"Verified admin: "+data.email;
+"Verified admin: "+(data.email||auth.currentUser.email);
 
 renderUsers();
 renderLogs();
@@ -667,9 +740,15 @@ $("login").disabled=false;
 
 });
 
+/* SEARCH */
+
 $("userSearch").addEventListener("input",renderUsers);
 
+/* REFRESH */
+
 $("refresh").addEventListener("click",loadData);
+
+/* USER DETAILS */
 
 $("usersList").addEventListener("click",event=>{
 
@@ -681,9 +760,13 @@ showDetails(button.dataset.uid);
 
 });
 
+/* CLOSE DETAILS */
+
 $("closeDetails").addEventListener("click",()=>{
 $("userDetails").style.display="none";
 });
+
+/* LOGOUT */
 
 $("logout").addEventListener("click",async()=>{
 
@@ -696,13 +779,17 @@ currentUser=null;
 
 $("dashboard").style.display="none";
 $("loginBox").style.display="block";
+
 $("password").value="";
 $("usersList").innerHTML="";
 $("userDetails").style.display="none";
+
 $("login").disabled=false;
 $("status").textContent="You have logged out.";
 
 });
 
-</script></body>
+</script>
+
+</body>
 </html>
