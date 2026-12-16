@@ -3,164 +3,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAEL TECH Admin</title>
+<title>GAEL TECH | Admin Panel</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#07111f;
- color:white;
- font-family:Arial,sans-serif;
- padding:20px;
+* {
+  box-sizing: border-box;
 }
 
-.box{
- max-width:480px;
- margin:50px auto;
- background:#10233b;
- padding:25px;
- border-radius:18px;
+:root {
+  --bg: #080808;
+  --panel: #151515;
+  --gold: #d6ad55;
+  --lightgold: #f5d98b;
+  --text: #ffffff;
+  --muted: #aaaaaa;
+  --border: #39301e;
 }
 
-h1{color:#d8b45a}
-
-input,button{
- width:100%;
- padding:15px;
- margin:9px 0;
- border:0;
- border-radius:9px;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
 
-input{
- background:#eaf1ff;
- color:#111;
+button, input {
+  font: inherit;
 }
 
-button{
- background:#c49a36;
- color:#07111f;
- font-weight:bold;
- cursor:pointer;
+button {
+  cursor: pointer;
 }
 
-button:disabled{
- opacity:.5;
+#loginBox {
+  width: calc(100% - 30px);
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px #000;
 }
 
-#dashboard{
- display:none;
- max-width:700px;
- margin:auto;
+.logo {
+  text-align: center;
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
-.header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 25px;
 }
 
-.card{
- background:#10233b;
- padding:22px;
- border-radius:14px;
- margin:15px 0;
- border:1px solid #80652c;
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #222;
+  color: white;
+  outline: none;
 }
 
-.number{
- color:#d8b45a;
- font-size:28px;
- font-weight:bold;
+input:focus {
+  border-color: var(--gold);
 }
 
-.note{
- color:#ffd45c;
- font-size:13px;
- line-height:1.5;
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #111;
+  font-weight: bold;
 }
 
-.logout{
- width:auto;
- padding:12px 20px;
+button:hover {
+  background: var(--lightgold);
 }
 
-#status{
- margin-top:15px;
- line-height:1.5;
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#login {
+  width: 100%;
+  margin-top: 12px;
+}
+
+#status {
+  color: var(--lightgold);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+#dashboard {
+  display: none;
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.logout {
+  padding: 11px 18px;
+  background: #292929;
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.welcome {
+  margin: 25px 0;
+}
+
+.welcome h2 {
+  color: var(--lightgold);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.number {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.section-title {
+  color: var(--lightgold);
+  margin-top: 30px;
+}
+
+#userSearch {
+  margin-bottom: 15px;
+}
+
+#viewUsers {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+#usersList {
+  margin-top: 15px;
+}
+
+.user-card {
+  background: #1b1b1b;
+  border: 1px solid var(--border);
+  padding: 17px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.user-card h3 {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+.user-card p {
+  font-size: 13px;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 25px;
+}
+
+.message {
+  color: var(--lightgold);
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+@media(max-width: 500px) {
+  #dashboard {
+    padding: 14px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="box" id="loginBox">
- <h1>👑 GAEL TECH</h1>
- <h2>Admin Login</h2>
+<!-- LOGIN -->
+<div id="loginBox">
 
- <input id="email" type="email" placeholder="Admin email">
- <input id="password" type="password" placeholder="Password">
+  <div class="logo">👑 GAEL TECH</div>
+  <p class="subtitle">SECURE ADMINISTRATION PANEL</p>
 
- <button id="login">Login as Admin</button>
+  <h2>Admin Login</h2>
 
- <div id="status">Please sign in.</div>
+  <input
+    id="email"
+    type="email"
+    placeholder="Admin email"
+    autocomplete="username"
+  >
+
+  <input
+    id="password"
+    type="password"
+    placeholder="Password"
+    autocomplete="current-password"
+  >
+
+  <button id="login">LOGIN AS ADMIN</button>
+
+  <div id="status">Please sign in.</div>
+
 </div>
 
+
+<!-- DASHBOARD -->
 <div id="dashboard">
 
- <div class="header">
-  <h1>👑 GAEL TECH</h1>
-  <button class="logout" id="logout">Logout</button>
- </div>
+  <div class="header">
+    <h1>👑 GAEL TECH</h1>
+    <button class="logout" id="logout">LOGOUT</button>
+  </div>
 
- <h2>Admin Dashboard</h2>
- <p id="adminEmail"></p>
+  <div class="welcome">
+    <h2>Admin Dashboard</h2>
+    <p class="muted" id="adminEmail"></p>
+  </div>
 
- < <div class="card">
-  <h3>Total Users</h3>
-  <div class="number" id="totalUsers">Loading...</div>
+  <!-- STATISTICS -->
+  <h2 class="section-title">Platform Overview</h2>
+
+  <div class="stats">
+
+    <div class="card">
+      <h3>Total Users</h3>
+      <div class="number" id="totalUsers">Loading...</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Referrals</h3>
+      <div class="number" id="totalReferrals">Loading...</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Balance</h3>
+      <div class="number" id="totalBalance">Loading...</div>
+    </div>
+
+    <div class="card">
+      <h3>Withdrawal Requests</h3>
+      <div class="number" id="withdrawalRequests">Loading...</div>
+    </div>
+
+  </div>
+
+  <!-- USER MANAGEMENT -->
+  <h2 class="section-title">User Management</h2>
+
+  <div class="card">
+
+    <h3>Manage Platform Users</h3>
+
+    <input
+      type="text"
+      id="userSearch"
+      placeholder="Search name, email or phone..."
+    >
+
+    <button id="viewUsers">VIEW ALL USERS</button>
+
+    <div id="usersList"></div>
+
+  </div>
+
+  <p class="note">
+    GAEL TECH Administration System.
+    User information and statistics are retrieved
+    through the secure Admin API.
+    Payment processing and withdrawals are not activated.
+    Balance figures are informational and are not proof
+    of available funds.
+  </p>
+
 </div>
 
-<div class="card">
-  <h3>Total Referrals</h3>
-  <div class="number" id="totalReferrals">Loading...</div>
-</div>
-
-<div class="card">
-  <h3>Total Balance</h3>
-  <div class="number" id="totalBalance">Loading...</div>
-</div>
-
-<div class="card">
-  <h3>Withdrawal Requests</h3>
-  <div class="number" id="withdrawalRequests">Loading...</div>
-</div>
-
- <div class="card">
-  <h3>Account Management</h3>
-<input
-  type="text"
-  id="userSearch"
-  placeholder="Search users by name, email or phone..."
-  oninput="searchUsers()"
->
-
-<button onclick="showUsers()">View All Users</button>
-
-<div id="usersList"></div>
-
-<p class="note">
-  GAEL TECH Admin Dashboard is connected to Firebase Firestore.
-  User statistics and account information are retrieved through
-  the secure Admin API. Referral management, withdrawals and
-  payment processing are not yet activated.
-</p>
- </div>
-
-</div>
 
 <script type="module">
 
@@ -168,157 +348,42 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword,
- signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 
 const firebaseConfig = {
- apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
- authDomain: "gael-tech.firebaseapp.com",
- projectId: "gael-tech",
- storageBucket: "gael-tech.firebasestorage.app",
- messagingSenderId: "530378369290",
- appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
- measurementId: "G-7RVJGGXPD1"
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+  authDomain: "gael-tech.firebaseapp.com",
+  projectId: "gael-tech",
+  storageBucket: "gael-tech.firebasestorage.app",
+  messagingSenderId: "530378369290",
+  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+  measurementId: "G-7RVJGGXPD1"
 };
+
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+const API =
+"https://gael-tech-admin-api.gaelmpango080.workers.dev/admin";
 
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
 const status = document.getElementById("status");
 const loginButton = document.getElementById("login");
+const usersList = document.getElementById("usersList");
 
-loginButton.addEventListener("click", async () => {
-
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- if(!email || !password){
-  status.textContent = "Enter your email and password.";
-  return;
- }
-
- loginButton.disabled = true;
- status.textContent = "Checking your account...";
-
- try{
-
-  const result = await signInWithEmailAndPassword(
-   auth,email,password
-  );
-
-  const token = await result.user.getIdToken(true);
-
-  const response = await fetch(
-   "https://gael-tech-admin-api.gaelmpango080.workers.dev/admin",
-   {
-    method:"GET",
-    headers:{
-     Authorization:"Bearer " + token
-    }
-   }
-  );
-
-  const data = await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error || "Admin access denied.");
-  }
-  // Update live dashboard statistics
-document.getElementById("totalUsers").textContent =
-  data.stats.totalUsers.toLocaleString();
-
-document.getElementById("totalReferrals").textContent =
-  data.stats.totalReferrals.toLocaleString();
-
-document.getElementById("totalBalance").textContent =
-  data.stats.totalBalance.toLocaleString() + " FC";
-
-document.getElementById("withdrawalRequests").textContent =
-  data.stats.withdrawalRequests.toLocaleString();
-
-  document.getElementById("adminEmail").textContent =
-   "Verified admin: " + (data.email || result.user.email);
-
-  loginBox.style.display = "none";
-  dashboard.style.display = "block";
-
- }catch(error){
-
-  status.textContent = "Error: " + error.message;
-  loginButton.disabled = false;
-
- }
-
-});
 let allUsers = [];
 
-async function showUsers() {
-  const list = document.getElementById("usersList");
-  list.innerHTML = "Loading users...";
 
-  try {
-    const token = await auth.currentUser.getIdToken(true);
-
-    const response = await fetch(
-      "https://gael-tech-admin-api.gaelmpango080.workers.dev/admin",
-      {
-        method: "GET",
-        headers: {
-          Authorization: "Bearer " + token
-        }
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Could not load users");
-    }
-
-    allUsers = data.users || [];
-    searchUsers();
-
-  } catch (error) {
-    list.textContent = error.message;
-  }
-}
-
-function searchUsers() {
-  const query = document
-    .getElementById("userSearch")
-    .value.toLowerCase();
-
-  const filtered = allUsers.filter(user =>
-    [user.displayName, user.email, user.phone]
-      .some(value =>
-        String(value || "").toLowerCase().includes(query)
-      )
-  );
-
-  const list = document.getElementById("usersList");
-
-  if (!filtered.length) {
-    list.innerHTML = "No users found.";
-    return;
-  }
-
-  list.innerHTML = filtered.map(user => `
-    <div class="card">
-      <h3>${escapeHTML(user.displayName || "Unnamed")}</h3>
-      <p>Email: ${escapeHTML(user.email || "")}</p>
-      <p>Phone: ${escapeHTML(user.phone || "")}</p>
-      <p>Referral Code: ${escapeHTML(user.referralCode || "")}</p>
-      <p>Balance: ${Number(user.balanceFc || 0).toLocaleString()} FC</p>
-    </div>
-  `).join("");
-}
-
+// SAFE HTML
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -326,29 +391,227 @@ function escapeHTML(value) {
     "'": "&#39;"
   })[char]);
 }
- window.showUsers = showUsers;
-window.searchUsers = searchUsers;
-document.getElementById("logout").addEventListener("click", async () => {
 
- try{
 
-  await signOut(auth);
+// API REQUEST
+async function getAdminData() {
 
-  dashboard.style.display = "none";
-  loginBox.style.display = "block";
+  if (!auth.currentUser) {
+    throw new Error("Please log in again.");
+  }
 
-  document.getElementById("password").value = "";
-  loginButton.disabled = false;
+  const token = await auth.currentUser.getIdToken(true);
 
-  status.textContent = "You have logged out.";
+  const response = await fetch(API, {
+    method: "GET",
+    headers: {
+      Authorization: "Bearer " + token
+    }
+  });
 
- }catch(error){
+  const data = await response.json();
 
-  alert(error.message);
+  if (!response.ok || !data.success) {
+    throw new Error(data.error || "Admin API request failed.");
+  }
 
- }
+  return data;
+}
+
+
+// LOGIN
+loginButton.addEventListener("click", async () => {
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (!email || !password) {
+    status.textContent = "Enter your email and password.";
+    return;
+  }
+
+  loginButton.disabled = true;
+  status.textContent = "Checking your account...";
+
+  try {
+
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const data = await getAdminData();
+
+    if (!data.stats) {
+      throw new Error("Admin API did not return statistics.");
+    }
+
+    document.getElementById("totalUsers").textContent =
+      Number(data.stats.totalUsers || 0).toLocaleString();
+
+    document.getElementById("totalReferrals").textContent =
+      Number(data.stats.totalReferrals || 0).toLocaleString();
+
+    document.getElementById("totalBalance").textContent =
+      Number(data.stats.totalBalance || 0).toLocaleString() + " FC";
+
+    document.getElementById("withdrawalRequests").textContent =
+      Number(data.stats.withdrawalRequests || 0).toLocaleString();
+
+    document.getElementById("adminEmail").textContent =
+      "Verified admin: " + (data.email || result.user.email);
+
+    allUsers = Array.isArray(data.users) ? data.users : [];
+
+    loginBox.style.display = "none";
+    dashboard.style.display = "block";
+
+  } catch (error) {
+
+    status.textContent = "Error: " + error.message;
+
+    if (auth.currentUser) {
+      await signOut(auth).catch(() => {});
+    }
+
+    loginButton.disabled = false;
+
+  }
 
 });
+
+
+// VIEW USERS
+async function showUsers() {
+
+  usersList.textContent = "Loading users...";
+
+  const button = document.getElementById("viewUsers");
+  button.disabled = true;
+
+  try {
+
+    const data = await getAdminData();
+
+    allUsers = Array.isArray(data.users) ? data.users : [];
+
+    searchUsers();
+
+    if (!allUsers.length) {
+      usersList.textContent =
+        "No users found in the database.";
+    }
+
+  } catch (error) {
+
+    usersList.textContent =
+      "Error loading users: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+}
+
+
+// SEARCH USERS
+function searchUsers() {
+
+  const query = document
+    .getElementById("userSearch")
+    .value.trim()
+    .toLowerCase();
+
+  const filtered = allUsers.filter(user => {
+
+    return [
+      user.displayName,
+      user.email,
+      user.phone,
+      user.referralCode
+    ].some(value =>
+      String(value || "").toLowerCase().includes(query)
+    );
+
+  });
+
+  if (!filtered.length) {
+
+    usersList.textContent = "No matching users found.";
+    return;
+
+  }
+
+  usersList.innerHTML = filtered.map(user => `
+
+    <div class="user-card">
+
+      <h3>${escapeHTML(user.displayName || "Unnamed User")}</h3>
+
+      <p><strong>Email:</strong>
+      ${escapeHTML(user.email || "Not provided")}</p>
+
+      <p><strong>Phone:</strong>
+      ${escapeHTML(user.phone || "Not provided")}</p>
+
+      <p><strong>Referral Code:</strong>
+      ${escapeHTML(user.referralCode || "None")}</p>
+
+      <p><strong>Balance:</strong>
+      ${Number(user.balanceFc || 0).toLocaleString()} FC</p>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+// BUTTON EVENTS
+document
+  .getElementById("viewUsers")
+  .addEventListener("click", showUsers);
+
+document
+  .getElementById("userSearch")
+  .addEventListener("input", searchUsers);
+
+
+// LOGOUT
+document.getElementById("logout").addEventListener(
+  "click",
+  async () => {
+
+    try {
+
+      await signOut(auth);
+
+      dashboard.style.display = "none";
+      loginBox.style.display = "block";
+
+      document.getElementById("password").value = "";
+
+      usersList.innerHTML = "";
+      allUsers = [];
+
+      loginButton.disabled = false;
+
+      status.textContent = "You have logged out.";
+
+    } catch (error) {
+
+      alert(error.message);
+
+    }
+
+  }
+);
 
 </script>
 
