@@ -393,7 +393,11 @@ try{
 data=JSON.parse(raw);
 }catch(error){
 throw new Error(
-"Invalid API response: "+raw.substring(0,300)
+console.error("API RESPONSE:", raw);
+
+throw new Error(
+  "Invalid API response. Server returned: " +
+  raw.substring(0, 300)
 );
 }
 
