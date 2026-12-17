@@ -1203,32 +1203,57 @@ async function apiRequest(method = "GET", body = null) {
     throw new Error("Please log in first.");
   }
 
-  const token = await currentUser.getIdToken();
-
-  const options = {
-    method,
-    headers: {
-      "Authorization": `Bearer ${token}`,
-      "Content-Type": "application/json"
-    }
-  };
-
-  if (body) {
-    options.body = JSON.stringify(body);
-  }
-
-  const response = await fetch(API_URL, options);
-
-  const result = await response.json();
-
-  if (!response.ok || result.success === false) {
+  if (method !== "GET") {
     throw new Error(
-      result.error || "API request failed."
+      "Old API actions are disabled. Use Firestore directly."
     );
   }
 
-  return result;
-}
+  const [
+    users,
+    withdrawals,
+    referrals,
+    transactions,
+    notifications,
+    auditLogs
+  ] = await Promise.all([
+    db.collection("users").get(),
+    db.collection("withdrawals").get(),
+    db.collection("referrals").get(),
+    db.collection("transactions").get(),
+    db.collection("notifications").get(),
+    db.collection("adminLogs").get()
+  ]);
+
+  return {
+    success: true,
+    users: users.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })),
+    withdrawals: withdrawals.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })),
+    referrals: referrals.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })),
+    transactions: transactions.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })),
+    notifications: notifications.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })),
+    auditLogs: auditLogs.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })),
+    lastUpdated: new Date()
+  };
+    }
 
 /* =================================
    FIREBASE LOGIN
