@@ -1208,7 +1208,8 @@ function setLoading(button, loading, text) {
 ================================= */
 
 $("loginBtn").addEventListener("click", async () => {
-
+console.log("GAEL TECH LOGIN BUTTON CLICKED");
+showMessage("Login button is working. Connecting to Firebase...");
   const email = $("adminEmail").value.trim();
 
   const password = $("adminPassword").value;
