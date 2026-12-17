@@ -27,7 +27,7 @@ font-family:Arial,sans-serif;
 min-height:100vh
 }
 
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
@@ -357,12 +357,142 @@ color:white;
 outline:none
 }
 
+/* USER MANAGEMENT ENHANCEMENTS */
+
+.user-toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:15px
+}
+
+.user-toolbar .search-input{
+margin:0;
+flex:1;
+min-width:180px;
+max-width:none
+}
+
+.filter-select{
+padding:12px;
+background:#090909;
+color:white;
+border:1px solid var(--border);
+border-radius:8px;
+min-width:150px
+}
+
+.view-btn{
+background:#30230e;
+color:var(--gold);
+border:1px solid #624a20
+}
+
+.profile-modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+z-index:100;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px
+}
+
+.profile-modal.show{
+display:flex
+}
+
+.profile-box{
+width:100%;
+max-width:700px;
+max-height:90vh;
+overflow-y:auto;
+background:#141414;
+border:1px solid #493817;
+border-radius:14px;
+padding:22px
+}
+
+.profile-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:20px
+}
+
+.profile-header h2{
+color:var(--gold);
+font-size:20px
+}
+
+.close-profile{
+background:#401818;
+color:white;
+border:0;
+padding:9px 13px;
+border-radius:7px
+}
+
+.profile-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
+}
+
+.profile-item{
+background:#090909;
+padding:14px;
+border:1px solid var(--border);
+border-radius:8px;
+overflow-wrap:anywhere
+}
+
+.profile-item small{
+display:block;
+color:var(--muted);
+margin-bottom:8px
+}
+
+.profile-item strong{
+font-size:13px;
+overflow-wrap:anywhere
+}
+
+.profile-section{
+margin-top:22px
+}
+
+.profile-section h3{
+color:var(--gold);
+margin-bottom:12px;
+font-size:15px
+}
+
+.profile-section .table-wrap{
+margin-top:10px
+}
+
+.profile-section table{
+min-width:500px
+}
+
+.profile-empty{
+padding:18px;
+background:#090909;
+border-radius:8px;
+color:var(--muted);
+font-size:12px
+}
+
 @media(max-width:1100px){
 .stats-grid{grid-template-columns:repeat(3,1fr)}
 }
 
 @media(max-width:750px){
 .layout{display:block}
+
 .sidebar{
 width:100%;
 display:flex;
@@ -371,19 +501,29 @@ padding:10px;
 border-right:none;
 border-bottom:1px solid var(--border)
 }
+
 .sidebar-title{display:none}
+
 .nav-btn{
 width:auto;
 white-space:nowrap;
 margin:0 4px;
 padding:11px
 }
+
 .main{padding:16px}
 .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
 .stat-card{padding:15px}
 .stat-card h2{font-size:22px}
 .topbar{padding:0 14px}
 .admin-email{display:none}
+}
+
+@media(max-width:500px){
+.profile-grid{grid-template-columns:1fr}
+.user-toolbar{flex-direction:column}
+.user-toolbar .search-input,
+.filter-select{width:100%}
 }
 
 @media(max-width:360px){
@@ -519,31 +659,58 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 
 <div class="page-heading">
 <h1>User Management</h1>
-<p>Manage registered GAEL TECH users.</p>
+<p>Manage registered GAEL TECH users, balances and profiles.</p>
 </div>
 
 <div class="panel">
-<div class="panel-header"><h3>All Users</h3></div>
 
-<input type="search" id="userSearch"
-class="search-input" placeholder="Search users...">
+<div class="panel-header">
+<h3>All Registered Users</h3>
+<button class="refresh-btn" id="refreshUsers">↻ Refresh</button>
+</div>
+
+<div class="user-toolbar">
+
+<input
+type="search"
+id="userSearch"
+class="search-input"
+placeholder="Search name, email or ID..."
+>
+
+<select id="userStatusFilter" class="filter-select">
+<option value="all">All Users</option>
+<option value="active">Active Users</option>
+<option value="suspended">Suspended Users</option>
+</select>
+
+</div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
 <th>User ID</th>
 <th>Name</th>
 <th>Email</th>
+<th>Balance</th>
 <th>Status</th>
-<th>Action</th>
+<th>Actions</th>
 </tr>
 </thead>
+
 <tbody id="usersTable">
-<tr><td colspan="5" class="empty">No users loaded.</td></tr>
+<tr>
+<td colspan="6" class="empty">No users loaded.</td>
+</tr>
 </tbody>
+
 </table>
+
 </div>
+
 </div>
 </section>
 
@@ -683,7 +850,37 @@ Notification delivery requires a backend endpoint.
 </div>
 </section>
 
-<!-- PART 2 STARTS HERE --><script type="module">
+
+<!-- USER PROFILE MODAL -->
+
+<div class="profile-modal" id="profileModal">
+
+<div class="profile-box">
+
+<div class="profile-header">
+
+<h2>User Profile</h2>
+
+<button
+class="close-profile"
+id="closeProfile"
+type="button"
+>
+CLOSE
+</button>
+
+</div>
+
+<div id="profileContent">
+<p class="muted">Select a user to view their profile.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PART 2 CONTINUES WITH THE COMPLETE JAVASCRIPT --><script type="module">
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -714,7 +911,6 @@ measurementId: "G-7RVJGGXPD1"
 
 const ADMIN_EMAIL = "gaelmpango080@gmail.com";
 
-/* Check that this is your currently deployed Worker URL. */
 const API_BASE =
 "https://gael-tech-admin-v4.gaelmpango080.workers.dev";
 
@@ -749,6 +945,7 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 }
 
 function formatDate(value){
+
 if(!value)return "—";
 
 let date;
@@ -765,6 +962,7 @@ return date.toLocaleString();
 }
 
 function formatMoney(value){
+
 const amount=Number(value);
 
 if(!Number.isFinite(amount))return "—";
@@ -776,11 +974,30 @@ maximumFractionDigits:2
 }
 
 function getStatusBadge(status){
+
 const value=String(status||"pending").toLowerCase();
 
 return `<span class="badge ${escapeHTML(value)}">
 ${escapeHTML(value)}
 </span>`;
+}
+
+function getUserId(user){
+return String(user.uid||user.id||"");
+}
+
+function getUserName(user){
+return user.name||user.fullName||user.username||"—";
+}
+
+function getUserBalance(user){
+
+return user.balance ??
+user.walletBalance ??
+user.availableBalance ??
+user.accountBalance ??
+0;
+
 }
 
 
@@ -809,30 +1026,43 @@ options.body=JSON.stringify(body);
 let response;
 
 try{
+
 response=await fetch(API_BASE+path,options);
+
 }catch(error){
+
 throw new Error(
 "Cannot connect to Admin API. Check the Worker URL and CORS settings."
 );
+
 }
 
-const text=await response.text();
+const responseText=await response.text();
 
 let result;
 
 try{
-result=JSON.parse(text);
+
+result=JSON.parse(responseText);
+
 }catch{
-throw new Error(`Invalid API response. HTTP ${response.status}`);
+
+throw new Error(
+`Invalid API response. HTTP ${response.status}`
+);
+
 }
 
 if(!response.ok || result.success===false){
+
 throw new Error(
 result.error||result.message||`API error ${response.status}`
 );
+
 }
 
 return result;
+
 }
 
 
@@ -847,43 +1077,74 @@ const password=$("adminPassword").value;
 const button=$("loginBtn");
 
 if(!email||!password){
-setStatus($("loginStatus"),"Enter your email and password.");
+
+setStatus(
+$("loginStatus"),
+"Enter your email and password."
+);
+
 return;
+
 }
 
 if(email!==ADMIN_EMAIL){
-setStatus($("loginStatus"),"Unauthorized administrator email.");
+
+setStatus(
+$("loginStatus"),
+"Unauthorized administrator email."
+);
+
 return;
+
 }
 
 button.disabled=true;
 button.textContent="PLEASE WAIT...";
 
-setStatus($("loginStatus"),"Connecting to Firebase...","#d6b45c");
+setStatus(
+$("loginStatus"),
+"Connecting to Firebase...",
+"#d6b45c"
+);
 
 try{
 
 await setPersistence(auth,browserLocalPersistence);
 
 const credential=await signInWithEmailAndPassword(
-auth,email,password
+auth,
+email,
+password
 );
 
 if(credential.user.email?.toLowerCase()!==ADMIN_EMAIL){
+
 await signOut(auth);
+
 throw new Error("Unauthorized administrator.");
+
 }
 
 if(!credential.user.emailVerified){
+
 await signOut(auth);
+
 throw new Error("Please verify your administrator email.");
+
 }
 
-setStatus($("loginStatus"),"Login successful.","#35d07f");
+setStatus(
+$("loginStatus"),
+"Login successful.",
+"#35d07f"
+);
 
 }catch(error){
 
-setStatus($("loginStatus"),error.message);
+setStatus(
+$("loginStatus"),
+error.message
+);
 
 }finally{
 
@@ -895,7 +1156,7 @@ button.textContent="LOGIN TO DASHBOARD";
 });
 
 
-/* AUTHENTICATION STATE — FIXED */
+/* AUTHENTICATION STATE */
 
 onAuthStateChanged(auth,async user=>{
 
@@ -907,6 +1168,7 @@ $("loginScreen").classList.remove("hidden");
 $("dashboardScreen").classList.add("hidden");
 
 return;
+
 }
 
 if(
@@ -922,20 +1184,13 @@ $("loginStatus"),
 );
 
 return;
+
 }
 
 currentUser=user;
 
-/*
-IMPORTANT FIX:
-Remove hidden class instead of changing display.
-The CSS uses display:none !important.
-*/
-
 $("loginScreen").classList.add("hidden");
 $("dashboardScreen").classList.remove("hidden");
-
-/* Show overview page */
 
 document.querySelectorAll(".page").forEach(page=>{
 page.classList.remove("active");
@@ -1020,23 +1275,31 @@ const users=dashboardData.recentUsers||[];
 const table=$("recentUsersTable");
 
 if(!users.length){
-table.innerHTML=`<tr><td colspan="4" class="empty">No recent users found.</td></tr>`;
+
+table.innerHTML=`
+<tr>
+<td colspan="4" class="empty">No recent users found.</td>
+</tr>`;
+
 return;
+
 }
 
 table.innerHTML=users.map(user=>`
+
 <tr>
-<td>${escapeHTML(user.uid||user.id||"—")}</td>
-<td>${escapeHTML(user.name||user.username||"—")}</td>
+<td>${escapeHTML(getUserId(user)||"—")}</td>
+<td>${escapeHTML(getUserName(user))}</td>
 <td>${escapeHTML(user.email||"—")}</td>
 <td>${getStatusBadge(user.status)}</td>
 </tr>
+
 `).join("");
 
 }
 
 
-/* USERS */
+/* USER MANAGEMENT */
 
 function renderUsers(){
 
@@ -1044,6 +1307,7 @@ const users=dashboardData.users||[];
 const table=$("usersTable");
 
 const search=$("userSearch").value.trim().toLowerCase();
+const statusFilter=$("userStatusFilter").value;
 
 const filtered=users.filter(user=>{
 
@@ -1052,50 +1316,283 @@ user.uid,
 user.id,
 user.email,
 user.name,
+user.fullName,
 user.username,
 user.phone
 ].join(" ").toLowerCase();
 
-return searchable.includes(search);
+const matchesSearch=searchable.includes(search);
+
+const status=String(user.status||"active").toLowerCase();
+
+const matchesStatus=
+statusFilter==="all" ||
+status===statusFilter;
+
+return matchesSearch&&matchesStatus;
 
 });
 
 if(!filtered.length){
-table.innerHTML=`<tr><td colspan="5" class="empty">No users found.</td></tr>`;
+
+table.innerHTML=`
+<tr>
+<td colspan="6" class="empty">No users found.</td>
+</tr>`;
+
 return;
+
 }
 
 table.innerHTML=filtered.map(user=>{
 
-const uid=user.uid||user.id;
+const uid=getUserId(user);
 
-const suspended=String(user.status).toLowerCase()==="suspended";
+const status=String(user.status||"active").toLowerCase();
+
+const suspended=status==="suspended";
 
 return `
+
 <tr>
+
 <td>${escapeHTML(uid||"—")}</td>
-<td>${escapeHTML(user.name||user.username||"—")}</td>
+
+<td>${escapeHTML(getUserName(user))}</td>
+
 <td>${escapeHTML(user.email||"—")}</td>
-<td>${getStatusBadge(user.status)}</td>
+
+<td>${escapeHTML(formatMoney(getUserBalance(user)))}</td>
+
+<td>${getStatusBadge(status)}</td>
+
 <td>
-${uid?(suspended
-?`<button class="action-btn activate-btn" data-uid="${escapeHTML(uid)}">Activate</button>`
-:`<button class="action-btn suspend-btn" data-uid="${escapeHTML(uid)}">Suspend</button>`
-):"—"}
+
+<button
+class="action-btn view-btn"
+data-view-uid="${escapeHTML(uid)}"
+>
+View Profile
+</button>
+
+${uid?(suspended?
+
+`<button
+class="action-btn activate-btn"
+data-uid="${escapeHTML(uid)}"
+>
+Activate
+</button>`
+
+:
+
+`<button
+class="action-btn suspend-btn"
+data-uid="${escapeHTML(uid)}"
+>
+Suspend
+</button>`
+
+):""}
+
 </td>
+
 </tr>
+
 `;
 
 }).join("");
 
 }
 
+
+/* USER SEARCH AND FILTERS */
+
 $("userSearch").addEventListener("input",renderUsers);
 
+$("userStatusFilter").addEventListener("change",renderUsers);
 
-/* USER ACTIONS */
+$("refreshUsers").addEventListener("click",loadDashboard);
+
+
+/* USER PROFILE */
+
+function profileItem(label,value){
+
+return `
+
+<div class="profile-item">
+
+<small>${escapeHTML(label)}</small>
+
+<strong>${escapeHTML(value??"—")}</strong>
+
+</div>
+
+`;
+
+}
+
+
+function showUserProfile(uid){
+
+const users=dashboardData.users||[];
+
+const user=users.find(item=>getUserId(item)===String(uid));
+
+if(!user){
+
+alert("User profile could not be found.");
+
+return;
+
+}
+
+const referrals=dashboardData.referrals||[];
+
+const userReferrals=referrals.filter(item=>{
+
+const referrerUid=
+item.referrerUid||
+item.referrerId||
+(typeof item.referrer==="string"?item.referrer:"");
+
+return String(referrerUid)===String(uid);
+
+});
+
+const name=getUserName(user);
+
+const balance=getUserBalance(user);
+
+$("profileContent").innerHTML=`
+
+<div class="profile-grid">
+
+${profileItem("Full Name",name)}
+
+${profileItem("Username",user.username||"—")}
+
+${profileItem("Email",user.email||"—")}
+
+${profileItem("Phone",user.phone||user.phoneNumber||"—")}
+
+${profileItem("User ID",getUserId(user))}
+
+${profileItem("Account Status",user.status||"active")}
+
+${profileItem("Balance",formatMoney(balance))}
+
+${profileItem("Wallet Balance",formatMoney(
+user.walletBalance??user.availableBalance??balance
+))}
+
+${profileItem("Total Earnings",formatMoney(
+user.totalEarnings??user.earnings??0
+))}
+
+${profileItem("Referral Code",user.referralCode||"—")}
+
+${profileItem("Referred By",user.referredBy||user.referrerUid||"—")}
+
+${profileItem("Registration Date",formatDate(
+user.createdAt||user.registeredAt
+))}
+
+</div>
+
+
+<div class="profile-section">
+
+<h3>Referral History (${userReferrals.length})</h3>
+
+${userReferrals.length?`
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Referral ID</th>
+<th>Referred User</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+
+${userReferrals.map(item=>`
+
+<tr>
+
+<td>${escapeHTML(item.id||item.referralId||"—")}</td>
+
+<td>${escapeHTML(
+item.referredUser||
+item.referredUid||
+item.userId||
+"—"
+)}</td>
+
+<td>${getStatusBadge(item.status)}</td>
+
+<td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
+
+</tr>
+
+`).join("")}
+
+</tbody>
+
+</table>
+
+</div>
+
+`:`<div class="profile-empty">No referral history found for this user.</div>`}
+
+</div>
+
+
+<div class="profile-section">
+
+<h3>Additional Account Information</h3>
+
+<div class="profile-grid">
+
+${profileItem("Country",user.country||"—")}
+
+${profileItem("Last Login",formatDate(
+user.lastLogin||user.lastLoginAt
+))}
+
+${profileItem("Updated At",formatDate(user.updatedAt))}
+
+${profileItem("Account Type",user.accountType||user.role||"—")}
+
+</div>
+
+</div>
+
+`;
+
+$("profileModal").classList.add("show");
+
+}
+
 
 $("usersTable").addEventListener("click",async event=>{
+
+const viewButton=event.target.closest(".view-btn");
+
+if(viewButton){
+
+showUserProfile(viewButton.dataset.viewUid);
+
+return;
+
+}
 
 const button=event.target.closest(".activate-btn,.suspend-btn");
 
@@ -1129,6 +1626,35 @@ button.disabled=false;
 });
 
 
+/* CLOSE PROFILE */
+
+$("closeProfile").addEventListener("click",()=>{
+
+$("profileModal").classList.remove("show");
+
+});
+
+$("profileModal").addEventListener("click",event=>{
+
+if(event.target===$("profileModal")){
+
+$("profileModal").classList.remove("show");
+
+}
+
+});
+
+document.addEventListener("keydown",event=>{
+
+if(event.key==="Escape"){
+
+$("profileModal").classList.remove("show");
+
+}
+
+});
+
+
 /* WITHDRAWALS */
 
 function renderWithdrawals(){
@@ -1137,29 +1663,60 @@ const withdrawals=dashboardData.withdrawals||[];
 const table=$("withdrawalsTable");
 
 if(!withdrawals.length){
-table.innerHTML=`<tr><td colspan="6" class="empty">No withdrawals found.</td></tr>`;
+
+table.innerHTML=`
+<tr>
+<td colspan="6" class="empty">No withdrawals found.</td>
+</tr>`;
+
 return;
+
 }
 
 table.innerHTML=withdrawals.map(item=>{
 
 const id=item.id||item.withdrawalId;
+
 const status=String(item.status||"pending").toLowerCase();
 
 return `
+
 <tr>
+
 <td>${escapeHTML(id||"—")}</td>
+
 <td>${escapeHTML(item.uid||item.userId||"—")}</td>
+
 <td>${escapeHTML(formatMoney(item.amount))}</td>
+
 <td>${escapeHTML(item.method||"—")}</td>
+
 <td>${getStatusBadge(status)}</td>
+
 <td>
+
 ${status==="pending"&&id?`
-<button class="action-btn approve-btn" data-id="${escapeHTML(id)}">Approve</button>
-<button class="action-btn reject-btn" data-id="${escapeHTML(id)}">Reject</button>
+
+<button
+class="action-btn approve-btn"
+data-id="${escapeHTML(id)}"
+>
+Approve
+</button>
+
+<button
+class="action-btn reject-btn"
+data-id="${escapeHTML(id)}"
+>
+Reject
+</button>
+
 `:"—"}
+
 </td>
+
 </tr>
+
 `;
 
 }).join("");
@@ -1183,7 +1740,9 @@ const action=approve
 ?"approveWithdrawal"
 :"rejectWithdrawal";
 
-if(!confirm(`Are you sure you want to ${approve?"approve":"reject"} this withdrawal?`))return;
+if(!confirm(
+`Are you sure you want to ${approve?"approve":"reject"} this withdrawal?`
+))return;
 
 button.disabled=true;
 
@@ -1217,18 +1776,42 @@ const referrals=dashboardData.referrals||[];
 const table=$("referralsTable");
 
 if(!referrals.length){
-table.innerHTML=`<tr><td colspan="5" class="empty">No referrals found.</td></tr>`;
+
+table.innerHTML=`
+<tr>
+<td colspan="5" class="empty">No referrals found.</td>
+</tr>`;
+
 return;
+
 }
 
 table.innerHTML=referrals.map(item=>`
+
 <tr>
-<td>${escapeHTML(item.id||"—")}</td>
-<td>${escapeHTML(item.referrer||item.referrerUid||"—")}</td>
-<td>${escapeHTML(item.referredUser||item.referredUid||"—")}</td>
+
+<td>${escapeHTML(item.id||item.referralId||"—")}</td>
+
+<td>${escapeHTML(
+item.referrer||
+item.referrerUid||
+item.referrerId||
+"—"
+)}</td>
+
+<td>${escapeHTML(
+item.referredUser||
+item.referredUid||
+item.userId||
+"—"
+)}</td>
+
 <td>${getStatusBadge(item.status)}</td>
-<td>${escapeHTML(formatDate(item.createdAt))}</td>
+
+<td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
+
 </tr>
+
 `).join("");
 
 }
@@ -1242,17 +1825,32 @@ const logs=dashboardData.auditLogs||[];
 const table=$("logsTable");
 
 if(!logs.length){
-table.innerHTML=`<tr><td colspan="4" class="empty">No activity logs found.</td></tr>`;
+
+table.innerHTML=`
+<tr>
+<td colspan="4" class="empty">No activity logs found.</td>
+</tr>`;
+
 return;
+
 }
 
 table.innerHTML=logs.map(log=>`
+
 <tr>
+
 <td>${escapeHTML(log.adminEmail||"—")}</td>
+
 <td>${escapeHTML(log.action||"—")}</td>
-<td>${escapeHTML(log.uid||"—")}</td>
-<td>${escapeHTML(formatDate(log.createdAt||log.timestamp))}</td>
+
+<td>${escapeHTML(log.uid||log.targetId||"—")}</td>
+
+<td>${escapeHTML(formatDate(
+log.createdAt||log.timestamp
+))}</td>
+
 </tr>
+
 `).join("");
 
 }
@@ -1275,6 +1873,7 @@ nav.classList.remove("active");
 });
 
 $(page)?.classList.add("active");
+
 button.classList.add("active");
 
 });
@@ -1294,6 +1893,7 @@ $("notificationForm").addEventListener("submit",event=>{
 event.preventDefault();
 
 const title=$("notificationTitle").value.trim();
+
 const message=$("notificationMessage").value.trim();
 
 if(!title||!message){
@@ -1304,6 +1904,7 @@ $("notificationStatus"),
 );
 
 return;
+
 }
 
 setStatus(
