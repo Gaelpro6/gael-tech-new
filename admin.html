@@ -1786,13 +1786,10 @@ $("withdrawalsTable").addEventListener("click", async event => {
 
   const decision =
     action === "approveWithdrawal"
-      ? "approve"
-      : "reject";
+      ?pending
+                  ? `
+/* WITHDRAWAL MANAGEMENT */
 
-  if (!confirm(
-    `Are you sure you want to ${decision} this withdrawal?`
-  )) {
-    return;
 function renderWithdrawals() {
 
   const withdrawals = dashboardData.withdrawals || [];
@@ -1805,26 +1802,16 @@ function renderWithdrawals() {
           .trim()
           .toLowerCase();
 
-        const pending = status === "pending";
-
         return `
           <tr>
-
             <td>${escapeHTML(item.id)}</td>
-
             <td>${escapeHTML(item.uid || "--")}</td>
-
             <td>${formatMoney(item.amount || 0)} ${escapeHTML(item.currency || "")}</td>
-
-            <td>${escapeHTML(item.Method || "--")}</td>
-
             <td>${statusBadge(status)}</td>
-
             <td>${escapeHTML(formatDate(item.Createdat))}</td>
-
             <td>
               ${
-                pending
+                status === "pending"
                   ? `
                     <button
                       class="refresh-btn"
@@ -1834,7 +1821,6 @@ function renderWithdrawals() {
 
                     <button
                       class="refresh-btn"
-                      style="color:#ff5252;border-color:#ff5252;margin-top:5px;"
                       data-withdrawal-action="reject"
                       data-id="${escapeHTML(item.id)}"
                     >REJECT</button>
@@ -1842,12 +1828,11 @@ function renderWithdrawals() {
                   : "PROCESSED"
               }
             </td>
-
           </tr>
         `;
 
       }).join("")
-      : emptyRow(7, "No withdrawals found.");
+      : emptyRow(6, "No withdrawals found.");
 
 }
 
@@ -1857,22 +1842,18 @@ $("withdrawalsTable").addEventListener("click", async event => {
 
   if (!button) return;
 
-  const action = button.dataset.withdrawalAction;
+  const decision =
+    button.dataset.withdrawalAction === "approve"
+      ? "approved"
+      : "rejected";
+
   const withdrawalId = button.dataset.id;
 
-  const decision = action === "approve" ? "approved" : "rejected";
-
-  if (!confirm(`Mark this withdrawal as ${decision}?`)) {
-    return;
-  }
+  if (!confirm(`Mark withdrawal as ${decision}?`)) return;
 
   button.disabled = true;
 
   try {
-
-    if (!currentUser) {
-      throw new Error("Administrator is not authenticated.");
-    }
 
     await db.collection("withdrawals")
       .doc(withdrawalId)
@@ -1882,21 +1863,19 @@ $("withdrawalsTable").addEventListener("click", async event => {
         reviewedBy: ADMIN_EMAIL
       });
 
-    alert(`Withdrawal marked as ${decision}.`);
+    alert("Withdrawal updated.");
 
     await loadDashboard();
 
   } catch (error) {
 
-    console.error("Withdrawal update error:", error);
-
-    alert("Withdrawal error: " + error.message);
-
+    alert("Error: " + error.message);
     button.disabled = false;
 
   }
 
 });
+
 /* =================================
    REFERRAL MANAGEMENT
 ================================= */
