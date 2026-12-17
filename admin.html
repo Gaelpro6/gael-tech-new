@@ -1402,14 +1402,74 @@ document.querySelectorAll(".nav-btn").forEach(button => {
 ================================= */
 
 async function loadDashboard() {
+async function loadDashboard() {
 
   $("apiStatus").textContent = "Connecting...";
 
   try {
 
-    const result = await apiRequest("GET");
+    if (!currentUser) {
+      throw new Error("Administrator is not authenticated.");
+    }
 
-    dashboardData = result;
+    const [
+      usersSnapshot,
+      withdrawalsSnapshot,
+      referralsSnapshot,
+      transactionsSnapshot,
+      notificationsSnapshot,
+      logsSnapshot
+    ] = await Promise.all([
+
+      db.collection("users").get(),
+
+      db.collection("withdrawals").get(),
+
+      db.collection("referrals").get(),
+
+      db.collection("transactions").get(),
+
+      db.collection("notifications").get(),
+
+      db.collection("adminLogs").get()
+
+    ]);
+
+    dashboardData = {
+
+      users: usersSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })),
+
+      withdrawals: withdrawalsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })),
+
+      referrals: referralsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })),
+
+      transactions: transactionsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })),
+
+      notifications: notificationsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })),
+
+      auditLogs: logsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })),
+
+      lastUpdated: new Date()
+
+    };
 
     $("apiStatus").textContent = "Connected";
 
@@ -1426,7 +1486,7 @@ async function loadDashboard() {
     renderLogs();
 
     $("lastUpdated").textContent =
-      formatDate(result.lastUpdated);
+      formatDate(dashboardData.lastUpdated);
 
   } catch (error) {
 
