@@ -1743,25 +1743,29 @@ $("closeUserDetails").addEventListener("click", () => {
 async function changeUserStatus(action) {
 
   if (!selectedUser) {
-    alert("Select a user first.");
+    alert("Please select a user first.");
     return;
   }
 
-  const actionText =
-    action === "activate" ? "activate" : "suspend";
+  if (!currentUser) {
+    alert("Administrator is not authenticated.");
+    return;
+  }
 
-  if (!confirm(
-    `Are you sure you want to ${actionText} this user?`
-  )) {
+  const newStatus =
+    action === "activate" ? "active" : "suspended";
+
+  if (!confirm(`Are you sure you want to ${newStatus} this user?`)) {
     return;
   }
 
   try {
 
-    await apiRequest("POST", {
-      action,
-      uid: selectedUser.id
-    });
+    await db.collection("users")
+      .doc(selectedUser.id)
+      .update({
+        status: newStatus
+      });
 
     alert("User status updated successfully.");
 
@@ -1773,22 +1777,20 @@ async function changeUserStatus(action) {
 
   } catch (error) {
 
-    alert(error.message);
+    console.error("User status update error:", error);
+
+    alert("Update failed: " + error.message);
 
   }
 
 }
 
 $("activateUser").addEventListener("click", () => {
-
   changeUserStatus("activate");
-
 });
 
 $("suspendUser").addEventListener("click", () => {
-
   changeUserStatus("suspend");
-
 });
 
 /* =================================
