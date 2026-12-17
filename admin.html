@@ -1156,13 +1156,23 @@ function escapeHTML(value) {
 }
 
 function formatDate(value) {
+
   if (!value) return "--";
 
-  const date = new Date(value);
+  let date;
+
+  if (value && typeof value.toDate === "function") {
+    date = value.toDate();
+  } else if (value instanceof Date) {
+    date = value;
+  } else {
+    date = new Date(value);
+  }
 
   if (isNaN(date.getTime())) return "--";
 
   return date.toLocaleString();
+
 }
 
 function formatMoney(value) {
