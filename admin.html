@@ -1355,7 +1355,15 @@ onAuthStateChanged(auth, async user => {
 
   $("loginScreen").style.display = "none";
   $("dashboardScreen").style.display = "block";
+document.querySelectorAll(".page").forEach(page => {
+  page.style.display = "none";
+});
 
+const overview = $("overview");
+
+if (overview) {
+  overview.style.display = "block";
+}
   if ($("loggedAdmin")) {
     $("loggedAdmin").textContent = user.email;
   }
