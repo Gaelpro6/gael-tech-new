@@ -1645,17 +1645,19 @@ function emptyRow(columns, message) {
    USER MANAGEMENT
 ================================= */
 
+
+function renderUsers(search = "") {
 function renderUsers(search = "") {
 
   const users = dashboardData.users || [];
+  const query = search.toLowerCase().trim();
 
   const filtered = users.filter(user => {
 
-    const query = search.toLowerCase();
-
     return (
-      String(user.id || "").toLowerCase().includes(query) ||
-      String(user.email || "").toLowerCase().includes(query)
+      String(user.uid || user.id || "").toLowerCase().includes(query) ||
+      String(user.email || "").toLowerCase().includes(query) ||
+      String(user.displayName || "").toLowerCase().includes(query)
     );
 
   });
@@ -1664,13 +1666,13 @@ function renderUsers(search = "") {
     filtered.length
       ? filtered.map(user => `
         <tr>
-          <td>${escapeHTML(user.id)}</td>
+          <td>${escapeHTML(user.uid || user.id)}</td>
 
           <td>${escapeHTML(user.email || "--")}</td>
 
           <td>${statusBadge(user.status)}</td>
 
-          <td>${formatMoney(user.balance)}</td>
+          <td>${formatMoney(user.balanceFc || 0)}</td>
 
           <td>
             <button
@@ -1687,9 +1689,7 @@ function renderUsers(search = "") {
 }
 
 $("userSearch").addEventListener("input", event => {
-
   renderUsers(event.target.value);
-
 });
 
 $("usersTable").addEventListener("click", event => {
@@ -1709,13 +1709,19 @@ $("usersTable").addEventListener("click", event => {
   $("userDetails").classList.remove("hidden");
 
   $("userInformation").innerHTML = `
-    <p><strong>User ID:</strong> ${escapeHTML(user.id)}</p>
+    <p><strong>User ID:</strong> ${escapeHTML(user.uid || user.id)}</p>
+    <br>
+    <p><strong>Name:</strong> ${escapeHTML(user.displayName || "--")}</p>
     <br>
     <p><strong>Email:</strong> ${escapeHTML(user.email || "--")}</p>
     <br>
+    <p><strong>Phone:</strong> ${escapeHTML(user.phone || "--")}</p>
+    <br>
     <p><strong>Status:</strong> ${statusBadge(user.status)}</p>
     <br>
-    <p><strong>Balance:</strong> ${formatMoney(user.balance)}</p>
+    <p><strong>Balance:</strong> ${formatMoney(user.balanceFc || 0)}</p>
+    <br>
+    <p><strong>Referral Code:</strong> ${escapeHTML(user.referralCode || "--")}</p>
     <br>
     <p><strong>Created:</strong> ${escapeHTML(formatDate(user.createdAt))}</p>
   `;
