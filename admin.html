@@ -1977,32 +1977,38 @@ $("withdrawalsTable").addEventListener("click", async event => {
 ================================= */
 
 function renderReferrals() {
+function renderReferrals() {
 
-  const referrals =
-    dashboardData.referrals || [];
+  const referrals = dashboardData.referrals || [];
 
   $("referralsTable").innerHTML =
     referrals.length
-      ? referrals.map(item => `
-        <tr>
-          <td>${escapeHTML(item.id)}</td>
+      ? referrals.map(item => {
 
-          <td>${escapeHTML(
-            item.referrerId || item.referrer || "--"
-          )}</td>
+        const status = String(item.Status || "")
+          .trim()
+          .toLowerCase();
 
-          <td>${escapeHTML(
-            item.referredUserId || item.referredUser || "--"
-          )}</td>
+        return `
+          <tr>
 
-          <td>${statusBadge(item.status)}</td>
+            <td>${escapeHTML(item.id)}</td>
 
-          <td>${escapeHTML(formatDate(item.createdAt))}</td>
-        </tr>
-      `).join("")
+            <td>${escapeHTML(item.uid || "--")}</td>
+
+            <td>${formatMoney(item.Amount || 0)}</td>
+
+            <td>${statusBadge(status)}</td>
+
+            <td>${escapeHTML(formatDate(item.Createdat))}</td>
+
+          </tr>
+        `;
+
+      }).join("")
       : emptyRow(5, "No referrals found.");
 
-}
+  }
 
 /* =================================
    ADMIN ACTIVITY LOGS
