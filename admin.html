@@ -1237,18 +1237,6 @@ $("loginBtn").addEventListener("click", async () => {
 
     currentUser = credential.user;
 
-     
-
-    if (tokenResult.claims.admin !== true) {
-      await auth.signOut();
-
-      currentUser = null;
-
-      throw new Error(
-        "Administrator custom claim is missing."
-      );
-    }
-
     $("adminIdentity").textContent =
       currentUser.email;
 
