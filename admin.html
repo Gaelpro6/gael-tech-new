@@ -1868,31 +1868,110 @@ $("withdrawalsTable").addEventListener("click", async event => {
     `Are you sure you want to ${decision} this withdrawal?`
   )) {
     return;
+function renderWithdrawals() {
+
+  const withdrawals = dashboardData.withdrawals || [];
+
+  $("withdrawalsTable").innerHTML =
+    withdrawals.length
+      ? withdrawals.map(item => {
+
+        const status = String(item.status || "")
+          .trim()
+          .toLowerCase();
+
+        const pending = status === "pending";
+
+        return `
+          <tr>
+
+            <td>${escapeHTML(item.id)}</td>
+
+            <td>${escapeHTML(item.uid || "--")}</td>
+
+            <td>${formatMoney(item.amount || 0)} ${escapeHTML(item.currency || "")}</td>
+
+            <td>${escapeHTML(item.Method || "--")}</td>
+
+            <td>${statusBadge(status)}</td>
+
+            <td>${escapeHTML(formatDate(item.Createdat))}</td>
+
+            <td>
+              ${
+                pending
+                  ? `
+                    <button
+                      class="refresh-btn"
+                      data-withdrawal-action="approve"
+                      data-id="${escapeHTML(item.id)}"
+                    >APPROVE</button>
+
+                    <button
+                      class="refresh-btn"
+                      style="color:#ff5252;border-color:#ff5252;margin-top:5px;"
+                      data-withdrawal-action="reject"
+                      data-id="${escapeHTML(item.id)}"
+                    >REJECT</button>
+                  `
+                  : "PROCESSED"
+              }
+            </td>
+
+          </tr>
+        `;
+
+      }).join("")
+      : emptyRow(7, "No withdrawals found.");
+
+}
+
+$("withdrawalsTable").addEventListener("click", async event => {
+
+  const button = event.target.closest("[data-withdrawal-action]");
+
+  if (!button) return;
+
+  const action = button.dataset.withdrawalAction;
+  const withdrawalId = button.dataset.id;
+
+  const decision = action === "approve" ? "approved" : "rejected";
+
+  if (!confirm(`Mark this withdrawal as ${decision}?`)) {
+    return;
   }
 
   button.disabled = true;
 
   try {
 
-    const result = await apiRequest("POST", {
-      action,
-      withdrawalId
-    });
+    if (!currentUser) {
+      throw new Error("Administrator is not authenticated.");
+    }
 
-    alert(result.message || "Withdrawal processed.");
+    await db.collection("withdrawals")
+      .doc(withdrawalId)
+      .update({
+        status: decision,
+        reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        reviewedBy: ADMIN_EMAIL
+      });
+
+    alert(`Withdrawal marked as ${decision}.`);
 
     await loadDashboard();
 
   } catch (error) {
 
-    alert(error.message);
+    console.error("Withdrawal update error:", error);
+
+    alert("Withdrawal error: " + error.message);
 
     button.disabled = false;
 
   }
 
 });
-
 /* =================================
    REFERRAL MANAGEMENT
 ================================= */
