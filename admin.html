@@ -1193,67 +1193,7 @@ function setLoading(button, loading, text) {
     loading ? "PLEASE WAIT..." : text;
 }
 
-/* =================================
-   API CONNECTION
-================================= */
 
-async function apiRequest(method = "GET", body = null) {
-
-  if (!currentUser) {
-    throw new Error("Please log in first.");
-  }
-
-  if (method !== "GET") {
-    throw new Error(
-      "Old API actions are disabled. Use Firestore directly."
-    );
-  }
-
-  const [
-    users,
-    withdrawals,
-    referrals,
-    transactions,
-    notifications,
-    auditLogs
-  ] = await Promise.all([
-    db.collection("users").get(),
-    db.collection("withdrawals").get(),
-    db.collection("referrals").get(),
-    db.collection("transactions").get(),
-    db.collection("notifications").get(),
-    db.collection("adminLogs").get()
-  ]);
-
-  return {
-    success: true,
-    users: users.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })),
-    withdrawals: withdrawals.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })),
-    referrals: referrals.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })),
-    transactions: transactions.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })),
-    notifications: notifications.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })),
-    auditLogs: auditLogs.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })),
-    lastUpdated: new Date()
-  };
-    }
 
 /* =================================
    FIREBASE LOGIN
