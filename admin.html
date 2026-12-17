@@ -1533,64 +1533,73 @@ async function loadDashboard() {
 
 function renderDashboard() {
 
-  const stats = dashboardData.stats || {};
+  const users = dashboardData.users || [];
+  const withdrawals = dashboardData.withdrawals || [];
+  const referrals = dashboardData.referrals || [];
 
-  const withdrawals =
-    dashboardData.withdrawals || [];
+  const totalUsers = users.length;
 
-  $("totalUsers").textContent =
-    stats.totalUsers ?? 0;
-
-  $("activeUsers").textContent =
-    stats.activeUsers ?? 0;
-
-  $("suspendedUsers").textContent =
-    stats.suspendedUsers ?? 0;
-
-  $("totalReferrals").textContent =
-    stats.totalReferrals ?? 0;
-
-  $("totalWithdrawals").textContent =
-    stats.totalWithdrawals ?? 0;
-
-  const pending = withdrawals.filter(
-    item => String(item.status).toLowerCase() === "pending"
+  const activeUsers = users.filter(
+    user => String(user.status).toLowerCase().trim() === "active"
   ).length;
 
+  const suspendedUsers = users.filter(
+    user => String(user.status).toLowerCase().trim() === "suspended"
+  ).length;
+
+  const pending = withdrawals.filter(
+    item => String(item.status).toLowerCase().trim() === "pending"
+  ).length;
+
+  $("totalUsers").textContent = totalUsers;
+  $("activeUsers").textContent = activeUsers;
+  $("suspendedUsers").textContent = suspendedUsers;
+  $("totalReferrals").textContent = referrals.length;
+
+  $("totalWithdrawals").textContent = withdrawals.length;
   $("pendingWithdrawals").textContent = pending;
 
   $("withdrawalCount").textContent = withdrawals.length;
-
   $("withdrawalPending").textContent = pending;
 
   $("withdrawalApproved").textContent =
     withdrawals.filter(
-      item => item.status === "approved"
+      item => String(item.status).toLowerCase().trim() === "approved"
     ).length;
 
   $("withdrawalRejected").textContent =
     withdrawals.filter(
-      item => item.status === "rejected"
+      item => String(item.status).toLowerCase().trim() === "rejected"
     ).length;
 
-  $("referralCount").textContent =
-    (dashboardData.referrals || []).length;
+  $("referralCount").textContent = referrals.length;
 
-  const recent = dashboardData.recentUsers || [];
+  const recent = [...users]
+    .sort((a, b) => {
+      const dateA = a.createdAt?.toDate
+        ? a.createdAt.toDate()
+        : new Date(a.createdAt || 0);
+
+      const dateB = b.createdAt?.toDate
+        ? b.createdAt.toDate()
+        : new Date(b.createdAt || 0);
+
+      return dateB - dateA;
+    })
+    .slice(0, 5);
 
   $("recentUsersTable").innerHTML =
     recent.length
       ? recent.map(user => `
         <tr>
-          <td>${escapeHTML(user.id)}</td>
+          <td>${escapeHTML(user.uid || user.id)}</td>
           <td>${escapeHTML(user.email || "--")}</td>
           <td>${statusBadge(user.status)}</td>
           <td>${escapeHTML(formatDate(user.createdAt))}</td>
         </tr>
       `).join("")
       : emptyRow(4, "No registrations found.");
-
-}
+  }
 
 /* =================================
    STATUS BADGES
