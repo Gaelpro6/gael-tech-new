@@ -1237,21 +1237,7 @@ $("loginBtn").addEventListener("click", async () => {
 
     currentUser = credential.user;
 
-    const tokenResult =
-      await currentUser.getIdTokenResult(true);
-
-    if (
-      currentUser.email.toLowerCase() !== ADMIN_EMAIL ||
-      !currentUser.emailVerified
-    ) {
-      await auth.signOut();
-
-      currentUser = null;
-
-      throw new Error(
-        "Verified administrator account required."
-      );
-    }
+     
 
     if (tokenResult.claims.admin !== true) {
       await auth.signOut();
