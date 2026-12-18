@@ -112,13 +112,13 @@ overflow-wrap:anywhere
 #dashboardScreen{min-height:100vh}
 
 .topbar{
-height:70px;
+min-height:70px;
 background:#111;
 border-bottom:1px solid var(--border);
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:0 25px;
+padding:10px 25px;
 position:sticky;
 top:0;
 z-index:20
@@ -131,8 +131,22 @@ letter-spacing:2px;
 font-size:20px
 }
 
-.top-actions{display:flex;align-items:center;gap:12px}
+.top-actions{
+display:flex;
+align-items:center;
+gap:12px
+}
+
 .admin-email{color:var(--muted);font-size:12px}
+
+.admin-profile{
+width:43px;
+height:43px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #1685ff;
+box-shadow:0 0 12px #087bff88
+}
 
 .logout-btn{
 padding:9px 14px;
@@ -193,6 +207,25 @@ overflow-x:hidden
 .page-heading{margin-bottom:25px}
 .page-heading h1{font-size:25px;margin-bottom:8px}
 .page-heading p{font-size:13px;color:var(--muted)}
+
+.brand-banner{
+width:100%;
+height:220px;
+border-radius:14px;
+overflow:hidden;
+margin-bottom:25px;
+border:1px solid #1265d9;
+box-shadow:0 0 22px #006eff33;
+background:#080d20
+}
+
+.brand-banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center 35%;
+display:block
+}
 
 .stats-grid{
 display:grid;
@@ -357,8 +390,6 @@ color:white;
 outline:none
 }
 
-/* USER MANAGEMENT ENHANCEMENTS */
-
 .user-toolbar{
 display:flex;
 flex-wrap:wrap;
@@ -399,9 +430,7 @@ justify-content:center;
 padding:15px
 }
 
-.profile-modal.show{
-display:flex
-}
+.profile-modal.show{display:flex}
 
 .profile-box{
 width:100%;
@@ -460,9 +489,7 @@ font-size:13px;
 overflow-wrap:anywhere
 }
 
-.profile-section{
-margin-top:22px
-}
+.profile-section{margin-top:22px}
 
 .profile-section h3{
 color:var(--gold);
@@ -470,13 +497,9 @@ margin-bottom:12px;
 font-size:15px
 }
 
-.profile-section .table-wrap{
-margin-top:10px
-}
+.profile-section .table-wrap{margin-top:10px}
 
-.profile-section table{
-min-width:500px
-}
+.profile-section table{min-width:500px}
 
 .profile-empty{
 padding:18px;
@@ -515,8 +538,9 @@ padding:11px
 .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
 .stat-card{padding:15px}
 .stat-card h2{font-size:22px}
-.topbar{padding:0 14px}
+.topbar{padding:10px 14px}
 .admin-email{display:none}
+.brand-banner{height:160px}
 }
 
 @media(max-width:500px){
@@ -575,18 +599,24 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 </div>
 </section>
 
-
 <!-- DASHBOARD -->
 
 <section id="dashboardScreen" class="hidden">
 
 <header class="topbar">
+
 <div class="brand">GAEL TECH</div>
 
 <div class="top-actions">
+<img
+src="gael-tech-banner.png"
+class="admin-profile"
+alt="GAEL TECH Administrator"
+>
 <span class="admin-email" id="loggedAdmin"></span>
 <button class="logout-btn" id="logoutBtn">LOGOUT</button>
 </div>
+
 </header>
 
 <div class="layout">
@@ -597,6 +627,7 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 
 <button class="nav-btn active" data-page="overview">📊 Overview</button>
 <button class="nav-btn" data-page="users">👥 Users</button>
+<button class="nav-btn" data-page="deposits">💰 Deposits</button>
 <button class="nav-btn" data-page="withdrawals">💳 Withdrawals</button>
 <button class="nav-btn" data-page="referrals">🤝 Referrals</button>
 <button class="nav-btn" data-page="notifications">🔔 Notifications</button>
@@ -610,6 +641,10 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 
 <section class="page active" id="overview">
 
+<div class="brand-banner">
+<img src="gael-tech-banner.png" alt="GAEL TECH Banner">
+</div>
+
 <div class="page-heading">
 <h1>Dashboard Overview</h1>
 <p>Welcome to GAEL TECH Admin Control Center.</p>
@@ -622,6 +657,7 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 <div class="stat-card"><small>Suspended Users</small><h2 id="suspendedUsers">0</h2></div>
 <div class="stat-card"><small>Total Referrals</small><h2 id="totalReferrals">0</h2></div>
 <div class="stat-card"><small>Total Withdrawals</small><h2 id="totalWithdrawals">0</h2></div>
+<div class="stat-card"><small>Total Deposits</small><h2 id="totalDeposits">0</h2></div>
 
 </div>
 
@@ -652,7 +688,6 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 </div>
 </section>
 
-
 <!-- USERS -->
 
 <section class="page" id="users">
@@ -671,12 +706,9 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 
 <div class="user-toolbar">
 
-<input
-type="search"
-id="userSearch"
+<input type="search" id="userSearch"
 class="search-input"
-placeholder="Search name, email or ID..."
->
+placeholder="Search name, email or ID...">
 
 <select id="userStatusFilter" class="filter-select">
 <option value="all">All Users</option>
@@ -687,9 +719,7 @@ placeholder="Search name, email or ID..."
 </div>
 
 <div class="table-wrap">
-
 <table>
-
 <thead>
 <tr>
 <th>User ID</th>
@@ -700,20 +730,86 @@ placeholder="Search name, email or ID..."
 <th>Actions</th>
 </tr>
 </thead>
-
 <tbody id="usersTable">
-<tr>
-<td colspan="6" class="empty">No users loaded.</td>
-</tr>
+<tr><td colspan="6" class="empty">No users loaded.</td></tr>
 </tbody>
-
 </table>
-
 </div>
 
 </div>
 </section>
 
+<!-- DEPOSITS -->
+
+<section class="page" id="deposits">
+
+<div class="page-heading">
+<h1>Deposit Management</h1>
+<p>View deposit records stored in Firestore.</p>
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<small>Total Deposits</small>
+<h2 id="depositCount">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Pending Deposits</small>
+<h2 id="pendingDeposits">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Approved Deposits</small>
+<h2 id="approvedDeposits">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Rejected Deposits</small>
+<h2 id="rejectedDeposits">0</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="panel-header">
+<h3>Deposit History</h3>
+<button class="refresh-btn" id="refreshDeposits">↻ Refresh</button>
+</div>
+
+<input
+type="search"
+id="depositSearch"
+class="search-input"
+placeholder="Search deposit ID or user ID..."
+>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Deposit ID</th>
+<th>User ID</th>
+<th>Amount</th>
+<th>Currency</th>
+<th>Method</th>
+<th>Reference</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="depositsTable">
+<tr>
+<td colspan="8" class="empty">No deposits loaded.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</section>
 
 <!-- WITHDRAWALS -->
 
@@ -747,7 +843,6 @@ placeholder="Search name, email or ID..."
 </div>
 </section>
 
-
 <!-- REFERRALS -->
 
 <section class="page" id="referrals">
@@ -778,7 +873,6 @@ placeholder="Search name, email or ID..."
 </div>
 </div>
 </section>
-
 
 <!-- NOTIFICATIONS -->
 
@@ -815,7 +909,6 @@ Notification delivery requires a backend endpoint.
 </div>
 </section>
 
-
 <!-- LOGS -->
 
 <section class="page" id="logs">
@@ -850,7 +943,6 @@ Notification delivery requires a backend endpoint.
 </div>
 </section>
 
-
 <!-- USER PROFILE MODAL -->
 
 <div class="profile-modal" id="profileModal">
@@ -858,17 +950,11 @@ Notification delivery requires a backend endpoint.
 <div class="profile-box">
 
 <div class="profile-header">
-
 <h2>User Profile</h2>
 
-<button
-class="close-profile"
-id="closeProfile"
-type="button"
->
+<button class="close-profile" id="closeProfile" type="button">
 CLOSE
 </button>
-
 </div>
 
 <div id="profileContent">
@@ -876,11 +962,9 @@ CLOSE
 </div>
 
 </div>
-
 </div>
 
-
-<!-- PART 2 CONTINUES WITH THE COMPLETE JAVASCRIPT --><script type="module">
+<!-- PART 2 CONTINUES WITH JAVASCRIPT --><script type="module">
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -959,6 +1043,7 @@ date=new Date(value);
 if(Number.isNaN(date.getTime()))return "—";
 
 return date.toLocaleString();
+
 }
 
 function formatMoney(value){
@@ -971,6 +1056,7 @@ return amount.toLocaleString(undefined,{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
+
 }
 
 function getStatusBadge(status){
@@ -980,6 +1066,7 @@ const value=String(status||"pending").toLowerCase();
 return `<span class="badge ${escapeHTML(value)}">
 ${escapeHTML(value)}
 </span>`;
+
 }
 
 function getUserId(user){
@@ -987,12 +1074,13 @@ return String(user.uid||user.id||"");
 }
 
 function getUserName(user){
-return user.name||user.fullName||user.username||"—";
+return user.displayName||user.name||user.fullName||user.username||"—";
 }
 
 function getUserBalance(user){
 
-return user.balance ??
+return user.balanceFc ??
+user.balance ??
 user.walletBalance ??
 user.availableBalance ??
 user.accountBalance ??
@@ -1078,10 +1166,7 @@ const button=$("loginBtn");
 
 if(!email||!password){
 
-setStatus(
-$("loginStatus"),
-"Enter your email and password."
-);
+setStatus($("loginStatus"),"Enter your email and password.");
 
 return;
 
@@ -1089,10 +1174,7 @@ return;
 
 if(email!==ADMIN_EMAIL){
 
-setStatus(
-$("loginStatus"),
-"Unauthorized administrator email."
-);
+setStatus($("loginStatus"),"Unauthorized administrator email.");
 
 return;
 
@@ -1141,10 +1223,7 @@ $("loginStatus"),
 
 }catch(error){
 
-setStatus(
-$("loginStatus"),
-error.message
-);
+setStatus($("loginStatus"),error.message);
 
 }finally{
 
@@ -1236,10 +1315,7 @@ $("dashboardStatus"),
 
 }catch(error){
 
-setStatus(
-$("dashboardStatus"),
-error.message
-);
+setStatus($("dashboardStatus"),error.message);
 
 }
 
@@ -1257,9 +1333,11 @@ $("activeUsers").textContent=stats.activeUsers??0;
 $("suspendedUsers").textContent=stats.suspendedUsers??0;
 $("totalReferrals").textContent=stats.totalReferrals??0;
 $("totalWithdrawals").textContent=stats.totalWithdrawals??0;
+$("totalDeposits").textContent=(dashboardData.deposits||[]).length;
 
 renderRecentUsers();
 renderUsers();
+renderDeposits();
 renderWithdrawals();
 renderReferrals();
 renderLogs();
@@ -1315,6 +1393,7 @@ const searchable=[
 user.uid,
 user.id,
 user.email,
+user.displayName,
 user.name,
 user.fullName,
 user.username,
@@ -1462,7 +1541,6 @@ return String(referrerUid)===String(uid);
 });
 
 const name=getUserName(user);
-
 const balance=getUserBalance(user);
 
 $("profileContent").innerHTML=`
@@ -1470,37 +1548,19 @@ $("profileContent").innerHTML=`
 <div class="profile-grid">
 
 ${profileItem("Full Name",name)}
-
 ${profileItem("Username",user.username||"—")}
-
 ${profileItem("Email",user.email||"—")}
-
 ${profileItem("Phone",user.phone||user.phoneNumber||"—")}
-
 ${profileItem("User ID",getUserId(user))}
-
 ${profileItem("Account Status",user.status||"active")}
-
 ${profileItem("Balance",formatMoney(balance))}
-
-${profileItem("Wallet Balance",formatMoney(
-user.walletBalance??user.availableBalance??balance
-))}
-
-${profileItem("Total Earnings",formatMoney(
-user.totalEarnings??user.earnings??0
-))}
-
+${profileItem("Wallet Balance",formatMoney(balance))}
+${profileItem("Total Earnings",formatMoney(user.totalEarnings??user.earnings??0))}
 ${profileItem("Referral Code",user.referralCode||"—")}
-
 ${profileItem("Referred By",user.referredBy||user.referrerUid||"—")}
-
-${profileItem("Registration Date",formatDate(
-user.createdAt||user.registeredAt
-))}
+${profileItem("Registration Date",formatDate(user.createdAt||user.registeredAt))}
 
 </div>
-
 
 <div class="profile-section">
 
@@ -1509,9 +1569,7 @@ user.createdAt||user.registeredAt
 ${userReferrals.length?`
 
 <div class="table-wrap">
-
 <table>
-
 <thead>
 <tr>
 <th>Referral ID</th>
@@ -1526,34 +1584,21 @@ ${userReferrals.length?`
 ${userReferrals.map(item=>`
 
 <tr>
-
 <td>${escapeHTML(item.id||item.referralId||"—")}</td>
-
-<td>${escapeHTML(
-item.referredUser||
-item.referredUid||
-item.userId||
-"—"
-)}</td>
-
+<td>${escapeHTML(item.referredUser||item.referredUid||item.userId||"—")}</td>
 <td>${getStatusBadge(item.status)}</td>
-
 <td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
-
 </tr>
 
 `).join("")}
 
 </tbody>
-
 </table>
-
 </div>
 
 `:`<div class="profile-empty">No referral history found for this user.</div>`}
 
 </div>
-
 
 <div class="profile-section">
 
@@ -1562,13 +1607,8 @@ item.userId||
 <div class="profile-grid">
 
 ${profileItem("Country",user.country||"—")}
-
-${profileItem("Last Login",formatDate(
-user.lastLogin||user.lastLoginAt
-))}
-
+${profileItem("Last Login",formatDate(user.lastLogin||user.lastLoginAt))}
 ${profileItem("Updated At",formatDate(user.updatedAt))}
-
 ${profileItem("Account Type",user.accountType||user.role||"—")}
 
 </div>
@@ -1629,17 +1669,13 @@ button.disabled=false;
 /* CLOSE PROFILE */
 
 $("closeProfile").addEventListener("click",()=>{
-
 $("profileModal").classList.remove("show");
-
 });
 
 $("profileModal").addEventListener("click",event=>{
 
 if(event.target===$("profileModal")){
-
 $("profileModal").classList.remove("show");
-
 }
 
 });
@@ -1647,12 +1683,124 @@ $("profileModal").classList.remove("show");
 document.addEventListener("keydown",event=>{
 
 if(event.key==="Escape"){
-
 $("profileModal").classList.remove("show");
-
 }
 
 });
+
+
+/* DEPOSIT MANAGEMENT */
+
+function renderDeposits(){
+
+const deposits=dashboardData.deposits||[];
+const table=$("depositsTable");
+
+const search=$("depositSearch").value.trim().toLowerCase();
+
+const pending=deposits.filter(item=>
+String(item.status||"pending").toLowerCase()==="pending"
+).length;
+
+const approved=deposits.filter(item=>
+String(item.status||"").toLowerCase()==="approved"
+).length;
+
+const rejected=deposits.filter(item=>
+String(item.status||"").toLowerCase()==="rejected"
+).length;
+
+$("depositCount").textContent=deposits.length;
+$("pendingDeposits").textContent=pending;
+$("approvedDeposits").textContent=approved;
+$("rejectedDeposits").textContent=rejected;
+
+const filtered=deposits.filter(item=>{
+
+const searchable=[
+item.id,
+item.uid,
+item.userId,
+item.reference,
+item.transactionId,
+item.referenceId,
+item.paymentReference,
+item.method,
+item.Method
+].join(" ").toLowerCase();
+
+return searchable.includes(search);
+
+});
+
+if(!filtered.length){
+
+table.innerHTML=`
+<tr>
+<td colspan="8" class="empty">
+${deposits.length?"No deposits match your search.":"No deposit records found."}
+</td>
+</tr>`;
+
+return;
+
+}
+
+table.innerHTML=filtered.map(item=>{
+
+const id=item.id||item.depositId||item.transactionId||"—";
+
+const userId=item.uid||item.userId||item.userUid||"—";
+
+const amount=item.amount??item.amountFc??item.value??0;
+
+const currency=item.currency||item.Currency||"—";
+
+const method=item.method||item.Method||item.paymentMethod||"—";
+
+const reference=
+item.reference||
+item.transactionReference||
+item.referenceId||
+item.paymentReference||
+item.transactionId||
+"—";
+
+const status=String(item.status||"pending").toLowerCase();
+
+const date=item.createdAt||item.date||item.timestamp||item.updatedAt;
+
+return `
+
+<tr>
+
+<td>${escapeHTML(id)}</td>
+
+<td>${escapeHTML(userId)}</td>
+
+<td>${escapeHTML(formatMoney(amount))}</td>
+
+<td>${escapeHTML(currency)}</td>
+
+<td>${escapeHTML(method)}</td>
+
+<td>${escapeHTML(reference)}</td>
+
+<td>${getStatusBadge(status)}</td>
+
+<td>${escapeHTML(formatDate(date))}</td>
+
+</tr>
+
+`;
+
+}).join("");
+
+}
+
+$("depositSearch").addEventListener("input",renderDeposits);
+
+$("refreshDeposits").addEventListener("click",loadDashboard);
 
 
 /* WITHDRAWALS */
@@ -1689,7 +1837,7 @@ return `
 
 <td>${escapeHTML(formatMoney(item.amount))}</td>
 
-<td>${escapeHTML(item.method||"—")}</td>
+<td>${escapeHTML(item.method||item.Method||"—")}</td>
 
 <td>${getStatusBadge(status)}</td>
 
@@ -1697,17 +1845,11 @@ return `
 
 ${status==="pending"&&id?`
 
-<button
-class="action-btn approve-btn"
-data-id="${escapeHTML(id)}"
->
+<button class="action-btn approve-btn" data-id="${escapeHTML(id)}">
 Approve
 </button>
 
-<button
-class="action-btn reject-btn"
-data-id="${escapeHTML(id)}"
->
+<button class="action-btn reject-btn" data-id="${escapeHTML(id)}">
 Reject
 </button>
 
@@ -1736,9 +1878,7 @@ const withdrawalId=button.dataset.id;
 
 const approve=button.classList.contains("approve-btn");
 
-const action=approve
-?"approveWithdrawal"
-:"rejectWithdrawal";
+const action=approve?"approveWithdrawal":"rejectWithdrawal";
 
 if(!confirm(
 `Are you sure you want to ${approve?"approve":"reject"} this withdrawal?`
@@ -1792,19 +1932,9 @@ table.innerHTML=referrals.map(item=>`
 
 <td>${escapeHTML(item.id||item.referralId||"—")}</td>
 
-<td>${escapeHTML(
-item.referrer||
-item.referrerUid||
-item.referrerId||
-"—"
-)}</td>
+<td>${escapeHTML(item.referrer||item.referrerUid||item.referrerId||"—")}</td>
 
-<td>${escapeHTML(
-item.referredUser||
-item.referredUid||
-item.userId||
-"—"
-)}</td>
+<td>${escapeHTML(item.referredUser||item.referredUid||item.userId||"—")}</td>
 
 <td>${getStatusBadge(item.status)}</td>
 
@@ -1821,7 +1951,7 @@ item.userId||
 
 function renderLogs(){
 
-const logs=dashboardData.auditLogs||[];
+const logs=dashboardData.auditLogs||dashboardData.adminLogs||[];
 const table=$("logsTable");
 
 if(!logs.length){
@@ -1845,9 +1975,7 @@ table.innerHTML=logs.map(log=>`
 
 <td>${escapeHTML(log.uid||log.targetId||"—")}</td>
 
-<td>${escapeHTML(formatDate(
-log.createdAt||log.timestamp
-))}</td>
+<td>${escapeHTML(formatDate(log.createdAt||log.timestamp))}</td>
 
 </tr>
 
@@ -1893,7 +2021,6 @@ $("notificationForm").addEventListener("submit",event=>{
 event.preventDefault();
 
 const title=$("notificationTitle").value.trim();
-
 const message=$("notificationMessage").value.trim();
 
 if(!title||!message){
