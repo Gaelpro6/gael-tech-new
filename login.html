@@ -1,155 +1,117 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>GAEL TECH | Login</title>
+<title>GAEL TECH | Connexion</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#080808;
+--panel:#151515;
+--gold:#d6ad55;
+--lightgold:#f5d98b;
+--muted:#aaa;
+--border:#39301e;
 }
-
-:root {
-  --bg: #080808;
-  --panel: #151515;
-  --gold: #d6ad55;
-  --lightgold: #f5d98b;
-  --muted: #aaa;
-  --border: #39301e;
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:white;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
-
-body {
-  min-height: 100vh;
-  background: var(--bg);
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.container{
+width:100%;
+max-width:420px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:18px;
+padding:28px 22px;
+box-shadow:0 10px 40px #000;
 }
-
-.container {
-  width: 100%;
-  max-width: 420px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 30px 24px;
-  box-shadow: 0 10px 40px #000;
+.logo{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:var(--gold);
+letter-spacing:3px;
+margin-bottom:8px;
 }
-
-.logo {
-  text-align: center;
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: var(--gold);
+.subtitle{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+margin-bottom:28px;
 }
-
-.subtitle {
-  text-align: center;
-  color: var(--muted);
-  margin-top: 8px;
-  margin-bottom: 30px;
-  font-size: 13px;
+h2{
+text-align:center;
+font-size:23px;
+margin-bottom:22px;
 }
-
-h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 22px;
+label{
+display:block;
+font-size:13px;
+color:var(--lightgold);
+margin:15px 0 7px;
 }
-
-label {
-  display: block;
-  font-size: 13px;
-  color: var(--lightgold);
-  margin-bottom: 8px;
+input{
+width:100%;
+padding:14px;
+border-radius:9px;
+border:1px solid var(--border);
+background:#090909;
+color:white;
+outline:none;
+font-size:14px;
 }
-
-input {
-  width: 100%;
-  padding: 14px;
-  background: #090909;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  color: white;
-  outline: none;
-  margin-bottom: 19px;
-  font-size: 15px;
+input:focus{border-color:var(--gold)}
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:0;
+border-radius:9px;
+background:var(--gold);
+color:#080808;
+font-weight:bold;
+font-size:14px;
+cursor:pointer;
 }
-
-input:focus {
-  border-color: var(--gold);
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{
+background:#242424;
+color:var(--lightgold);
+border:1px solid var(--border);
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--gold), var(--lightgold));
-  color: #080808;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
+.message{
+display:none;
+margin-top:15px;
+padding:12px;
+border-radius:8px;
+font-size:13px;
+line-height:1.5;
 }
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.error{display:block;background:#391616;color:#ffb0b0}
+.success{display:block;background:#15351f;color:#a9f5bd}
+.links{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin-top:18px;
+font-size:12px;
 }
-
-.links {
-  text-align: center;
-  margin-top: 22px;
-  font-size: 13px;
-  line-height: 2.2;
-}
-
-a {
-  color: var(--gold);
-  text-decoration: none;
-}
-
-.message {
-  display: none;
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 18px;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.error {
-  background: #351313;
-  color: #ffaaaa;
-}
-
-.success {
-  background: #12351c;
-  color: #a5ffb5;
-}
-
-#resendBtn {
-  display: none;
-  margin-top: 12px;
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-}
-
-.footer {
-  text-align: center;
-  color: #777;
-  font-size: 11px;
-  margin-top: 25px;
+a{color:var(--gold);text-decoration:none}
+.footer{
+text-align:center;
+margin-top:25px;
+font-size:13px;
+color:var(--muted);
 }
 </style>
 </head>
@@ -158,56 +120,41 @@ a {
 
 <div class="container">
 
-  <div class="logo">GAEL TECH</div>
+<div class="logo">GAEL TECH</div>
+<div class="subtitle">Bienvenue dans votre espace numérique</div>
 
-  <div class="subtitle">
-    SMART OPPORTUNITIES. REAL POSSIBILITIES.
-  </div>
+<h2>Connexion</h2>
 
-  <h2>Welcome Back</h2>
+<form id="loginForm">
 
-  <div id="message" class="message"></div>
+<label for="email">Adresse e-mail</label>
+<input id="email" type="email"
+placeholder="Entrez votre adresse e-mail" required>
 
-  <form id="loginForm">
+<label for="password">Mot de passe</label>
+<input id="password" type="password"
+placeholder="Entrez votre mot de passe" required>
 
-    <label>Email Address</label>
-    <input
-      type="email"
-      id="email"
-      placeholder="Enter your email"
-      required
-      autocomplete="email"
-    >
+<button id="loginButton" type="submit">
+SE CONNECTER
+</button>
 
-    <label>Password</label>
-    <input
-      type="password"
-      id="password"
-      placeholder="Enter your password"
-      required
-      autocomplete="current-password"
-    >
+</form>
 
-    <button type="submit" id="loginBtn">
-      LOGIN TO YOUR ACCOUNT
-    </button>
+<button id="resendButton" class="secondary" style="display:none">
+RENVOYER L'E-MAIL DE VÉRIFICATION
+</button>
 
-  </form>
+<div id="message" class="message"></div>
 
-  <button type="button" id="resendBtn">
-    RESEND VERIFICATION EMAIL
-  </button>
+<div class="links">
+<a href="#" id="forgotPassword">Mot de passe oublié ?</a>
+<a href="./register.html">Créer un compte</a>
+</div>
 
-  <div class="links">
-    <a href="#" id="forgotPassword">Forgot password?</a>
-    <br>
-    Don't have an account?
-    <a href="./register.html">Create Account</a>
-  </div>
-
-  <div class="footer">
-    © 2026 GAEL TECH. ALL RIGHTS RESERVED.
-  </div>
+<div class="footer">
+GAEL TECH © 2026
+</div>
 
 </div>
 
@@ -215,218 +162,132 @@ a {
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-
 const firebaseConfig = {
-  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
-  authDomain: "gael-tech.firebaseapp.com",
-  databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "gael-tech",
-  storageBucket: "gael-tech.firebasestorage.app",
-  messagingSenderId: "530378369290",
-  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
-  measurementId: "G-7RVJGGXPD1"
+apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+authDomain: "gael-tech.firebaseapp.com",
+databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+projectId: "gael-tech",
+storageBucket: "gael-tech.firebasestorage.app",
+messagingSenderId: "530378369290",
+appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+measurementId: "G-7RVJGGXPD1"
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
 
-const auth = firebase.auth();
+const form=document.getElementById("loginForm");
+const button=document.getElementById("loginButton");
+const message=document.getElementById("message");
+const resendButton=document.getElementById("resendButton");
 
-const $ = id => document.getElementById(id);
-
-function showMessage(text, type = "error") {
-  $("message").textContent = text;
-  $("message").className = "message " + type;
-  $("message").style.display = "block";
+function showMessage(text,type){
+message.className="message "+type;
+message.textContent=text;
 }
 
-function hideMessage() {
-  $("message").style.display = "none";
+function errorText(error){
+switch(error.code){
+case "auth/invalid-email":
+return "Veuillez saisir une adresse e-mail valide.";
+case "auth/user-not-found":
+case "auth/wrong-password":
+case "auth/invalid-credential":
+return "Adresse e-mail ou mot de passe incorrect.";
+case "auth/user-disabled":
+return "Ce compte a été désactivé.";
+case "auth/too-many-requests":
+return "Trop de tentatives. Réessayez plus tard.";
+case "auth/network-request-failed":
+return "Problème de connexion Internet.";
+default:
+return "Une erreur est survenue. Veuillez réessayer.";
+}
 }
 
-function goToPayment() {
-  window.location.replace("./payment.html");
+form.addEventListener("submit",async function(e){
+e.preventDefault();
+
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+button.disabled=true;
+button.textContent="CONNEXION EN COURS...";
+resendButton.style.display="none";
+
+try{
+const result=await auth.signInWithEmailAndPassword(email,password);
+
+if(!result.user.emailVerified){
+await auth.signOut();
+showMessage(
+"Votre adresse e-mail n'est pas encore vérifiée. Consultez votre boîte e-mail ou renvoyez le message de vérification.",
+"error"
+);
+resendButton.style.display="block";
+button.disabled=false;
+button.textContent="SE CONNECTER";
+return;
 }
 
-/* LOGIN */
+showMessage("Connexion réussie. Redirection...","success");
 
-$("loginForm").addEventListener("submit", async event => {
+window.location.href="./payment.html";
 
-  event.preventDefault();
-  hideMessage();
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || !password) {
-    showMessage("Please enter your email and password.");
-    return;
-  }
-
-  $("loginBtn").disabled = true;
-  $("loginBtn").textContent = "PLEASE WAIT...";
-
-  try {
-
-    const result = await auth.signInWithEmailAndPassword(
-      email,
-      password
-    );
-
-    await result.user.reload();
-
-    const user = auth.currentUser;
-
-    if (!user.emailVerified) {
-
-      $("resendBtn").style.display = "block";
-
-      showMessage(
-        "Your email is not verified yet. Please check your inbox and verify your email before continuing."
-      );
-
-      await auth.signOut();
-
-      $("loginBtn").disabled = false;
-      $("loginBtn").textContent = "LOGIN TO YOUR ACCOUNT";
-
-      return;
-    }
-
-    showMessage("Login successful. Redirecting...", "success");
-
-    setTimeout(() => {
-      goToPayment();
-    }, 1000);
-
-  } catch (error) {
-
-    let message = "Unable to login. Please try again.";
-
-    if (
-      error.code === "auth/invalid-credential" ||
-      error.code === "auth/wrong-password" ||
-      error.code === "auth/user-not-found"
-    ) {
-      message = "Incorrect email or password.";
-    }
-
-    if (error.code === "auth/invalid-email") {
-      message = "Please enter a valid email address.";
-    }
-
-    if (error.code === "auth/too-many-requests") {
-      message = "Too many attempts. Please try again later.";
-    }
-
-    if (error.code === "auth/network-request-failed") {
-      message = "Network error. Check your internet connection.";
-    }
-
-    showMessage(message);
-
-    $("loginBtn").disabled = false;
-    $("loginBtn").textContent = "LOGIN TO YOUR ACCOUNT";
-
-  }
-
+}catch(error){
+showMessage(errorText(error),"error");
+button.disabled=false;
+button.textContent="SE CONNECTER";
+}
 });
 
-/* RESEND EMAIL VERIFICATION */
+resendButton.addEventListener("click",async function(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
 
-$("resendBtn").addEventListener("click", async () => {
+if(!email||!password){
+showMessage("Saisissez votre adresse e-mail et votre mot de passe pour continuer.","error");
+return;
+}
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
+resendButton.disabled=true;
 
-  if (!email || !password) {
-    showMessage("Enter your email and password first.");
-    return;
-  }
+try{
+const result=await auth.signInWithEmailAndPassword(email,password);
 
-  $("resendBtn").disabled = true;
-
-  try {
-
-    const result = await auth.signInWithEmailAndPassword(
-      email,
-      password
-    );
-
-    await result.user.reload();
-
-    if (result.user.emailVerified) {
-
-      showMessage("Your email is already verified.", "success");
-
-      setTimeout(goToPayment, 1000);
-
-      return;
-    }
-
-    await result.user.sendEmailVerification();
-
-    await auth.signOut();
-
-    showMessage(
-      "A new verification email has been sent. Check your inbox.",
-      "success"
-    );
-
-  } catch (error) {
-
-    showMessage(
-      "Could not send verification email. Check your login details and try again."
-    );
-
-  }
-
-  $("resendBtn").disabled = false;
-
+if(result.user.emailVerified){
+await auth.signOut();
+showMessage("Votre adresse e-mail est déjà vérifiée. Vous pouvez vous connecter.","success");
+}else{
+await result.user.sendEmailVerification();
+await auth.signOut();
+showMessage("Un nouvel e-mail de vérification vous a été envoyé.","success");
+}
+}catch(error){
+if(auth.currentUser) await auth.signOut();
+showMessage(errorText(error),"error");
+}finally{
+resendButton.disabled=false;
+}
 });
 
-/* PASSWORD RESET */
+document.getElementById("forgotPassword").addEventListener("click",async function(e){
+e.preventDefault();
 
-$("forgotPassword").addEventListener("click", async event => {
+const email=document.getElementById("email").value.trim();
 
-  event.preventDefault();
+if(!email){
+showMessage("Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.","error");
+return;
+}
 
-  const email = $("email").value.trim();
-
-  if (!email) {
-    showMessage("Enter your email address first.");
-    $("email").focus();
-    return;
-  }
-
-  try {
-
-    await auth.sendPasswordResetEmail(email);
-
-    showMessage(
-      "Password reset instructions have been sent to your email.",
-      "success"
-    );
-
-  } catch (error) {
-
-    showMessage(
-      "Unable to send password reset email. Check the email address."
-    );
-
-  }
-
+try{
+await auth.sendPasswordResetEmail(email);
+showMessage("Un lien de réinitialisation a été envoyé à votre adresse e-mail.","success");
+}catch(error){
+showMessage(errorText(error),"error");
+}
 });
-
-/* EXISTING LOGIN SESSION */
-
-auth.onAuthStateChanged(user => {
-
-  if (user && user.emailVerified) {
-    goToPayment();
-  }
-
-});
-
 </script>
 
 </body>
