@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>GAEL TECH | User Dashboard</title>
+<title>GAEL TECH | Tableau de bord</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,13 +27,8 @@ body{
   min-height:100vh;
 }
 
-button,input{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
+button,input{font:inherit}
+button{cursor:pointer}
 
 .app{
   max-width:1100px;
@@ -76,9 +71,7 @@ button{
   font-weight:bold;
 }
 
-.welcome{
-  margin-bottom:22px;
-}
+.welcome{margin-bottom:22px}
 
 .welcome h2{
   font-size:23px;
@@ -110,9 +103,7 @@ button{
   gap:15px;
 }
 
-.wallet{
-  min-height:155px;
-}
+.wallet{min-height:155px}
 
 .wallet.real{
   border-color:#8e7138;
@@ -141,13 +132,8 @@ button{
   color:#aaa;
 }
 
-.wallet.real .amount{
-  color:var(--light);
-}
-
-.wallet.entertainment .amount{
-  color:#c8aaff;
-}
+.wallet.real .amount{color:var(--light)}
+.wallet.entertainment .amount{color:#c8aaff}
 
 .actions{
   display:grid;
@@ -175,13 +161,8 @@ button{
   font-size:11px;
 }
 
-.section{
-  display:none;
-}
-
-.section.active{
-  display:block;
-}
+.section{display:none}
+.section.active{display:block}
 
 .section-title{
   color:var(--light);
@@ -240,9 +221,7 @@ input,select{
   outline:none;
 }
 
-input:focus,select:focus{
-  border-color:var(--gold);
-}
+input:focus,select:focus{border-color:var(--gold)}
 
 .muted{
   color:var(--muted);
@@ -280,407 +259,4 @@ input:focus,select:focus{
 
 .nav-btn span{
   display:block;
-  font-size:20px;
-  margin-bottom:5px;
-}
-
-.nav-btn.active{
-  color:var(--light);
-}
-
-.notice{
-  border:1px solid #514326;
-  background:#19150d;
-  padding:13px;
-  border-radius:10px;
-  color:var(--light);
-  font-size:12px;
-  line-height:1.6;
-  margin-top:12px;
-}
-
-footer{
-  text-align:center;
-  color:#666;
-  font-size:11px;
-  padding:25px 0;
-}
-
-@media(min-width:750px){
-  .bottom-nav{
-    position:static;
-    border:1px solid var(--border);
-    border-radius:13px;
-    margin-bottom:25px;
-  }
-
-  .app{
-    padding-bottom:20px;
-  }
-}
-
-@media(max-width:420px){
-  .app{padding:14px;padding-bottom:100px}
-  .grid{grid-template-columns:1fr 1fr;gap:9px}
-  .wallet{padding:15px}
-  .wallet .amount{font-size:22px}
-  .actions{grid-template-columns:repeat(4,1fr);gap:5px}
-  .action{padding:12px 2px}
-  .action small{font-size:9px}
-}
-</style>
-</head>
-
-<body>
-
-<div class="app">
-
-  <header class="header">
-    <div class="brand">
-      GAEL TECH
-      <small>YOUR DIGITAL WORLD</small>
-    </div>
-    <div class="avatar" id="avatar">G</div>
-  </header>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-page="home">
-      <span>⌂</span>Home
-    </button>
-    <button class="nav-btn" data-page="wallet">
-      <span>◈</span>Wallet
-    </button>
-    <button class="nav-btn" data-page="entertainment">
-      <span>🎮</span>Fun
-    </button>
-    <button class="nav-btn" data-page="earn">
-      <span>★</span>Earn
-    </button>
-    <button class="nav-btn" data-page="profile">
-      <span>☻</span>Profile
-    </button>
-  </nav>
-
-  <!-- HOME -->
-  <section class="section active" id="home">
-
-    <div class="welcome">
-      <h2>Welcome, <span id="userName">Member</span> 👋</h2>
-      <p>Your GAEL TECH experience starts here.</p>
-    </div>
-
-    <div class="grid">
-
-      <div class="card wallet real">
-        <div class="label">REAL MONEY BALANCE</div>
-        <div class="amount" id="realBalance">$0.00</div>
-        <div class="description">Withdrawable earnings</div>
-      </div>
-
-      <div class="card wallet entertainment">
-        <div class="label">ENTERTAINMENT BALANCE</div>
-        <div class="amount" id="funBalance">0 Points</div>
-        <div class="description">For entertainment activities</div>
-      </div>
-
-    </div>
-
-    <div class="card">
-      <h3>Quick Actions</h3>
-
-      <div class="actions">
-        <button class="action" onclick="showPage('wallet')">
-          <span>＋</span><small>Deposit</small>
-        </button>
-
-        <button class="action" onclick="showPage('wallet')">
-          <span>↗</span><small>Withdraw</small>
-        </button>
-
-        <button class="action" onclick="showPage('earn')">
-          <span>★</span><small>Earn</small>
-        </button>
-
-        <button class="action" onclick="showPage('entertainment')">
-          <span>🎮</span><small>Play</small>
-        </button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Account Overview</h3>
-
-      <div class="info">
-        <p>Account status</p>
-        <strong id="accountStatus">Loading...</strong>
-      </div>
-
-      <div class="info">
-        <p>Membership</p>
-        <strong>GAEL TECH MEMBER</strong>
-      </div>
-
-      <div class="notice">
-        Your real-money earnings and entertainment points are separate.
-        Entertainment points are not withdrawable.
-      </div>
-    </div>
-
-  </section>
-
-  <!-- WALLET -->
-  <section class="section" id="wallet">
-
-    <h2 class="section-title">My Wallet</h2>
-
-    <div class="card wallet real">
-      <div class="label">REAL MONEY</div>
-      <div class="amount" id="walletReal">$0.00</div>
-      <div class="description">Withdrawable balance</div>
-    </div>
-
-    <div class="card">
-      <h3>Deposit Money</h3>
-      <p class="muted">
-        Select a payment method and submit your payment reference.
-        Your deposit will be reviewed before your wallet is credited.
-      </p>
-
-      <button class="primary-btn" onclick="showMessage('Deposit system will be connected in the next stage.')">
-        Make a Deposit
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Withdraw Money</h3>
-      <p class="muted">
-        Submit a withdrawal request using the available payment methods.
-      </p>
-
-      <button class="secondary-btn" onclick="showMessage('Withdrawal system will be connected in the next stage.')">
-        Request Withdrawal
-      </button>
-    </div>
-
-    <div id="walletMessage" class="status"></div>
-
-  </section>
-
-  <!-- ENTERTAINMENT -->
-  <section class="section" id="entertainment">
-
-    <h2 class="section-title">Entertainment 🎮</h2>
-
-    <div class="card wallet entertainment">
-      <div class="label">YOUR ENTERTAINMENT POINTS</div>
-      <div class="amount" id="funWallet">0 Points</div>
-      <div class="description">Entertainment activities only</div>
-    </div>
-
-    <div class="card">
-      <h3>Entertainment Center</h3>
-
-      <div class="info">
-        <p>🎯 Games</p>
-        <strong>Coming Soon</strong>
-      </div>
-
-      <div class="info">
-        <p>🏆 Challenges</p>
-        <strong>Coming Soon</strong>
-      </div>
-
-      <div class="info">
-        <p>🎁 Rewards</p>
-        <strong>Coming Soon</strong>
-      </div>
-
-      <div class="notice">
-        Entertainment points are separate from real-money earnings.
-        They cannot be withdrawn or transferred to the real-money wallet.
-      </div>
-    </div>
-
-  </section>
-
-  <!-- EARN -->
-  <section class="section" id="earn">
-
-    <h2 class="section-title">Earn Rewards</h2>
-
-    <div class="card">
-      <h3>Earning Center</h3>
-      <p class="muted">
-        Discover available earning opportunities and track your rewards.
-      </p>
-
-      <div class="info">
-        <p>Real-money earnings</p>
-        <strong>Coming Soon</strong>
-      </div>
-
-      <div class="info">
-        <p>Reward activities</p>
-        <strong>Coming Soon</strong>
-      </div>
-
-      <div class="info">
-        <p>Referral rewards</p>
-        <strong>Coming Soon</strong>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Important</h3>
-      <p class="muted">
-        Only approved earning activities will generate real-money
-        earnings in your account.
-      </p>
-    </div>
-
-  </section>
-
-  <!-- PROFILE -->
-  <section class="section" id="profile">
-
-    <h2 class="section-title">My Profile</h2>
-
-    <div class="card">
-      <h3>Account Information</h3>
-
-      <div class="info">
-        <p>Name</p>
-        <strong id="profileName">Member</strong>
-      </div>
-
-      <div class="info">
-        <p>Email</p>
-        <strong id="profileEmail">Not connected</strong>
-      </div>
-
-      <div class="info">
-        <p>Account ID</p>
-        <strong id="profileId">Not connected</strong>
-      </div>
-
-      <button class="secondary-btn" onclick="showMessage('Profile editing will be connected in the next stage.')">
-        Edit Profile
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>Account Security</h3>
-      <p class="muted">
-        Protect your account and never share your password or verification codes.
-      </p>
-
-      <button class="secondary-btn" id="logoutBtn">
-        Sign Out
-      </button>
-    </div>
-
-  </section>
-
-  <footer>
-    <strong>GAEL TECH</strong><br>
-    Your Digital World · 2026
-  </footer>
-
-</div>
-
-<script>
-const pages = document.querySelectorAll(".section");
-const navButtons = document.querySelectorAll(".nav-btn");
-
-function showPage(page){
-
-  pages.forEach(section=>{
-    section.classList.remove("active");
-  });
-
-  navButtons.forEach(button=>{
-    button.classList.remove("active");
-  });
-
-  const selected = document.getElementById(page);
-
-  if(selected){
-    selected.classList.add("active");
-  }
-
-  const button = document.querySelector(
-    '.nav-btn[data-page="'+page+'"]'
-  );
-
-  if(button){
-    button.classList.add("active");
-  }
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-navButtons.forEach(button=>{
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
-  });
-});
-
-function showMessage(message){
-  const box = document.getElementById("walletMessage");
-
-  box.textContent = message;
-
-  setTimeout(()=>{
-    box.textContent = "";
-  },5000);
-}
-
-/*
-  TEMPORARY DISPLAY VALUES
-
-  These are placeholders, not real account balances.
-  Firebase and the secure Worker API will be connected
-  in the next development stage.
-*/
-
-function setDashboardUser(user){
-
-  const name = user.displayName || "Member";
-  const email = user.email || "Not connected";
-
-  document.getElementById("userName").textContent = name;
-  document.getElementById("profileName").textContent = name;
-  document.getElementById("profileEmail").textContent = email;
-  document.getElementById("profileId").textContent = user.uid || "Not connected";
-
-  document.getElementById("avatar").textContent =
-    name.charAt(0).toUpperCase();
-}
-
-function setWalletBalances(realMoney, entertainment){
-
-  const real = Number(realMoney || 0);
-  const fun = Number(entertainment || 0);
-
-  const realText = "$" + real.toFixed(2);
-  const funText = fun.toLocaleString() + " Points";
-
-  document.getElementById("realBalance").textContent = realText;
-  document.getElementById("walletReal").textContent = realText;
-
-  document.getElementById("funBalance").textContent = funText;
-  document.getElementById("funWallet").textContent = funText;
-}
-
-setWalletBalances(0,0);
-
-document.getElementById("accountStatus").textContent =
-  "Waiting for account connection";
-
-document.getElementById("logoutBtn").addEventListener("click",()=>{
-  alert("Firebase sign-out will be connected in the next stage.");
-});
-</script>
-
-</body>
-</html>
+  font-size:20
