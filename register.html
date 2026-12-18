@@ -1,145 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>GAEL TECH | Registration</title>
+<title>GAEL TECH | Inscription</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 :root{
 --bg:#080808;
+--panel:#151515;
 --gold:#d6ad55;
---light:#f5d98b;
---muted:#999;
+--lightgold:#f5d98b;
+--text:#fff;
+--muted:#aaa;
 --border:#39301e;
 }
-
 body{
-background:var(--bg);
-color:white;
 font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
 min-height:100vh;
-}
-
-.container{
-max-width:460px;
-margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
 padding:20px;
 }
-
+.container{
+width:100%;
+max-width:440px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:18px;
+padding:28px 22px;
+box-shadow:0 10px 40px #000;
+}
 .logo{
 text-align:center;
+font-size:28px;
+font-weight:bold;
 color:var(--gold);
-font-size:34px;
-font-weight:900;
-letter-spacing:4px;
-margin-top:35px;
+letter-spacing:3px;
+margin-bottom:8px;
 }
-
 .subtitle{
 text-align:center;
 color:var(--muted);
-font-size:11px;
-letter-spacing:4px;
-margin:8px 0 30px;
-}
-
-.card{
-background:linear-gradient(145deg,#1b1b1b,#101010);
-border:1px solid var(--border);
-border-radius:18px;
-padding:22px;
-box-shadow:0 10px 30px #0008;
-}
-
-h2{
-color:var(--light);
-margin-bottom:8px;
-}
-
-.description{
-color:var(--muted);
 font-size:13px;
-line-height:1.6;
-margin-bottom:20px;
+margin-bottom:25px;
 }
-
+h2{
+text-align:center;
+font-size:22px;
+margin-bottom:22px;
+}
+label{
+display:block;
+font-size:13px;
+color:var(--lightgold);
+margin:15px 0 7px;
+}
 input{
 width:100%;
-padding:15px;
-margin:8px 0;
-border-radius:10px;
-border:1px solid #514326;
+padding:14px;
+border-radius:9px;
+border:1px solid var(--border);
 background:#090909;
 color:white;
-font-size:15px;
 outline:none;
+font-size:14px;
 }
-
-input:focus{
-border-color:var(--gold);
-}
-
+input:focus{border-color:var(--gold)}
 button{
 width:100%;
 padding:15px;
-margin-top:12px;
+margin-top:22px;
 border:0;
-border-radius:10px;
-background:linear-gradient(135deg,#f5d98b,#b78a35);
-color:#17120a;
+border-radius:9px;
+background:var(--gold);
+color:#080808;
 font-weight:bold;
 font-size:15px;
 cursor:pointer;
 }
-
-button:disabled{
-opacity:.5;
-cursor:not-allowed;
-}
-
-.secondary{
-background:#292929;
-color:var(--light);
-border:1px solid var(--gold);
-}
-
+button:disabled{opacity:.6;cursor:not-allowed}
 .message{
-font-size:13px;
-line-height:1.6;
+display:none;
 margin-top:15px;
-overflow-wrap:anywhere;
+padding:12px;
+border-radius:8px;
+font-size:13px;
+line-height:1.5;
 }
-
-.success{color:#55d99b}
-.error{color:#ff7777}
-.info{color:var(--light)}
-
-.hidden{
-display:none!important;
-}
-
-a{
-color:var(--light);
-text-decoration:none;
-}
-
-.login-link{
+.error{display:block;background:#391616;color:#ffb0b0}
+.success{display:block;background:#15351f;color:#a9f5bd}
+.footer{
 text-align:center;
-margin-top:20px;
+margin-top:22px;
 font-size:13px;
 color:var(--muted);
 }
-
-footer{
-text-align:center;
-color:#666;
-font-size:11px;
-margin-top:25px;
-}
+a{color:var(--gold);text-decoration:none}
+.hidden{display:none}
 </style>
 </head>
 
@@ -148,88 +111,53 @@ margin-top:25px;
 <div class="container">
 
 <div class="logo">GAEL TECH</div>
-<div class="subtitle">CREATE YOUR ACCOUNT</div>
+<div class="subtitle">Votre espace numérique</div>
 
-<div class="card">
+<div id="formSection">
+<h2>Créer un compte</h2>
 
-<section id="registerSection">
+<form id="registerForm">
 
-<h2>Create Account</h2>
+<label for="name">Nom complet</label>
+<input id="name" type="text" placeholder="Entrez votre nom complet" required>
 
-<p class="description">
-Join GAEL TECH. Complete your information to create your account.
-</p>
+<label for="email">Adresse e-mail</label>
+<input id="email" type="email" placeholder="exemple@email.com" required>
 
-<input id="fullName"
-type="text"
-placeholder="Full name"
-autocomplete="name">
+<label for="phone">Numéro de téléphone</label>
+<input id="phone" type="tel" placeholder="+243..." required>
 
-<input id="email"
-type="email"
-placeholder="Email address"
-autocomplete="email">
+<label for="password">Mot de passe</label>
+<input id="password" type="password" placeholder="Au moins 6 caractères" minlength="6" required>
 
-<input id="phone"
-type="tel"
-placeholder="Phone number (+243...)"
-autocomplete="tel">
+<label for="confirmPassword">Confirmer le mot de passe</label>
+<input id="confirmPassword" type="password" placeholder="Confirmez votre mot de passe" required>
 
-<input id="password"
-type="password"
-placeholder="Create password"
-autocomplete="new-password">
+<button id="registerButton" type="submit">CRÉER MON COMPTE</button>
 
-<input id="confirmPassword"
-type="password"
-placeholder="Confirm password"
-autocomplete="new-password">
+</form>
 
-<button id="createAccountBtn">
-CREATE ACCOUNT
-</button>
+<div id="message" class="message"></div>
 
-<div id="registerMessage" class="message"></div>
-
-</section>
-
-<section id="successSection" class="hidden">
-
-<h2>Account Created!</h2>
-
-<p class="description">
-Your GAEL TECH account has been created successfully.
-
-A verification email has been sent to your email address.
-Please verify your email before signing in.
-</p>
-
-<div class="info">
-Email: <strong id="registeredEmail"></strong>
+<div class="footer">
+Vous avez déjà un compte ?
+<a href="./login.html">Se connecter</a>
+</div>
 </div>
 
+<div id="successSection" class="hidden">
+<h2>Inscription réussie !</h2>
 <div class="message success">
-You have been signed out successfully.
-Automatic login is disabled on this page.
+Votre compte a été créé. Un e-mail de vérification vous a été envoyé.
+<br><br>
+Veuillez vérifier votre boîte e-mail avant de vous connecter.
+<br><br>
+Vous devrez ensuite vérifier votre numéro de téléphone et payer les frais d'inscription pour accéder à votre espace.
 </div>
-
-<button onclick="goToLogin()">
-GO TO LOGIN
+<button onclick="location.href='./login.html'">
+ALLER À LA CONNEXION
 </button>
-
-</section>
-
 </div>
-
-<div class="login-link">
-Already have an account?
-<a href="./login.html">Login here</a>
-</div>
-
-<footer>
-<strong>GAEL TECH</strong><br>
-Your Digital World
-</footer>
 
 </div>
 
@@ -237,9 +165,6 @@ Your Digital World
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-
-/* FIREBASE CONFIGURATION */
-
 const firebaseConfig = {
 apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
 authDomain: "gael-tech.firebaseapp.com",
@@ -252,149 +177,87 @@ measurementId: "G-7RVJGGXPD1"
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
 
-const $ = id => document.getElementById(id);
+const form = document.getElementById("registerForm");
+const button = document.getElementById("registerButton");
+const message = document.getElementById("message");
 
-function showMessage(id,text,type="info"){
-$(id).textContent=text;
-$(id).className="message "+type;
+function showMessage(text,type){
+message.className="message "+type;
+message.textContent=text;
 }
 
-function friendlyError(error){
+form.addEventListener("submit",async function(e){
+e.preventDefault();
 
-const messages={
-"auth/email-already-in-use":"This email already has an account. Please login.",
-"auth/invalid-email":"Please enter a valid email address.",
-"auth/weak-password":"Your password must contain at least 6 characters.",
-"auth/too-many-requests":"Too many attempts. Please try again later.",
-"auth/network-request-failed":"Network error. Check your internet connection.",
-"auth/operation-not-allowed":"Email and password registration is not enabled in Firebase."
-};
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const password=document.getElementById("password").value;
+const confirmPassword=document.getElementById("confirmPassword").value;
 
-return messages[error.code] || error.message;
-}
-
-/* CREATE ACCOUNT WITHOUT KEEPING USER LOGGED IN */
-
-$("createAccountBtn").addEventListener("click",async()=>{
-
-const name=$("fullName").value.trim();
-const email=$("email").value.trim();
-const phone=$("phone").value.trim();
-const password=$("password").value;
-const confirm=$("confirmPassword").value;
-
-if(!name || !email || !phone || !password || !confirm){
-showMessage("registerMessage","Complete all fields.","error");
+if(password!==confirmPassword){
+showMessage("Les mots de passe ne correspondent pas.","error");
 return;
 }
 
 if(password.length<6){
-showMessage("registerMessage","Password must contain at least 6 characters.","error");
+showMessage("Le mot de passe doit contenir au moins 6 caractères.","error");
 return;
 }
 
-if(password!==confirm){
-showMessage("registerMessage","Passwords do not match.","error");
-return;
-}
-
-if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-showMessage(
-"registerMessage",
-"Enter your phone number with country code, for example +243XXXXXXXXX.",
-"error"
-);
-return;
-}
-
-const button=$("createAccountBtn");
 button.disabled=true;
-button.textContent="CREATING ACCOUNT...";
-
-let createdUser=null;
+button.textContent="CRÉATION DU COMPTE...";
 
 try{
+const credential=await auth.createUserWithEmailAndPassword(email,password);
 
-const result=await auth.createUserWithEmailAndPassword(
-email,
-password
-);
-
-createdUser=result.user;
-
-await createdUser.updateProfile({
+await credential.user.updateProfile({
 displayName:name
 });
 
-/*
-  Send email verification.
-*/
-
-await createdUser.sendEmailVerification();
-
-/*
-  Store non-sensitive registration information
-  for the next registration stage.
-*/
+await credential.user.sendEmailVerification();
 
 sessionStorage.setItem("gt_registration_name",name);
 sessionStorage.setItem("gt_registration_phone",phone);
 sessionStorage.setItem("gt_registration_email",email);
 
-/*
-  IMPORTANT:
-  Immediately sign out after account creation.
-  The user must login manually.
-*/
-
 await auth.signOut();
 
-$("registeredEmail").textContent=email;
-
-$("registerSection").classList.add("hidden");
-$("successSection").classList.remove("hidden");
+document.getElementById("formSection").classList.add("hidden");
+document.getElementById("successSection").classList.remove("hidden");
 
 }catch(error){
 
-/*
-  If an account was created but the next step failed,
-  attempt to sign out rather than leave the user logged in.
-*/
+let text="Une erreur est survenue. Veuillez réessayer.";
 
-if(createdUser){
-
-try{
-await auth.signOut();
-}catch(signOutError){
-console.error(signOutError);
+switch(error.code){
+case "auth/email-already-in-use":
+text="Cette adresse e-mail possède déjà un compte.";
+break;
+case "auth/invalid-email":
+text="Veuillez saisir une adresse e-mail valide.";
+break;
+case "auth/weak-password":
+text="Votre mot de passe est trop faible.";
+break;
+case "auth/too-many-requests":
+text="Trop de tentatives. Veuillez réessayer plus tard.";
+break;
+case "auth/network-request-failed":
+text="Problème de connexion Internet.";
+break;
+case "auth/operation-not-allowed":
+text="L'inscription par e-mail n'est pas activée.";
+break;
 }
 
-}
-
-showMessage(
-"registerMessage",
-friendlyError(error),
-"error"
-);
-
-}finally{
-
+showMessage(text,"error");
 button.disabled=false;
-button.textContent="CREATE ACCOUNT";
-
+button.textContent="CRÉER MON COMPTE";
 }
-
 });
-
-/* LOGIN REDIRECTION */
-
-function goToLogin(){
-window.location.href="./login.html";
-}
-
 </script>
 
 </body>
