@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>GAEL TECH | Registration</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#080808;
+--panel:#151515;
+--gold:#d6ad55;
+--light:#f5d98b;
+--muted:#999;
+--border:#39301e;
+}
+
+body{
+background:var(--bg);
+color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+
+.container{
+max-width:460px;
+margin:auto;
+padding:20px;
+}
+
+.logo{
+text-align:center;
+color:var(--gold);
+font-size:34px;
+font-weight:900;
+letter-spacing:4px;
+margin-top:35px;
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+font-size:11px;
+letter-spacing:4px;
+margin:8px 0 30px;
+}
+
+.card{
+background:linear-gradient(145deg,#1b1b1b,#101010);
+border:1px solid var(--border);
+border-radius:18px;
+padding:22px;
+box-shadow:0 10px 30px #0008;
+}
+
+h2{
+color:var(--light);
+margin-bottom:8px;
+}
+
+.description{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #514326;
+background:#090909;
+color:white;
+font-size:15px;
+outline:none;
+}
+
+input:focus{
+border-color:var(--gold);
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:12px;
+border:0;
+border-radius:10px;
+background:linear-gradient(135deg,#f5d98b,#b78a35);
+color:#17120a;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.secondary{
+background:#292929;
+color:var(--light);
+border:1px solid var(--gold);
+}
+
+.hidden{
+display:none!important;
+}
+
+.message{
+font-size:13px;
+line-height:1.6;
+margin-top:15px;
+overflow-wrap:anywhere;
+}
+
+.success{color:#55d99b}
+.error{color:#ff7777}
+.info{color:var(--light)}
+
+.step{
+display:flex;
+justify-content:space-between;
+gap:5px;
+margin:20px 0;
+}
+
+.step span{
+flex:1;
+height:4px;
+background:#333;
+border-radius:10px;
+}
+
+.step span.active{
+background:var(--gold);
+}
+
+#recaptcha-container{
+margin-top:15px;
+}
+
+footer{
+text-align:center;
+color:#666;
+font-size:11px;
+margin-top:25px;
+}
+
+a{
+color:var(--light);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">GAEL TECH</div>
+<div class="subtitle">CREATE YOUR ACCOUNT</div>
+
+<div class="card">
+
+<div class="step">
+<span class="active" id="bar1"></span>
+<span id="bar2"></span>
+<span id="bar3"></span>
+</div>
+
+<!-- REGISTRATION FORM -->
+
+<section id="registerSection">
+
+<h2>Create Account</h2>
+
+<p class="description">
+Join GAEL TECH. Complete your information to begin registration.
+</p>
+
+<input id="fullName"
+type="text"
+placeholder="Full name"
+autocomplete="name">
+
+<input id="email"
+type="email"
+placeholder="Email address"
+autocomplete="email">
+
+<input id="phone"
+type="tel"
+placeholder="Phone number (example: +243...)"
+autocomplete="tel">
+
+<input id="password"
+type="password"
+placeholder="Create password"
+autocomplete="new-password">
+
+<input id="confirmPassword"
+type="password"
+placeholder="Confirm password"
+autocomplete="new-password">
+
+<button id="createAccountBtn">
+CREATE ACCOUNT
+</button>
+
+<div id="registerMessage" class="message"></div>
+
+</section>
+
+<!-- EMAIL VERIFICATION -->
+
+<section id="emailSection" class="hidden">
+
+<h2>Verify Your Email</h2>
+
+<p class="description">
+A verification email has been sent to your address.
+Open the email and click the verification link.
+Then return here.
+</p>
+
+<button id="checkEmailBtn">
+I HAVE VERIFIED MY EMAIL
+</button>
+
+<button id="resendEmailBtn" class="secondary">
+RESEND VERIFICATION EMAIL
+</button>
+
+<div id="emailMessage" class="message"></div>
+
+</section>
+
+<!-- PHONE VERIFICATION -->
+
+<section id="phoneSection" class="hidden">
+
+<h2>Verify Phone Number</h2>
+
+<p class="description">
+We'll send an SMS verification code to your phone.
+Make sure your number includes the country code.
+</p>
+
+<div id="recaptcha-container"></div>
+
+<button id="sendCodeBtn">
+SEND SMS CODE
+</button>
+
+<div id="otpArea" class="hidden">
+
+<input id="otpCode"
+type="text"
+inputmode="numeric"
+placeholder="Enter SMS verification code">
+
+<button id="verifyPhoneBtn">
+VERIFY PHONE NUMBER
+</button>
+
+</div>
+
+<div id="phoneMessage" class="message"></div>
+
+</section>
+
+<!-- COMPLETION -->
+
+<section id="completeSection" class="hidden">
+
+<h2>Verification Complete!</h2>
+
+<p class="description">
+Your email and phone number have been verified.
+Next, continue to the GAEL TECH registration payment dashboard.
+</p>
+
+<div class="info">
+Registration fee: <strong>10,000 FC</strong>
+</div>
+
+<button id="continueBtn">
+CONTINUE TO PAYMENT
+</button>
+
+</section>
+
+</div>
+
+<footer>
+<strong>GAEL TECH</strong><br>
+Your Digital World
+</footer>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+authDomain: "gael-tech.firebaseapp.com",
+databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+projectId: "gael-tech",
+storageBucket: "gael-tech.firebasestorage.app",
+messagingSenderId: "530378369290",
+appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+measurementId: "G-7RVJGGXPD1"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+auth.setPersistence(
+firebase.auth.Auth.Persistence.LOCAL
+);
+
+let confirmationResult = null;
+let recaptchaVerifier = null;
+let currentPhone = "";
+
+const $ = id => document.getElementById(id);
+
+function message(id,text,type="info"){
+$(id).textContent=text;
+$(id).className="message "+type;
+}
+
+function showSection(name,step){
+
+[
+"registerSection",
+"emailSection",
+"phoneSection",
+"completeSection"
+].forEach(id=>{
+$(id).classList.add("hidden");
+});
+
+$(name).classList.remove("hidden");
+
+["bar1","bar2","bar3"].forEach((id,index)=>{
+$(id).classList.toggle("active",index<step);
+});
+}
+
+function friendlyError(error){
+
+const messages={
+"auth/email-already-in-use":"This email already has an account.",
+"auth/invalid-email":"Please enter a valid email address.",
+"auth/weak-password":"Your password must contain at least 6 characters.",
+"auth/invalid-phone-number":"Please enter a valid phone number with country code.",
+"auth/too-many-requests":"Too many attempts. Please try again later.",
+"auth/invalid-verification-code":"Incorrect verification code.",
+"auth/code-expired":"Your verification code has expired. Request another one.",
+"auth/network-request-failed":"Network error. Check your internet connection.",
+"auth/operation-not-allowed":"This verification method is not enabled in Firebase.",
+"auth/quota-exceeded":"SMS quota exceeded. Please try again later."
+};
+
+return messages[error.code] || error.message;
+}
+
+/* CREATE ACCOUNT */
+
+$("createAccountBtn").addEventListener("click",async()=>{
+
+const name=$("fullName").value.trim();
+const email=$("email").value.trim();
+const phone=$("phone").value.trim();
+const password=$("password").value;
+const confirm=$("confirmPassword").value;
+
+if(!name || !email || !phone || !password || !confirm){
+message("registerMessage","Complete all fields.","error");
+return;
+}
+
+if(password.length<6){
+message("registerMessage","Password must contain at least 6 characters.","error");
+return;
+}
+
+if(password!==confirm){
+message("registerMessage","Passwords do not match.","error");
+return;
+}
+
+if(!/^\+[1-9]\d{7,14}$/.test(phone)){
+message("registerMessage","Use international format, for example +243XXXXXXXXX.","error");
+return;
+}
+
+$("createAccountBtn").disabled=true;
+
+try{
+
+const result=await auth.createUserWithEmailAndPassword(
+email,
+password
+);
+
+const user=result.user;
+
+currentPhone=phone;
+
+await user.updateProfile({
+displayName:name
+});
+
+await user.sendEmailVerification();
+
+sessionStorage.setItem("gt_registration_name",name);
+sessionStorage.setItem("gt_registration_phone",phone);
+
+message(
+"emailMessage",
+"Verification email sent to "+email,
+"success"
+);
+
+showSection("emailSection",1);
+
+}catch(error){
+
+message("registerMessage",friendlyError(error),"error");
+
+}finally{
+
+$("createAccountBtn").disabled=false;
+
+}
+
+});
+
+/* CHECK EMAIL VERIFICATION */
+
+$("checkEmailBtn").addEventListener("click",async()=>{
+
+const user=auth.currentUser;
+
+if(!user){
+message("emailMessage","Please register again or sign in.","error");
+return;
+}
+
+try{
+
+await user.reload();
+
+if(!user.emailVerified){
+
+message(
+"emailMessage",
+"Email not verified yet. Open your verification email first.",
+"error"
+);
+
+return;
+
+}
+
+showSection("phoneSection",2);
+
+message(
+"phoneMessage",
+"Email verified. Now verify your phone number.",
+"success"
+);
+
+}catch(error){
+
+message("emailMessage",friendlyError(error),"error");
+
+}
+
+});
+
+/* RESEND EMAIL */
+
+$("resendEmailBtn").addEventListener("click",async()=>{
+
+try{
+
+const user=auth.currentUser;
+
+if(!user){
+throw new Error("Please register again.");
+}
+
+await user.sendEmailVerification();
+
+message(
+"emailMessage",
+"Verification email sent again.",
+"success"
+);
+
+}catch(error){
+
+message("emailMessage",friendlyError(error),"error");
+
+}
+
+});
+
+/* INITIALIZE RECAPTCHA */
+
+function initializeRecaptcha(){
+
+if(recaptchaVerifier)return;
+
+recaptchaVerifier=new firebase.auth.RecaptchaVerifier(
+"recaptcha-container",
+{
+size:"normal",
+callback:function(){
+message("phoneMessage","Security verification completed.","success");
+},
+"expired-callback":function(){
+message("phoneMessage","Security check expired. Please try again.","error");
+}
+},
+auth
+);
+
+recaptchaVerifier.render();
+
+}
+
+/* SEND PHONE CODE */
+
+$("sendCodeBtn").addEventListener("click",async()=>{
+
+try{
+
+const user=auth.currentUser;
+
+if(!user){
+throw new Error("Your registration session has expired. Please register again.");
+}
+
+await user.reload();
+
+if(!user.emailVerified){
+throw new Error("Verify your email before verifying your phone.");
+}
+
+currentPhone=sessionStorage.getItem("gt_registration_phone") || "";
+
+if(!currentPhone){
+throw new Error("Phone number missing. Please register again.");
+}
+
+$("sendCodeBtn").disabled=true;
+
+initializeRecaptcha();
+
+await recaptchaVerifier.render();
+
+confirmationResult=await user.linkWithPhoneNumber(
+currentPhone,
+recaptchaVerifier
+);
+
+$("otpArea").classList.remove("hidden");
+
+message(
+"phoneMessage",
+"SMS code sent to "+currentPhone,
+"success"
+);
+
+}catch(error){
+
+message("phoneMessage",friendlyError(error),"error");
+
+if(error.code==="auth/requires-recent-login"){
+message("phoneMessage","Please sign in again before linking your phone number.","error");
+}
+
+}finally{
+
+$("sendCodeBtn").disabled=false;
+
+}
+
+});
+
+/* VERIFY PHONE CODE */
+
+$("verifyPhoneBtn").addEventListener("click",async()=>{
+
+const code=$("otpCode").value.trim();
+
+if(!code){
+message("phoneMessage","Enter the SMS verification code.","error");
+return;
+}
+
+$("verifyPhoneBtn").disabled=true;
+
+try{
+
+if(!confirmationResult){
+throw new Error("Request an SMS verification code first.");
+}
+
+const result=await confirmationResult.confirm(code);
+
+const user=result.user;
+
+await user.reload();
+
+if(!user.emailVerified || !user.phoneNumber){
+throw new Error("Both email and phone verification are required.");
+}
+
+sessionStorage.setItem("gt_registration_verified","true");
+
+showSection("completeSection",3);
+
+message(
+"phoneMessage",
+"Phone number verified successfully.",
+"success"
+);
+
+}catch(error){
+
+message("phoneMessage",friendlyError(error),"error");
+
+}finally{
+
+$("verifyPhoneBtn").disabled=false;
+
+}
+
+});
+
+/* CONTINUE TO PAYMENT */
+
+$("continueBtn").addEventListener("click",async()=>{
+
+const user=auth.currentUser;
+
+if(!user){
+alert("Please sign in again.");
+return;
+}
+
+try{
+
+await user.reload();
+
+if(!user.emailVerified || !user.phoneNumber){
+alert("Email and phone verification are required.");
+return;
+}
+
+if(sessionStorage.getItem("gt_registration_verified")!=="true"){
+alert("Please complete phone verification.");
+return;
+}
+
+/*
+  The payment page will be built next.
+  Do not grant main-dashboard access here.
+*/
+
+window.location.href="./payment.html";
+
+}catch(error){
+
+alert(friendlyError(error));
+
+}
+
+});
+
+/* RESTORE REGISTRATION SESSION */
+
+auth.onAuthStateChanged(async user=>{
+
+if(!user)return;
+
+try{
+
+await user.reload();
+
+if(user.emailVerified && user.phoneNumber){
+
+showSection("completeSection",3);
+
+}else if(user.emailVerified){
+
+showSection("phoneSection",2);
+
+}else{
+
+showSection("emailSection",1);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+});
+
+</script>
+
+</body>
+  </html>
