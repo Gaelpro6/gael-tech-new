@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+
 <title>GAEL TECH | Admin Control Center</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
 
 :root{
 --bg:#080808;
@@ -85,7 +90,9 @@ border-radius:9px;
 outline:none
 }
 
-.form-group input:focus{border-color:var(--gold)}
+.form-group input:focus{
+border-color:var(--gold)
+}
 
 .primary-btn{
 width:100%;
@@ -137,15 +144,17 @@ align-items:center;
 gap:12px
 }
 
-.admin-email{color:var(--muted);font-size:12px}
+.admin-email{
+color:var(--muted);
+font-size:12px
+}
 
 .admin-profile{
 width:43px;
 height:43px;
 border-radius:50%;
 object-fit:cover;
-border:2px solid #1685ff;
-box-shadow:0 0 12px #087bff88
+border:2px solid #1685ff
 }
 
 .logout-btn{
@@ -189,7 +198,8 @@ border-radius:8px;
 font-size:13px
 }
 
-.nav-btn:hover,.nav-btn.active{
+.nav-btn:hover,
+.nav-btn.active{
 background:#30230e;
 color:var(--gold)
 }
@@ -205,8 +215,15 @@ overflow-x:hidden
 .page.active{display:block}
 
 .page-heading{margin-bottom:25px}
-.page-heading h1{font-size:25px;margin-bottom:8px}
-.page-heading p{font-size:13px;color:var(--muted)}
+.page-heading h1{
+font-size:25px;
+margin-bottom:8px
+}
+
+.page-heading p{
+font-size:13px;
+color:var(--muted)
+}
 
 .brand-banner{
 width:100%;
@@ -215,7 +232,6 @@ border-radius:14px;
 overflow:hidden;
 margin-bottom:25px;
 border:1px solid #1265d9;
-box-shadow:0 0 22px #006eff33;
 background:#080d20
 }
 
@@ -229,7 +245,7 @@ display:block
 
 .stats-grid{
 display:grid;
-grid-template-columns:repeat(5,minmax(0,1fr));
+grid-template-columns:repeat(3,minmax(0,1fr));
 gap:15px;
 margin-bottom:25px
 }
@@ -248,7 +264,10 @@ font-size:11px;
 margin-bottom:14px
 }
 
-.stat-card h2{font-size:27px;color:var(--gold)}
+.stat-card h2{
+font-size:27px;
+color:var(--gold)
+}
 
 .panel{
 background:var(--panel);
@@ -278,7 +297,10 @@ border-radius:7px;
 font-size:12px
 }
 
-.table-wrap{overflow-x:auto;width:100%}
+.table-wrap{
+overflow-x:auto;
+width:100%
+}
 
 table{
 width:100%;
@@ -310,12 +332,14 @@ font-size:10px;
 background:#252525
 }
 
-.badge.active,.badge.approved{
+.badge.active,
+.badge.approved{
 background:#123b2a;
 color:#39dc91
 }
 
-.badge.suspended,.badge.rejected{
+.badge.suspended,
+.badge.rejected{
 background:#401818;
 color:#ff7777
 }
@@ -341,6 +365,12 @@ color:#5dffa8
 .suspend-btn,.reject-btn{
 background:#491818;
 color:#ff8888
+}
+
+.view-btn{
+background:#30230e;
+color:var(--gold);
+border:1px solid #624a20
 }
 
 .notification-form input,
@@ -370,9 +400,13 @@ border-radius:7px;
 font-weight:bold
 }
 
-.muted{color:var(--muted);font-size:12px}
+.muted{
+color:var(--muted);
+font-size:12px
+}
 
-#notificationStatus,#dashboardStatus{
+#notificationStatus,
+#dashboardStatus{
 margin-top:15px;
 font-size:12px;
 overflow-wrap:anywhere
@@ -411,12 +445,6 @@ color:white;
 border:1px solid var(--border);
 border-radius:8px;
 min-width:150px
-}
-
-.view-btn{
-background:#30230e;
-color:var(--gold);
-border:1px solid #624a20
 }
 
 .profile-modal{
@@ -497,10 +525,6 @@ margin-bottom:12px;
 font-size:15px
 }
 
-.profile-section .table-wrap{margin-top:10px}
-
-.profile-section table{min-width:500px}
-
 .profile-empty{
 padding:18px;
 background:#090909;
@@ -509,11 +533,14 @@ color:var(--muted);
 font-size:12px
 }
 
-@media(max-width:1100px){
-.stats-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){
+.stats-grid{
+grid-template-columns:repeat(2,1fr)
+}
 }
 
 @media(max-width:750px){
+
 .layout{display:block}
 
 .sidebar{
@@ -535,71 +562,112 @@ padding:11px
 }
 
 .main{padding:16px}
-.stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-.stat-card{padding:15px}
-.stat-card h2{font-size:22px}
+
 .topbar{padding:10px 14px}
+
 .admin-email{display:none}
+
 .brand-banner{height:160px}
+
 }
 
 @media(max-width:500px){
+
 .profile-grid{grid-template-columns:1fr}
+
 .user-toolbar{flex-direction:column}
+
 .user-toolbar .search-input,
 .filter-select{width:100%}
+
+.stats-grid{gap:10px}
+
+.stat-card{padding:15px}
+
+.stat-card h2{font-size:22px}
+
 }
 
 @media(max-width:360px){
 .stats-grid{grid-template-columns:1fr}
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+<!-- ADMIN LOGIN -->
 
 <section id="loginScreen">
+
 <div class="login-box">
 
 <div class="logo">GAEL TECH</div>
-<div class="subtitle">ADMIN CONTROL CENTER</div>
+
+<div class="subtitle">
+ADMIN CONTROL CENTER
+</div>
 
 <form id="loginForm">
 
 <div class="form-group">
-<label>Administrator Email</label>
-<input type="email" id="adminEmail"
+
+<label>Adresse e-mail administrateur</label>
+
+<input
+type="email"
+id="adminEmail"
 value="gaelmpango080@gmail.com"
-autocomplete="username" required>
+autocomplete="username"
+required
+>
+
 </div>
 
 <div class="form-group">
-<label>Password</label>
-<input type="password" id="adminPassword"
-placeholder="Enter administrator password"
-autocomplete="current-password" required>
+
+<label>Mot de passe</label>
+
+<input
+type="password"
+id="adminPassword"
+placeholder="Entrez votre mot de passe"
+autocomplete="current-password"
+required
+>
+
 </div>
 
-<button type="submit" class="primary-btn" id="loginBtn">
-LOGIN TO DASHBOARD
+<button
+type="submit"
+class="primary-btn"
+id="loginBtn"
+>
+SE CONNECTER
 </button>
 
-<div id="loginStatus" class="status-message"></div>
+<div
+id="loginStatus"
+class="status-message"
+></div>
 
 </form>
 
 <br>
 
 <p class="muted" style="text-align:center">
-Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
+Administrateur :
+<span style="color:var(--gold)">
+GAEL MPANGO
+</span>
 </p>
 
 </div>
 </section>
 
-<!-- DASHBOARD -->
+
+<!-- ADMIN DASHBOARD -->
 
 <section id="dashboardScreen" class="hidden">
 
@@ -608,165 +676,308 @@ Administrator: <span style="color:var(--gold)">GAEL MPANGO</span>
 <div class="brand">GAEL TECH</div>
 
 <div class="top-actions">
+
 <img
 src="gael-tech-banner.png"
 class="admin-profile"
-alt="GAEL TECH Administrator"
+alt="Administrateur"
 >
-<span class="admin-email" id="loggedAdmin"></span>
-<button class="logout-btn" id="logoutBtn">LOGOUT</button>
-</div>
 
+<span
+class="admin-email"
+id="loggedAdmin"
+></span>
+
+<button
+class="logout-btn"
+id="logoutBtn"
+>
+DÉCONNEXION
+</button>
+
+</div>
 </header>
+
 
 <div class="layout">
 
+<!-- SIDEBAR -->
+
 <aside class="sidebar">
 
-<div class="sidebar-title">MAIN MENU</div>
+<div class="sidebar-title">
+MENU PRINCIPAL
+</div>
 
-<button class="nav-btn active" data-page="overview">📊 Overview</button>
-<button class="nav-btn" data-page="users">👥 Users</button>
-<button class="nav-btn" data-page="deposits">💰 Deposits</button>
-<button class="nav-btn" data-page="withdrawals">💳 Withdrawals</button>
-<button class="nav-btn" data-page="referrals">🤝 Referrals</button>
-<button class="nav-btn" data-page="notifications">🔔 Notifications</button>
-<button class="nav-btn" data-page="logs">📋 Admin Logs</button>
+<button class="nav-btn active" data-page="overview">
+📊 Vue générale
+</button>
+
+<button class="nav-btn" data-page="users">
+👥 Utilisateurs
+</button>
+
+<button class="nav-btn" data-page="deposits">
+💰 Dépôts
+</button>
+
+<button class="nav-btn" data-page="withdrawals">
+💳 Retraits
+</button>
+
+<button class="nav-btn" data-page="referrals">
+🤝 Parrainages
+</button>
+
+<button class="nav-btn" data-page="notifications">
+🔔 Notifications
+</button>
+
+<button class="nav-btn" data-page="logs">
+📋 Journaux administrateur
+</button>
 
 </aside>
 
+
 <main class="main">
+
 
 <!-- OVERVIEW -->
 
 <section class="page active" id="overview">
 
 <div class="brand-banner">
-<img src="gael-tech-banner.png" alt="GAEL TECH Banner">
+
+<img
+src="gael-tech-banner.png"
+alt="GAEL TECH"
+>
+
 </div>
 
 <div class="page-heading">
-<h1>Dashboard Overview</h1>
-<p>Welcome to GAEL TECH Admin Control Center.</p>
+
+<h1>Tableau de bord</h1>
+
+<p>
+Bienvenue dans le centre de contrôle GAEL TECH.
+</p>
+
 </div>
+
 
 <div class="stats-grid">
 
-<div class="stat-card"><small>Total Users</small><h2 id="totalUsers">0</h2></div>
-<div class="stat-card"><small>Active Users</small><h2 id="activeUsers">0</h2></div>
-<div class="stat-card"><small>Suspended Users</small><h2 id="suspendedUsers">0</h2></div>
-<div class="stat-card"><small>Total Referrals</small><h2 id="totalReferrals">0</h2></div>
-<div class="stat-card"><small>Total Withdrawals</small><h2 id="totalWithdrawals">0</h2></div>
-<div class="stat-card"><small>Total Deposits</small><h2 id="totalDeposits">0</h2></div>
+<div class="stat-card">
+<small>Utilisateurs totaux</small>
+<h2 id="totalUsers">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Utilisateurs actifs</small>
+<h2 id="activeUsers">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Comptes en attente</small>
+<h2 id="pendingUsers">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Comptes suspendus</small>
+<h2 id="suspendedUsers">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Total des parrainages</small>
+<h2 id="totalReferrals">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Total des retraits</small>
+<h2 id="totalWithdrawals">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Total des dépôts</small>
+<h2 id="totalDeposits">0</h2>
+</div>
 
 </div>
+
 
 <div class="panel">
 
 <div class="panel-header">
-<h3>Recent Users</h3>
-<button class="refresh-btn" id="refreshDashboard">↻ Refresh</button>
+
+<h3>Utilisateurs récents</h3>
+
+<button
+class="refresh-btn"
+id="refreshDashboard"
+>
+↻ Actualiser
+</button>
+
 </div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
-<th>User ID</th>
-<th>Name</th>
-<th>Email</th>
-<th>Status</th>
+<th>ID utilisateur</th>
+<th>Nom</th>
+<th>E-mail</th>
+<th>Statut</th>
 </tr>
 </thead>
+
 <tbody id="recentUsersTable">
-<tr><td colspan="4" class="empty">Waiting for data...</td></tr>
+
+<tr>
+<td colspan="4" class="empty">
+Chargement des données...
+</td>
+</tr>
+
 </tbody>
+
 </table>
+
 </div>
 
 <div id="dashboardStatus" class="muted"></div>
+
 </div>
+
 </section>
 
-<!-- USERS -->
+
+<!-- USER MANAGEMENT -->
 
 <section class="page" id="users">
 
 <div class="page-heading">
-<h1>User Management</h1>
-<p>Manage registered GAEL TECH users, balances and profiles.</p>
+
+<h1>Gestion des utilisateurs</h1>
+
+<p>
+Consultez et gérez les comptes GAEL TECH.
+</p>
+
 </div>
 
 <div class="panel">
 
 <div class="panel-header">
-<h3>All Registered Users</h3>
-<button class="refresh-btn" id="refreshUsers">↻ Refresh</button>
+
+<h3>Tous les utilisateurs inscrits</h3>
+
+<button
+class="refresh-btn"
+id="refreshUsers"
+>
+↻ Actualiser
+</button>
+
 </div>
 
 <div class="user-toolbar">
 
-<input type="search" id="userSearch"
+<input
+type="search"
+id="userSearch"
 class="search-input"
-placeholder="Search name, email or ID...">
+placeholder="Rechercher un nom, e-mail ou ID..."
+>
 
-<select id="userStatusFilter" class="filter-select">
-<option value="all">All Users</option>
-<option value="active">Active Users</option>
-<option value="suspended">Suspended Users</option>
+<select
+id="userStatusFilter"
+class="filter-select"
+>
+
+<option value="all">Tous les utilisateurs</option>
+
+<option value="active">Comptes actifs</option>
+
+<option value="pending">En attente</option>
+
+<option value="suspended">Comptes suspendus</option>
+
 </select>
 
 </div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
-<th>User ID</th>
-<th>Name</th>
-<th>Email</th>
-<th>Balance</th>
-<th>Status</th>
+<th>ID utilisateur</th>
+<th>Nom</th>
+<th>E-mail</th>
+<th>Solde</th>
+<th>Statut</th>
 <th>Actions</th>
 </tr>
 </thead>
+
 <tbody id="usersTable">
-<tr><td colspan="6" class="empty">No users loaded.</td></tr>
+
+<tr>
+<td colspan="6" class="empty">
+Chargement des utilisateurs...
+</td>
+</tr>
+
 </tbody>
+
 </table>
+
 </div>
 
 </div>
+
 </section>
+
 
 <!-- DEPOSITS -->
 
 <section class="page" id="deposits">
 
 <div class="page-heading">
-<h1>Deposit Management</h1>
-<p>View deposit records stored in Firestore.</p>
+
+<h1>Gestion des dépôts</h1>
+
+<p>
+Consultez et vérifiez les paiements des utilisateurs.
+</p>
+
 </div>
 
 <div class="stats-grid">
 
 <div class="stat-card">
-<small>Total Deposits</small>
+<small>Total des dépôts</small>
 <h2 id="depositCount">0</h2>
 </div>
 
 <div class="stat-card">
-<small>Pending Deposits</small>
+<small>Dépôts en attente</small>
 <h2 id="pendingDeposits">0</h2>
 </div>
 
 <div class="stat-card">
-<small>Approved Deposits</small>
+<small>Dépôts approuvés</small>
 <h2 id="approvedDeposits">0</h2>
 </div>
 
 <div class="stat-card">
-<small>Rejected Deposits</small>
+<small>Dépôts refusés</small>
 <h2 id="rejectedDeposits">0</h2>
 </div>
 
@@ -775,1293 +986,682 @@ placeholder="Search name, email or ID...">
 <div class="panel">
 
 <div class="panel-header">
-<h3>Deposit History</h3>
-<button class="refresh-btn" id="refreshDeposits">↻ Refresh</button>
+
+<h3>Historique des dépôts</h3>
+
+<button
+class="refresh-btn"
+id="refreshDeposits"
+>
+↻ Actualiser
+</button>
+
 </div>
 
 <input
 type="search"
 id="depositSearch"
 class="search-input"
-placeholder="Search deposit ID or user ID..."
+placeholder="Rechercher un dépôt ou un utilisateur..."
 >
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
-<th>Deposit ID</th>
-<th>User ID</th>
-<th>Amount</th>
-<th>Currency</th>
-<th>Method</th>
-<th>Reference</th>
-<th>Status</th>
+<th>ID dépôt</th>
+<th>ID utilisateur</th>
+<th>Montant</th>
+<th>Devise</th>
+<th>Méthode</th>
+<th>Référence</th>
+<th>Statut</th>
 <th>Date</th>
+<th>Action</th>
 </tr>
 </thead>
+
 <tbody id="depositsTable">
+
 <tr>
-<td colspan="8" class="empty">No deposits loaded.</td>
+<td colspan="9" class="empty">
+Chargement des dépôts...
+</td>
 </tr>
+
 </tbody>
+
 </table>
+
 </div>
 
 </div>
+
 </section>
+
 
 <!-- WITHDRAWALS -->
 
 <section class="page" id="withdrawals">
 
 <div class="page-heading">
-<h1>Withdrawal Management</h1>
-<p>Review and process withdrawal requests.</p>
+
+<h1>Gestion des retraits</h1>
+
+<p>
+Examinez et traitez les demandes de retrait.
+</p>
+
 </div>
 
 <div class="panel">
-<div class="panel-header"><h3>Withdrawal Requests</h3></div>
+
+<div class="panel-header">
+
+<h3>Demandes de retrait</h3>
+
+<button
+class="refresh-btn"
+id="refreshWithdrawals"
+>
+↻ Actualiser
+</button>
+
+</div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
-<th>Withdrawal ID</th>
-<th>User ID</th>
-<th>Amount</th>
-<th>Method</th>
-<th>Status</th>
+<th>ID retrait</th>
+<th>ID utilisateur</th>
+<th>Montant</th>
+<th>Méthode</th>
+<th>Statut</th>
 <th>Action</th>
 </tr>
 </thead>
+
 <tbody id="withdrawalsTable">
-<tr><td colspan="6" class="empty">No withdrawals loaded.</td></tr>
+
+<tr>
+<td colspan="6" class="empty">
+Chargement des retraits...
+</td>
+</tr>
+
 </tbody>
+
 </table>
+
 </div>
+
 </div>
+
 </section>
+
 
 <!-- REFERRALS -->
 
 <section class="page" id="referrals">
 
 <div class="page-heading">
-<h1>Referral Management</h1>
-<p>View referral activity.</p>
+
+<h1>Gestion des parrainages</h1>
+
+<p>
+Suivez les activités de parrainage.
+</p>
+
 </div>
 
 <div class="panel">
-<div class="panel-header"><h3>All Referrals</h3></div>
+
+<div class="panel-header">
+
+<h3>Tous les parrainages</h3>
+
+<button
+class="refresh-btn"
+id="refreshReferrals"
+>
+↻ Actualiser
+</button>
+
+</div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
-<th>Referral ID</th>
-<th>Referrer</th>
-<th>Referred User</th>
-<th>Status</th>
+<th>ID parrainage</th>
+<th>Parrain</th>
+<th>Utilisateur invité</th>
+<th>Statut</th>
 <th>Date</th>
 </tr>
 </thead>
+
 <tbody id="referralsTable">
-<tr><td colspan="5" class="empty">No referrals loaded.</td></tr>
+
+<tr>
+<td colspan="5" class="empty">
+Chargement des parrainages...
+</td>
+</tr>
+
 </tbody>
+
 </table>
+
 </div>
+
 </div>
+
 </section>
+
 
 <!-- NOTIFICATIONS -->
 
 <section class="page" id="notifications">
 
 <div class="page-heading">
-<h1>Notifications Center</h1>
-<p>Prepare system notifications.</p>
+
+<h1>Centre de notifications</h1>
+
+<p>
+Préparez les annonces destinées aux utilisateurs.
+</p>
+
 </div>
 
 <div class="panel">
-<div class="panel-header"><h3>Create Notification</h3></div>
 
-<form id="notificationForm" class="notification-form">
+<div class="panel-header">
+<h3>Créer une notification</h3>
+</div>
 
-<input type="text" id="notificationTitle"
-placeholder="Notification title" maxlength="100" required>
+<form
+id="notificationForm"
+class="notification-form"
+>
 
-<textarea id="notificationMessage"
-placeholder="Write notification message..."
-maxlength="2000" required></textarea>
+<input
+type="text"
+id="notificationTitle"
+placeholder="Titre de la notification"
+maxlength="100"
+required
+>
 
-<button type="submit" class="send-btn" id="sendNotificationBtn">
-SEND NOTIFICATION
+<textarea
+id="notificationMessage"
+placeholder="Écrivez votre message..."
+maxlength="2000"
+required
+></textarea>
+
+<button
+type="submit"
+class="send-btn"
+id="sendNotificationBtn"
+>
+ENVOYER LA NOTIFICATION
 </button>
 
 </form>
 
-<p id="notificationStatus" class="muted"></p>
+<p
+id="notificationStatus"
+class="muted"
+></p>
 
-<p class="muted">
-Notification delivery requires a backend endpoint.
-</p>
 </div>
+
 </section>
 
-<!-- LOGS -->
+
+<!-- ADMIN LOGS -->
 
 <section class="page" id="logs">
 
 <div class="page-heading">
-<h1>Administrator Activity</h1>
-<p>Monitor administrator actions.</p>
+
+<h1>Activités administrateur</h1>
+
+<p>
+Suivez les opérations effectuées dans GAEL TECH.
+</p>
+
 </div>
 
 <div class="panel">
-<div class="panel-header"><h3>Audit Logs</h3></div>
+
+<div class="panel-header">
+
+<h3>Journal des activités</h3>
+
+<button
+class="refresh-btn"
+id="refreshLogs"
+>
+↻ Actualiser
+</button>
+
+</div>
 
 <div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
-<th>Administrator</th>
+<th>Administrateur</th>
 <th>Action</th>
-<th>Target ID</th>
+<th>ID cible</th>
 <th>Date</th>
 </tr>
 </thead>
+
 <tbody id="logsTable">
-<tr><td colspan="4" class="empty">No logs loaded.</td></tr>
+
+<tr>
+<td colspan="4" class="empty">
+Chargement des activités...
+</td>
+</tr>
+
 </tbody>
+
 </table>
+
 </div>
+
 </div>
+
 </section>
+
 
 </main>
 </div>
 </section>
 
+
 <!-- USER PROFILE MODAL -->
 
-<div class="profile-modal" id="profileModal">
+<div
+class="profile-modal"
+id="profileModal"
+>
 
 <div class="profile-box">
 
 <div class="profile-header">
-<h2>User Profile</h2>
 
-<button class="close-profile" id="closeProfile" type="button">
-CLOSE
+<h2>Profil utilisateur</h2>
+
+<button
+class="close-profile"
+id="closeProfile"
+type="button"
+>
+FERMER
 </button>
+
 </div>
 
 <div id="profileContent">
-<p class="muted">Select a user to view their profile.</p>
+
+<p class="muted">
+Sélectionnez un utilisateur pour consulter son profil.
+</p>
+
+</div>
+
 </div>
 
 </div>
-</div>
 
-<!-- PART 2 CONTINUES WITH JAVASCRIPT --><script type="module">
+<!-- PART 2: JAVASCRIPT CONTINUES HERE --><script>
+/* =========================================
+   GAEL TECH ADMIN CONTROL CENTER
+   PART 2 — JAVASCRIPT
+========================================= */
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
-getAuth,
-setPersistence,
-browserLocalPersistence,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
-} from
-"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-
-/* CONFIGURATION */
-
-const firebaseConfig = {
-apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
-authDomain: "gael-tech.firebaseapp.com",
-databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
-projectId: "gael-tech",
-storageBucket: "gael-tech.firebasestorage.app",
-messagingSenderId: "530378369290",
-appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
-measurementId: "G-7RVJGGXPD1"
-};
-
-const ADMIN_EMAIL = "gaelmpango080@gmail.com";
-
-const API_BASE =
-"https://gael-tech-admin-v4.gaelmpango080.workers.dev";
-
-
-/* FIREBASE */
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const API_URL = "YOUR_WORKER_URL";
 
 let currentUser = null;
-let dashboardData = {};
+let allUsers = [];
+let allDeposits = [];
+let allWithdrawals = [];
 
+/* FIREBASE AUTHENTICATION */
 
-/* HELPERS */
+auth.onAuthStateChanged(async (user) => {
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
 
-const $ = id => document.getElementById(id);
+    currentUser = user;
 
-function setStatus(element,message,color="#ff6464"){
-if(!element)return;
-element.textContent=message;
-element.style.color=color;
-}
+    try {
+        const token = await user.getIdToken();
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-})[char]);
-}
+        const response = await fetch(API_URL + "/admin", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
 
-function formatDate(value){
+        const result = await response.json();
 
-if(!value)return "—";
+        if (!response.ok || !result.success) {
+            alert("Accès administrateur refusé.");
+            await auth.signOut();
+            window.location.href = "login.html";
+            return;
+        }
 
-let date;
+        loadDashboard();
 
-if(typeof value==="object" && value.seconds){
-date=new Date(value.seconds*1000);
-}else{
-date=new Date(value);
-}
-
-if(Number.isNaN(date.getTime()))return "—";
-
-return date.toLocaleString();
-
-}
-
-function formatMoney(value){
-
-const amount=Number(value);
-
-if(!Number.isFinite(amount))return "—";
-
-return amount.toLocaleString(undefined,{
-minimumFractionDigits:2,
-maximumFractionDigits:2
+    } catch (error) {
+        console.error(error);
+        alert("Erreur de connexion au serveur.");
+    }
 });
 
+/* API REQUEST */
+
+async function adminRequest(action, data = {}) {
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch(API_URL + "/admin", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            action,
+            ...data
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || "Une erreur est survenue.");
+    }
+
+    return result;
 }
 
-function getStatusBadge(status){
+/* DASHBOARD */
 
-const value=String(status||"pending").toLowerCase();
+async function loadDashboard() {
+    try {
+        const result = await adminRequest("dashboard");
 
-return `<span class="badge ${escapeHTML(value)}">
-${escapeHTML(value)}
-</span>`;
+        setText("totalUsers", result.totalUsers ?? 0);
+        setText("totalDeposits", result.totalDeposits ?? 0);
+        setText("totalWithdrawals", result.totalWithdrawals ?? 0);
+        setText("totalTransactions", result.totalTransactions ?? 0);
 
+        await loadUsers();
+        await loadDeposits();
+        await loadWithdrawals();
+
+    } catch (error) {
+        console.error(error);
+    }
 }
 
-function getUserId(user){
-return String(user.uid||user.id||"");
+/* USERS */
+
+async function loadUsers() {
+    try {
+        const result = await adminRequest("getUsers");
+
+        allUsers = result.users || [];
+
+        renderUsers(allUsers);
+
+    } catch (error) {
+        console.error(error);
+    }
 }
 
-function getUserName(user){
-return user.displayName||user.name||user.fullName||user.username||"—";
+function renderUsers(users) {
+    const container = document.getElementById("usersList");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!users.length) {
+        container.innerHTML = "<p>Aucun utilisateur trouvé.</p>";
+        return;
+    }
+
+    users.forEach(user => {
+        const item = document.createElement("div");
+
+        item.className = "user-item";
+
+        item.innerHTML = `
+            <div>
+                <strong>${escapeHTML(user.name || "Utilisateur")}</strong>
+                <p>${escapeHTML(user.email || "")}</p>
+            </div>
+            <button onclick="viewUser('${escapeHTML(user.uid)}')">
+                Voir
+            </button>
+        `;
+
+        container.appendChild(item);
+    });
 }
 
-function getUserBalance(user){
+function viewUser(uid) {
+    const user = allUsers.find(u => u.uid === uid);
 
-return user.balanceFc ??
-user.balance ??
-user.walletBalance ??
-user.availableBalance ??
-user.accountBalance ??
-0;
+    if (!user) return;
 
+    const container = document.getElementById("userProfile");
+
+    if (!container) return;
+
+    container.innerHTML = `
+        <h3>Profil utilisateur</h3>
+        <p>Nom : ${escapeHTML(user.name || "")}</p>
+        <p>Email : ${escapeHTML(user.email || "")}</p>
+        <p>Téléphone : ${escapeHTML(user.phone || "")}</p>
+        <p>Statut : ${escapeHTML(user.status || "")}</p>
+        <p>Solde : ${Number(user.balance || 0).toLocaleString()}</p>
+    `;
 }
 
+/* DEPOSITS */
 
-/* API CONNECTION */
+async function loadDeposits() {
+    try {
+        const result = await adminRequest("getDeposits");
 
-async function apiRequest(path,method="GET",body=null){
+        allDeposits = result.deposits || [];
 
-if(!currentUser){
-throw new Error("You are not logged in.");
+        renderDeposits(allDeposits);
+
+    } catch (error) {
+        console.error(error);
+    }
 }
 
-const token=await currentUser.getIdToken();
+function renderDeposits(deposits) {
+    const container = document.getElementById("depositsList");
 
-const options={
-method,
-headers:{
-"Authorization":`Bearer ${token}`,
-"Content-Type":"application/json"
-}
-};
+    if (!container) return;
 
-if(body){
-options.body=JSON.stringify(body);
-}
+    container.innerHTML = "";
 
-let response;
+    deposits.forEach(deposit => {
+        const item = document.createElement("div");
 
-try{
+        item.className = "transaction-item";
 
-response=await fetch(API_BASE+path,options);
+        item.innerHTML = `
+            <p>Utilisateur : ${escapeHTML(deposit.uid || "")}</p>
+            <p>Montant : ${Number(deposit.amount || 0).toLocaleString()}</p>
+            <p>Statut : ${escapeHTML(deposit.status || "En attente")}</p>
+            <button onclick="approveDeposit('${escapeHTML(deposit.id)}')">
+                Approuver
+            </button>
+            <button onclick="rejectDeposit('${escapeHTML(deposit.id)}')">
+                Refuser
+            </button>
+        `;
 
-}catch(error){
-
-throw new Error(
-"Cannot connect to Admin API. Check the Worker URL and CORS settings."
-);
-
-}
-
-const responseText=await response.text();
-
-let result;
-
-try{
-
-result=JSON.parse(responseText);
-
-}catch{
-
-throw new Error(
-`Invalid API response. HTTP ${response.status}`
-);
-
+        container.appendChild(item);
+    });
 }
 
-if(!response.ok || result.success===false){
+async function approveDeposit(id) {
+    if (!confirm("Confirmer l'approbation de ce dépôt ?")) return;
 
-throw new Error(
-result.error||result.message||`API error ${response.status}`
-);
+    try {
+        await adminRequest("approveDeposit", { id });
 
+        alert("Dépôt approuvé.");
+
+        await loadDashboard();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
-return result;
+async function rejectDeposit(id) {
+    if (!confirm("Refuser ce dépôt ?")) return;
 
+    try {
+        await adminRequest("rejectDeposit", { id });
+
+        alert("Dépôt refusé.");
+
+        await loadDashboard();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
-
-
-/* LOGIN */
-
-$("loginForm").addEventListener("submit",async event=>{
-
-event.preventDefault();
-
-const email=$("adminEmail").value.trim().toLowerCase();
-const password=$("adminPassword").value;
-const button=$("loginBtn");
-
-if(!email||!password){
-
-setStatus($("loginStatus"),"Enter your email and password.");
-
-return;
-
-}
-
-if(email!==ADMIN_EMAIL){
-
-setStatus($("loginStatus"),"Unauthorized administrator email.");
-
-return;
-
-}
-
-button.disabled=true;
-button.textContent="PLEASE WAIT...";
-
-setStatus(
-$("loginStatus"),
-"Connecting to Firebase...",
-"#d6b45c"
-);
-
-try{
-
-await setPersistence(auth,browserLocalPersistence);
-
-const credential=await signInWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-if(credential.user.email?.toLowerCase()!==ADMIN_EMAIL){
-
-await signOut(auth);
-
-throw new Error("Unauthorized administrator.");
-
-}
-
-if(!credential.user.emailVerified){
-
-await signOut(auth);
-
-throw new Error("Please verify your administrator email.");
-
-}
-
-setStatus(
-$("loginStatus"),
-"Login successful.",
-"#35d07f"
-);
-
-}catch(error){
-
-setStatus($("loginStatus"),error.message);
-
-}finally{
-
-button.disabled=false;
-button.textContent="LOGIN TO DASHBOARD";
-
-}
-
-});
-
-
-/* AUTHENTICATION STATE */
-
-onAuthStateChanged(auth,async user=>{
-
-if(!user){
-
-currentUser=null;
-
-$("loginScreen").classList.remove("hidden");
-$("dashboardScreen").classList.add("hidden");
-
-return;
-
-}
-
-if(
-user.email?.toLowerCase()!==ADMIN_EMAIL ||
-!user.emailVerified
-){
-
-await signOut(auth);
-
-setStatus(
-$("loginStatus"),
-"This account is not authorized."
-);
-
-return;
-
-}
-
-currentUser=user;
-
-$("loginScreen").classList.add("hidden");
-$("dashboardScreen").classList.remove("hidden");
-
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
-
-$("overview").classList.add("active");
-
-document.querySelectorAll(".nav-btn").forEach(button=>{
-button.classList.remove("active");
-});
-
-document.querySelector('[data-page="overview"]')
-?.classList.add("active");
-
-$("loggedAdmin").textContent=user.email;
-
-await loadDashboard();
-
-});
-
-
-/* LOAD DASHBOARD */
-
-async function loadDashboard(){
-
-setStatus(
-$("dashboardStatus"),
-"Loading dashboard...",
-"#d6b45c"
-);
-
-try{
-
-dashboardData=await apiRequest("/admin");
-
-renderDashboard();
-
-setStatus(
-$("dashboardStatus"),
-"Dashboard updated successfully.",
-"#35d07f"
-);
-
-}catch(error){
-
-setStatus($("dashboardStatus"),error.message);
-
-}
-
-}
-
-
-/* RENDER DASHBOARD */
-
-function renderDashboard(){
-
-const stats=dashboardData.stats||{};
-
-$("totalUsers").textContent=stats.totalUsers??0;
-$("activeUsers").textContent=stats.activeUsers??0;
-$("suspendedUsers").textContent=stats.suspendedUsers??0;
-$("totalReferrals").textContent=stats.totalReferrals??0;
-$("totalWithdrawals").textContent=stats.totalWithdrawals??0;
-$("totalDeposits").textContent=(dashboardData.deposits||[]).length;
-
-renderRecentUsers();
-renderUsers();
-renderDeposits();
-renderWithdrawals();
-renderReferrals();
-renderLogs();
-
-}
-
-
-/* RECENT USERS */
-
-function renderRecentUsers(){
-
-const users=dashboardData.recentUsers||[];
-const table=$("recentUsersTable");
-
-if(!users.length){
-
-table.innerHTML=`
-<tr>
-<td colspan="4" class="empty">No recent users found.</td>
-</tr>`;
-
-return;
-
-}
-
-table.innerHTML=users.map(user=>`
-
-<tr>
-<td>${escapeHTML(getUserId(user)||"—")}</td>
-<td>${escapeHTML(getUserName(user))}</td>
-<td>${escapeHTML(user.email||"—")}</td>
-<td>${getStatusBadge(user.status)}</td>
-</tr>
-
-`).join("");
-
-}
-
-
-/* USER MANAGEMENT */
-
-function renderUsers(){
-
-const users=dashboardData.users||[];
-const table=$("usersTable");
-
-const search=$("userSearch").value.trim().toLowerCase();
-const statusFilter=$("userStatusFilter").value;
-
-const filtered=users.filter(user=>{
-
-const searchable=[
-user.uid,
-user.id,
-user.email,
-user.displayName,
-user.name,
-user.fullName,
-user.username,
-user.phone
-].join(" ").toLowerCase();
-
-const matchesSearch=searchable.includes(search);
-
-const status=String(user.status||"active").toLowerCase();
-
-const matchesStatus=
-statusFilter==="all" ||
-status===statusFilter;
-
-return matchesSearch&&matchesStatus;
-
-});
-
-if(!filtered.length){
-
-table.innerHTML=`
-<tr>
-<td colspan="6" class="empty">No users found.</td>
-</tr>`;
-
-return;
-
-}
-
-table.innerHTML=filtered.map(user=>{
-
-const uid=getUserId(user);
-
-const status=String(user.status||"active").toLowerCase();
-
-const suspended=status==="suspended";
-
-return `
-
-<tr>
-
-<td>${escapeHTML(uid||"—")}</td>
-
-<td>${escapeHTML(getUserName(user))}</td>
-
-<td>${escapeHTML(user.email||"—")}</td>
-
-<td>${escapeHTML(formatMoney(getUserBalance(user)))}</td>
-
-<td>${getStatusBadge(status)}</td>
-
-<td>
-
-<button
-class="action-btn view-btn"
-data-view-uid="${escapeHTML(uid)}"
->
-View Profile
-</button>
-
-${uid?(suspended?
-
-`<button
-class="action-btn activate-btn"
-data-uid="${escapeHTML(uid)}"
->
-Activate
-</button>`
-
-:
-
-`<button
-class="action-btn suspend-btn"
-data-uid="${escapeHTML(uid)}"
->
-Suspend
-</button>`
-
-):""}
-
-</td>
-
-</tr>
-
-`;
-
-}).join("");
-
-}
-
-
-/* USER SEARCH AND FILTERS */
-
-$("userSearch").addEventListener("input",renderUsers);
-
-$("userStatusFilter").addEventListener("change",renderUsers);
-
-$("refreshUsers").addEventListener("click",loadDashboard);
-
-
-/* USER PROFILE */
-
-function profileItem(label,value){
-
-return `
-
-<div class="profile-item">
-
-<small>${escapeHTML(label)}</small>
-
-<strong>${escapeHTML(value??"—")}</strong>
-
-</div>
-
-`;
-
-}
-
-
-function showUserProfile(uid){
-
-const users=dashboardData.users||[];
-
-const user=users.find(item=>getUserId(item)===String(uid));
-
-if(!user){
-
-alert("User profile could not be found.");
-
-return;
-
-}
-
-const referrals=dashboardData.referrals||[];
-
-const userReferrals=referrals.filter(item=>{
-
-const referrerUid=
-item.referrerUid||
-item.referrerId||
-(typeof item.referrer==="string"?item.referrer:"");
-
-return String(referrerUid)===String(uid);
-
-});
-
-const name=getUserName(user);
-const balance=getUserBalance(user);
-
-$("profileContent").innerHTML=`
-
-<div class="profile-grid">
-
-${profileItem("Full Name",name)}
-${profileItem("Username",user.username||"—")}
-${profileItem("Email",user.email||"—")}
-${profileItem("Phone",user.phone||user.phoneNumber||"—")}
-${profileItem("User ID",getUserId(user))}
-${profileItem("Account Status",user.status||"active")}
-${profileItem("Balance",formatMoney(balance))}
-${profileItem("Wallet Balance",formatMoney(balance))}
-${profileItem("Total Earnings",formatMoney(user.totalEarnings??user.earnings??0))}
-${profileItem("Referral Code",user.referralCode||"—")}
-${profileItem("Referred By",user.referredBy||user.referrerUid||"—")}
-${profileItem("Registration Date",formatDate(user.createdAt||user.registeredAt))}
-
-</div>
-
-<div class="profile-section">
-
-<h3>Referral History (${userReferrals.length})</h3>
-
-${userReferrals.length?`
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Referral ID</th>
-<th>Referred User</th>
-<th>Status</th>
-<th>Date</th>
-</tr>
-</thead>
-
-<tbody>
-
-${userReferrals.map(item=>`
-
-<tr>
-<td>${escapeHTML(item.id||item.referralId||"—")}</td>
-<td>${escapeHTML(item.referredUser||item.referredUid||item.userId||"—")}</td>
-<td>${getStatusBadge(item.status)}</td>
-<td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
-</tr>
-
-`).join("")}
-
-</tbody>
-</table>
-</div>
-
-`:`<div class="profile-empty">No referral history found for this user.</div>`}
-
-</div>
-
-<div class="profile-section">
-
-<h3>Additional Account Information</h3>
-
-<div class="profile-grid">
-
-${profileItem("Country",user.country||"—")}
-${profileItem("Last Login",formatDate(user.lastLogin||user.lastLoginAt))}
-${profileItem("Updated At",formatDate(user.updatedAt))}
-${profileItem("Account Type",user.accountType||user.role||"—")}
-
-</div>
-
-</div>
-
-`;
-
-$("profileModal").classList.add("show");
-
-}
-
-
-$("usersTable").addEventListener("click",async event=>{
-
-const viewButton=event.target.closest(".view-btn");
-
-if(viewButton){
-
-showUserProfile(viewButton.dataset.viewUid);
-
-return;
-
-}
-
-const button=event.target.closest(".activate-btn,.suspend-btn");
-
-if(!button)return;
-
-const uid=button.dataset.uid;
-
-const action=button.classList.contains("activate-btn")
-?"activate":"suspend";
-
-if(!confirm(`Are you sure you want to ${action} this user?`))return;
-
-button.disabled=true;
-
-try{
-
-await apiRequest("/admin","POST",{action,uid});
-
-await loadDashboard();
-
-}catch(error){
-
-alert(error.message);
-
-}finally{
-
-button.disabled=false;
-
-}
-
-});
-
-
-/* CLOSE PROFILE */
-
-$("closeProfile").addEventListener("click",()=>{
-$("profileModal").classList.remove("show");
-});
-
-$("profileModal").addEventListener("click",event=>{
-
-if(event.target===$("profileModal")){
-$("profileModal").classList.remove("show");
-}
-
-});
-
-document.addEventListener("keydown",event=>{
-
-if(event.key==="Escape"){
-$("profileModal").classList.remove("show");
-}
-
-});
-
-
-/* DEPOSIT MANAGEMENT */
-
-function renderDeposits(){
-
-const deposits=dashboardData.deposits||[];
-const table=$("depositsTable");
-
-const search=$("depositSearch").value.trim().toLowerCase();
-
-const pending=deposits.filter(item=>
-String(item.status||"pending").toLowerCase()==="pending"
-).length;
-
-const approved=deposits.filter(item=>
-String(item.status||"").toLowerCase()==="approved"
-).length;
-
-const rejected=deposits.filter(item=>
-String(item.status||"").toLowerCase()==="rejected"
-).length;
-
-$("depositCount").textContent=deposits.length;
-$("pendingDeposits").textContent=pending;
-$("approvedDeposits").textContent=approved;
-$("rejectedDeposits").textContent=rejected;
-
-const filtered=deposits.filter(item=>{
-
-const searchable=[
-item.id,
-item.uid,
-item.userId,
-item.reference,
-item.transactionId,
-item.referenceId,
-item.paymentReference,
-item.method,
-item.Method
-].join(" ").toLowerCase();
-
-return searchable.includes(search);
-
-});
-
-if(!filtered.length){
-
-table.innerHTML=`
-<tr>
-<td colspan="8" class="empty">
-${deposits.length?"No deposits match your search.":"No deposit records found."}
-</td>
-</tr>`;
-
-return;
-
-}
-
-table.innerHTML=filtered.map(item=>{
-
-const id=item.id||item.depositId||item.transactionId||"—";
-
-const userId=item.uid||item.userId||item.userUid||"—";
-
-const amount=item.amount??item.amountFc??item.value??0;
-
-const currency=item.currency||item.Currency||"—";
-
-const method=item.method||item.Method||item.paymentMethod||"—";
-
-const reference=
-item.reference||
-item.transactionReference||
-item.referenceId||
-item.paymentReference||
-item.transactionId||
-"—";
-
-const status=String(item.status||"pending").toLowerCase();
-
-const date=item.createdAt||item.date||item.timestamp||item.updatedAt;
-
-return `
-
-<tr>
-
-<td>${escapeHTML(id)}</td>
-
-<td>${escapeHTML(userId)}</td>
-
-<td>${escapeHTML(formatMoney(amount))}</td>
-
-<td>${escapeHTML(currency)}</td>
-
-<td>${escapeHTML(method)}</td>
-
-<td>${escapeHTML(reference)}</td>
-
-<td>${getStatusBadge(status)}</td>
-
-<td>${escapeHTML(formatDate(date))}</td>
-
-</tr>
-
-`;
-
-}).join("");
-
-}
-
-$("depositSearch").addEventListener("input",renderDeposits);
-
-$("refreshDeposits").addEventListener("click",loadDashboard);
-
 
 /* WITHDRAWALS */
 
-function renderWithdrawals(){
+async function loadWithdrawals() {
+    try {
+        const result = await adminRequest("getWithdrawals");
 
-const withdrawals=dashboardData.withdrawals||[];
-const table=$("withdrawalsTable");
+        allWithdrawals = result.withdrawals || [];
 
-if(!withdrawals.length){
+        renderWithdrawals(allWithdrawals);
 
-table.innerHTML=`
-<tr>
-<td colspan="6" class="empty">No withdrawals found.</td>
-</tr>`;
-
-return;
-
+    } catch (error) {
+        console.error(error);
+    }
 }
 
-table.innerHTML=withdrawals.map(item=>{
+function renderWithdrawals(withdrawals) {
+    const container = document.getElementById("withdrawalsList");
 
-const id=item.id||item.withdrawalId;
+    if (!container) return;
 
-const status=String(item.status||"pending").toLowerCase();
+    container.innerHTML = "";
 
-return `
+    withdrawals.forEach(withdrawal => {
+        const item = document.createElement("div");
 
-<tr>
+        item.className = "transaction-item";
 
-<td>${escapeHTML(id||"—")}</td>
+        item.innerHTML = `
+            <p>Utilisateur : ${escapeHTML(withdrawal.uid || "")}</p>
+            <p>Montant : ${Number(withdrawal.amount || 0).toLocaleString()}</p>
+            <p>Statut : ${escapeHTML(withdrawal.status || "")}</p>
+            <button onclick="processWithdrawal('${escapeHTML(withdrawal.id)}')">
+                Traiter
+            </button>
+        `;
 
-<td>${escapeHTML(item.uid||item.userId||"—")}</td>
-
-<td>${escapeHTML(formatMoney(item.amount))}</td>
-
-<td>${escapeHTML(item.method||item.Method||"—")}</td>
-
-<td>${getStatusBadge(status)}</td>
-
-<td>
-
-${status==="pending"&&id?`
-
-<button class="action-btn approve-btn" data-id="${escapeHTML(id)}">
-Approve
-</button>
-
-<button class="action-btn reject-btn" data-id="${escapeHTML(id)}">
-Reject
-</button>
-
-`:"—"}
-
-</td>
-
-</tr>
-
-`;
-
-}).join("");
-
+        container.appendChild(item);
+    });
 }
 
+async function processWithdrawal(id) {
+    if (!confirm("Confirmer le traitement de ce retrait ?")) return;
 
-/* WITHDRAWAL ACTIONS */
+    try {
+        await adminRequest("processWithdrawal", { id });
 
-$("withdrawalsTable").addEventListener("click",async event=>{
+        alert("Demande de retrait traitée.");
 
-const button=event.target.closest(".approve-btn,.reject-btn");
+        await loadDashboard();
 
-if(!button)return;
-
-const withdrawalId=button.dataset.id;
-
-const approve=button.classList.contains("approve-btn");
-
-const action=approve?"approveWithdrawal":"rejectWithdrawal";
-
-if(!confirm(
-`Are you sure you want to ${approve?"approve":"reject"} this withdrawal?`
-))return;
-
-button.disabled=true;
-
-try{
-
-await apiRequest("/admin","POST",{
-action,
-withdrawalId
-});
-
-await loadDashboard();
-
-}catch(error){
-
-alert(error.message);
-
-}finally{
-
-button.disabled=false;
-
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
-});
+/* SEARCH */
 
+function searchUsers(value) {
+    const query = value.toLowerCase();
 
-/* REFERRALS */
+    const filtered = allUsers.filter(user =>
+        (user.name || "").toLowerCase().includes(query) ||
+        (user.email || "").toLowerCase().includes(query)
+    );
 
-function renderReferrals(){
-
-const referrals=dashboardData.referrals||[];
-const table=$("referralsTable");
-
-if(!referrals.length){
-
-table.innerHTML=`
-<tr>
-<td colspan="5" class="empty">No referrals found.</td>
-</tr>`;
-
-return;
-
+    renderUsers(filtered);
 }
-
-table.innerHTML=referrals.map(item=>`
-
-<tr>
-
-<td>${escapeHTML(item.id||item.referralId||"—")}</td>
-
-<td>${escapeHTML(item.referrer||item.referrerUid||item.referrerId||"—")}</td>
-
-<td>${escapeHTML(item.referredUser||item.referredUid||item.userId||"—")}</td>
-
-<td>${getStatusBadge(item.status)}</td>
-
-<td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
-
-</tr>
-
-`).join("");
-
-}
-
-
-/* ADMIN LOGS */
-
-function renderLogs(){
-
-const logs=dashboardData.auditLogs||dashboardData.adminLogs||[];
-const table=$("logsTable");
-
-if(!logs.length){
-
-table.innerHTML=`
-<tr>
-<td colspan="4" class="empty">No activity logs found.</td>
-</tr>`;
-
-return;
-
-}
-
-table.innerHTML=logs.map(log=>`
-
-<tr>
-
-<td>${escapeHTML(log.adminEmail||"—")}</td>
-
-<td>${escapeHTML(log.action||"—")}</td>
-
-<td>${escapeHTML(log.uid||log.targetId||"—")}</td>
-
-<td>${escapeHTML(formatDate(log.createdAt||log.timestamp))}</td>
-
-</tr>
-
-`).join("");
-
-}
-
-
-/* NAVIGATION */
-
-document.querySelectorAll(".nav-btn").forEach(button=>{
-
-button.addEventListener("click",()=>{
-
-const page=button.dataset.page;
-
-document.querySelectorAll(".page").forEach(section=>{
-section.classList.remove("active");
-});
-
-document.querySelectorAll(".nav-btn").forEach(nav=>{
-nav.classList.remove("active");
-});
-
-$(page)?.classList.add("active");
-
-button.classList.add("active");
-
-});
-
-});
-
 
 /* REFRESH */
 
-$("refreshDashboard").addEventListener("click",loadDashboard);
-
-
-/* NOTIFICATIONS */
-
-$("notificationForm").addEventListener("submit",event=>{
-
-event.preventDefault();
-
-const title=$("notificationTitle").value.trim();
-const message=$("notificationMessage").value.trim();
-
-if(!title||!message){
-
-setStatus(
-$("notificationStatus"),
-"Please enter a title and message."
-);
-
-return;
-
+async function refreshDashboard() {
+    await loadDashboard();
 }
-
-setStatus(
-$("notificationStatus"),
-"Notification endpoint is not configured. No notification was sent.",
-"#d6b45c"
-);
-
-});
-
 
 /* LOGOUT */
 
-$("logoutBtn").addEventListener("click",async()=>{
+async function adminLogout() {
+    if (!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
 
-if(!confirm("Are you sure you want to logout?"))return;
+    await auth.signOut();
 
-try{
-
-await signOut(auth);
-
-}catch(error){
-
-alert(error.message);
-
+    window.location.href = "login.html";
 }
 
-});
+/* HELPERS */
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) element.textContent = value;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
 
 </script>
-
-</body>
-</html>
