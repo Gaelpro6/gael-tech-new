@@ -1,262 +1,1148 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>GAEL TECH | Tableau de bord</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --bg:#080808;
-  --panel:#151515;
-  --gold:#d6ad55;
-  --light:#f5d98b;
-  --muted:#999;
-  --border:#39301e;
-  --green:#39c987;
-  --red:#ed6868;
+px;
 }
 
-body{
-  background:var(--bg);
-  color:#fff;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+.nav-btn.active{
+  color:var(--gold);
 }
 
-button,input{font:inherit}
-button{cursor:pointer}
-
-.app{
-  max-width:1100px;
-  margin:auto;
-  padding:20px;
-  padding-bottom:100px;
+.nav-btn small{
+  display:block;
+  margin-top:4px;
 }
 
-.header{
+.badge{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:10px;
+  background:#292315;
+  color:var(--light);
+}
+
+.list-item{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:25px;
   gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #292929;
 }
 
-.brand{
-  color:var(--gold);
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:3px;
-}
+.list-item:last-child{border-bottom:0}
 
-.brand small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:4px;
-  margin-top:5px;
-}
-
-.avatar{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#17120a;
-  background:linear-gradient(135deg,var(--light),#a87929);
-  font-weight:bold;
-}
-
-.welcome{margin-bottom:22px}
-
-.welcome h2{
-  font-size:23px;
-  margin-bottom:7px;
-}
-
-.welcome p{
-  color:var(--muted);
+.list-item strong{
   font-size:13px;
 }
 
-.card{
-  background:linear-gradient(145deg,#1b1b1b,#101010);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:17px;
-}
-
-.card h3{
-  color:var(--light);
-  margin-bottom:15px;
-  font-size:16px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-}
-
-.wallet{min-height:155px}
-
-.wallet.real{
-  border-color:#8e7138;
-  background:linear-gradient(145deg,#302511,#15120b);
-}
-
-.wallet.entertainment{
-  border-color:#514276;
-  background:linear-gradient(145deg,#241b37,#12101a);
-}
-
-.wallet .label{
-  color:#bbb;
-  font-size:12px;
-  margin-bottom:17px;
-}
-
-.wallet .amount{
-  font-size:27px;
-  font-weight:900;
-  margin-bottom:10px;
-}
-
-.wallet .description{
-  font-size:11px;
-  color:#aaa;
-}
-
-.wallet.real .amount{color:var(--light)}
-.wallet.entertainment .amount{color:#c8aaff}
-
-.actions{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-}
-
-.action{
-  background:#0c0c0c;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px 5px;
-  text-align:center;
-  color:#fff;
-}
-
-.action span{
+.list-item small{
   display:block;
-  font-size:23px;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.green{color:var(--green)}
+.red{color:var(--red)}
+
+.plan{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:13px;
+  margin-bottom:13px;
+  background:#101010;
+}
+
+.plan h4{
+  color:var(--light);
   margin-bottom:9px;
 }
 
-.action small{
-  color:var(--light);
-  font-size:11px;
-}
-
-.section{display:none}
-.section.active{display:block}
-
-.section-title{
-  color:var(--light);
-  font-size:22px;
-  margin-bottom:18px;
-}
-
-.info{
-  background:#0c0c0c;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:12px;
-}
-
-.info p{
+.plan p{
   color:var(--muted);
   font-size:12px;
-  margin-bottom:7px;
+  line-height:1.7;
 }
 
-.info strong{
-  font-size:15px;
-  overflow-wrap:anywhere;
-}
-
-.primary-btn{
-  background:linear-gradient(135deg,var(--light),#a87929);
-  color:#17120a;
-  border:0;
-  padding:14px;
-  width:100%;
-  border-radius:10px;
-  font-weight:bold;
+.plan button{
   margin-top:12px;
 }
 
-.secondary-btn{
-  background:#252525;
+.task{
+  padding:16px;
+  background:#101010;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.task h4{
   color:var(--light);
-  border:1px solid var(--gold);
-  padding:13px;
-  width:100%;
-  border-radius:10px;
-  margin-top:10px;
+  margin-bottom:8px;
 }
 
-input,select{
-  width:100%;
-  padding:14px;
-  margin:8px 0;
-  background:#090909;
-  border:1px solid #514326;
-  border-radius:9px;
-  color:white;
-  outline:none;
-}
-
-input:focus,select:focus{border-color:var(--gold)}
-
-.muted{
+.task p{
   color:var(--muted);
   font-size:12px;
   line-height:1.6;
 }
 
-.status{
-  color:var(--light);
+.progress{
+  height:7px;
+  background:#333;
+  border-radius:20px;
   margin-top:12px;
+  overflow:hidden;
+}
+
+.progress div{
+  height:100%;
+  background:var(--gold);
+  width:0;
+}
+
+.notice{
+  background:#211b0e;
+  border:1px solid #66512a;
+  padding:13px;
+  border-radius:10px;
+  color:#e9d49c;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.empty{
+  color:var(--muted);
+  text-align:center;
+  padding:25px 10px;
   font-size:13px;
 }
 
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:10;
-  background:#111;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-around;
-  padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+@media(max-width:650px){
+  .app{padding:15px;padding-bottom:100px}
+  .grid{grid-template-columns:1fr}
+  .actions{grid-template-columns:repeat(4,1fr)}
+  .wallet .amount{font-size:24px}
 }
 
-.nav-btn{
-  border:0;
-  background:transparent;
-  color:#888;
-  font-size:10px;
-  min-width:0;
-  flex:1;
+@media(min-width:800px){
+  .dashboard-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      GAEL TECH
+      <small>SMART DIGITAL PLATFORM</small>
+    </div>
+
+    <div class="avatar" id="userAvatar">GT</div>
+  </header>
+
+  <!-- HOME -->
+  <div id="homeSection" class="section active">
+
+    <div class="welcome">
+      <h2>Welcome, <span id="welcomeName">User</span></h2>
+      <p>Your GAEL TECH account overview.</p>
+      <div style="margin-top:10px">
+        <span class="badge" id="accountStatus">Checking account...</span>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <div class="card wallet real">
+        <div class="label">REAL CASH WALLET</div>
+        <div class="amount" id="cashBalance">0 FC</div>
+        <div class="description">
+          Verified money balance
+        </div>
+      </div>
+
+      <div class="card wallet entertainment">
+        <div class="label">ENTERTAINMENT POINTS</div>
+        <div class="amount" id="entertainmentBalance">0 PTS</div>
+        <div class="description">
+          Non-cash entertainment points
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+
+      <div class="actions">
+
+        <button class="action" onclick="showSection('depositSection')">
+          <span>＋</span>
+          <small>Deposit</small>
+        </button>
+
+        <button class="action" onclick="showSection('withdrawSection')">
+          <span>⇧</span>
+          <small>Withdraw</small>
+        </button>
+
+        <button class="action" onclick="showSection('investmentSection')">
+          <span>📈</span>
+          <small>Invest</small>
+        </button>
+
+        <button class="action" onclick="showSection('tasksSection')">
+          <span>✓</span>
+          <small>Tasks</small>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="card">
+        <h3>Account Information</h3>
+
+        <div class="info">
+          <p>Full Name</p>
+          <strong id="profileName">Loading...</strong>
+        </div>
+
+        <div class="info">
+          <p>Email Address</p>
+          <strong id="profileEmail">Loading...</strong>
+        </div>
+
+        <div class="info">
+          <p>Phone Number</p>
+          <strong id="profilePhone">Not available</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Account Activity</h3>
+
+        <div class="list-item">
+          <div>
+            <strong>Deposits</strong>
+            <small>Total deposit requests</small>
+          </div>
+          <strong id="depositCount">0</strong>
+        </div>
+
+        <div class="list-item">
+          <div>
+            <strong>Withdrawals</strong>
+            <small>Total withdrawal requests</small>
+          </div>
+          <strong id="withdrawCount">0</strong>
+        </div>
+
+        <div class="list-item">
+          <div>
+            <strong>Referrals</strong>
+            <small>People referred</small>
+          </div>
+          <strong id="referralCount">0</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3>Recent Transactions</h3>
+      <div id="recentTransactions">
+        <div class="empty">No transactions available.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INVESTMENT SECTION -->
+  <div id="investmentSection" class="section">
+
+    <h2 class="section-title">Investment Plans</h2>
+
+    <div class="notice">
+      Investment returns are not guaranteed. Any investment must be
+      supported by verified business activity and clearly disclosed risks.
+    </div>
+
+    <div class="card">
+      <h3>Your Investment Overview</h3>
+
+      <div class="info">
+        <p>Total Invested</p>
+        <strong id="totalInvested">0 FC</strong>
+      </div>
+
+      <div class="info">
+        <p>Recorded Earnings</p>
+        <strong id="investmentEarnings">0 FC</strong>
+      </div>
+
+      <p class="muted">
+        Your investment records will appear here when supported by the
+        verified GAEL TECH investment system.
+      </p>
+    </div>
+
+    <div class="plan">
+      <h4>Daily Investment</h4>
+      <p>Daily reporting based on verified business performance.</p>
+      <button class="secondary-btn" onclick="showSection('depositSection')">
+        View Funding Options
+      </button>
+    </div>
+
+    <div class="plan">
+      <h4>Weekly Investment</h4>
+      <p>Weekly reporting based on verified business performance.</p>
+      <button class="secondary-btn" onclick="showSection('depositSection')">
+        View Funding Options
+      </button>
+    </div>
+
+    <div class="plan">
+      <h4>Monthly Investment</h4>
+      <p>Monthly reporting based on verified business performance.</p>
+      <button class="secondary-btn" onclick="showSection('depositSection')">
+        View Funding Options
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Investment History</h3>
+      <div id="investmentHistory">
+        <div class="empty">No investment records yet.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TASKS SECTION -->
+  <div id="tasksSection" class="section">
+
+    <h2 class="section-title">Tasks & Rewards</h2>
+
+    <div class="card">
+      <h3>Your Task Progress</h3>
+
+      <div class="info">
+        <p>Completed Tasks</p>
+        <strong id="completedTasks">0</strong>
+      </div>
+
+      <div class="info">
+        <p>Available Tasks</p>
+        <strong id="availableTasks">0</strong>
+      </div>
+
+      <p class="muted">
+        Entertainment activities award entertainment points only.
+        These points have no cash value and cannot be withdrawn.
+      </p>
+    </div>
+
+    <h3 class="section-title">Available Tasks</h3>
+
+    <div id="availableTaskList">
+      <div class="empty">
+        No tasks have been published yet.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Completed Tasks</h3>
+
+      <div id="completedTaskList">
+        <div class="empty">No completed tasks yet.</div>
+      </div>
+    </div>
+
+  </div>  <!-- DEPOSIT SECTION -->
+  <div id="depositSection" class="section">
+
+    <h2 class="section-title">Deposit Funds</h2>
+
+    <div class="notice">
+      Deposits are manually verified. Your real wallet will only be
+      credited after an administrator confirms receipt of payment.
+    </div>
+
+    <div class="card">
+      <h3>Choose Payment Method</h3>
+
+      <form id="depositForm">
+
+        <label class="muted">Payment Provider</label>
+
+        <select id="depositMethod" required>
+          <option value="">Select payment method</option>
+          <option value="Airtel Money">Airtel Money</option>
+          <option value="M-Pesa">M-Pesa</option>
+          <option value="Orange Money">Orange Money</option>
+        </select>
+
+        <label class="muted">Amount (FC)</label>
+        <input
+          type="number"
+          id="depositAmount"
+          placeholder="Enter amount"
+          min="1"
+          required
+        >
+
+        <label class="muted">Transaction Reference</label>
+        <input
+          type="text"
+          id="depositReference"
+          placeholder="Enter payment reference"
+          required
+        >
+
+        <label class="muted">Sender Phone Number</label>
+        <input
+          type="tel"
+          id="depositPhone"
+          placeholder="+243..."
+          required
+        >
+
+        <button class="primary-btn" type="submit">
+          Submit Deposit Request
+        </button>
+
+        <p id="depositMessage" class="status"></p>
+
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Deposit History</h3>
+
+      <div id="depositHistory">
+        <div class="empty">No deposit requests yet.</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- WITHDRAWAL SECTION -->
+  <div id="withdrawSection" class="section">
+
+    <h2 class="section-title">Withdraw Funds</h2>
+
+    <div class="notice">
+      Withdrawals require administrator approval. Only verified,
+      available real-money balances may be withdrawn.
+    </div>
+
+    <div class="card">
+
+      <h3>Available Balance</h3>
+
+      <div class="info">
+        <p>Cash Wallet</p>
+        <strong id="withdrawBalance">0 FC</strong>
+      </div>
+
+      <form id="withdrawForm">
+
+        <label class="muted">Amount (FC)</label>
+
+        <input
+          type="number"
+          id="withdrawAmount"
+          placeholder="Enter withdrawal amount"
+          min="1"
+          required
+        >
+
+        <label class="muted">Payment Method</label>
+
+        <select id="withdrawMethod" required>
+          <option value="">Select payment method</option>
+          <option value="Airtel Money">Airtel Money</option>
+          <option value="M-Pesa">M-Pesa</option>
+          <option value="Orange Money">Orange Money</option>
+        </select>
+
+        <label class="muted">Phone Number</label>
+
+        <input
+          type="tel"
+          id="withdrawPhone"
+          placeholder="+243..."
+          required
+        >
+
+        <button class="primary-btn" type="submit">
+          Submit Withdrawal Request
+        </button>
+
+        <p id="withdrawMessage" class="status"></p>
+
+      </form>
+
+    </div>
+
+    <div class="card">
+      <h3>Withdrawal History</h3>
+
+      <div id="withdrawHistory">
+        <div class="empty">No withdrawal requests yet.</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- REFERRAL SECTION -->
+  <div id="referralSection" class="section">
+
+    <h2 class="section-title">Referral Program</h2>
+
+    <div class="notice">
+      Referral commissions are calculated only from eligible,
+      verified business revenue. Deposits and recruitment do not
+      generate commissions.
+    </div>
+
+    <div class="card">
+
+      <h3>Your Referral Code</h3>
+
+      <div class="info">
+        <p>Referral Code</p>
+        <strong id="referralCode">Loading...</strong>
+      </div>
+
+      <button class="primary-btn" onclick="copyReferralCode()">
+        Copy Referral Code
+      </button>
+
+      <button class="secondary-btn" onclick="shareReferralCode()">
+        Share Referral Link
+      </button>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Level 1</h3>
+        <div class="wallet amount" style="color:var(--light)">
+          15%
+        </div>
+        <p class="muted">Eligible verified revenue.</p>
+      </div>
+
+      <div class="card">
+        <h3>Level 2</h3>
+        <div class="wallet amount" style="color:var(--light)">
+          7%
+        </div>
+        <p class="muted">Eligible verified revenue.</p>
+      </div>
+
+      <div class="card">
+        <h3>Level 3</h3>
+        <div class="wallet amount" style="color:var(--light)">
+          3%
+        </div>
+        <p class="muted">Eligible verified revenue.</p>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3>Referral Statistics</h3>
+
+      <div class="info">
+        <p>Total Referrals</p>
+        <strong id="totalReferrals">0</strong>
+      </div>
+
+      <div class="info">
+        <p>Verified Commissions</p>
+        <strong id="referralEarnings">0 FC</strong>
+      </div>
+
+      <div id="referralHistory">
+        <div class="empty">No referral records yet.</div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- TRANSACTIONS SECTION -->
+  <div id="transactionsSection" class="section">
+
+    <h2 class="section-title">Transactions</h2>
+
+    <div class="card">
+
+      <h3>Transaction History</h3>
+
+      <div id="transactionHistory">
+        <div class="empty">No transactions available.</div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- NOTIFICATIONS SECTION -->
+  <div id="notificationsSection" class="section">
+
+    <h2 class="section-title">Notifications</h2>
+
+    <div class="card">
+
+      <h3>Your Notifications</h3>
+
+      <div id="notificationList">
+        <div class="empty">No notifications available.</div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PROFILE SECTION -->
+  <div id="profileSection" class="section">
+
+    <h2 class="section-title">My Profile</h2>
+
+    <div class="card">
+
+      <h3>Personal Information</h3>
+
+      <div class="info">
+        <p>Full Name</p>
+        <strong id="accountName">Loading...</strong>
+      </div>
+
+      <div class="info">
+        <p>Email</p>
+        <strong id="accountEmail">Loading...</strong>
+      </div>
+
+      <div class="info">
+        <p>Phone</p>
+        <strong id="accountPhone">Not available</strong>
+      </div>
+
+      <div class="info">
+        <p>Email Verification</p>
+        <strong id="emailVerification">Checking...</strong>
+      </div>
+
+      <div class="info">
+        <p>Phone Verification</p>
+        <strong id="phoneVerification">Checking...</strong>
+      </div>
+
+      <div class="info">
+        <p>Account Status</p>
+        <strong id="profileStatus">Checking...</strong>
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Account Security</h3>
+
+      <p class="muted">
+        Keep your login details private. GAEL TECH administrators
+        will never ask for your password.
+      </p>
+
+      <button class="secondary-btn" onclick="sendPasswordReset()">
+        Reset Password
+      </button>
+
+      <button class="secondary-btn" onclick="logoutUser()">
+        Log Out
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUPPORT SECTION -->
+  <div id="supportSection" class="section">
+
+    <h2 class="section-title">Customer Support</h2>
+
+    <div class="card">
+
+      <h3>Need Help?</h3>
+
+      <p class="muted">
+        Contact GAEL TECH support for help with account access,
+        payment verification, transactions or technical problems.
+      </p>
+
+      <div class="info">
+        <p>Support Email</p>
+        <strong>Contact the official GAEL TECH support team.</strong>
+      </div>
+
+      <div class="notice">
+        Never share your password, verification code or private
+        payment credentials with anyone.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+  <button class="nav-btn active" onclick="showSection('homeSection',this)">
+    <span>⌂</span>
+    <small>Home</small>
+  </button>
+
+  <button class="nav-btn" onclick="showSection('investmentSection',this)">
+    <span>📈</span>
+    <small>Invest</small>
+  </button>
+
+  <button class="nav-btn" onclick="showSection('tasksSection',this)">
+    <span>✓</span>
+    <small>Tasks</small>
+  </button>
+
+  <button class="nav-btn" onclick="showSection('referralSection',this)">
+    <span>♧</span>
+    <small>Refer</small>
+  </button>
+
+  <button class="nav-btn" onclick="showSection('profileSection',this)">
+    <span>●</span>
+    <small>Profile</small>
+  </button>
+
+  </nav><!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+// ============================================
+// FIREBASE CONFIGURATION
+// ============================================
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+  authDomain: "gael-tech.firebaseapp.com",
+  databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gael-tech",
+  storageBucket: "gael-tech.firebasestorage.app",
+  messagingSenderId: "530378369290",
+  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+  measurementId: "G-7RVJGGXPD1"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
 }
 
-.nav-btn span{
-  display:block;
-  font-size:20
+const auth = firebase.auth();
+const database = firebase.database();
+
+let currentUser = null;
+let currentProfile = {};
+
+
+// ============================================
+// FORMAT CURRENCY
+// ============================================
+
+function formatFC(amount) {
+
+  const number = Number(amount || 0);
+
+  return number.toLocaleString("en-US") + " FC";
+
+}
+
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+function showSection(sectionId, button) {
+
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  const selected = document.getElementById(sectionId);
+
+  if (!selected) return;
+
+  selected.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(nav => {
+    nav.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+
+    const navButton = document.querySelector(
+      `.nav-btn[onclick*="${sectionId}"]`
+    );
+
+    if (navButton) navButton.classList.add("active");
+
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// ============================================
+// ACCOUNT STATUS
+// ============================================
+
+function updateStatus(profile) {
+
+  const status = String(
+    profile.status ||
+    profile.accountStatus ||
+    "pending"
+  ).toLowerCase();
+
+  let label = "Pending verification";
+
+  if (status === "active" || status === "approved") {
+    label = "Active account";
+  }
+
+  if (status === "suspended") {
+    label = "Suspended";
+  }
+
+  if (status === "pending") {
+    label = "Pending activation";
+  }
+
+  document.getElementById("accountStatus").textContent = label;
+  document.getElementById("profileStatus").textContent = label;
+
+}
+
+
+// ============================================
+// LOAD USER PROFILE
+// ============================================
+
+async function loadUserProfile(user) {
+
+  currentUser = user;
+
+  const uid = user.uid;
+
+  document.getElementById("profileEmail").textContent =
+    user.email || "Not available";
+
+  document.getElementById("accountEmail").textContent =
+    user.email || "Not available";
+
+  document.getElementById("emailVerification").textContent =
+    user.emailVerified ? "Verified" : "Not verified";
+
+  try {
+
+    const snapshot = await database.ref("users/" + uid).once("value");
+
+    currentProfile = snapshot.val() || {};
+
+  } catch (error) {
+
+    console.error("Profile loading error:", error);
+
+    currentProfile = {};
+
+  }
+
+  const profile = currentProfile;
+
+  const name =
+    profile.fullName ||
+    profile.name ||
+    profile.displayName ||
+    user.displayName ||
+    "GAEL TECH User";
+
+  const phone =
+    profile.phone ||
+    profile.phoneNumber ||
+    user.phoneNumber ||
+    "Not available";
+
+  document.getElementById("welcomeName").textContent = name;
+
+  document.getElementById("profileName").textContent = name;
+
+  document.getElementById("accountName").textContent = name;
+
+  document.getElementById("profilePhone").textContent = phone;
+
+  document.getElementById("accountPhone").textContent = phone;
+
+  document.getElementById("userAvatar").textContent =
+    name.substring(0, 2).toUpperCase();
+
+  document.getElementById("phoneVerification").textContent =
+    profile.phoneVerified ? "Verified" : "Not verified";
+
+  updateStatus(profile);
+
+  // Only display balances if the database provides them.
+  // Do not create or credit money from the browser.
+
+  const balance = Number(
+    profile.balance ??
+    profile.cashBalance ??
+    0
+  );
+
+  document.getElementById("cashBalance").textContent =
+    formatFC(balance);
+
+  document.getElementById("withdrawBalance").textContent =
+    formatFC(balance);
+
+  document.getElementById("entertainmentBalance").textContent =
+    Number(profile.entertainmentPoints || 0).toLocaleString() + " PTS";
+
+  document.getElementById("referralCode").textContent =
+    profile.referralCode || uid.substring(0, 8).toUpperCase();
+
+}
+
+
+// ============================================
+// REFERRAL FUNCTIONS
+// ============================================
+
+function copyReferralCode() {
+
+  const code = document.getElementById("referralCode").textContent;
+
+  navigator.clipboard.writeText(code)
+    .then(() => alert("Referral code copied!"))
+    .catch(() => alert("Unable to copy referral code."));
+
+}
+
+
+function shareReferralCode() {
+
+  const code = document.getElementById("referralCode").textContent;
+
+  const link =
+    window.location.origin +
+    window.location.pathname +
+    "?ref=" +
+    encodeURIComponent(code);
+
+  if (navigator.share) {
+
+    navigator.share({
+      title: "Join GAEL TECH",
+      text: "Join GAEL TECH using my referral code: " + code,
+      url: link
+    });
+
+  } else {
+
+    navigator.clipboard.writeText(link)
+      .then(() => alert("Referral link copied!"))
+      .catch(() => alert("Unable to copy referral link."));
+
+  }
+
+}
+
+
+// ============================================
+// PASSWORD RESET
+// ============================================
+
+async function sendPasswordReset() {
+
+  if (!currentUser || !currentUser.email) {
+
+    alert("Your email address is unavailable.");
+
+    return;
+
+  }
+
+  try {
+
+    await auth.sendPasswordResetEmail(currentUser.email);
+
+    alert("Password reset email sent. Check your inbox.");
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+
+}
+
+
+// ============================================
+// LOGOUT
+// ============================================
+
+async function logoutUser() {
+
+  const confirmLogout = confirm("Are you sure you want to log out?");
+
+  if (!confirmLogout) return;
+
+  try {
+
+    await auth.signOut();
+
+    window.location.href = "login.html";
+
+  } catch (error) {
+
+    alert("Logout failed: " + error.message);
+
+  }
+
+}
+
+
+// ============================================
+// PAYMENT FORMS
+// ============================================
+
+// These forms are intentionally not connected to a
+// payment API until secure backend endpoints are available.
+// Never mark a deposit or withdrawal as successful here.
+
+document.getElementById("depositForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("depositMessage").textContent =
+      "Deposit submission is not connected yet. Please contact GAEL TECH support.";
+
+  }
+);
+
+
+document.getElementById("withdrawForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("withdrawMessage").textContent =
+      "Withdrawal submission is not connected yet. No money has been transferred.";
+
+  }
+);
+
+
+// ============================================
+// TASK PLACEHOLDER
+// ============================================
+
+function loadTasks() {
+
+  document.getElementById("availableTaskList").innerHTML =
+    '<div class="empty">No published tasks available.</div>';
+
+  document.getElementById("completedTaskList").innerHTML =
+    '<div class="empty">No completed tasks yet.</div>';
+
+  document.getElementById("completedTasks").textContent = "0";
+
+  document.getElementById("availableTasks").textContent = "0";
+
+}
+
+
+// ============================================
+// DASHBOARD INITIALIZATION
+// ============================================
+
+auth.onAuthStateChanged(async function(user) {
+
+  if (!user) {
+
+    window.location.href = "login.html";
+
+    return;
+
+  }
+
+  try {
+
+    await loadUserProfile(user);
+
+    loadTasks();
+
+  } catch (error) {
+
+    console.error("Dashboard error:", error);
+
+    alert("Unable to load your account information.");
+
+  }
+
+});
+
+
+// ============================================
+// END GAEL TECH DASHBOARD
+// ============================================
+
+</script>
+
+</body>
+</html>
