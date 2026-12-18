@@ -90,9 +90,7 @@ border-radius:9px;
 outline:none
 }
 
-.form-group input:focus{
-border-color:var(--gold)
-}
+.form-group input:focus{border-color:var(--gold)}
 
 .primary-btn{
 width:100%;
@@ -215,6 +213,7 @@ overflow-x:hidden
 .page.active{display:block}
 
 .page-heading{margin-bottom:25px}
+
 .page-heading h1{
 font-size:25px;
 margin-bottom:8px
@@ -534,13 +533,10 @@ font-size:12px
 }
 
 @media(max-width:900px){
-.stats-grid{
-grid-template-columns:repeat(2,1fr)
-}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:750px){
-
 .layout{display:block}
 
 .sidebar{
@@ -562,36 +558,24 @@ padding:11px
 }
 
 .main{padding:16px}
-
 .topbar{padding:10px 14px}
-
 .admin-email{display:none}
-
 .brand-banner{height:160px}
-
 }
 
 @media(max-width:500px){
-
 .profile-grid{grid-template-columns:1fr}
-
 .user-toolbar{flex-direction:column}
-
 .user-toolbar .search-input,
 .filter-select{width:100%}
-
 .stats-grid{gap:10px}
-
 .stat-card{padding:15px}
-
 .stat-card h2{font-size:22px}
-
 }
 
 @media(max-width:360px){
 .stats-grid{grid-template-columns:1fr}
 }
-
 </style>
 </head>
 
@@ -605,14 +589,11 @@ padding:11px
 
 <div class="logo">GAEL TECH</div>
 
-<div class="subtitle">
-ADMIN CONTROL CENTER
-</div>
+<div class="subtitle">ADMIN CONTROL CENTER</div>
 
 <form id="loginForm">
 
 <div class="form-group">
-
 <label>Adresse e-mail administrateur</label>
 
 <input
@@ -620,13 +601,10 @@ type="email"
 id="adminEmail"
 value="gaelmpango080@gmail.com"
 autocomplete="username"
-required
->
-
+required>
 </div>
 
 <div class="form-group">
-
 <label>Mot de passe</label>
 
 <input
@@ -634,23 +612,17 @@ type="password"
 id="adminPassword"
 placeholder="Entrez votre mot de passe"
 autocomplete="current-password"
-required
->
-
+required>
 </div>
 
 <button
 type="submit"
 class="primary-btn"
-id="loginBtn"
->
+id="loginBtn">
 SE CONNECTER
 </button>
 
-<div
-id="loginStatus"
-class="status-message"
-></div>
+<div id="loginStatus" class="status-message"></div>
 
 </form>
 
@@ -658,14 +630,11 @@ class="status-message"
 
 <p class="muted" style="text-align:center">
 Administrateur :
-<span style="color:var(--gold)">
-GAEL MPANGO
-</span>
+<span style="color:var(--gold)">GAEL MPANGO</span>
 </p>
 
 </div>
 </section>
-
 
 <!-- ADMIN DASHBOARD -->
 
@@ -680,24 +649,16 @@ GAEL MPANGO
 <img
 src="gael-tech-banner.png"
 class="admin-profile"
-alt="Administrateur"
->
+alt="Administrateur">
 
-<span
-class="admin-email"
-id="loggedAdmin"
-></span>
+<span class="admin-email" id="loggedAdmin"></span>
 
-<button
-class="logout-btn"
-id="logoutBtn"
->
+<button class="logout-btn" id="logoutBtn">
 DÉCONNEXION
 </button>
 
 </div>
 </header>
-
 
 <div class="layout">
 
@@ -705,9 +666,7 @@ DÉCONNEXION
 
 <aside class="sidebar">
 
-<div class="sidebar-title">
-MENU PRINCIPAL
-</div>
+<div class="sidebar-title">MENU PRINCIPAL</div>
 
 <button class="nav-btn active" data-page="overview">
 📊 Vue générale
@@ -739,33 +698,20 @@ MENU PRINCIPAL
 
 </aside>
 
-
 <main class="main">
-
 
 <!-- OVERVIEW -->
 
 <section class="page active" id="overview">
 
 <div class="brand-banner">
-
-<img
-src="gael-tech-banner.png"
-alt="GAEL TECH"
->
-
+<img src="gael-tech-banner.png" alt="GAEL TECH">
 </div>
 
 <div class="page-heading">
-
 <h1>Tableau de bord</h1>
-
-<p>
-Bienvenue dans le centre de contrôle GAEL TECH.
-</p>
-
+<p>Bienvenue dans le centre de contrôle GAEL TECH.</p>
 </div>
-
 
 <div class="stats-grid">
 
@@ -806,26 +752,19 @@ Bienvenue dans le centre de contrôle GAEL TECH.
 
 </div>
 
-
 <div class="panel">
 
 <div class="panel-header">
-
 <h3>Utilisateurs récents</h3>
 
-<button
-class="refresh-btn"
-id="refreshDashboard"
->
+<button class="refresh-btn" id="refreshDashboard">
 ↻ Actualiser
 </button>
-
 </div>
 
 <div class="table-wrap">
 
 <table>
-
 <thead>
 <tr>
 <th>ID utilisateur</th>
@@ -836,53 +775,38 @@ id="refreshDashboard"
 </thead>
 
 <tbody id="recentUsersTable">
-
 <tr>
 <td colspan="4" class="empty">
 Chargement des données...
 </td>
 </tr>
-
 </tbody>
 
 </table>
-
 </div>
 
 <div id="dashboardStatus" class="muted"></div>
 
 </div>
-
 </section>
-
 
 <!-- USER MANAGEMENT -->
 
 <section class="page" id="users">
 
 <div class="page-heading">
-
 <h1>Gestion des utilisateurs</h1>
-
-<p>
-Consultez et gérez les comptes GAEL TECH.
-</p>
-
+<p>Consultez et gérez les comptes GAEL TECH.</p>
 </div>
 
 <div class="panel">
 
 <div class="panel-header">
-
 <h3>Tous les utilisateurs inscrits</h3>
 
-<button
-class="refresh-btn"
-id="refreshUsers"
->
+<button class="refresh-btn" id="refreshUsers">
 ↻ Actualiser
 </button>
-
 </div>
 
 <div class="user-toolbar">
@@ -891,30 +815,21 @@ id="refreshUsers"
 type="search"
 id="userSearch"
 class="search-input"
-placeholder="Rechercher un nom, e-mail ou ID..."
->
+placeholder="Rechercher un nom, e-mail ou ID...">
 
-<select
-id="userStatusFilter"
-class="filter-select"
->
+<select id="userStatusFilter" class="filter-select">
 
 <option value="all">Tous les utilisateurs</option>
-
 <option value="active">Comptes actifs</option>
-
 <option value="pending">En attente</option>
-
 <option value="suspended">Comptes suspendus</option>
 
 </select>
-
 </div>
 
 <div class="table-wrap">
 
 <table>
-
 <thead>
 <tr>
 <th>ID utilisateur</th>
@@ -927,36 +842,26 @@ class="filter-select"
 </thead>
 
 <tbody id="usersTable">
-
 <tr>
 <td colspan="6" class="empty">
 Chargement des utilisateurs...
 </td>
 </tr>
-
 </tbody>
 
 </table>
-
 </div>
 
 </div>
-
 </section>
 
-
-<!-- DEPOSITS -->
+<!-- PART 2 CONTINUES HERE --><!-- DEPOSITS -->
 
 <section class="page" id="deposits">
 
 <div class="page-heading">
-
 <h1>Gestion des dépôts</h1>
-
-<p>
-Consultez et vérifiez les paiements des utilisateurs.
-</p>
-
+<p>Consultez et vérifiez les paiements des utilisateurs.</p>
 </div>
 
 <div class="stats-grid">
@@ -986,29 +891,22 @@ Consultez et vérifiez les paiements des utilisateurs.
 <div class="panel">
 
 <div class="panel-header">
-
 <h3>Historique des dépôts</h3>
 
-<button
-class="refresh-btn"
-id="refreshDeposits"
->
+<button class="refresh-btn" id="refreshDeposits">
 ↻ Actualiser
 </button>
-
 </div>
 
 <input
 type="search"
 id="depositSearch"
 class="search-input"
-placeholder="Rechercher un dépôt ou un utilisateur..."
->
+placeholder="Rechercher un dépôt ou un utilisateur...">
 
 <div class="table-wrap">
 
 <table>
-
 <thead>
 <tr>
 <th>ID dépôt</th>
@@ -1024,21 +922,17 @@ placeholder="Rechercher un dépôt ou un utilisateur..."
 </thead>
 
 <tbody id="depositsTable">
-
 <tr>
 <td colspan="9" class="empty">
 Chargement des dépôts...
 </td>
 </tr>
-
 </tbody>
 
 </table>
-
 </div>
 
 </div>
-
 </section>
 
 
@@ -1047,61 +941,72 @@ Chargement des dépôts...
 <section class="page" id="withdrawals">
 
 <div class="page-heading">
-
 <h1>Gestion des retraits</h1>
+<p>Examinez et traitez les demandes de retrait.</p>
+</div>
 
-<p>
-Examinez et traitez les demandes de retrait.
-</p>
+<div class="stats-grid">
+
+<div class="stat-card">
+<small>Total des retraits</small>
+<h2 id="withdrawalCount">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Retraits en attente</small>
+<h2 id="pendingWithdrawals">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Retraits approuvés</small>
+<h2 id="approvedWithdrawals">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Retraits refusés</small>
+<h2 id="rejectedWithdrawals">0</h2>
+</div>
 
 </div>
 
 <div class="panel">
 
 <div class="panel-header">
-
 <h3>Demandes de retrait</h3>
 
-<button
-class="refresh-btn"
-id="refreshWithdrawals"
->
+<button class="refresh-btn" id="refreshWithdrawals">
 ↻ Actualiser
 </button>
-
 </div>
 
 <div class="table-wrap">
 
 <table>
-
 <thead>
 <tr>
 <th>ID retrait</th>
 <th>ID utilisateur</th>
 <th>Montant</th>
 <th>Méthode</th>
+<th>Destination</th>
 <th>Statut</th>
+<th>Date</th>
 <th>Action</th>
 </tr>
 </thead>
 
 <tbody id="withdrawalsTable">
-
 <tr>
-<td colspan="6" class="empty">
+<td colspan="8" class="empty">
 Chargement des retraits...
 </td>
 </tr>
-
 </tbody>
 
 </table>
-
 </div>
 
 </div>
-
 </section>
 
 
@@ -1110,60 +1015,65 @@ Chargement des retraits...
 <section class="page" id="referrals">
 
 <div class="page-heading">
-
 <h1>Gestion des parrainages</h1>
+<p>Suivez les activités de parrainage.</p>
+</div>
 
-<p>
-Suivez les activités de parrainage.
-</p>
+<div class="stats-grid">
+
+<div class="stat-card">
+<small>Total des parrainages</small>
+<h2 id="referralCount">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Parrainages actifs</small>
+<h2 id="activeReferrals">0</h2>
+</div>
+
+<div class="stat-card">
+<small>Parrainages en attente</small>
+<h2 id="pendingReferrals">0</h2>
+</div>
 
 </div>
 
 <div class="panel">
 
 <div class="panel-header">
-
 <h3>Tous les parrainages</h3>
 
-<button
-class="refresh-btn"
-id="refreshReferrals"
->
+<button class="refresh-btn" id="refreshReferrals">
 ↻ Actualiser
 </button>
-
 </div>
 
 <div class="table-wrap">
 
 <table>
-
 <thead>
 <tr>
 <th>ID parrainage</th>
 <th>Parrain</th>
 <th>Utilisateur invité</th>
+<th>Récompense</th>
 <th>Statut</th>
 <th>Date</th>
 </tr>
 </thead>
 
 <tbody id="referralsTable">
-
 <tr>
-<td colspan="5" class="empty">
+<td colspan="6" class="empty">
 Chargement des parrainages...
 </td>
 </tr>
-
 </tbody>
 
 </table>
-
 </div>
 
 </div>
-
 </section>
 
 
@@ -1172,13 +1082,8 @@ Chargement des parrainages...
 <section class="page" id="notifications">
 
 <div class="page-heading">
-
 <h1>Centre de notifications</h1>
-
-<p>
-Préparez les annonces destinées aux utilisateurs.
-</p>
-
+<p>Préparez les annonces destinées aux utilisateurs.</p>
 </div>
 
 <div class="panel">
@@ -1189,41 +1094,69 @@ Préparez les annonces destinées aux utilisateurs.
 
 <form
 id="notificationForm"
-class="notification-form"
->
+class="notification-form">
 
 <input
 type="text"
 id="notificationTitle"
 placeholder="Titre de la notification"
 maxlength="100"
-required
->
+required>
 
 <textarea
 id="notificationMessage"
 placeholder="Écrivez votre message..."
 maxlength="2000"
-required
-></textarea>
+required></textarea>
 
 <button
 type="submit"
 class="send-btn"
-id="sendNotificationBtn"
->
+id="sendNotificationBtn">
+
 ENVOYER LA NOTIFICATION
+
 </button>
 
 </form>
 
 <p
 id="notificationStatus"
-class="muted"
-></p>
+class="muted"></p>
 
 </div>
 
+<div class="panel">
+
+<div class="panel-header">
+<h3>Historique des notifications</h3>
+</div>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Titre</th>
+<th>Message</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="notificationsTable">
+
+<tr>
+<td colspan="3" class="empty">
+Aucune notification chargée.
+</td>
+</tr>
+
+</tbody>
+
+</table>
+</div>
+
+</div>
 </section>
 
 
@@ -1232,39 +1165,29 @@ class="muted"
 <section class="page" id="logs">
 
 <div class="page-heading">
-
 <h1>Activités administrateur</h1>
-
-<p>
-Suivez les opérations effectuées dans GAEL TECH.
-</p>
-
+<p>Suivez les opérations effectuées dans GAEL TECH.</p>
 </div>
 
 <div class="panel">
 
 <div class="panel-header">
-
 <h3>Journal des activités</h3>
 
-<button
-class="refresh-btn"
-id="refreshLogs"
->
+<button class="refresh-btn" id="refreshLogs">
 ↻ Actualiser
 </button>
-
 </div>
 
 <div class="table-wrap">
 
 <table>
-
 <thead>
 <tr>
 <th>Administrateur</th>
 <th>Action</th>
 <th>ID cible</th>
+<th>Détails</th>
 <th>Date</th>
 </tr>
 </thead>
@@ -1272,7 +1195,7 @@ id="refreshLogs"
 <tbody id="logsTable">
 
 <tr>
-<td colspan="4" class="empty">
+<td colspan="5" class="empty">
 Chargement des activités...
 </td>
 </tr>
@@ -1280,13 +1203,10 @@ Chargement des activités...
 </tbody>
 
 </table>
-
 </div>
 
 </div>
-
 </section>
-
 
 </main>
 </div>
@@ -1297,8 +1217,7 @@ Chargement des activités...
 
 <div
 class="profile-modal"
-id="profileModal"
->
+id="profileModal">
 
 <div class="profile-box">
 
@@ -1309,9 +1228,10 @@ id="profileModal"
 <button
 class="close-profile"
 id="closeProfile"
-type="button"
->
+type="button">
+
 FERMER
+
 </button>
 
 </div>
@@ -1325,343 +1245,901 @@ Sélectionnez un utilisateur pour consulter son profil.
 </div>
 
 </div>
-
 </div>
 
-<!-- PART 2: JAVASCRIPT CONTINUES HERE --><script>
-/* =========================================
-   GAEL TECH ADMIN CONTROL CENTER
-   PART 2 — JAVASCRIPT
-========================================= */
 
-const API_URL = "YOUR_WORKER_URL";
+<!-- PART 3 JAVASCRIPT CONTINUES HERE --><script>
+/* ============================================
+   GAEL TECH ADMIN V4
+============================================ */
 
-let currentUser = null;
-let allUsers = [];
-let allDeposits = [];
-let allWithdrawals = [];
+const API_URL =
+  "https://gael-tech-admin-v4.gaelmpango080.workers.dev/api";
 
-/* FIREBASE AUTHENTICATION */
+const ADMIN_EMAIL = "gaelmpango080@gmail.com";
 
-auth.onAuthStateChanged(async (user) => {
-    if (!user) {
-        window.location.href = "login.html";
-        return;
-    }
+let adminToken = "";
+let adminData = {
+  users: [],
+  referrals: [],
+  withdrawals: [],
+  deposits: [],
+  transactions: [],
+  logs: [],
+  notifications: [],
+  rewards: []
+};
 
-    currentUser = user;
+let selectedUser = null;
 
-    try {
-        const token = await user.getIdToken();
 
-        const response = await fetch(API_URL + "/admin", {
-            method: "GET",
-            headers: {
-                "Authorization": "Bearer " + token
-            }
-        });
+/* ============================================
+   HELPERS
+============================================ */
 
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-            alert("Accès administrateur refusé.");
-            await auth.signOut();
-            window.location.href = "login.html";
-            return;
-        }
-
-        loadDashboard();
-
-    } catch (error) {
-        console.error(error);
-        alert("Erreur de connexion au serveur.");
-    }
-});
-
-/* API REQUEST */
-
-async function adminRequest(action, data = {}) {
-    const token = await currentUser.getIdToken();
-
-    const response = await fetch(API_URL + "/admin", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify({
-            action,
-            ...data
-        })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || "Une erreur est survenue.");
-    }
-
-    return result;
-}
-
-/* DASHBOARD */
-
-async function loadDashboard() {
-    try {
-        const result = await adminRequest("dashboard");
-
-        setText("totalUsers", result.totalUsers ?? 0);
-        setText("totalDeposits", result.totalDeposits ?? 0);
-        setText("totalWithdrawals", result.totalWithdrawals ?? 0);
-        setText("totalTransactions", result.totalTransactions ?? 0);
-
-        await loadUsers();
-        await loadDeposits();
-        await loadWithdrawals();
-
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-/* USERS */
-
-async function loadUsers() {
-    try {
-        const result = await adminRequest("getUsers");
-
-        allUsers = result.users || [];
-
-        renderUsers(allUsers);
-
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-function renderUsers(users) {
-    const container = document.getElementById("usersList");
-
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    if (!users.length) {
-        container.innerHTML = "<p>Aucun utilisateur trouvé.</p>";
-        return;
-    }
-
-    users.forEach(user => {
-        const item = document.createElement("div");
-
-        item.className = "user-item";
-
-        item.innerHTML = `
-            <div>
-                <strong>${escapeHTML(user.name || "Utilisateur")}</strong>
-                <p>${escapeHTML(user.email || "")}</p>
-            </div>
-            <button onclick="viewUser('${escapeHTML(user.uid)}')">
-                Voir
-            </button>
-        `;
-
-        container.appendChild(item);
-    });
-}
-
-function viewUser(uid) {
-    const user = allUsers.find(u => u.uid === uid);
-
-    if (!user) return;
-
-    const container = document.getElementById("userProfile");
-
-    if (!container) return;
-
-    container.innerHTML = `
-        <h3>Profil utilisateur</h3>
-        <p>Nom : ${escapeHTML(user.name || "")}</p>
-        <p>Email : ${escapeHTML(user.email || "")}</p>
-        <p>Téléphone : ${escapeHTML(user.phone || "")}</p>
-        <p>Statut : ${escapeHTML(user.status || "")}</p>
-        <p>Solde : ${Number(user.balance || 0).toLocaleString()}</p>
-    `;
-}
-
-/* DEPOSITS */
-
-async function loadDeposits() {
-    try {
-        const result = await adminRequest("getDeposits");
-
-        allDeposits = result.deposits || [];
-
-        renderDeposits(allDeposits);
-
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-function renderDeposits(deposits) {
-    const container = document.getElementById("depositsList");
-
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    deposits.forEach(deposit => {
-        const item = document.createElement("div");
-
-        item.className = "transaction-item";
-
-        item.innerHTML = `
-            <p>Utilisateur : ${escapeHTML(deposit.uid || "")}</p>
-            <p>Montant : ${Number(deposit.amount || 0).toLocaleString()}</p>
-            <p>Statut : ${escapeHTML(deposit.status || "En attente")}</p>
-            <button onclick="approveDeposit('${escapeHTML(deposit.id)}')">
-                Approuver
-            </button>
-            <button onclick="rejectDeposit('${escapeHTML(deposit.id)}')">
-                Refuser
-            </button>
-        `;
-
-        container.appendChild(item);
-    });
-}
-
-async function approveDeposit(id) {
-    if (!confirm("Confirmer l'approbation de ce dépôt ?")) return;
-
-    try {
-        await adminRequest("approveDeposit", { id });
-
-        alert("Dépôt approuvé.");
-
-        await loadDashboard();
-
-    } catch (error) {
-        alert(error.message);
-    }
-}
-
-async function rejectDeposit(id) {
-    if (!confirm("Refuser ce dépôt ?")) return;
-
-    try {
-        await adminRequest("rejectDeposit", { id });
-
-        alert("Dépôt refusé.");
-
-        await loadDashboard();
-
-    } catch (error) {
-        alert(error.message);
-    }
-}
-
-/* WITHDRAWALS */
-
-async function loadWithdrawals() {
-    try {
-        const result = await adminRequest("getWithdrawals");
-
-        allWithdrawals = result.withdrawals || [];
-
-        renderWithdrawals(allWithdrawals);
-
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-function renderWithdrawals(withdrawals) {
-    const container = document.getElementById("withdrawalsList");
-
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    withdrawals.forEach(withdrawal => {
-        const item = document.createElement("div");
-
-        item.className = "transaction-item";
-
-        item.innerHTML = `
-            <p>Utilisateur : ${escapeHTML(withdrawal.uid || "")}</p>
-            <p>Montant : ${Number(withdrawal.amount || 0).toLocaleString()}</p>
-            <p>Statut : ${escapeHTML(withdrawal.status || "")}</p>
-            <button onclick="processWithdrawal('${escapeHTML(withdrawal.id)}')">
-                Traiter
-            </button>
-        `;
-
-        container.appendChild(item);
-    });
-}
-
-async function processWithdrawal(id) {
-    if (!confirm("Confirmer le traitement de ce retrait ?")) return;
-
-    try {
-        await adminRequest("processWithdrawal", { id });
-
-        alert("Demande de retrait traitée.");
-
-        await loadDashboard();
-
-    } catch (error) {
-        alert(error.message);
-    }
-}
-
-/* SEARCH */
-
-function searchUsers(value) {
-    const query = value.toLowerCase();
-
-    const filtered = allUsers.filter(user =>
-        (user.name || "").toLowerCase().includes(query) ||
-        (user.email || "").toLowerCase().includes(query)
-    );
-
-    renderUsers(filtered);
-}
-
-/* REFRESH */
-
-async function refreshDashboard() {
-    await loadDashboard();
-}
-
-/* LOGOUT */
-
-async function adminLogout() {
-    if (!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
-
-    await auth.signOut();
-
-    window.location.href = "login.html";
-}
-
-/* HELPERS */
-
-function setText(id, value) {
-    const element = document.getElementById(id);
-
-    if (element) element.textContent = value;
-}
+const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
+function money(value) {
+  return "$" + Number(value || 0).toFixed(2);
+}
+
+function dateFormat(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return escapeHTML(value);
+
+  return date.toLocaleString();
+}
+
+function getStatus(status) {
+  const value = String(status || "pending").toLowerCase();
+
+  return `<span class="status ${escapeHTML(value)}">
+    ${escapeHTML(value)}
+  </span>`;
+}
+
+function showMessage(element, message, success = false) {
+  if (!element) return;
+
+  element.textContent = message;
+  element.style.color = success ? "#20c979" : "#ff5b5b";
+}
+
+function getUserName(user) {
+  return user.name ||
+    user.fullName ||
+    user.displayName ||
+    user.username ||
+    user.email ||
+    "Unknown";
+}
+
+function getUserId(user) {
+  return user.uid || user.userId || user.id || "";
+}
+
+function getAmount(item) {
+  return Number(item.amount || item.total || 0);
+}
+
+function getDate(item) {
+  return item.createdAt || item.date || item.timestamp || "";
+}
+
+
+/* ============================================
+   API REQUEST
+============================================ */
+
+async function apiRequest(method = "GET", body = null) {
+
+  if (!adminToken) {
+    throw new Error("Authentication token missing.");
+  }
+
+  const options = {
+    method,
+    headers: {
+      "Authorization": "Bearer " + adminToken,
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (body) {
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(API_URL, options);
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Invalid server response.");
+  }
+
+  if (!response.ok || !result.success) {
+    throw new Error(
+      result.error || result.message || "Request failed."
+    );
+  }
+
+  return result;
+}
+
+
+/* ============================================
+   LOAD DASHBOARD DATA
+============================================ */
+
+async function loadDashboard() {
+
+  const status = $("dashboardStatus");
+
+  try {
+
+    showMessage(status, "Loading dashboard...");
+
+    const result = await apiRequest("GET");
+
+    adminData = {
+      ...adminData,
+      ...(result.data || {})
+    };
+
+    renderDashboard();
+    renderUsers();
+    renderDeposits();
+    renderWithdrawals();
+    renderReferrals();
+    renderNotifications();
+    renderLogs();
+
+    showMessage(status, "Dashboard updated successfully.", true);
+
+  } catch (error) {
+
+    showMessage(status, error.message);
+
+  }
+}
+
+
+/* ============================================
+   DASHBOARD STATISTICS
+============================================ */
+
+function renderDashboard() {
+
+  const users = adminData.users || [];
+
+  const active = users.filter(
+    u => String(u.status).toLowerCase() === "active"
+  ).length;
+
+  const pending = users.filter(
+    u => String(u.status).toLowerCase() === "pending"
+  ).length;
+
+  const suspended = users.filter(
+    u => String(u.status).toLowerCase() === "suspended"
+  ).length;
+
+  if ($("totalUsers")) $("totalUsers").textContent = users.length;
+  if ($("activeUsers")) $("activeUsers").textContent = active;
+  if ($("pendingUsers")) $("pendingUsers").textContent = pending;
+  if ($("suspendedUsers")) $("suspendedUsers").textContent = suspended;
+
+  if ($("totalReferrals"))
+    $("totalReferrals").textContent = adminData.referrals.length;
+
+  if ($("totalWithdrawals"))
+    $("totalWithdrawals").textContent = adminData.withdrawals.length;
+
+  if ($("totalDeposits"))
+    $("totalDeposits").textContent = adminData.deposits.length;
+
+  const recent = [...users].slice(-8).reverse();
+
+  if ($("recentUsersTable")) {
+    $("recentUsersTable").innerHTML = recent.map(user => `
+      <tr>
+        <td>${escapeHTML(getUserName(user))}</td>
+        <td>${escapeHTML(user.email || "—")}</td>
+        <td>${getStatus(user.status)}</td>
+        <td>${dateFormat(getDate(user))}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="4">No users found.</td></tr>`;
+  }
+}
+
+
+/* ============================================
+   USERS
+============================================ */
+
+function renderUsers() {
+
+  const table = $("usersTable");
+
+  if (!table) return;
+
+  const search = ($("userSearch")?.value || "").toLowerCase();
+  const filter = $("userStatusFilter")?.value || "";
+
+  const users = adminData.users.filter(user => {
+
+    const matchesSearch =
+      getUserName(user).toLowerCase().includes(search) ||
+      String(user.email || "").toLowerCase().includes(search) ||
+      String(getUserId(user)).toLowerCase().includes(search);
+
+    const matchesStatus =
+      !filter || String(user.status || "").toLowerCase() === filter.toLowerCase();
+
+    return matchesSearch && matchesStatus;
+  });
+
+  table.innerHTML = users.map(user => `
+    <tr>
+      <td>${escapeHTML(getUserName(user))}</td>
+      <td>${escapeHTML(user.email || "—")}</td>
+      <td>${escapeHTML(user.phone || "—")}</td>
+      <td>${money(user.balance)}</td>
+      <td>${getStatus(user.status)}</td>
+      <td>
+        <button onclick="viewUser('${escapeHTML(getUserId(user))}')">
+          View
+        </button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="6">No users found.</td></tr>`;
+}
+
+
+function viewUser(uid) {
+
+  selectedUser = adminData.users.find(
+    user => String(getUserId(user)) === String(uid)
+  );
+
+  if (!selectedUser) return;
+
+  const content = $("profileContent");
+
+  if (content) {
+
+    content.innerHTML = `
+      <h3>${escapeHTML(getUserName(selectedUser))}</h3>
+
+      <p>Email: ${escapeHTML(selectedUser.email || "—")}</p>
+      <p>Phone: ${escapeHTML(selectedUser.phone || "—")}</p>
+      <p>UID: ${escapeHTML(getUserId(selectedUser))}</p>
+      <p>Balance: ${money(selectedUser.balance)}</p>
+      <p>Status: ${getStatus(selectedUser.status)}</p>
+
+      <label>New balance</label>
+
+      <input
+        type="number"
+        id="newUserBalance"
+        step="0.01"
+        min="0"
+        value="${Number(selectedUser.balance || 0)}"
+      >
+
+      <button onclick="updateUserBalance()">
+        Update Balance
+      </button>
+
+      <button onclick="changeUserStatus('active')">
+        Activate
+      </button>
+
+      <button onclick="changeUserStatus('suspended')">
+        Suspend
+      </button>
+
+      <p id="profileStatus"></p>
+    `;
+  }
+
+  $("profileModal")?.classList.add("active");
+}
+
+
+async function changeUserStatus(status) {
+
+  if (!selectedUser) return;
+
+  try {
+
+    await apiRequest("POST", {
+      action: "setUserStatus",
+      id: getUserId(selectedUser),
+      status
+    });
+
+    showMessage($("profileStatus"), "User status updated.", true);
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    showMessage($("profileStatus"), error.message);
+
+  }
+}
+
+
+async function updateUserBalance() {
+
+  if (!selectedUser) return;
+
+  const amount = Number($("newUserBalance")?.value);
+
+  if (!Number.isFinite(amount) || amount < 0) {
+    showMessage($("profileStatus"), "Invalid balance.");
+    return;
+  }
+
+  try {
+
+    await apiRequest("POST", {
+      action: "setBalance",
+      id: getUserId(selectedUser),
+      amount
+    });
+
+    showMessage($("profileStatus"), "Balance updated.", true);
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    showMessage($("profileStatus"), error.message);
+
+  }
+}
+
+
+/* ============================================
+   DEPOSITS
+============================================ */
+
+function renderDeposits() {
+
+  const table = $("depositsTable");
+
+  if (!table) return;
+
+  const deposits = adminData.deposits || [];
+
+  const pending = deposits.filter(
+    x => String(x.status).toLowerCase() === "pending"
+  ).length;
+
+  const approved = deposits.filter(
+    x => String(x.status).toLowerCase() === "approved"
+  ).length;
+
+  const rejected = deposits.filter(
+    x => String(x.status).toLowerCase() === "rejected"
+  ).length;
+
+  if ($("depositCount")) $("depositCount").textContent = deposits.length;
+  if ($("pendingDeposits")) $("pendingDeposits").textContent = pending;
+  if ($("approvedDeposits")) $("approvedDeposits").textContent = approved;
+  if ($("rejectedDeposits")) $("rejectedDeposits").textContent = rejected;
+
+  table.innerHTML = deposits.map(item => `
+    <tr>
+      <td>${escapeHTML(item.id || item.uid || "—")}</td>
+      <td>${escapeHTML(item.userId || item.uid || "—")}</td>
+      <td>${money(getAmount(item))}</td>
+      <td>${escapeHTML(item.method || item.paymentMethod || "—")}</td>
+      <td>${getStatus(item.status)}</td>
+      <td>${dateFormat(getDate(item))}</td>
+      <td>
+        <button onclick="updateRequestStatus('deposits','${escapeHTML(item.id)}','approved')">
+          Approve
+        </button>
+        <button onclick="updateRequestStatus('deposits','${escapeHTML(item.id)}','rejected')">
+          Reject
+        </button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="7">No deposits found.</td></tr>`;
+}
+
+
+/* ============================================
+   WITHDRAWALS
+============================================ */
+
+function renderWithdrawals() {
+
+  const table = $("withdrawalsTable");
+
+  if (!table) return;
+
+  const withdrawals = adminData.withdrawals || [];
+
+  const pending = withdrawals.filter(
+    x => String(x.status).toLowerCase() === "pending"
+  ).length;
+
+  const approved = withdrawals.filter(
+    x => String(x.status).toLowerCase() === "approved"
+  ).length;
+
+  const rejected = withdrawals.filter(
+    x => String(x.status).toLowerCase() === "rejected"
+  ).length;
+
+  if ($("withdrawalCount"))
+    $("withdrawalCount").textContent = withdrawals.length;
+
+  if ($("pendingWithdrawals"))
+    $("pendingWithdrawals").textContent = pending;
+
+  if ($("approvedWithdrawals"))
+    $("approvedWithdrawals").textContent = approved;
+
+  if ($("rejectedWithdrawals"))
+    $("rejectedWithdrawals").textContent = rejected;
+
+  table.innerHTML = withdrawals.map(item => `
+    <tr>
+      <td>${escapeHTML(item.id || "—")}</td>
+      <td>${escapeHTML(item.userId || item.uid || "—")}</td>
+      <td>${money(getAmount(item))}</td>
+      <td>${escapeHTML(item.method || "—")}</td>
+      <td>${getStatus(item.status)}</td>
+      <td>${dateFormat(getDate(item))}</td>
+      <td>
+        <button onclick="updateRequestStatus('withdrawals','${escapeHTML(item.id)}','approved')">
+          Approve
+        </button>
+        <button onclick="updateRequestStatus('withdrawals','${escapeHTML(item.id)}','rejected')">
+          Reject
+        </button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="7">No withdrawals found.</td></tr>`;
+}
+
+
+/* ============================================
+   APPROVE / REJECT REQUESTS
+============================================ */
+
+async function updateRequestStatus(collection, id, status) {
+
+  if (!["deposits", "withdrawals"].includes(collection)) return;
+
+  if (!id) {
+    alert("Request ID is missing.");
+    return;
+  }
+
+  const actionText = status === "approved" ? "approve" : "reject";
+
+  if (!confirm(`Are you sure you want to ${actionText} this request?`)) {
+    return;
+  }
+
+  try {
+
+    await apiRequest("POST", {
+      action: "setRequestStatus",
+      collection,
+      id,
+      status
+    });
+
+    alert("Request updated successfully.");
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+}
+
+
+/* ============================================
+   REFERRALS
+============================================ */
+
+function renderReferrals() {
+
+  const table = $("referralsTable");
+
+  if (!table) return;
+
+  const referrals = adminData.referrals || [];
+
+  const active = referrals.filter(
+    x => String(x.status).toLowerCase() === "active"
+  ).length;
+
+  const pending = referrals.filter(
+    x => String(x.status).toLowerCase() === "pending"
+  ).length;
+
+  if ($("referralCount"))
+    $("referralCount").textContent = referrals.length;
+
+  if ($("activeReferrals"))
+    $("activeReferrals").textContent = active;
+
+  if ($("pendingReferrals"))
+    $("pendingReferrals").textContent = pending;
+
+  table.innerHTML = referrals.map(item => `
+    <tr>
+      <td>${escapeHTML(item.id || "—")}</td>
+      <td>${escapeHTML(item.userId || item.uid || "—")}</td>
+      <td>${escapeHTML(item.referredUserId || item.referredUid || "—")}</td>
+      <td>${money(item.amount)}</td>
+      <td>${getStatus(item.status)}</td>
+      <td>${dateFormat(getDate(item))}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="6">No referrals found.</td></tr>`;
+}
+
+
+/* ============================================
+   REFERRAL REWARD
+============================================ */
+
+async function createReferralReward(uid, amount) {
+
+  amount = Number(amount);
+
+  if (!uid || !Number.isFinite(amount) || amount <= 0) {
+    alert("Enter a valid user ID and reward amount.");
+    return;
+  }
+
+  try {
+
+    await apiRequest("POST", {
+      action: "createReferralReward",
+      uid,
+      amount
+    });
+
+    alert("Referral reward created successfully.");
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+}
+
+
+/* ============================================
+   NOTIFICATIONS
+============================================ */
+
+function renderNotifications() {
+
+  const table = $("notificationsTable");
+
+  if (!table) return;
+
+  const notifications = adminData.notifications || [];
+
+  table.innerHTML = notifications.map(item => `
+    <tr>
+      <td>${escapeHTML(item.uid || item.userId || "—")}</td>
+      <td>${escapeHTML(item.message || "—")}</td>
+      <td>${dateFormat(getDate(item))}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="3">No notifications found.</td></tr>`;
+}
+
+
+async function sendNotification(event) {
+
+  event.preventDefault();
+
+  const title = $("notificationTitle")?.value.trim() || "";
+  const message = $("notificationMessage")?.value.trim() || "";
+
+  const status = $("notificationStatus");
+
+  if (!message) {
+    showMessage(status, "Enter a notification message.");
+    return;
+  }
+
+  const uid = prompt(
+    "Enter the recipient UID. Leave empty to cancel."
+  );
+
+  if (!uid) return;
+
+  try {
+
+    await apiRequest("POST", {
+      action: "sendNotification",
+      uid,
+      message: title ? title + "\n\n" + message : message
+    });
+
+    showMessage(status, "Notification sent successfully.", true);
+
+    $("notificationForm")?.reset();
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    showMessage(status, error.message);
+
+  }
+}
+
+
+/* ============================================
+   LOGS
+============================================ */
+
+function renderLogs() {
+
+  const table = $("logsTable");
+
+  if (!table) return;
+
+  table.innerHTML = adminData.logs.map(item => `
+    <tr>
+      <td>${escapeHTML(item.action || item.type || "—")}</td>
+      <td>${escapeHTML(item.userId || item.uid || "—")}</td>
+      <td>${escapeHTML(item.message || item.description || "—")}</td>
+      <td>${dateFormat(getDate(item))}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="4">No logs found.</td></tr>`;
+}
+
+
+/* ============================================
+   NAVIGATION
+============================================ */
+
+function showPage(page) {
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.style.display = "none";
+  });
+
+  const target = $("page-" + page);
+
+  if (target) {
+    target.style.display = "block";
+  }
+
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.dataset.page === page
+    );
+  });
+}
+
+
+document.querySelectorAll("[data-page]").forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    showPage(link.dataset.page);
+
+  });
+
+});
+
+
+/* ============================================
+   LOGIN
+============================================ */
+
+const loginForm = $("loginForm");
+
+if (loginForm) {
+
+  loginForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const email = $("adminEmail")?.value.trim();
+    const password = $("adminPassword")?.value;
+
+    const status = $("loginStatus");
+    const button = $("loginBtn");
+
+    if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      showMessage(status, "Administrator access denied.");
+      return;
+    }
+
+    if (!window.firebase || !firebase.auth) {
+      showMessage(status, "Firebase authentication is not configured.");
+      return;
+    }
+
+    try {
+
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      const credential = await firebase.auth().signInWithEmailAndPassword(
+        email,
+        password
+      );
+
+      adminToken = await credential.user.getIdToken(true);
+
+      await apiRequest("GET");
+
+      $("loginScreen").style.display = "none";
+      $("dashboardScreen").style.display = "block";
+
+      if ($("loggedAdmin")) {
+        $("loggedAdmin").textContent = email;
+      }
+
+      await loadDashboard();
+
+    } catch (error) {
+
+      showMessage(status, error.message);
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "Login";
+
+    }
+
+  });
+
+}
+
+
+/* ============================================
+   AUTH STATE
+============================================ */
+
+if (window.firebase && firebase.auth) {
+
+  firebase.auth().onAuthStateChanged(async user => {
+
+    if (!user) {
+
+      adminToken = "";
+
+      if ($("loginScreen")) {
+        $("loginScreen").style.display = "flex";
+      }
+
+      if ($("dashboardScreen")) {
+        $("dashboardScreen").style.display = "none";
+      }
+
+      return;
+    }
+
+    if (user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+
+      await firebase.auth().signOut();
+
+      return;
+    }
+
+    try {
+
+      adminToken = await user.getIdToken(true);
+
+      await apiRequest("GET");
+
+      if ($("loginScreen")) {
+        $("loginScreen").style.display = "none";
+      }
+
+      if ($("dashboardScreen")) {
+        $("dashboardScreen").style.display = "block";
+      }
+
+      if ($("loggedAdmin")) {
+        $("loggedAdmin").textContent = user.email;
+      }
+
+      await loadDashboard();
+
+    } catch (error) {
+
+      console.error("Admin authentication:", error);
+
+    }
+
+  });
+
+}
+
+
+/* ============================================
+   LOGOUT
+============================================ */
+
+$("logoutBtn")?.addEventListener("click", async () => {
+
+  try {
+
+    if (window.firebase && firebase.auth) {
+      await firebase.auth().signOut();
+    }
+
+  } finally {
+
+    adminToken = "";
+
+    $("dashboardScreen").style.display = "none";
+    $("loginScreen").style.display = "flex";
+
+  }
+
+});
+
+
+/* ============================================
+   BUTTONS
+============================================ */
+
+$("refreshDashboard")?.addEventListener("click", loadDashboard);
+$("refreshUsers")?.addEventListener("click", loadDashboard);
+$("refreshDeposits")?.addEventListener("click", loadDashboard);
+$("refreshWithdrawals")?.addEventListener("click", loadDashboard);
+$("refreshReferrals")?.addEventListener("click", loadDashboard);
+$("refreshLogs")?.addEventListener("click", loadDashboard);
+
+$("userSearch")?.addEventListener("input", renderUsers);
+$("userStatusFilter")?.addEventListener("change", renderUsers);
+
+$("closeProfile")?.addEventListener("click", () => {
+  $("profileModal")?.classList.remove("active");
+});
+
+$("notificationForm")?.addEventListener("submit", sendNotification);
+
+
+/* ============================================
+   STARTUP
+============================================ */
+
+showPage("overview");
 </script>
+</body>
+</html>
