@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>GAEL TECH | Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080808;
+  --panel: #151515;
+  --gold: #d6ad55;
+  --lightgold: #f5d98b;
+  --muted: #aaa;
+  --border: #39301e;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px 24px;
+  box-shadow: 0 10px 40px #000;
+}
+
+.logo {
+  text-align: center;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 8px;
+  margin-bottom: 30px;
+  font-size: 13px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--lightgold);
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: #090909;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  margin-bottom: 19px;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--gold), var(--lightgold));
+  color: #080808;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.links {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.error {
+  background: #351313;
+  color: #ffaaaa;
+}
+
+.success {
+  background: #12351c;
+  color: #a5ffb5;
+}
+
+#resendBtn {
+  display: none;
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">GAEL TECH</div>
+
+  <div class="subtitle">
+    SMART OPPORTUNITIES. REAL POSSIBILITIES.
+  </div>
+
+  <h2>Welcome Back</h2>
+
+  <div id="message" class="message"></div>
+
+  <form id="loginForm">
+
+    <label>Email Address</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter your email"
+      required
+      autocomplete="email"
+    >
+
+    <label>Password</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter your password"
+      required
+      autocomplete="current-password"
+    >
+
+    <button type="submit" id="loginBtn">
+      LOGIN TO YOUR ACCOUNT
+    </button>
+
+  </form>
+
+  <button type="button" id="resendBtn">
+    RESEND VERIFICATION EMAIL
+  </button>
+
+  <div class="links">
+    <a href="#" id="forgotPassword">Forgot password?</a>
+    <br>
+    Don't have an account?
+    <a href="./register.html">Create Account</a>
+  </div>
+
+  <div class="footer">
+    © 2026 GAEL TECH. ALL RIGHTS RESERVED.
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+  authDomain: "gael-tech.firebaseapp.com",
+  databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gael-tech",
+  storageBucket: "gael-tech.firebasestorage.app",
+  messagingSenderId: "530378369290",
+  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+  measurementId: "G-7RVJGGXPD1"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const $ = id => document.getElementById(id);
+
+function showMessage(text, type = "error") {
+  $("message").textContent = text;
+  $("message").className = "message " + type;
+  $("message").style.display = "block";
+}
+
+function hideMessage() {
+  $("message").style.display = "none";
+}
+
+function goToPayment() {
+  window.location.replace("./payment.html");
+}
+
+/* LOGIN */
+
+$("loginForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+  hideMessage();
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "PLEASE WAIT...";
+
+  try {
+
+    const result = await auth.signInWithEmailAndPassword(
+      email,
+      password
+    );
+
+    await result.user.reload();
+
+    const user = auth.currentUser;
+
+    if (!user.emailVerified) {
+
+      $("resendBtn").style.display = "block";
+
+      showMessage(
+        "Your email is not verified yet. Please check your inbox and verify your email before continuing."
+      );
+
+      await auth.signOut();
+
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "LOGIN TO YOUR ACCOUNT";
+
+      return;
+    }
+
+    showMessage("Login successful. Redirecting...", "success");
+
+    setTimeout(() => {
+      goToPayment();
+    }, 1000);
+
+  } catch (error) {
+
+    let message = "Unable to login. Please try again.";
+
+    if (
+      error.code === "auth/invalid-credential" ||
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/user-not-found"
+    ) {
+      message = "Incorrect email or password.";
+    }
+
+    if (error.code === "auth/invalid-email") {
+      message = "Please enter a valid email address.";
+    }
+
+    if (error.code === "auth/too-many-requests") {
+      message = "Too many attempts. Please try again later.";
+    }
+
+    if (error.code === "auth/network-request-failed") {
+      message = "Network error. Check your internet connection.";
+    }
+
+    showMessage(message);
+
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "LOGIN TO YOUR ACCOUNT";
+
+  }
+
+});
+
+/* RESEND EMAIL VERIFICATION */
+
+$("resendBtn").addEventListener("click", async () => {
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    showMessage("Enter your email and password first.");
+    return;
+  }
+
+  $("resendBtn").disabled = true;
+
+  try {
+
+    const result = await auth.signInWithEmailAndPassword(
+      email,
+      password
+    );
+
+    await result.user.reload();
+
+    if (result.user.emailVerified) {
+
+      showMessage("Your email is already verified.", "success");
+
+      setTimeout(goToPayment, 1000);
+
+      return;
+    }
+
+    await result.user.sendEmailVerification();
+
+    await auth.signOut();
+
+    showMessage(
+      "A new verification email has been sent. Check your inbox.",
+      "success"
+    );
+
+  } catch (error) {
+
+    showMessage(
+      "Could not send verification email. Check your login details and try again."
+    );
+
+  }
+
+  $("resendBtn").disabled = false;
+
+});
+
+/* PASSWORD RESET */
+
+$("forgotPassword").addEventListener("click", async event => {
+
+  event.preventDefault();
+
+  const email = $("email").value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first.");
+    $("email").focus();
+    return;
+  }
+
+  try {
+
+    await auth.sendPasswordResetEmail(email);
+
+    showMessage(
+      "Password reset instructions have been sent to your email.",
+      "success"
+    );
+
+  } catch (error) {
+
+    showMessage(
+      "Unable to send password reset email. Check the email address."
+    );
+
+  }
+
+});
+
+/* EXISTING LOGIN SESSION */
+
+auth.onAuthStateChanged(user => {
+
+  if (user && user.emailVerified) {
+    goToPayment();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
