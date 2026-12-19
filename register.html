@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,11 +41,7 @@ body{
   font-size:13px;
   margin-bottom:25px;
 }
-h2{
-  text-align:center;
-  margin-bottom:22px;
-  font-size:22px;
-}
+h2{text-align:center;margin-bottom:22px;font-size:22px}
 label{
   display:block;
   font-size:13px;
@@ -108,6 +103,7 @@ a{color:#00e5ff;text-decoration:none}
 <body>
 
 <div class="container">
+
   <div class="logo">GAEL TECH</div>
   <div class="subtitle">Create your account</div>
 
@@ -116,44 +112,54 @@ a{color:#00e5ff;text-decoration:none}
   <form id="registerForm">
 
     <label for="name">Full name</label>
-    <input id="name" type="text" placeholder="Enter your full name" required>
+    <input id="name" type="text"
+      placeholder="Enter your full name" required>
 
     <label for="email">Email address</label>
-    <input id="email" type="email" placeholder="Enter your email" required>
+    <input id="email" type="email"
+      placeholder="Enter your email" required>
 
     <label for="phone">Phone number</label>
-    <input id="phone" type="tel" placeholder="Enter your phone number" required>
-
-    <label for="referralCode">Referral code</label>
-    <input id="referralCode" type="text" placeholder="Enter referral code" required>
+    <input id="phone" type="tel"
+      placeholder="Enter your phone number" required>
 
     <label for="password">Password</label>
-    <input id="password" type="password" placeholder="At least 6 characters" required minlength="6">
+    <input id="password" type="password"
+      placeholder="At least 6 characters"
+      required minlength="6">
 
     <label for="confirmPassword">Confirm password</label>
-    <input id="confirmPassword" type="password" placeholder="Confirm your password" required minlength="6">
+    <input id="confirmPassword" type="password"
+      placeholder="Confirm your password"
+      required minlength="6">
 
-    <button id="registerButton" type="submit">CREATE ACCOUNT</button>
+    <button id="registerButton" type="submit">
+      CREATE ACCOUNT
+    </button>
 
     <div id="message" class="message"></div>
+
   </form>
 
   <div class="note">
     Registration fee: 5,000 FC.<br>
-    Your account remains pending until payment is reviewed and approved.
+    Your account remains pending until payment is reviewed
+    and approved.
   </div>
 
   <div class="login">
-    Already have an account? <a href="login.html">Login</a>
+    Already have an account?
+    <a href="login.html">Login</a>
   </div>
+
 </div>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
@@ -174,59 +180,45 @@ const form = document.getElementById("registerForm");
 const button = document.getElementById("registerButton");
 const message = document.getElementById("message");
 
-function showMessage(text, type) {
+function showMessage(text,type){
   message.textContent = text;
   message.className = "message " + type;
 }
 
-async function validateReferralCode(code) {
-  const referralDoc = await db
-    .collection("referralCodes")
-    .doc(code)
-    .get();
+form.addEventListener("submit",async function(event){
 
-  if (!referralDoc.exists) {
-    throw new Error("Referral code does not exist.");
-  }
-
-  const referral = referralDoc.data();
-
-  if (referral.active !== true) {
-    throw new Error("This referral code is inactive.");
-  }
-
-  if (!referral.uid) {
-    throw new Error("This referral code has no valid owner.");
-  }
-
-  return referral;
-}
-
-form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   message.className = "message";
   message.textContent = "";
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim().toLowerCase();
-  const phone = document.getElementById("phone").value.trim();
-  const referralCode = document.getElementById("referralCode").value.trim().toUpperCase();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+  const name =
+    document.getElementById("name").value.trim();
 
-  if (!name || !email || !phone || !referralCode || !password) {
-    showMessage("Please complete all fields.", "error");
+  const email =
+    document.getElementById("email").value.trim().toLowerCase();
+
+  const phone =
+    document.getElementById("phone").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  if(!name || !email || !phone || !password){
+    showMessage("Please complete all fields.","error");
     return;
   }
 
-  if (password.length < 6) {
-    showMessage("Your password must contain at least 6 characters.", "error");
+  if(password.length < 6){
+    showMessage("Password must contain at least 6 characters.","error");
     return;
   }
 
-  if (password !== confirmPassword) {
-    showMessage("Your passwords do not match.", "error");
+  if(password !== confirmPassword){
+    showMessage("Your passwords do not match.","error");
     return;
   }
 
@@ -236,126 +228,166 @@ form.addEventListener("submit", async function(event) {
   let createdUser = null;
   let registrationStep = "Starting registration";
 
-  try {
-    // STEP 1: Check referral code
-    registrationStep = "Checking referral code";
-    console.log("REGISTRATION STEP:", registrationStep);
+  try{
 
-    const referral = await validateReferralCode(referralCode);
-
-    // STEP 2: Create Firebase Authentication account
+    // CREATE FIREBASE ACCOUNT
     registrationStep = "Creating Firebase account";
-    console.log("REGISTRATION STEP:", registrationStep);
 
-    const credential = await auth.createUserWithEmailAndPassword(
-      email,
-      password
-    );
+    console.log("REGISTRATION STEP:",registrationStep);
+
+    const credential =
+      await auth.createUserWithEmailAndPassword(
+        email,
+        password
+      );
 
     createdUser = credential.user;
 
-    // STEP 3: Save display name in Firebase Authentication
+    // UPDATE AUTH PROFILE
     registrationStep = "Updating Firebase profile";
-    console.log("REGISTRATION STEP:", registrationStep);
+
+    console.log("REGISTRATION STEP:",registrationStep);
 
     await createdUser.updateProfile({
-      displayName: name
+      displayName:name
     });
 
-    // STEP 4: Save user profile in Firestore
+    // SAVE USER PROFILE
     registrationStep = "Saving user profile to Firestore";
-    console.log("REGISTRATION STEP:", registrationStep);
+
+    console.log("REGISTRATION STEP:",registrationStep);
 
     const uid = createdUser.uid;
 
     const userData = {
-      uid: uid,
-      name: name,
-      fullName: name,
-      email: email,
-      phone: phone,
-      referralCode: referralCode,
-      referredBy: referral.uid,
-      role: "user",
-      status: "pending",
-      paymentStatus: "unpaid",
-      registrationFee: 5000,
-      currency: "FC",
-      balanceFc: 0,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+
+      uid:uid,
+
+      name:name,
+
+      fullName:name,
+
+      email:email,
+
+      phone:phone,
+
+      referralCode:"",
+
+      referredBy:"",
+
+      role:"user",
+
+      status:"pending",
+
+      paymentStatus:"unpaid",
+
+      registrationFee:5000,
+
+      currency:"FC",
+
+      balanceFc:0,
+
+      createdAt:
+        firebase.firestore.FieldValue.serverTimestamp(),
+
+      updatedAt:
+        firebase.firestore.FieldValue.serverTimestamp()
+
     };
 
     await db.collection("users").doc(uid).set(userData);
 
-    // STEP 5: Save temporary registration information
+    // SAVE REGISTRATION INFORMATION
     registrationStep = "Saving registration information";
-    console.log("REGISTRATION STEP:", registrationStep);
 
-    sessionStorage.setItem("gaelTechRegistration", JSON.stringify({
-      uid: uid,
-      email: email,
-      phone: phone,
-      status: "pending",
-      paymentStatus: "unpaid"
-    }));
+    console.log("REGISTRATION STEP:",registrationStep);
 
-    // STEP 6: Sign out so signup does not automatically log in
+    sessionStorage.setItem(
+      "gaelTechRegistration",
+      JSON.stringify({
+        uid:uid,
+        email:email,
+        phone:phone,
+        status:"pending",
+        paymentStatus:"unpaid"
+      })
+    );
+
+    // SIGN OUT - NO AUTOMATIC LOGIN
     registrationStep = "Signing out after registration";
-    console.log("REGISTRATION STEP:", registrationStep);
+
+    console.log("REGISTRATION STEP:",registrationStep);
 
     await auth.signOut();
 
     showMessage(
-      "Account created successfully. Your account is pending. Please log in to continue with the registration payment process.",
+      "Account created successfully! Your account is pending. Please log in to continue with the registration payment process.",
       "success"
     );
 
     button.textContent = "ACCOUNT CREATED";
 
-    setTimeout(function() {
-      window.location.href = "login.html?next=payment.html";
-    }, 2500);
+    setTimeout(function(){
+      window.location.href =
+        "login.html?next=payment.html";
+    },2500);
 
-  } catch (error) {
-    console.error("REGISTRATION ERROR:", error);
-    console.error("FAILED AT:", registrationStep);
-    console.error("ERROR CODE:", error.code);
-    console.error("ERROR MESSAGE:", error.message);
+  }catch(error){
 
-    if (createdUser) {
-      try {
+    console.error("REGISTRATION ERROR:",error);
+
+    console.error("FAILED AT:",registrationStep);
+
+    console.error("ERROR CODE:",error.code);
+
+    console.error("ERROR MESSAGE:",error.message);
+
+    if(createdUser){
+      try{
         await auth.signOut();
-      } catch (signOutError) {
-        console.error("SIGN OUT ERROR:", signOutError);
+      }catch(signOutError){
+        console.error("SIGN OUT ERROR:",signOutError);
       }
     }
 
     let errorText = error.message || "Registration failed.";
 
-    if (error.code === "permission-denied") {
+    if(error.code === "permission-denied"){
       errorText =
-        "Firestore permission denied. Check the FAILED AT message in your browser console.";
-    } else if (error.code === "auth/email-already-in-use") {
-      errorText = "This email address is already registered.";
-    } else if (error.code === "auth/invalid-email") {
-      errorText = "Please enter a valid email address.";
-    } else if (error.code === "auth/weak-password") {
-      errorText = "Your password is too weak.";
+        "Firestore permission denied. Check FAILED AT in your browser console.";
     }
 
-    showMessage(errorText, "error");
+    else if(error.code === "auth/email-already-in-use"){
+      errorText =
+        "This email address is already registered.";
+    }
+
+    else if(error.code === "auth/invalid-email"){
+      errorText =
+        "Please enter a valid email address.";
+    }
+
+    else if(error.code === "auth/weak-password"){
+      errorText =
+        "Your password is too weak.";
+    }
+
+    showMessage(errorText,"error");
 
     button.disabled = false;
     button.textContent = "CREATE ACCOUNT";
 
-  } finally {
-    if (button.textContent !== "ACCOUNT CREATED") {
+  }finally{
+
+    if(button.textContent !== "ACCOUNT CREATED"){
       button.disabled = false;
       button.textContent = "CREATE ACCOUNT";
     }
+
   }
+
 });
+
 </script>
 
 </body>
