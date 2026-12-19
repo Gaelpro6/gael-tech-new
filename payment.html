@@ -1,151 +1,195 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>GAEL TECH | Paiement</title>
+<title>GAEL TECH | Payment</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#080808;
---panel:#151515;
---gold:#d6ad55;
---lightgold:#f5d98b;
---muted:#aaa;
---border:#39301e;
-}
+
 body{
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:white;
-min-height:100vh;
-padding:25px 15px;
+  background:#080808;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  padding:25px 15px;
 }
+
 .container{
-max-width:650px;
-margin:auto;
+  max-width:480px;
+  margin:25px auto;
 }
+
+.brand{
+  text-align:center;
+  margin-bottom:25px;
+}
+
 .logo{
-text-align:center;
-font-size:28px;
-font-weight:bold;
-color:var(--gold);
-letter-spacing:3px;
-margin:15px 0 8px;
+  width:65px;
+  height:65px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#f5d36b,#b8860b);
+  color:#080808;
+  border-radius:18px;
+  font-size:27px;
+  font-weight:900;
+  margin-bottom:12px;
 }
-.subtitle{
-text-align:center;
-color:var(--muted);
-margin-bottom:25px;
-font-size:13px;
+
+.brand h1{
+  color:#e8bd45;
+  letter-spacing:3px;
+  font-size:27px;
 }
+
+.brand p{
+  color:#888;
+  font-size:13px;
+  margin-top:7px;
+}
+
 .card{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:15px;
-padding:22px;
-margin-bottom:18px;
+  background:#111;
+  border:1px solid #292929;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 15px 45px #0008;
 }
+
 h2{
-color:var(--lightgold);
-font-size:19px;
-margin-bottom:17px;
+  font-size:22px;
+  margin-bottom:8px;
 }
-.fee{
-text-align:center;
-padding:20px;
-border:1px solid var(--gold);
-border-radius:12px;
-margin-bottom:20px;
+
+.subtitle{
+  color:#888;
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:22px;
 }
-.fee small{
-color:var(--muted);
-display:block;
-margin-bottom:8px;
-}
+
 .amount{
-font-size:34px;
-font-weight:bold;
-color:var(--gold);
+  background:linear-gradient(135deg,#211b0d,#15120b);
+  border:1px solid #705b22;
+  border-radius:13px;
+  padding:22px;
+  text-align:center;
+  margin-bottom:23px;
 }
-.method{
-background:#090909;
-border:1px solid var(--border);
-border-radius:10px;
-padding:15px;
-margin:12px 0;
+
+.amount span{
+  display:block;
+  color:#aaa;
+  font-size:13px;
+  margin-bottom:8px;
 }
-.method h3{
-color:var(--gold);
-margin-bottom:10px;
+
+.amount strong{
+  color:#f0c64e;
+  font-size:32px;
 }
-.method p{
-font-size:14px;
-color:#ddd;
-margin:6px 0;
+
+.group{
+  margin-bottom:17px;
 }
-.copy{
-width:auto;
-padding:7px 12px;
-margin-top:10px;
-background:#292929;
-color:var(--lightgold);
-border:1px solid var(--border);
-border-radius:6px;
-cursor:pointer;
-}
+
 label{
-display:block;
-color:var(--lightgold);
-font-size:13px;
-margin:15px 0 7px;
+  display:block;
+  color:#ddd;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:8px;
 }
+
 input,select{
-width:100%;
-padding:14px;
-border-radius:8px;
-border:1px solid var(--border);
-background:#090909;
-color:white;
-outline:none;
+  width:100%;
+  padding:15px;
+  background:#080808;
+  border:1px solid #333;
+  border-radius:10px;
+  color:white;
+  font-size:14px;
+  outline:none;
 }
-input:focus,select:focus{border-color:var(--gold)}
-button.submit{
-width:100%;
-padding:15px;
-margin-top:20px;
-border:0;
-border-radius:8px;
-background:var(--gold);
-color:#080808;
-font-weight:bold;
-cursor:pointer;
+
+input:focus,select:focus{
+  border-color:#d9ad32;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
+
+select option{
+  background:#111;
+}
+
+button{
+  width:100%;
+  padding:16px;
+  background:linear-gradient(135deg,#f4d16a,#c49520);
+  color:#080808;
+  border:0;
+  border-radius:10px;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.notice{
+  background:#211b0d;
+  border:1px solid #705b22;
+  border-radius:10px;
+  padding:14px;
+  margin:20px 0;
+  color:#d9c58a;
+  font-size:12px;
+  line-height:1.6;
+}
+
 .message{
-display:none;
-padding:13px;
-margin-top:15px;
-border-radius:8px;
-font-size:13px;
-line-height:1.5;
+  display:none;
+  padding:13px;
+  margin-top:16px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.5;
 }
-.error{display:block;background:#391616;color:#ffb0b0}
-.success{display:block;background:#15351f;color:#a9f5bd}
-.pending{display:block;background:#3a3017;color:#ffe19a}
-.hidden{display:none}
-.note{
-color:var(--muted);
-font-size:12px;
-line-height:1.6;
-margin-top:12px;
+
+.error{
+  display:block;
+  background:#351515;
+  color:#ffaaaa;
 }
-a{color:var(--gold);text-decoration:none}
-.status{
-font-weight:bold;
-color:var(--gold);
+
+.success{
+  display:block;
+  background:#15331e;
+  color:#9ff0b0;
+}
+
+.pending{
+  display:block;
+  background:#30250d;
+  color:#f3d47b;
+}
+
+.footer{
+  text-align:center;
+  color:#666;
+  font-size:11px;
+  margin-top:22px;
+}
+
+@media(max-width:400px){
+  .card{padding:18px}
 }
 </style>
 </head>
@@ -154,88 +198,89 @@ color:var(--gold);
 
 <div class="container">
 
-<div class="logo">GAEL TECH</div>
-<div class="subtitle">Finalisez votre inscription</div>
+  <div class="brand">
+    <div class="logo">GT</div>
+    <h1>GAEL TECH</h1>
+    <p>SECURE PAYMENT CENTER</p>
+  </div>
 
-<div class="card">
+  <div class="card">
 
-<h2>Frais d'inscription</h2>
+    <h2>Confirm Your Payment</h2>
 
-<div class="fee">
-<small>Montant à payer</small>
-<div class="amount">10 000 FC</div>
-</div>
+    <p class="subtitle">
+      Submit your payment transaction details
+      for administrator verification.
+    </p>
 
-<h2>Modes de paiement</h2>
+    <div class="amount">
+      <span>Registration Fee</span>
+      <strong>5,000 FC</strong>
+    </div>
 
-<div class="method">
-<h3>Orange Money</h3>
-<p>Nom : Jacques M</p>
-<p>Numéro : <strong>0844127359</strong></p>
-<button class="copy" onclick="copyNumber('0844127359')">Copier le numéro</button>
-</div>
+    <form id="paymentForm">
 
-<div class="method">
-<h3>Airtel Money</h3>
-<p>Nom : Rene Moise</p>
-<p>Numéro : <strong>0979972304</strong></p>
-<button class="copy" onclick="copyNumber('0979972304')">Copier le numéro</button>
-</div>
+      <div class="group">
+        <label>Payment Method</label>
+        <select id="paymentMethod" required>
+          <option value="">Select payment method</option>
+          <option value="Airtel Money">Airtel Money</option>
+          <option value="M-Pesa">M-Pesa</option>
+          <option value="Orange Money">Orange Money</option>
+          <option value="Afrimoney">Afrimoney</option>
+        </select>
+      </div>
 
-<div class="method">
-<h3>M-Pesa</h3>
-<p>Nom : Gael Mpango</p>
-<p>Numéro : <strong>0831718151</strong></p>
-<button class="copy" onclick="copyNumber('0831718151')">Copier le numéro</button>
-</div>
+      <div class="group">
+        <label>Payer's Full Name</label>
+        <input
+          id="payerName"
+          type="text"
+          placeholder="Enter payer's name"
+          required>
+      </div>
 
-<p class="note">
-Effectuez le paiement vers le numéro correspondant à votre mode de paiement. Vérifiez soigneusement le nom du bénéficiaire avant de confirmer la transaction.
-</p>
+      <div class="group">
+        <label>Payment Phone Number</label>
+        <input
+          id="payerPhone"
+          type="tel"
+          placeholder="Enter payment phone number"
+          required>
+      </div>
 
-</div>
+      <div class="group">
+        <label>Transaction Reference</label>
+        <input
+          id="transactionReference"
+          type="text"
+          placeholder="Enter transaction ID"
+          required>
+      </div>
 
-<div class="card" id="paymentCard">
+      <div class="notice">
+        <strong>Important:</strong><br>
+        Make your payment using the official GAEL TECH
+        payment instructions provided to you. Enter the
+        correct transaction reference. Submitting this
+        form does not automatically confirm payment.
+      </div>
 
-<h2>Confirmer votre paiement</h2>
+      <button type="submit" id="submitButton">
+        SUBMIT PAYMENT →
+      </button>
 
-<form id="paymentForm">
+      <div id="message" class="message"></div>
 
-<label for="payerName">Nom de la personne ayant effectué le paiement</label>
-<input id="payerName" type="text" placeholder="Nom complet" required>
+    </form>
 
-<label for="payerPhone">Numéro utilisé pour le paiement</label>
-<input id="payerPhone" type="tel" placeholder="Numéro de téléphone" required>
+    <div id="paymentStatus"></div>
 
-<label for="paymentMethod">Mode de paiement utilisé</label>
-<select id="paymentMethod" required>
-<option value="">Choisir un mode de paiement</option>
-<option value="Orange Money">Orange Money</option>
-<option value="Airtel Money">Airtel Money</option>
-<option value="M-Pesa">M-Pesa</option>
-</select>
+  </div>
 
-<label for="reference">Référence de la transaction</label>
-<input id="reference" type="text" placeholder="Saisissez la référence du paiement" required>
-
-<button class="submit" id="submitButton" type="submit">
-ENVOYER MA CONFIRMATION
-</button>
-
-</form>
-
-<div id="message" class="message"></div>
-
-<p class="note">
-Après l'envoi, votre paiement sera vérifié par l'administration. Votre espace principal sera accessible uniquement après approbation.
-</p>
-
-</div>
-
-<div class="card hidden" id="statusCard">
-<h2>État de votre inscription</h2>
-<div id="statusMessage" class="message"></div>
-</div>
+  <div class="footer">
+    GAEL TECH © 2026 · PAYMENT VERIFICATION
+  </div>
 
 </div>
 
@@ -245,167 +290,218 @@ Après l'envoi, votre paiement sera vérifié par l'administration. Votre espace
 
 <script>
 const firebaseConfig = {
-apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
-authDomain: "gael-tech.firebaseapp.com",
-databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
-projectId: "gael-tech",
-storageBucket: "gael-tech.firebasestorage.app",
-messagingSenderId: "530378369290",
-appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
-measurementId: "G-7RVJGGXPD1"
+  apiKey: "AIzaSyCgNAYXZ0JtlQtpvEQpY6t-UytmFP-mI",
+  authDomain: "gael-tech.firebaseapp.com",
+  databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gael-tech",
+  storageBucket: "gael-tech.firebasestorage.app",
+  messagingSenderId: "530378369290",
+  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+  measurementId: "G-7RVJGGXPD1"
 };
 
-firebase.initializeApp(firebaseConfig);
-
-const auth=firebase.auth();
-const db=firebase.firestore();
-
-let currentUser=null;
-
-function copyNumber(number){
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(number).then(()=>{
-alert("Numéro copié avec succès.");
-}).catch(()=>{
-alert("Impossible de copier le numéro.");
-});
-}else{
-const field=document.createElement("textarea");
-field.value=number;
-document.body.appendChild(field);
-field.select();
-document.execCommand("copy");
-field.remove();
-alert("Numéro copié avec succès.");
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
 }
-}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const form = document.getElementById("paymentForm");
+const button = document.getElementById("submitButton");
+const message = document.getElementById("message");
+const statusBox = document.getElementById("paymentStatus");
+
+let currentUser = null;
+let userProfile = null;
+let alreadySubmitted = false;
 
 function showMessage(text,type){
-const box=document.getElementById("message");
-box.className="message "+type;
-box.textContent=text;
+  message.textContent = text;
+  message.className = "message " + type;
+  message.style.display = "block";
 }
 
-function showStatus(text,type){
-document.getElementById("statusCard").classList.remove("hidden");
-const box=document.getElementById("statusMessage");
-box.className="message "+type;
-box.textContent=text;
+function showStatus(text){
+  statusBox.textContent = text;
+  statusBox.className = "message pending";
+  statusBox.style.display = "block";
 }
 
 auth.onAuthStateChanged(async function(user){
 
-if(!user){
-window.location.href="./login.html";
-return;
-}
+  if(!user){
+    window.location.href = "login.html?next=payment.html";
+    return;
+  }
 
-if(!user.emailVerified){
-await auth.signOut();
-window.location.href="./login.html";
-return;
-}
+  currentUser = user;
 
-currentUser=user;
+  try{
 
-try{
-const ref=db.collection("registrationPayments").doc(user.uid);
-const snap=await ref.get();
+    const userDoc = await db
+      .collection("users")
+      .doc(user.uid)
+      .get();
 
-if(snap.exists){
-const data=snap.data();
+    if(!userDoc.exists){
+      showMessage("Your account profile was not found.", "error");
+      form.style.display = "none";
+      return;
+    }
 
-if(data.status==="approved"){
-document.getElementById("paymentCard").classList.add("hidden");
-showStatus("Votre paiement a été approuvé. Vous pouvez accéder à votre compte.", "success");
-const link=document.createElement("a");
-link.href="./dashboard.html";
-link.textContent="Accéder à mon espace";
-link.style.display="inline-block";
-link.style.marginTop="15px";
-document.getElementById("statusMessage").appendChild(document.createElement("br"));
-document.getElementById("statusMessage").appendChild(link);
-return;
-}
+    userProfile = userDoc.data();
 
-if(data.status==="pending"){
-document.getElementById("paymentCard").classList.add("hidden");
-showStatus("Votre paiement est en attente de vérification par l'administration. Merci de patienter.", "pending");
-return;
-}
+    if(userProfile.status === "active" &&
+       userProfile.paymentStatus === "approved"){
+      showStatus("Your account is already activated.");
+      form.style.display = "none";
+      return;
+    }
 
-if(data.status==="rejected"){
-showStatus("Votre précédent paiement a été rejeté. Veuillez vérifier vos informations et soumettre une nouvelle confirmation.", "error");
-}
-}
+    if(userProfile.paymentStatus === "approved"){
+      showStatus("Your payment has already been approved.");
+      form.style.display = "none";
+      return;
+    }
 
-}catch(error){
-showMessage("Impossible de vérifier votre inscription. Réessayez plus tard.","error");
-}
+    const paymentDoc = await db
+      .collection("registrationPayments")
+      .doc(user.uid)
+      .get();
+
+    if(paymentDoc.exists){
+
+      const payment = paymentDoc.data();
+
+      if(payment.status === "pending"){
+        alreadySubmitted = true;
+        form.style.display = "none";
+        showStatus("Your payment confirmation is awaiting administrator review.");
+      }
+
+      if(payment.status === "approved"){
+        alreadySubmitted = true;
+        form.style.display = "none";
+        showStatus("Your payment has been approved.");
+      }
+
+      if(payment.status === "rejected"){
+        showMessage(
+          "Your previous payment was rejected. Please check with the administrator before submitting again.",
+          "error"
+        );
+      }
+    }
+
+  }catch(error){
+    console.error(error);
+    showMessage("Unable to load your payment information.", "error");
+  }
+
 });
 
-document.getElementById("paymentForm").addEventListener("submit",async function(e){
-e.preventDefault();
+form.addEventListener("submit",async function(e){
 
-if(!currentUser){
-showMessage("Veuillez vous connecter avant de continuer.","error");
-return;
-}
+  e.preventDefault();
 
-const payerName=document.getElementById("payerName").value.trim();
-const payerPhone=document.getElementById("payerPhone").value.trim();
-const paymentMethod=document.getElementById("paymentMethod").value;
-const transactionReference=document.getElementById("reference").value.trim();
+  if(!currentUser || !userProfile){
+    showMessage("Please log in first.", "error");
+    return;
+  }
 
-if(!payerName||!payerPhone||!paymentMethod||!transactionReference){
-showMessage("Veuillez remplir tous les champs.","error");
-return;
-}
+  if(alreadySubmitted){
+    showMessage("A payment confirmation has already been submitted.", "error");
+    return;
+  }
 
-const button=document.getElementById("submitButton");
-button.disabled=true;
-button.textContent="ENVOI EN COURS...";
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
 
-try{
+  try{
 
-const ref=db.collection("registrationPayments").doc(currentUser.uid);
-const existing=await ref.get();
+    const paymentMethod =
+      document.getElementById("paymentMethod").value;
 
-if(existing.exists){
-const old=existing.data();
+    const payerName =
+      document.getElementById("payerName").value.trim();
 
-if(old.status==="pending"||old.status==="approved"){
-showMessage("Une confirmation de paiement existe déjà pour votre compte.","error");
-button.disabled=false;
-button.textContent="ENVOYER MA CONFIRMATION";
-return;
-}
-}
+    const payerPhone =
+      document.getElementById("payerPhone").value.trim();
 
-await ref.set({
-uid:currentUser.uid,
-email:currentUser.email,
-fullName:currentUser.displayName||"",
-payerName:payerName,
-payerPhone:payerPhone,
-paymentMethod:paymentMethod,
-transactionReference:transactionReference,
-amount:10000,
-currency:"FC",
-status:"pending",
-submittedAt:firebase.firestore.FieldValue.serverTimestamp()
-});
+    const transactionReference =
+      document.getElementById("transactionReference").value.trim();
 
-document.getElementById("paymentForm").classList.add("hidden");
-showMessage("Votre confirmation a été envoyée. Votre paiement sera vérifié par l'administration.","success");
-showStatus("Statut : En attente de vérification.","pending");
+    if(!paymentMethod || !payerName ||
+       !payerPhone || !transactionReference){
+      throw new Error("Please complete all payment fields.");
+    }
 
-}catch(error){
-console.error(error);
-showMessage("Erreur lors de l'envoi. Veuillez réessayer.","error");
-button.disabled=false;
-button.textContent="ENVOYER MA CONFIRMATION";
-}
+    const paymentRef = db
+      .collection("registrationPayments")
+      .doc(currentUser.uid);
+
+    const existing = await paymentRef.get();
+
+    if(existing.exists &&
+       ["pending","approved"].includes(existing.data().status)){
+      throw new Error("A payment confirmation already exists.");
+    }
+
+    await paymentRef.set({
+
+      uid: currentUser.uid,
+      email: currentUser.email || userProfile.email || "",
+      fullName: userProfile.fullName || userProfile.name || "",
+
+      payerName: payerName,
+      payerPhone: payerPhone,
+
+      paymentMethod: paymentMethod,
+      transactionReference: transactionReference,
+
+      amount: 5000,
+      currency: "FC",
+
+      status: "pending",
+
+      submittedAt:
+        firebase.firestore.FieldValue.serverTimestamp()
+
+    });
+
+    await db.collection("users")
+      .doc(currentUser.uid)
+      .update({
+        paymentStatus: "pending",
+        updatedAt:
+          firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+    alreadySubmitted = true;
+
+    form.style.display = "none";
+
+    showStatus(
+      "Payment confirmation submitted successfully. Your payment is awaiting administrator verification. Your account will only be activated after approval."
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    showMessage(
+      error.message || "Payment submission failed.",
+      "error"
+    );
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "SUBMIT PAYMENT →";
+
+  }
+
 });
 </script>
 
