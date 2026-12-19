@@ -1,159 +1,373 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#05090d">
 <title>GAEL TECH | Create Account</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --cyan:#00e5ff;
+  --blue:#008cff;
+  --bg:#05090d;
+  --card:#0c141c;
+  --muted:#82909d;
+}
+
 body{
   min-height:100vh;
-  background:#080808;
-  color:#fff;
-  font-family:Arial,sans-serif;
+  padding:30px 16px;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:25px 15px;
+  font-family:Arial,sans-serif;
+  color:#fff;
+  background:
+    radial-gradient(circle at 15% 15%,#003a4b55,transparent 35%),
+    radial-gradient(circle at 85% 85%,#003b6b44,transparent 35%),
+    var(--bg);
 }
+
 .container{
   width:100%;
-  max-width:440px;
-  background:#111;
-  border:1px solid #292929;
-  border-radius:18px;
-  padding:30px 24px;
-  box-shadow:0 15px 50px #0008;
+  max-width:460px;
+  position:relative;
+  padding:35px 28px;
+  border:1px solid #123344;
+  border-radius:20px;
+  background:linear-gradient(145deg,#101c26,#080d13);
+  box-shadow:
+    0 0 35px #00cfff12,
+    0 25px 70px #000b;
+  overflow:hidden;
 }
+
+.container:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  box-shadow:0 0 15px var(--cyan);
+}
+
 .logo{
   text-align:center;
-  font-size:27px;
+  font-size:30px;
   font-weight:900;
-  letter-spacing:2px;
-  color:#00e5ff;
-  margin-bottom:8px;
+  letter-spacing:4px;
+  color:var(--cyan);
+  text-shadow:0 0 18px #00dfff66;
 }
+
+.logo span{
+  color:#fff;
+}
+
 .subtitle{
   text-align:center;
-  color:#aaa;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-top:8px;
+  margin-bottom:30px;
+  text-transform:uppercase;
+}
+
+.badge{
+  width:max-content;
+  margin:0 auto 18px;
+  padding:7px 13px;
+  border:1px solid #07556b;
+  border-radius:30px;
+  background:#002b38;
+  color:var(--cyan);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+
+h2{
+  text-align:center;
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.description{
+  text-align:center;
+  color:var(--muted);
   font-size:13px;
   margin-bottom:25px;
 }
-h2{text-align:center;margin-bottom:22px;font-size:22px}
+
 label{
   display:block;
-  font-size:13px;
-  color:#ccc;
-  margin:15px 0 7px;
+  font-size:12px;
+  font-weight:bold;
+  color:#c6d5df;
+  margin:17px 0 8px;
+  letter-spacing:.4px;
 }
-input{
-  width:100%;
-  padding:14px;
-  border-radius:9px;
-  border:1px solid #333;
-  background:#090909;
-  color:white;
-  outline:none;
-  font-size:15px;
+
+.input-box{
+  position:relative;
 }
-input:focus{border-color:#00e5ff}
-button{
+
+.input-box input{
   width:100%;
   padding:15px;
-  border:0;
-  border-radius:9px;
-  background:#00d5ee;
-  color:#000;
-  font-size:16px;
-  font-weight:800;
-  cursor:pointer;
-  margin-top:23px;
+  border-radius:10px;
+  border:1px solid #263b49;
+  outline:none;
+  background:#070d13;
+  color:#fff;
+  font-size:14px;
+  transition:.25s;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
+
+.input-box input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 12px #00dfff20;
+}
+
+.input-box input::placeholder{
+  color:#63717c;
+}
+
+button{
+  width:100%;
+  margin-top:27px;
+  padding:16px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00bcd4,#00e5ff);
+  color:#001015;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 5px 22px #00dfff30;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px #00dfff55;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
 .message{
   display:none;
-  margin-top:17px;
-  padding:13px;
-  border-radius:8px;
+  margin-top:18px;
+  padding:14px;
+  border-radius:9px;
   font-size:13px;
-  line-height:1.5;
+  line-height:1.6;
   overflow-wrap:anywhere;
 }
-.error{display:block;background:#351414;color:#ffbaba}
-.success{display:block;background:#12351e;color:#a9ffc0}
-.note{
-  color:#888;
-  font-size:12px;
-  line-height:1.5;
-  margin-top:17px;
-  text-align:center;
+
+.error{
+  display:block;
+  color:#ffbaba;
+  background:#351414;
+  border:1px solid #702727;
 }
+
+.success{
+  display:block;
+  color:#a9ffc0;
+  background:#12351e;
+  border:1px solid #246c39;
+}
+
+.fee-box{
+  margin-top:24px;
+  padding:15px;
+  text-align:center;
+  border:1px solid #174354;
+  border-radius:11px;
+  background:#071923;
+}
+
+.fee-label{
+  color:#8ca6b4;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.fee-amount{
+  color:var(--cyan);
+  font-size:25px;
+  font-weight:900;
+  margin:7px 0;
+}
+
+.fee-note{
+  color:#82909d;
+  font-size:11px;
+  line-height:1.5;
+}
+
 .login{
   text-align:center;
-  margin-top:22px;
-  font-size:14px;
-  color:#aaa;
+  margin-top:25px;
+  color:#82909d;
+  font-size:13px;
 }
-a{color:#00e5ff;text-decoration:none}
+
+a{
+  color:var(--cyan);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+.footer{
+  text-align:center;
+  color:#465661;
+  font-size:10px;
+  margin-top:25px;
+  letter-spacing:1px;
+}
+
+@media(max-width:420px){
+  .container{
+    padding:28px 20px;
+  }
+
+  .logo{
+    font-size:26px;
+  }
+
+  h2{
+    font-size:22px;
+  }
+}
 </style>
 </head>
 
 <body>
-<div class="container">
-  <div class="logo">GAEL TECH</div>
-  <div class="subtitle">Create your account</div>
 
-  <h2>Register</h2>
+<div class="container">
+
+  <div class="logo">GAEL <span>TECH</span></div>
+  <div class="subtitle">Technology • Innovation • Opportunity</div>
+
+  <div class="badge">NEW MEMBER REGISTRATION</div>
+
+  <h2>Create Your Account</h2>
+  <p class="description">
+    Join GAEL TECH and get started today.
+  </p>
 
   <form id="registerForm">
 
-    <label for="name">Full name</label>
-    <input id="name" type="text"
-      placeholder="Enter your full name" required>
+    <label for="name">FULL NAME</label>
+    <div class="input-box">
+      <input
+        id="name"
+        type="text"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required>
+    </div>
 
-    <label for="email">Email address</label>
-    <input id="email" type="email"
-      placeholder="Enter your email" required>
+    <label for="email">EMAIL ADDRESS</label>
+    <div class="input-box">
+      <input
+        id="email"
+        type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required>
+    </div>
 
-    <label for="phone">Phone number</label>
-    <input id="phone" type="tel"
-      placeholder="Enter your phone number" required>
+    <label for="phone">PHONE NUMBER</label>
+    <div class="input-box">
+      <input
+        id="phone"
+        type="tel"
+        placeholder="Enter your phone number"
+        autocomplete="tel"
+        required>
+    </div>
 
-    <label for="referralCode">Referral code</label>
-    <input id="referralCode" type="text"
-      placeholder="Enter your referral code"
-      autocomplete="off" required>
+    <label for="referralCode">REFERRAL CODE</label>
+    <div class="input-box">
+      <input
+        id="referralCode"
+        type="text"
+        placeholder="Enter your referral code"
+        autocomplete="off"
+        required>
+    </div>
 
-    <label for="password">Password</label>
-    <input id="password" type="password"
-      placeholder="At least 6 characters"
-      required minlength="6">
+    <label for="password">PASSWORD</label>
+    <div class="input-box">
+      <input
+        id="password"
+        type="password"
+        placeholder="At least 6 characters"
+        autocomplete="new-password"
+        minlength="6"
+        required>
+    </div>
 
-    <label for="confirmPassword">Confirm password</label>
-    <input id="confirmPassword" type="password"
-      placeholder="Confirm your password"
-      required minlength="6">
+    <label for="confirmPassword">CONFIRM PASSWORD</label>
+    <div class="input-box">
+      <input
+        id="confirmPassword"
+        type="password"
+        placeholder="Confirm your password"
+        autocomplete="new-password"
+        minlength="6"
+        required>
+    </div>
 
     <button id="registerButton" type="submit">
-      CREATE ACCOUNT
+      CREATE ACCOUNT →
     </button>
 
     <div id="message" class="message"></div>
+
   </form>
 
-  <div class="note">
-    Registration fee: 5,000 FC.<br>
-    Your account remains pending until payment is reviewed
-    and approved.
+  <div class="fee-box">
+    <div class="fee-label">Registration Fee</div>
+    <div class="fee-amount">5,000 FC</div>
+    <div class="fee-note">
+      Your account will remain pending until your payment
+      has been manually reviewed and approved.
+    </div>
   </div>
 
   <div class="login">
     Already have an account?
-    <a href="login.html">Login</a>
+    <a href="login.html">LOGIN HERE</a>
   </div>
+
+  <div class="footer">
+    © 2026 GAEL TECH. ALL RIGHTS RESERVED.
+  </div>
+
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -260,35 +474,24 @@ form.addEventListener("submit",async function(event){
 
   try{
 
-    // STEP 1: VALIDATE REFERRAL CODE
     registrationStep = "Checking referral code";
-    console.log("REGISTRATION STEP:",registrationStep);
 
     const referral = await validateReferralCode(referralCode);
 
-    // STEP 2: CREATE FIREBASE ACCOUNT
     registrationStep = "Creating Firebase account";
-    console.log("REGISTRATION STEP:",registrationStep);
 
     const credential =
-      await auth.createUserWithEmailAndPassword(
-        email,
-        password
-      );
+      await auth.createUserWithEmailAndPassword(email,password);
 
     createdUser = credential.user;
 
-    // STEP 3: UPDATE AUTH PROFILE
     registrationStep = "Updating Firebase profile";
-    console.log("REGISTRATION STEP:",registrationStep);
 
     await createdUser.updateProfile({
       displayName:name
     });
 
-    // STEP 4: SAVE USER PROFILE
     registrationStep = "Saving user profile to Firestore";
-    console.log("REGISTRATION STEP:",registrationStep);
 
     const uid = createdUser.uid;
 
@@ -312,9 +515,7 @@ form.addEventListener("submit",async function(event){
 
     await db.collection("users").doc(uid).set(userData);
 
-    // STEP 5: SAVE REGISTRATION INFORMATION
     registrationStep = "Saving registration information";
-    console.log("REGISTRATION STEP:",registrationStep);
 
     sessionStorage.setItem(
       "gaelTechRegistration",
@@ -328,9 +529,7 @@ form.addEventListener("submit",async function(event){
       })
     );
 
-    // STEP 6: SIGN OUT
     registrationStep = "Signing out after registration";
-    console.log("REGISTRATION STEP:",registrationStep);
 
     await auth.signOut();
 
@@ -364,7 +563,7 @@ form.addEventListener("submit",async function(event){
 
     if(error.code === "permission-denied"){
       errorText =
-        "Firestore permission denied. Check FAILED AT in your browser console.";
+        "Firestore permission denied. Check your Firestore rules.";
     }else if(error.code === "auth/email-already-in-use"){
       errorText = "This email address is already registered.";
     }else if(error.code === "auth/invalid-email"){
@@ -376,13 +575,13 @@ form.addEventListener("submit",async function(event){
     showMessage(errorText,"error");
 
     button.disabled = false;
-    button.textContent = "CREATE ACCOUNT";
+    button.textContent = "CREATE ACCOUNT →";
 
   }finally{
 
     if(button.textContent !== "ACCOUNT CREATED"){
       button.disabled = false;
-      button.textContent = "CREATE ACCOUNT";
+      button.textContent = "CREATE ACCOUNT →";
     }
 
   }
