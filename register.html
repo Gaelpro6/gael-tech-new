@@ -120,6 +120,26 @@ a:hover{color:var(--lightgold);text-decoration:underline}
   text-align:center;color:#666;font-size:10px;
   margin-top:25px;letter-spacing:1px;
 }
+.verify-box{
+  display:none;margin-top:22px;padding:18px;
+  border:1px solid #705b22;border-radius:12px;
+  background:#151109;
+}
+.verify-box h3{
+  color:var(--lightgold);font-size:15px;margin-bottom:10px;
+}
+.verify-box p{
+  color:#aaa;font-size:12px;line-height:1.6;margin-bottom:12px;
+}
+.secondary-button{
+  background:#242019;color:var(--lightgold);
+  border:1px solid #705b22;box-shadow:none;
+}
+.email-address{
+  color:var(--lightgold);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
 @media(max-width:420px){
   .container{padding:28px 20px}
   .logo{font-size:26px}
@@ -191,12 +211,37 @@ a:hover{color:var(--lightgold);text-decoration:underline}
     <div id="message" class="message"></div>
   </form>
 
+  <div id="verificationBox" class="verify-box">
+    <h3>Vérification de votre adresse e-mail</h3>
+
+    <p>
+      Un lien de vérification a été envoyé à :
+    </p>
+
+    <p class="email-address" id="verificationEmail"></p>
+
+    <p>
+      Ouvrez votre boîte e-mail, cliquez sur le lien envoyé par
+      Firebase, puis revenez ici et cliquez sur le bouton ci-dessous.
+      Vérifiez également vos courriers indésirables.
+    </p>
+
+    <button id="verifyEmailButton" type="button">
+      J'AI VÉRIFIÉ MON E-MAIL
+    </button>
+
+    <button id="resendEmailButton" type="button"
+      class="secondary-button">
+      RENVOYER LE LIEN DE VÉRIFICATION
+    </button>
+  </div>
+
   <div class="fee-box">
     <div class="fee-label">Frais d'inscription</div>
     <div class="fee-amount">5 000 FC</div>
     <div class="fee-note">
-      Votre compte restera en attente jusqu'à la soumission
-      et à l'approbation manuelle de votre paiement.
+      Votre compte restera en attente jusqu'à la vérification
+      de votre e-mail et à l'approbation manuelle de votre paiement.
     </div>
   </div>
 
@@ -233,9 +278,24 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+const WORKER_URL =
+  "https://gael-tech-admin-v4.gaelmpango080.workers.dev";
+
 const form = document.getElementById("registerForm");
 const registerButton = document.getElementById("registerButton");
 const message = document.getElementById("message");
+const verificationBox = document.getElementById("verificationBox");
+
+const verificationEmail =
+  document.getElementById("verificationEmail");
+
+const verifyEmailButton =
+  document.getElementById("verifyEmailButton");
+
+const resendEmailButton =
+  document.getElementById("resendEmailButton");
+
+let registrationInProgress = false;
 
 function showMessage(text, type) {
   message.textContent = text;
@@ -266,8 +326,74 @@ function normalizePhone(phone) {
   return value;
 }
 
+function getRegistrationData() {
+  try {
+    return JSON.parse(
+      sessionStorage.getItem("gaelTechRegistration") || "null"
+    );
+  } catch {
+    return null;
+  }
+}
+
+function setRegistrationData(data) {
+  sessionStorage.setItem(
+    "gaelTechRegistration",
+    JSON.stringify(data)
+  );
+}
+
+function showVerification(email) {
+  form.style.display = "none";
+  verificationBox.style.display = "block";
+
+  if (email) {
+    verificationEmail.textContent = email;
+  }
+}
+
+async function sendEmailVerification(user) {
+  await user.sendEmailVerification({
+    url: "https://gaelpro1.github.io/gael-tech-new/register.html",
+    handleCodeInApp: false
+  });
+}
+
+function friendlyAuthError(error) {
+  if (error.code === "auth/email-already-in-use") {
+    return "Cette adresse e-mail est déjà utilisée.";
+  }
+
+  if (error.code === "auth/invalid-email") {
+    return "Veuillez saisir une adresse e-mail valide.";
+  }
+
+  if (error.code === "auth/weak-password") {
+    return "Votre mot de passe est trop faible.";
+  }
+
+  if (error.code === "auth/too-many-requests") {
+    return "Trop de tentatives. Veuillez réessayer plus tard.";
+  }
+
+  if (error.code === "auth/network-request-failed") {
+    return "Erreur de connexion. Vérifiez votre Internet.";
+  }
+
+  if (
+    error.code === "permission-denied" ||
+    error.code === "firestore/permission-denied"
+  ) {
+    return "Accès refusé par Firestore. Vérifiez les règles de sécurité.";
+  }
+
+  return error.message || "Une erreur est survenue.";
+}
+
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
+
+  if (registrationInProgress) return;
 
   message.className = "message";
   message.textContent = "";
@@ -279,10 +405,13 @@ form.addEventListener("submit", async function(event) {
 
   try {
     const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim().toLowerCase();
+    const email = document.getElementById("email")
+      .value.trim().toLowerCase();
+
     const phone = normalizePhone(
       document.getElementById("phone").value.trim()
     );
+
     const sponsorCode = document.getElementById("referralCode")
       .value.trim().toUpperCase();
 
@@ -306,7 +435,7 @@ form.addEventListener("submit", async function(event) {
       );
     }
 
-    // Check sponsor code.
+    // Check the sponsor code before creating the account.
     const referralDoc = await db
       .collection("referralCodes")
       .doc(sponsorCode)
@@ -319,14 +448,12 @@ form.addEventListener("submit", async function(event) {
     const referral = referralDoc.data();
 
     if (referral.active !== true || !referral.uid) {
-      throw new Error("Ce code de parrainage est invalide ou désactivé.");
+      throw new Error(
+        "Ce code de parrainage est invalide ou désactivé."
+      );
     }
 
-    if (referral.uid === auth.currentUser?.uid) {
-      throw new Error("Vous ne pouvez pas utiliser votre propre code.");
-    }
-
-    // Create Firebase account without email or SMS verification.
+    // Create Firebase Authentication account.
     const credential =
       await auth.createUserWithEmailAndPassword(email, password);
 
@@ -338,7 +465,7 @@ form.addEventListener("submit", async function(event) {
 
     const uid = createdUser.uid;
 
-    // Create pending user profile.
+    // Create a pending user profile.
     const userData = {
       uid: uid,
       name: name,
@@ -358,74 +485,216 @@ form.addEventListener("submit", async function(event) {
 
     await db.collection("users").doc(uid).set(userData);
 
-    // Keep registration details for the next login/payment step.
-    sessionStorage.setItem(
-      "gaelTechRegistration",
-      JSON.stringify({
-        uid: uid,
-        name: name,
-        email: email,
-        phone: phone,
-        sponsorCode: sponsorCode,
-        status: "pending",
-        paymentStatus: "unpaid"
-      })
-    );
+    const registrationData = {
+      uid: uid,
+      name: name,
+      email: email,
+      phone: phone,
+      sponsorCode: sponsorCode,
+      status: "pending",
+      paymentStatus: "unpaid"
+    };
 
-    // No automatic login after registration.
-    await auth.signOut();
+    setRegistrationData(registrationData);
 
-    showMessage(
-      "Votre compte a été créé avec succès ! Votre compte est en attente. Connectez-vous pour continuer vers le paiement de 5 000 FC. L'activation sera effectuée après approbation manuelle.",
-      "success"
-    );
+    // Show the email verification panel.
+    showVerification(email);
 
-    registerButton.textContent = "COMPTE CRÉÉ";
+    try {
+      await sendEmailVerification(createdUser);
 
-    setTimeout(function() {
-      window.location.href = "login.html?next=payment.html";
-    }, 3000);
+      showMessage(
+        "Lien de vérification envoyé avec succès à " + email +
+        ". Consultez votre boîte de réception et vos courriers indésirables.",
+        "success"
+      );
+
+    } catch (emailError) {
+      console.error("EMAIL SENDING ERROR:", emailError);
+
+      showMessage(
+        "Votre compte a été créé, mais l'envoi de l'e-mail a échoué : " +
+        friendlyAuthError(emailError) +
+        ". Cliquez sur RENVOYER LE LIEN DE VÉRIFICATION.",
+        "error"
+      );
+    }
 
   } catch (error) {
     console.error("REGISTRATION ERROR:", error);
 
-    let errorText = error.message || "Échec de l'inscription.";
+    showMessage(friendlyAuthError(error), "error");
 
-    if (error.code === "auth/email-already-in-use") {
-      errorText = "Cette adresse e-mail est déjà utilisée.";
-    } else if (error.code === "auth/invalid-email") {
-      errorText = "Veuillez saisir une adresse e-mail valide.";
-    } else if (error.code === "auth/weak-password") {
-      errorText = "Votre mot de passe est trop faible.";
-    } else if (
-      error.code === "permission-denied" ||
-      error.code === "firestore/permission-denied"
-    ) {
-      errorText =
-        "Accès refusé par Firestore. Vérifiez les règles de sécurité.";
+    if (!createdUser) {
+      registerButton.disabled = false;
+      registerButton.textContent = "CRÉER MON COMPTE →";
     }
-
-    // If the account was created but the profile failed,
-    // keep the user signed out and report the issue.
-    if (createdUser) {
-      try {
-        await auth.signOut();
-      } catch (signOutError) {
-        console.error(signOutError);
-      }
-
-      errorText +=
-        " Un compte Firebase a peut-être déjà été créé. Vérifiez avant de recommencer.";
-    }
-
-    showMessage(errorText, "error");
-
-    registerButton.disabled = false;
-    registerButton.textContent = "CRÉER MON COMPTE →";
 
   } finally {
-    if (registerButton.textContent !== "COMPTE CRÉÉ") {
+    if (!createdUser) {
       registerButton.disabled = false;
+    }
+  }
+});
+
+// Resend the email verification link.
+resendEmailButton.addEventListener("click", async function() {
+  resendEmailButton.disabled = true;
+  resendEmailButton.textContent = "ENVOI EN COURS...";
+
+  try {
+    const user = auth.currentUser;
+
+    if (!user) {
+      throw new Error(
+        "Session introuvable. Connectez-vous pour continuer."
+      );
+    }
+
+    await user.reload();
+
+    if (auth.currentUser.emailVerified) {
+      showMessage(
+        "Votre adresse e-mail est déjà vérifiée. Cliquez sur le bouton de confirmation.",
+        "success"
+      );
+    } else {
+      await sendEmailVerification(auth.currentUser);
+
+      showMessage(
+        "Un nouveau lien de vérification a été envoyé à " +
+        auth.currentUser.email + ".",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    console.error("RESEND EMAIL ERROR:", error);
+
+    showMessage(
+      friendlyAuthError(error),
+      "error"
+    );
+
+  } finally {
+    resendEmailButton.disabled = false;
+    resendEmailButton.textContent =
+      "RENVOYER LE LIEN DE VÉRIFICATION";
+  }
+});
+
+// Confirm email verification and register the referral.
+verifyEmailButton.addEventListener("click", async function() {
+  verifyEmailButton.disabled = true;
+  verifyEmailButton.textContent = "VÉRIFICATION...";
+
+  try {
+    const user = auth.currentUser;
+    const data = getRegistrationData();
+
+    if (!user || !data || user.uid !== data.uid) {
+      throw new Error(
+        "Session ou informations d'inscription introuvables. Recommencez la connexion."
+      );
+    }
+
+    await user.reload();
+
+    const refreshedUser = auth.currentUser;
+
+    if (!refreshedUser.emailVerified) {
+      throw new Error(
+        "Votre e-mail n'est pas encore vérifié. Ouvrez le lien reçu par e-mail, puis réessayez."
+      );
+    }
+
+    // Refresh the Firebase token so the Worker receives
+    // the email_verified claim.
+    const token = await refreshedUser.getIdToken(true);
+
+    // Register the referral with the GAEL TECH Worker.
+    const response = await fetch(
+      WORKER_URL + "/referral/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          sponsorCode: data.sponsorCode
+        })
+      }
+    );
+
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(
+        "Le serveur a retourné une réponse invalide."
+      );
+    }
+
+    if (!response.ok || result.success !== true) {
+      throw new Error(
+        result.message ||
+        "Impossible d'enregistrer le parrainage. Contactez l'administrateur."
+      );
+    }
+
+    if (result.myReferralCode) {
+      sessionStorage.setItem(
+        "gaelTechMyReferralCode",
+        result.myReferralCode
+      );
+    }
+
+    // No automatic login after registration.
+    await auth.signOut();
+
+    sessionStorage.removeItem("gaelTechRegistration");
+
+    showMessage(
+      "Félicitations ! Votre adresse e-mail est vérifiée et votre parrainage est enregistré. Votre compte attend maintenant l'approbation du paiement de 5 000 FC.",
+      "success"
+    );
+
+    verifyEmailButton.textContent = "INSCRIPTION TERMINÉE";
+
+    setTimeout(function() {
+      window.location.href = "login.html?next=payment.html";
+    }, 3500);
+
+  } catch (error) {
+    console.error("FINAL REGISTRATION ERROR:", error);
+
+    showMessage(
+      error.message || "La finalisation de l'inscription a échoué.",
+      "error"
+    );
+
+    verifyEmailButton.disabled = false;
+    verifyEmailButton.textContent =
+      "J'AI VÉRIFIÉ MON E-MAIL";
+  }
+});
+
+// Restore the verification panel if the user refreshes the page.
+auth.onAuthStateChanged(async function(user) {
+  if (registrationInProgress) return;
+
+  const data = getRegistrationData();
+
+  if (user && data && user.uid === data.uid) {
+    showVerification(user.email);
+
+    if (user.emailVerified) {
+      showMessage(
+        "Votre adresse e-mail est vérifiée. Cliquez sur le bouton pour terminer votre inscription.",
+        "success"
+      );
     }
   }
 });
