@@ -7,90 +7,199 @@
 <title>GAEL TECH | Create Account</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#080808;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.container{
-  width:100%;
-  max-width:430px;
-  background:#111;
-  border:1px solid #333;
-  border-radius:16px;
-  padding:28px;
+
+body {
+  min-height: 100vh;
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 25px 15px;
 }
-h1{
-  text-align:center;
-  color:#e8b923;
-  margin-bottom:8px;
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  margin: 30px auto;
 }
-.subtitle{
-  text-align:center;
-  color:#aaa;
-  margin-bottom:25px;
-  font-size:14px;
+
+.brand {
+  text-align: center;
+  margin-bottom: 25px;
 }
-label{
-  display:block;
-  margin:14px 0 7px;
-  color:#ddd;
-  font-size:14px;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#f5d36b,#b8860b);
+  color: #080808;
+  font-size: 27px;
+  font-weight: 900;
+  margin-bottom: 12px;
 }
-input{
-  width:100%;
-  padding:14px;
-  background:#080808;
-  border:1px solid #444;
-  border-radius:8px;
-  color:white;
-  outline:none;
+
+.brand h1 {
+  color: #e8bd45;
+  font-size: 27px;
+  letter-spacing: 3px;
 }
-input:focus{border-color:#e8b923}
-button{
-  width:100%;
-  margin-top:22px;
-  padding:15px;
-  border:0;
-  border-radius:8px;
-  background:#e8b923;
-  color:#080808;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
+
+.brand p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 7px;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-.message{
-  margin-top:15px;
-  padding:12px;
-  border-radius:8px;
-  display:none;
-  font-size:14px;
-  line-height:1.5;
+
+.card {
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
 }
-.error{background:#3b1515;color:#ff9999}
-.success{background:#15351e;color:#9affae}
-.fee{
-  margin-top:18px;
-  padding:13px;
-  border:1px solid #705b19;
-  border-radius:8px;
-  text-align:center;
-  color:#e8b923;
+
+.card h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
 }
-.login{
-  text-align:center;
-  margin-top:20px;
-  color:#aaa;
-  font-size:14px;
+
+.description {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 23px;
+  line-height: 1.5;
 }
-a{color:#e8b923;text-decoration:none}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #080808;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+input:focus {
+  border-color: #d9ad32;
+  box-shadow: 0 0 0 2px rgba(217,173,50,.1);
+}
+
+input::placeholder {
+  color: #555;
+}
+
+.fee-box {
+  padding: 17px;
+  background: linear-gradient(135deg,#211b0d,#15120b);
+  border: 1px solid #705b22;
+  border-radius: 12px;
+  margin: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fee-box span {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.fee-box strong {
+  color: #f0c64e;
+  font-size: 21px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#f4d16a,#c49520);
+  color: #090909;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.message {
+  display: none;
+  padding: 13px;
+  margin-top: 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.error {
+  display: block;
+  background: #351515;
+  color: #ffaaaa;
+}
+
+.success {
+  display: block;
+  background: #15331e;
+  color: #9ff0b0;
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.footer a {
+  color: #e8bd45;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.security {
+  text-align: center;
+  color: #666;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+@media(max-width:400px) {
+  .card {
+    padding: 19px;
+  }
+}
 </style>
 </head>
 
@@ -98,48 +207,102 @@ a{color:#e8b923;text-decoration:none}
 
 <div class="container">
 
-<h1>GAEL TECH</h1>
-<p class="subtitle">Create your account</p>
+  <div class="brand">
+    <div class="logo">GT</div>
+    <h1>GAEL TECH</h1>
+    <p>CREATE YOUR ACCOUNT</p>
+  </div>
 
-<form id="registerForm">
+  <div class="card">
 
-<label>Full Name</label>
-<input id="fullName" type="text" required>
+    <h2>Join GAEL TECH</h2>
 
-<label>Email Address</label>
-<input id="email" type="email" required>
+    <p class="description">
+      Create your account to access the GAEL TECH platform.
+      Complete your details below.
+    </p>
 
-<label>Phone Number</label>
-<input id="phone" type="tel" required>
+    <form id="registerForm">
 
-<label>Referral Code</label>
-<input id="referralCode" type="text"
-       placeholder="Enter your referral code" required>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your full name"
+          required>
+      </div>
 
-<label>Password</label>
-<input id="password" type="password"
-       minlength="6" required>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required>
+      </div>
 
-<label>Confirm Password</label>
-<input id="confirmPassword" type="password"
-       minlength="6" required>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Enter your phone number"
+          required>
+      </div>
 
-<div class="fee">
-  Registration Fee: <strong>5,000 FC</strong>
-</div>
+      <div class="form-group">
+        <label>Referral Code</label>
+        <input
+          type="text"
+          id="referralCode"
+          placeholder="Enter your referral code"
+          required>
+      </div>
 
-<button id="registerButton" type="submit">
-  CREATE ACCOUNT
-</button>
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Create a password"
+          minlength="6"
+          required>
+      </div>
 
-<div id="message" class="message"></div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm your password"
+          minlength="6"
+          required>
+      </div>
 
-</form>
+      <div class="fee-box">
+        <span>Registration Fee</span>
+        <strong>5,000 FC</strong>
+      </div>
 
-<p class="login">
-Already have an account?
-<a href="login.html">Login</a>
-</p>
+      <button type="submit" id="registerButton">
+        CREATE ACCOUNT →
+      </button>
+
+      <div id="message" class="message"></div>
+
+    </form>
+
+    <div class="footer">
+      Already registered?
+      <a href="login.html">Sign In</a>
+    </div>
+
+  </div>
+
+  <div class="security">
+    GAEL TECH © 2026 · Secure Account Registration
+  </div>
 
 </div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -157,7 +320,9 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 
 const auth = firebase.auth();
 const db = firebase.firestore();
@@ -171,6 +336,10 @@ function showMessage(text, type) {
   message.className = "message " + type;
   message.style.display = "block";
 }
+
+// Referral structure assumed:
+// referralCodes/{CODE}
+// { active: true, uid: "referring-user-id" }
 
 async function validateReferralCode(code) {
   const snapshot = await db
@@ -190,23 +359,25 @@ async function validateReferralCode(code) {
 
   return referral;
 }
-</script><script>
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
   button.disabled = true;
-  button.textContent = "CREATING ACCOUNT...";
+  button.textContent = "PLEASE WAIT...";
+
+  let createdUser = null;
 
   try {
     const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim().toLowerCase();
     const phone = document.getElementById("phone").value.trim();
-    const referralCode = document.getElementById("referralCode").value.trim();
+    const referralCode = document.getElementById("referralCode").value.trim().toUpperCase();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if (!fullName || !email || !phone || !referralCode || !password) {
-      throw new Error("Please complete all fields.");
+    if (!fullName || !email || !phone || !referralCode) {
+      throw new Error("Please complete all required fields.");
     }
 
     if (password.length < 6) {
@@ -214,25 +385,27 @@ form.addEventListener("submit", async function(e) {
     }
 
     if (password !== confirmPassword) {
-      throw new Error("Passwords do not match.");
+      throw new Error("Your passwords do not match.");
     }
 
-    // Validate referral code before creating the account.
+    // Check referral code before creating account.
     const referral = await validateReferralCode(referralCode);
 
+    // Create Firebase account.
     const credential = await auth.createUserWithEmailAndPassword(
       email,
       password
     );
 
-    const user = credential.user;
+    createdUser = credential.user;
 
-    await user.updateProfile({
+    await createdUser.updateProfile({
       displayName: fullName
     });
 
-    await db.collection("users").doc(user.uid).set({
-      uid: user.uid,
+    // Save account as pending payment.
+    await db.collection("users").doc(createdUser.uid).set({
+      uid: createdUser.uid,
       name: fullName,
       fullName: fullName,
       email: email,
@@ -247,7 +420,6 @@ form.addEventListener("submit", async function(e) {
 
       registrationFee: 5000,
       currency: "FC",
-
       balanceFc: 0,
 
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -257,22 +429,31 @@ form.addEventListener("submit", async function(e) {
     sessionStorage.setItem("gt_registration_name", fullName);
     sessionStorage.setItem("gt_registration_phone", phone);
     sessionStorage.setItem("gt_registration_email", email);
+    sessionStorage.setItem("gt_registration_uid", createdUser.uid);
 
+    // Do not automatically log in after registration.
     await auth.signOut();
 
     showMessage(
-      "Account created successfully! Your account is pending payment approval. Registration fee: 5,000 FC. Please log in to continue.",
+      "Account created successfully! Your account is pending payment. You will now continue to login.",
       "success"
     );
 
     form.reset();
 
-    setTimeout(() => {
-      window.location.href = "login.html";
-    }, 3500);
+    setTimeout(function() {
+      window.location.href = "login.html?next=payment.html";
+    }, 2500);
 
   } catch (error) {
     console.error("Registration error:", error);
+
+    // Clean up an account if its profile could not be saved.
+    if (createdUser) {
+      try {
+        await auth.signOut();
+      } catch (e) {}
+    }
 
     showMessage(
       error.message || "Registration failed. Please try again.",
@@ -281,7 +462,7 @@ form.addEventListener("submit", async function(e) {
 
   } finally {
     button.disabled = false;
-    button.textContent = "CREATE ACCOUNT";
+    button.textContent = "CREATE ACCOUNT →";
   }
 });
 </script>
