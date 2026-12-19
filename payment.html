@@ -1,9 +1,12 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>GAEL TECH | Secure Payment</title><style>
+<title>GAEL TECH | Paiement sécurisé</title>
+
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
@@ -276,90 +279,113 @@ button:disabled{
   .brand h1{font-size:26px}
   .amount strong{font-size:30px}
 }
-</style></head><body><div class="container">  <div class="brand">
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">
     <div class="logo">GT</div>
     <h1>GAEL TECH</h1>
-    <p>SECURE PAYMENT CENTER</p>
-    <div class="badge">REGISTRATION PAYMENT</div>
-  </div>  <div class="card"><h2>Confirm Your Payment</h2>
+    <p>CENTRE DE PAIEMENT SÉCURISÉ</p>
+    <div class="badge">PAIEMENT D'INSCRIPTION</div>
+  </div>
 
-<p class="subtitle">
-  Submit your transaction details for manual
-  verification by the GAEL TECH administration.
-</p>
+  <div class="card">
 
-<div class="amount">
-  <span>Registration Fee</span>
-  <strong>5,000 FC</strong>
+    <h2>Confirmer votre paiement</h2>
+
+    <p class="subtitle">
+      Soumettez les informations de votre transaction
+      pour vérification manuelle par l'administration
+      de GAEL TECH.
+    </p>
+
+    <div class="amount">
+      <span>Frais d'inscription</span>
+      <strong>5 000 FC</strong>
+    </div>
+
+    <form id="paymentForm">
+
+      <div class="group">
+        <label for="paymentMethod">MODE DE PAIEMENT</label>
+        <select id="paymentMethod" required>
+          <option value="">Sélectionnez un mode de paiement</option>
+          <option value="Airtel Money">Airtel Money</option>
+          <option value="M-Pesa">M-Pesa</option>
+          <option value="Orange Money">Orange Money</option>
+          <option value="Afrimoney">Afrimoney</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="payerName">NOM COMPLET DU PAYEUR</label>
+        <input
+          id="payerName"
+          type="text"
+          placeholder="Entrez le nom complet du payeur"
+          required>
+      </div>
+
+      <div class="group">
+        <label for="payerPhone">NUMÉRO DE TÉLÉPHONE DE PAIEMENT</label>
+        <input
+          id="payerPhone"
+          type="tel"
+          placeholder="Entrez le numéro utilisé pour le paiement"
+          required>
+      </div>
+
+      <div class="group">
+        <label for="transactionReference">RÉFÉRENCE DE LA TRANSACTION</label>
+        <input
+          id="transactionReference"
+          type="text"
+          placeholder="Entrez l'identifiant de la transaction"
+          required>
+      </div>
+
+      <div class="notice">
+        <strong>AVIS IMPORTANT CONCERNANT LE PAIEMENT</strong><br>
+        Effectuez votre paiement en suivant les instructions
+        officielles de paiement de GAEL TECH fournies par
+        l'administration. Saisissez la référence exacte
+        de votre transaction.
+
+        <br><br>
+
+        L'envoi de ce formulaire ne confirme pas automatiquement
+        votre paiement. Un administrateur doit vérifier
+        la transaction avant d'activer votre compte.
+      </div>
+
+      <button type="submit" id="submitButton">
+        ENVOYER MON PAIEMENT →
+      </button>
+
+      <div id="message" class="message"></div>
+
+    </form>
+
+    <div id="paymentStatus"></div>
+
+  </div>
+
+  <div class="footer">
+    GAEL TECH © 2026<br>
+    VÉRIFICATION SÉCURISÉE DES PAIEMENTS
+  </div>
+
 </div>
 
-<form id="paymentForm">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-  <div class="group">
-    <label for="paymentMethod">PAYMENT METHOD</label>
-    <select id="paymentMethod" required>
-      <option value="">Select payment method</option>
-      <option value="Airtel Money">Airtel Money</option>
-      <option value="M-Pesa">M-Pesa</option>
-      <option value="Orange Money">Orange Money</option>
-      <option value="Afrimoney">Afrimoney</option>
-    </select>
-  </div>
-
-  <div class="group">
-    <label for="payerName">PAYER'S FULL NAME</label>
-    <input
-      id="payerName"
-      type="text"
-      placeholder="Enter payer's full name"
-      required>
-  </div>
-
-  <div class="group">
-    <label for="payerPhone">PAYMENT PHONE NUMBER</label>
-    <input
-      id="payerPhone"
-      type="tel"
-      placeholder="Enter payment phone number"
-      required>
-  </div>
-
-  <div class="group">
-    <label for="transactionReference">TRANSACTION REFERENCE</label>
-    <input
-      id="transactionReference"
-      type="text"
-      placeholder="Enter transaction ID"
-      required>
-  </div>
-
-  <div class="notice">
-    <strong>IMPORTANT PAYMENT NOTICE</strong><br>
-    Make your payment using the official GAEL TECH
-    payment instructions provided by the administration.
-    Enter the correct transaction reference.
-
-    <br><br>
-
-    Submitting this form does not automatically
-    confirm your payment. An administrator must
-    verify the transaction before activating your account.
-  </div>
-
-  <button type="submit" id="submitButton">
-    SUBMIT PAYMENT →
-  </button>
-
-  <div id="message" class="message"></div>
-
-</form>
-
-<div id="paymentStatus"></div>
-
-  </div>  <div class="footer">
-    GAEL TECH © 2026<br>
-    SECURE PAYMENT VERIFICATION
-  </div></div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
@@ -417,7 +443,6 @@ auth.onAuthStateChanged(async function(user){
   }
 
   currentUser = user;
-
   button.disabled = true;
 
   try{
@@ -429,7 +454,7 @@ auth.onAuthStateChanged(async function(user){
 
     if(!userDoc.exists){
       showMessage(
-        "Your account profile was not found.",
+        "Le profil de votre compte est introuvable.",
         "error"
       );
 
@@ -444,13 +469,13 @@ auth.onAuthStateChanged(async function(user){
       userProfile.paymentStatus === "approved"
     ){
       form.style.display = "none";
-      showStatus("Your account is already activated.");
+      showStatus("Votre compte est déjà activé.");
       return;
     }
 
     if(userProfile.paymentStatus === "approved"){
       form.style.display = "none";
-      showStatus("Your payment has already been approved.");
+      showStatus("Votre paiement a déjà été approuvé.");
       return;
     }
 
@@ -468,7 +493,7 @@ auth.onAuthStateChanged(async function(user){
         form.style.display = "none";
 
         showStatus(
-          "Your payment confirmation has been submitted and is awaiting administrator review."
+          "Votre confirmation de paiement a été envoyée. Elle est en attente de vérification par l'administration."
         );
 
         return;
@@ -479,7 +504,7 @@ auth.onAuthStateChanged(async function(user){
         form.style.display = "none";
 
         showStatus(
-          "Your payment has been approved. Your account activation is being processed."
+          "Votre paiement a été approuvé. L'activation de votre compte est en cours."
         );
 
         return;
@@ -487,7 +512,7 @@ auth.onAuthStateChanged(async function(user){
 
       if(payment.status === "rejected"){
         showMessage(
-          "Your previous payment was rejected. Please contact the administrator before submitting another transaction.",
+          "Votre précédent paiement a été rejeté. Veuillez contacter l'administration avant de soumettre une nouvelle transaction.",
           "error"
         );
       }
@@ -498,10 +523,10 @@ auth.onAuthStateChanged(async function(user){
 
   }catch(error){
 
-    console.error("PAYMENT LOAD ERROR:",error);
+    console.error("ERREUR DE CHARGEMENT DU PAIEMENT:",error);
 
     showMessage(
-      "Unable to load your payment information. Please refresh the page.",
+      "Impossible de charger vos informations de paiement. Veuillez actualiser la page.",
       "error"
     );
 
@@ -515,7 +540,7 @@ form.addEventListener("submit",async function(e){
 
   if(!currentUser || !userProfile || !profileLoaded){
     showMessage(
-      "Your account information is still loading. Please wait.",
+      "Les informations de votre compte sont en cours de chargement. Veuillez patienter.",
       "error"
     );
     return;
@@ -523,7 +548,7 @@ form.addEventListener("submit",async function(e){
 
   if(alreadySubmitted){
     showMessage(
-      "A payment confirmation has already been submitted.",
+      "Une confirmation de paiement a déjà été envoyée.",
       "error"
     );
     return;
@@ -548,14 +573,14 @@ form.addEventListener("submit",async function(e){
     !transactionReference
   ){
     showMessage(
-      "Please complete all payment fields.",
+      "Veuillez remplir tous les champs de paiement.",
       "error"
     );
     return;
   }
 
   button.disabled = true;
-  button.textContent = "SUBMITTING...";
+  button.textContent = "ENVOI EN COURS...";
 
   try{
 
@@ -572,7 +597,7 @@ form.addEventListener("submit",async function(e){
       alreadySubmitted = true;
 
       throw new Error(
-        "A payment confirmation already exists."
+        "Une confirmation de paiement existe déjà."
       );
     }
 
@@ -607,23 +632,25 @@ form.addEventListener("submit",async function(e){
     form.style.display = "none";
 
     showStatus(
-      "Your payment confirmation was submitted successfully. Your transaction is awaiting administrator verification. Your account will only be activated after approval."
+      "Votre confirmation de paiement a été envoyée avec succès. Votre transaction est en attente de vérification par l'administration. Votre compte sera activé uniquement après approbation."
     );
 
   }catch(error){
 
-    console.error("PAYMENT SUBMISSION ERROR:",error);
+    console.error("ERREUR D'ENVOI DU PAIEMENT:",error);
 
     showMessage(
-      error.message || "Payment submission failed.",
+      error.message || "L'envoi du paiement a échoué.",
       "error"
     );
 
     button.disabled = false;
-    button.textContent = "SUBMIT PAYMENT →";
+    button.textContent = "ENVOYER MON PAIEMENT →";
 
   }
 
 });
-</script></body>
+</script>
+
+</body>
 </html>
