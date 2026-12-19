@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,7 +100,6 @@ input {
   color: #fff;
   font-size: 14px;
   outline: none;
-  transition: .2s;
 }
 
 input:focus {
@@ -142,11 +142,6 @@ button {
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  filter: brightness(1.1);
 }
 
 button:disabled {
@@ -225,59 +220,41 @@ button:disabled {
     <form id="registerForm">
 
       <div class="form-group">
-        <label>Full Name</label>
-        <input
-          type="text"
-          id="fullName"
-          placeholder="Enter your full name"
-          required>
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName"
+          placeholder="Enter your full name" required>
       </div>
 
       <div class="form-group">
-        <label>Email Address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Enter your email"
-          required>
+        <label for="email">Email Address</label>
+        <input type="email" id="email"
+          placeholder="Enter your email" required>
       </div>
 
       <div class="form-group">
-        <label>Phone Number</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="Enter your phone number"
-          required>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone"
+          placeholder="Enter your phone number" required>
       </div>
 
       <div class="form-group">
-        <label>Referral Code</label>
-        <input
-          type="text"
-          id="referralCode"
-          placeholder="Enter your referral code"
-          required>
+        <label for="referralCode">Referral Code</label>
+        <input type="text" id="referralCode"
+          placeholder="Enter your referral code" required>
       </div>
 
       <div class="form-group">
-        <label>Password</label>
-        <input
-          type="password"
-          id="password"
+        <label for="password">Password</label>
+        <input type="password" id="password"
           placeholder="Create a password"
-          minlength="6"
-          required>
+          minlength="6" required>
       </div>
 
       <div class="form-group">
-        <label>Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword"
           placeholder="Confirm your password"
-          minlength="6"
-          required>
+          minlength="6" required>
       </div>
 
       <div class="fee-box">
@@ -304,11 +281,18 @@ button:disabled {
     GAEL TECH © 2026 · Secure Account Registration
   </div>
 
-</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+
+// ============================================
+// FIREBASE CONFIGURATION
+// ============================================
+
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
@@ -327,9 +311,17 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+// ============================================
+// PAGE ELEMENTS
+// ============================================
+
 const form = document.getElementById("registerForm");
 const button = document.getElementById("registerButton");
 const message = document.getElementById("message");
+
+// ============================================
+// MESSAGE DISPLAY
+// ============================================
 
 function showMessage(text, type) {
   message.textContent = text;
@@ -337,11 +329,12 @@ function showMessage(text, type) {
   message.style.display = "block";
 }
 
-// Referral structure assumed:
-// referralCodes/{CODE}
-// { active: true, uid: "referring-user-id" }
+// ============================================
+// REFERRAL CODE VALIDATION
+// ============================================
 
 async function validateReferralCode(code) {
+
   const snapshot = await db
     .collection("referralCodes")
     .doc(code)
@@ -353,15 +346,26 @@ async function validateReferralCode(code) {
 
   const referral = snapshot.data();
 
-  if (referral.active !== true) {
+  if (!referral || referral.active !== true) {
     throw new Error("This referral code is inactive.");
+  }
+
+  if (!referral.uid || typeof referral.uid !== "string") {
+    throw new Error("This referral code is not configured correctly.");
   }
 
   return referral;
 }
 
+// ============================================
+// REGISTRATION
+// ============================================
+
 form.addEventListener("submit", async function(event) {
+
   event.preventDefault();
+
+  if (button.disabled) return;
 
   button.disabled = true;
   button.textContent = "PLEASE WAIT...";
@@ -369,14 +373,37 @@ form.addEventListener("submit", async function(event) {
   let createdUser = null;
 
   try {
-    const fullName = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const phone = document.getElementById("phone").value.trim();
-    const referralCode = document.getElementById("referralCode").value.trim().toUpperCase();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if (!fullName || !email || !phone || !referralCode) {
+    // GET FORM VALUES
+
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const email =
+      document.getElementById("email").value.trim().toLowerCase();
+
+    const phone =
+      document.getElementById("phone").value.trim();
+
+    const referralCode =
+      document.getElementById("referralCode").value.trim().toUpperCase();
+
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    // VALIDATION
+
+    if (
+      !fullName ||
+      !email ||
+      !phone ||
+      !referralCode ||
+      !password ||
+      !confirmPassword
+    ) {
       throw new Error("Please complete all required fields.");
     }
 
@@ -388,10 +415,12 @@ form.addEventListener("submit", async function(event) {
       throw new Error("Your passwords do not match.");
     }
 
-    // Check referral code before creating account.
+    // CHECK REFERRAL
+
     const referral = await validateReferralCode(referralCode);
 
-    // Create Firebase account.
+    // CREATE FIREBASE AUTH ACCOUNT
+
     const credential = await auth.createUserWithEmailAndPassword(
       email,
       password
@@ -399,40 +428,55 @@ form.addEventListener("submit", async function(event) {
 
     createdUser = credential.user;
 
+    // UPDATE DISPLAY NAME
+
     await createdUser.updateProfile({
       displayName: fullName
     });
 
-    // Save account as pending payment.
+    // CREATE PENDING USER PROFILE
+
     await db.collection("users").doc(createdUser.uid).set({
+
       uid: createdUser.uid,
+
       name: fullName,
       fullName: fullName,
+
       email: email,
       phone: phone,
 
       referralCode: referralCode,
-      referredBy: referral.uid || referral.userId || referralCode,
+      referredBy: referral.uid,
 
       role: "user",
+
       status: "pending",
       paymentStatus: "unpaid",
 
       registrationFee: 5000,
       currency: "FC",
+
       balanceFc: 0,
 
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+
     });
+
+    // SAVE REGISTRATION DETAILS FOR NEXT STEP
 
     sessionStorage.setItem("gt_registration_name", fullName);
     sessionStorage.setItem("gt_registration_phone", phone);
     sessionStorage.setItem("gt_registration_email", email);
     sessionStorage.setItem("gt_registration_uid", createdUser.uid);
 
-    // Do not automatically log in after registration.
+    // DO NOT AUTOMATICALLY LOG IN
+
     await auth.signOut();
+
+    // SUCCESS
 
     showMessage(
       "Account created successfully! Your account is pending payment. You will now continue to login.",
@@ -446,48 +490,76 @@ form.addEventListener("submit", async function(event) {
     }, 2500);
 
   } catch (error) {
-  console.error("Registration error:", error);
-  console.error("Error code:", error.code);
-  console.error("Error message:", error.message);
 
-  let errorMessage = "Registration failed. Please try again.";
+    // ========================================
+    // ERROR HANDLING
+    // ========================================
 
-  if (error.code === "permission-denied" ||
-      error.code === "firestore/permission-denied") {
-    errorMessage = "Firestore permission denied. Check your Firebase security rules.";
-  } else if (error.code === "auth/email-already-in-use") {
-    errorMessage = "This email address is already registered.";
-  } else if (error.code === "auth/invalid-email") {
-    errorMessage = "Please enter a valid email address.";
-  } else if (error.code === "auth/weak-password") {
-    errorMessage = "Your password must contain at least 6 characters.";
-  } else {
-    errorMessage = error.message || errorMessage;
-  }
+    console.error("Registration error:", error);
+    console.error("Error code:", error.code);
+    console.error("Error message:", error.message);
 
-  showMessage(errorMessage, "error");
-
-} finally {
-  button.disabled = false;
-  button.textContent = "CREATE ACCOUNT →";
-  }
-    // Clean up an account if its profile could not be saved.
     if (createdUser) {
+
       try {
         await auth.signOut();
-      } catch (e) {}
+      } catch (signOutError) {
+        console.error("Sign out error:", signOutError);
+      }
+
     }
 
-    showMessage(
-      error.message || "Registration failed. Please try again.",
-      "error"
-    );
+    let errorMessage = "Registration failed. Please try again.";
+
+    if (
+      error.code === "permission-denied" ||
+      error.code === "firestore/permission-denied"
+    ) {
+
+      errorMessage =
+        "Firestore permission denied. Check your Firestore security rules.";
+
+    } else if (error.code === "auth/email-already-in-use") {
+
+      errorMessage =
+        "This email address is already registered.";
+
+    } else if (error.code === "auth/invalid-email") {
+
+      errorMessage =
+        "Please enter a valid email address.";
+
+    } else if (error.code === "auth/weak-password") {
+
+      errorMessage =
+        "Your password must contain at least 6 characters.";
+
+    } else if (error.code === "auth/network-request-failed") {
+
+      errorMessage =
+        "Network error. Check your internet connection.";
+
+    } else {
+
+      errorMessage = error.message || errorMessage;
+
+    }
+
+    showMessage(errorMessage, "error");
 
   } finally {
+
+    // ========================================
+    // RESTORE BUTTON
+    // ========================================
+
     button.disabled = false;
     button.textContent = "CREATE ACCOUNT →";
+
   }
+
 });
+
 </script>
 
 </body>
