@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b14">
-<title>GAEL TECH | User Dashboard</title>
+<title>GAEL TECH | Tableau de bord</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -141,230 +141,320 @@ th{color:var(--muted);font-weight:600}
 </head>
 
 <body>
-<div id="loading">Loading GAEL TECH...</div>
+
+<div id="loading">Chargement de GAEL TECH...</div>
 
 <header class="topbar">
   <div class="logo">GAEL <span>TECH</span></div>
   <div class="top-actions">
-    <div class="user-chip" id="topUser">My Account</div>
-    <button class="logout" id="logoutBtn">Logout</button>
+    <div class="user-chip" id="topUser">Mon compte</div>
+    <button class="logout" id="logoutBtn">Déconnexion</button>
   </div>
 </header>
 
 <main class="container">
+
   <section class="welcome">
-    <h1>Welcome, <span id="userName">Member</span> 👋</h1>
-    <p>Your GAEL TECH earning dashboard.</p>
+    <h1>Bienvenue, <span id="userName">Membre</span> 👋</h1>
+    <p>Votre tableau de bord GAEL TECH.</p>
     <div id="message"></div>
   </section>
 
   <section class="grid">
+
     <div class="card">
-      <div class="stat-label">CASH WALLET</div>
+      <div class="stat-label">PORTEFEUILLE CASH</div>
       <div class="stat-value green"><span id="cashBalance">0</span> FC</div>
-      <div class="stat-note">Real-money balance</div>
+      <div class="stat-note">Solde en argent réel</div>
     </div>
+
     <div class="card">
-      <div class="stat-label">ENTERTAINMENT POINTS</div>
+      <div class="stat-label">POINTS DE DIVERTISSEMENT</div>
       <div class="stat-value gold" id="pointsBalance">0</div>
-      <div class="stat-note">Not cash until converted</div>
+      <div class="stat-note">Ne sont pas de l'argent avant conversion</div>
     </div>
+
     <div class="card">
-      <div class="stat-label">REFERRAL EARNINGS</div>
+      <div class="stat-label">GAINS DE PARRAINAGE</div>
       <div class="stat-value blue"><span id="referralBalance">0</span> FC</div>
-      <div class="stat-note">Real FC from referrals</div>
+      <div class="stat-note">Gains réels en FC grâce au parrainage</div>
     </div>
+
     <div class="card">
-      <div class="stat-label">TODAY'S TASKS</div>
+      <div class="stat-label">TÂCHES DU JOUR</div>
       <div class="stat-value"><span id="tasksToday">0</span>/3</div>
-      <div class="stat-note">Maximum 3 approved tasks daily</div>
+      <div class="stat-note">Maximum 3 tâches approuvées par jour</div>
     </div>
+
   </section>
 
   <section class="section">
+
     <div class="section-head">
-      <h2>Tasks Center</h2>
-      <span class="tag">50 points per approved task</span>
+      <h2>Centre des tâches</h2>
+      <span class="tag">50 points par tâche approuvée</span>
     </div>
+
     <div class="notice">
-      Complete up to 3 tasks each day. Each approved task earns 50 Entertainment
-      Points. Task rewards are not directly added to your FC cash wallet.
+      Effectuez jusqu'à 3 tâches chaque jour. Chaque tâche approuvée
+      rapporte 50 points de divertissement. Les récompenses des tâches
+      ne sont pas directement ajoutées à votre portefeuille en FC.
     </div>
+
     <div class="card" style="margin-top:14px">
+
       <div class="info-row">
-        <span>Daily task limit</span><strong>3 tasks</strong>
+        <span>Limite quotidienne</span>
+        <strong>3 tâches</strong>
       </div>
+
       <div class="info-row">
-        <span>Reward per approved task</span><strong class="gold">50 points</strong>
+        <span>Récompense par tâche approuvée</span>
+        <strong class="gold">50 points</strong>
       </div>
+
       <div class="info-row">
-        <span>Maximum daily points</span><strong class="gold">150 points</strong>
+        <span>Maximum de points par jour</span>
+        <strong class="gold">150 points</strong>
       </div>
+
       <div class="progress"><div id="taskProgress"></div></div>
-      <p class="muted" id="taskProgressText">0 of 3 approved tasks today</p>
+
+      <p class="muted" id="taskProgressText">
+        0 tâche approuvée sur 3 aujourd'hui
+      </p>
+
     </div>
 
     <div class="task-grid" style="margin-top:14px">
-      <article class="task">
-        <h3>▶ Watch Videos</h3>
-        <p>Watch available GAEL TECH videos and follow the task instructions.</p>
-        <div class="task-reward">+50 Entertainment Points</div>
-        <button disabled>Coming soon</button>
-      </article>
-      <article class="task">
-        <h3>📅 Daily Check-in</h3>
-        <p>Visit the dashboard daily and complete the check-in activity.</p>
-        <div class="task-reward">+50 Entertainment Points</div>
-        <button disabled>Coming soon</button>
-      </article>
-      <article class="task">
-        <h3>➕ Follow Pages</h3>
-        <p>Follow the official social media pages listed in the task.</p>
-        <div class="task-reward">+50 Entertainment Points</div>
-        <button disabled>Coming soon</button>
-      </article>
-      <article class="task">
-        <h3>❤️ Like and Engage</h3>
-        <p>Engage with approved posts and submit the required proof.</p>
-        <div class="task-reward">+50 Entertainment Points</div>
-        <button disabled>Coming soon</button>
-      </article>
-      <article class="task">
-        <h3>↗ Share Content</h3>
-        <p>Share approved GAEL TECH content and provide verification.</p>
-        <div class="task-reward">+50 Entertainment Points</div>
-        <button disabled>Coming soon</button>
-      </article>
-      <article class="task">
-        <h3>📝 Complete Surveys</h3>
-        <p>Complete an available survey and submit it for review.</p>
-        <div class="task-reward">+50 Entertainment Points</div>
-        <button disabled>Coming soon</button>
-      </article>
-    </div>
-  </section>  <section class="section two-col">
-    <div class="card">
-      <div class="section-head">
-        <h2>Referral Program</h2>
-        <span class="tag">Real FC</span>
-      </div>
-      <p class="muted">Invite new members and earn commissions when their registration and payment are approved.</p>
 
-      <div class="ref-level">
-        <span>Level 1 – Direct referral</span>
-        <strong>1,500 FC</strong>
-      </div>
-      <div class="ref-level">
-        <span>Level 2 – Indirect referral</span>
-        <strong>750 FC</strong>
-      </div>
-      <div class="ref-level">
-        <span>Level 3 – Third level</span>
-        <strong>300 FC</strong>
-      </div>
+      <article class="task">
+        <h3>▶ Regarder des vidéos</h3>
+        <p>Regardez les vidéos disponibles sur GAEL TECH et suivez les instructions.</p>
+        <div class="task-reward">+50 points de divertissement</div>
+        <button disabled>Bientôt disponible</button>
+      </article>
 
-      <div style="margin-top:18px">
-        <label class="muted">Your referral link</label>
-        <div class="copy-row">
-          <input id="referralLink" readonly placeholder="Referral link unavailable">
-          <button id="copyReferralBtn" disabled>Copy</button>
-        </div>
-      </div>
+      <article class="task">
+        <h3>📅 Connexion quotidienne</h3>
+        <p>Visitez votre tableau de bord chaque jour et effectuez votre activité quotidienne.</p>
+        <div class="task-reward">+50 points de divertissement</div>
+        <button disabled>Bientôt disponible</button>
+      </article>
 
-      <p class="muted" style="margin-top:12px">
-        Referral commissions are real FC and are separate from Entertainment Points.
-      </p>
-    </div>
+      <article class="task">
+        <h3>➕ Suivre des pages</h3>
+        <p>Suivez les pages officielles des réseaux sociaux indiquées dans les tâches.</p>
+        <div class="task-reward">+50 points de divertissement</div>
+        <button disabled>Bientôt disponible</button>
+      </article>
 
-    <div class="card">
-      <div class="section-head">
-        <h2>Points Conversion</h2>
-        <span class="tag">Points to FC</span>
-      </div>
-      <div class="stat-label">YOUR ENTERTAINMENT POINTS</div>
-      <div class="stat-value gold" id="conversionPoints">0</div>
-      <div class="progress"><div id="conversionProgress"></div></div>
-      <div class="info-list">
-        <div class="info-row">
-          <span>Conversion rate</span>
-          <strong>1,000 points = 500 FC</strong>
-        </div>
-        <div class="info-row">
-          <span>Minimum conversion</span>
-          <strong>20,000 points</strong>
-        </div>
-        <div class="info-row">
-          <span>FC value at minimum</span>
-          <strong class="green">10,000 FC</strong>
-        </div>
-      </div>
-      <button class="primary" id="convertBtn" disabled style="width:100%;margin-top:16px">
-        Conversion unavailable
-      </button>
-      <p class="muted" style="margin-top:10px">
-        Conversion requires a secure backend approval system. This page cannot credit FC by itself.
-      </p>
+      <article class="task">
+        <h3>❤️ Aimer et interagir</h3>
+        <p>Interagissez avec les publications approuvées et soumettez les preuves demandées.</p>
+        <div class="task-reward">+50 points de divertissement</div>
+        <button disabled>Bientôt disponible</button>
+      </article>
+
+      <article class="task">
+        <h3>↗ Partager du contenu</h3>
+        <p>Partagez les contenus approuvés de GAEL TECH et fournissez une preuve de vérification.</p>
+        <div class="task-reward">+50 points de divertissement</div>
+        <button disabled>Bientôt disponible</button>
+      </article>
+
+      <article class="task">
+        <h3>📝 Répondre aux sondages</h3>
+        <p>Répondez aux sondages disponibles et soumettez-les pour vérification.</p>
+        <div class="task-reward">+50 points de divertissement</div>
+        <button disabled>Bientôt disponible</button>
+      </article>
+
     </div>
   </section>
 
   <section class="section two-col">
+
     <div class="card">
+
       <div class="section-head">
-        <h2>Cash Withdrawal</h2>
-        <span class="tag">FC wallet</span>
+        <h2>Programme de parrainage</h2>
+        <span class="tag">FC réels</span>
       </div>
-      <div class="stat-value green" id="withdrawBalance">0 FC</div>
-      <p class="muted" style="margin-top:8px">Minimum withdrawal: 10,000 FC.</p>
-      <div class="progress"><div id="withdrawProgress"></div></div>
-      <p class="muted" id="withdrawText">Your available balance is below the minimum withdrawal amount.</p>
-      <button class="primary" disabled style="width:100%;margin-top:15px">
-        Withdrawal setup required
-      </button>
-      <p class="muted" style="margin-top:10px">
-        Withdrawal requests will be enabled when the secure payment and approval backend is connected.
+
+      <p class="muted">
+        Invitez de nouveaux membres et gagnez des commissions lorsque
+        leur inscription et leur paiement sont approuvés.
       </p>
+
+      <div class="ref-level">
+        <span>Niveau 1 – Parrainage direct</span>
+        <strong>1 500 FC</strong>
+      </div>
+
+      <div class="ref-level">
+        <span>Niveau 2 – Parrainage indirect</span>
+        <strong>750 FC</strong>
+      </div>
+
+      <div class="ref-level">
+        <span>Niveau 3 – Troisième niveau</span>
+        <strong>300 FC</strong>
+      </div>
+
+      <div style="margin-top:18px">
+        <label class="muted">Votre lien de parrainage</label>
+
+        <div class="copy-row">
+          <input id="referralLink" readonly placeholder="Lien de parrainage indisponible">
+          <button id="copyReferralBtn" disabled>Copier</button>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-top:12px">
+        Les commissions de parrainage sont payées en FC réels
+        et sont séparées des points de divertissement.
+      </p>
+
     </div>
 
     <div class="card">
+
       <div class="section-head">
-        <h2>Account Information</h2>
+        <h2>Conversion des points</h2>
+        <span class="tag">Points vers FC</span>
       </div>
+
+      <div class="stat-label">VOS POINTS DE DIVERTISSEMENT</div>
+
+      <div class="stat-value gold" id="conversionPoints">0</div>
+
+      <div class="progress">
+        <div id="conversionProgress"></div>
+      </div>
+
       <div class="info-list">
+
         <div class="info-row">
-          <span>Full name</span>
-          <strong id="profileName">Loading...</strong>
+          <span>Taux de conversion</span>
+          <strong>1 000 points = 500 FC</strong>
         </div>
+
         <div class="info-row">
-          <span>Email</span>
-          <strong id="profileEmail">Loading...</strong>
+          <span>Conversion minimale</span>
+          <strong>20 000 points</strong>
         </div>
+
         <div class="info-row">
-          <span>Account status</span>
-          <strong class="green" id="accountStatus">Loading...</strong>
+          <span>Valeur en FC au minimum</span>
+          <strong class="green">10 000 FC</strong>
         </div>
-        <div class="info-row">
-          <span>Payment status</span>
-          <strong id="paymentStatus">Loading...</strong>
-        </div>
+
       </div>
+
+      <button class="primary" id="convertBtn" disabled style="width:100%;margin-top:16px">
+        Conversion indisponible
+      </button>
+
+      <p class="muted" style="margin-top:10px">
+        La conversion nécessite un système sécurisé d'approbation
+        côté serveur. Cette page ne peut pas créditer votre portefeuille en FC.
+      </p>
+
     </div>
+
+  </section>
+
+  <section class="section two-col">
+
+    <div class="card">
+
+      <div class="section-head">
+        <h2>Retrait d'argent</h2>
+        <span class="tag">Portefeuille FC</span>
+      </div>
+
+      <div class="stat-value green" id="withdrawBalance">0 FC</div>
+
+      <p class="muted" style="margin-top:8px">
+        Retrait minimum : 10 000 FC.
+      </p>
+
+      <div class="progress">
+        <div id="withdrawProgress"></div>
+      </div>
+
+      <p class="muted" id="withdrawText">
+        Votre solde disponible est inférieur au montant minimum de retrait.
+      </p>
+
+      <button class="primary" disabled style="width:100%;margin-top:15px">
+        Configuration du retrait requise
+      </button>
+
+      <p class="muted" style="margin-top:10px">
+        Les demandes de retrait seront activées lorsque le système
+        sécurisé de paiement et d'approbation sera connecté.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="section-head">
+        <h2>Informations du compte</h2>
+      </div>
+
+      <div class="info-list">
+
+        <div class="info-row">
+          <span>Nom complet</span>
+          <strong id="profileName">Chargement...</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Adresse e-mail</span>
+          <strong id="profileEmail">Chargement...</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Statut du compte</span>
+          <strong class="green" id="accountStatus">Chargement...</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Statut du paiement</span>
+          <strong id="paymentStatus">Chargement...</strong>
+        </div>
+
+      </div>
+
+    </div>
+
   </section>
 
   <section class="section">
+
     <div class="card">
+
       <div class="section-head">
-        <h2>Recent Activity</h2>
-        <span class="tag">Account history</span>
+        <h2>Activités récentes</h2>
+        <span class="tag">Historique du compte</span>
       </div>
+
       <div class="empty">
-        Your transaction and task history will appear here when the activity backend is connected.
+        Votre historique des transactions et des tâches apparaîtra
+        ici lorsque le système de gestion des activités sera connecté.
       </div>
+
     </div>
+
   </section>
 
   <div class="footer">
-    GAEL TECH © 2026. All rights reserved.
+    GAEL TECH © 2026. Tous droits réservés.
   </div>
+
 </main>
 
 <script type="module">
@@ -384,7 +474,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCgNAYXZ0JtlQtpVQp6Yt-UytmFP-mI",
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpVQp6Yt-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
   databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "gael-tech",
@@ -407,7 +497,7 @@ function showMessage(message) {
 function money(value) {
   const number = Number(value);
   return Number.isFinite(number)
-    ? Math.max(0, number).toLocaleString("en-US")
+    ? Math.max(0, number).toLocaleString("fr-FR")
     : "0";
 }
 
@@ -420,7 +510,7 @@ $("logoutBtn").addEventListener("click", async () => {
     await signOut(auth);
     location.replace("login.html");
   } catch (error) {
-    showMessage("Could not log out. Please try again.");
+    showMessage("Impossible de vous déconnecter. Veuillez réessayer.");
   }
 });
 
@@ -430,13 +520,13 @@ $("copyReferralBtn").addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(link);
-    $("copyReferralBtn").textContent = "Copied!";
+    $("copyReferralBtn").textContent = "Copié !";
     setTimeout(() => {
-      $("copyReferralBtn").textContent = "Copy";
+      $("copyReferralBtn").textContent = "Copier";
     }, 1800);
   } catch {
     $("referralLink").select();
-    showMessage("Select and copy your referral link.");
+    showMessage("Sélectionnez et copiez votre lien de parrainage.");
   }
 });
 
@@ -487,10 +577,10 @@ onAuthStateChanged(auth, async user => {
       profile.fullName ||
       profile.name ||
       user.displayName ||
-      "Member";
+      "Membre";
 
-    // These values are displayed from the user profile.
-    // The dashboard does not modify or award balances.
+    // Ces valeurs sont affichées depuis le profil utilisateur.
+    // Le tableau de bord ne modifie ni n'attribue aucun solde.
     const cash = Number(profile.cashBalance || 0);
     const points = Number(profile.entertainmentPoints || 0);
     const referral = Number(profile.referralEarnings || 0);
@@ -498,11 +588,11 @@ onAuthStateChanged(auth, async user => {
     $("userName").textContent = fullName;
     $("topUser").textContent = fullName;
     $("profileName").textContent = fullName;
-    $("profileEmail").textContent = user.email || "Not available";
+    $("profileEmail").textContent = user.email || "Non disponible";
 
-    $("accountStatus").textContent = profile.status || "Unknown";
+    $("accountStatus").textContent = profile.status || "Inconnu";
     $("paymentStatus").textContent =
-      profile.paymentStatus || "Unknown";
+      profile.paymentStatus || "Inconnu";
 
     $("cashBalance").textContent = money(cash);
     $("withdrawBalance").textContent = money(cash) + " FC";
@@ -510,7 +600,7 @@ onAuthStateChanged(auth, async user => {
     $("pointsBalance").textContent = money(points);
     $("conversionPoints").textContent = money(points);
 
-    // A 20,000-point minimum equals 10,000 FC.
+    // Le minimum de 20 000 points équivaut à 10 000 FC.
     const conversionPercent = Math.min(
       100,
       (points / 20000) * 100
@@ -519,7 +609,7 @@ onAuthStateChanged(auth, async user => {
     $("conversionProgress").style.width =
       conversionPercent + "%";
 
-    // Cash withdrawal progress toward the 10,000 FC minimum.
+    // Progression vers le minimum de retrait de 10 000 FC.
     const withdrawalPercent = Math.min(
       100,
       (cash / 10000) * 100
@@ -530,11 +620,11 @@ onAuthStateChanged(auth, async user => {
 
     $("withdrawText").textContent =
       cash >= 10000
-        ? "Your displayed balance meets the minimum. Withdrawal still requires backend approval."
-        : "You need " + money(10000 - cash) +
-          " FC more to reach the minimum.";
+        ? "Votre solde affiché atteint le minimum. Le retrait nécessite toujours une approbation du serveur."
+        : "Il vous manque " + money(10000 - cash) +
+          " FC pour atteindre le minimum.";
 
-    // Referral links require a referral code assigned by the backend.
+    // Les liens de parrainage nécessitent un code attribué par le serveur.
     const referralCode = profile.referralCode || "";
 
     if (referralCode) {
@@ -545,26 +635,26 @@ onAuthStateChanged(auth, async user => {
       $("copyReferralBtn").disabled = false;
     } else {
       $("referralLink").value =
-        "Your referral code has not been assigned yet.";
+        "Votre code de parrainage n'a pas encore été attribué.";
     }
 
-    // Daily task counts are not stored or awarded in this page.
-    // They must come from a secure task-verification backend.
+    // Le nombre quotidien de tâches doit provenir d'un serveur sécurisé.
     $("tasksToday").textContent = "0";
     $("taskProgress").style.width = "0%";
     $("taskProgressText").textContent =
-      "Daily task tracking will appear when the task backend is connected.";
+      "Le suivi quotidien des tâches sera disponible lorsque le système de gestion des tâches sera connecté.";
 
     hideLoading();
 
   } catch (error) {
-    console.error("Dashboard loading error:", error);
+    console.error("Erreur de chargement du tableau de bord :", error);
     hideLoading();
     showMessage(
-      "Could not load your account. Refresh the page or contact support."
+      "Impossible de charger votre compte. Actualisez la page ou contactez l'assistance."
     );
   }
 });
 </script>
+
 </body>
 </html>
