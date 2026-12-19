@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -29,7 +30,7 @@ padding:20px;
 }
 .container{
 width:100%;
-max-width:440px;
+max-width:460px;
 background:var(--panel);
 border:1px solid var(--border);
 border-radius:18px;
@@ -53,7 +54,14 @@ margin-bottom:25px;
 h2{
 text-align:center;
 font-size:22px;
-margin-bottom:22px;
+margin-bottom:20px;
+}
+p.info{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+margin-bottom:16px;
+text-align:center;
 }
 label{
 display:block;
@@ -75,16 +83,21 @@ input:focus{border-color:var(--gold)}
 button{
 width:100%;
 padding:15px;
-margin-top:22px;
+margin-top:18px;
 border:0;
 border-radius:9px;
 background:var(--gold);
 color:#080808;
 font-weight:bold;
-font-size:15px;
+font-size:14px;
 cursor:pointer;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{
+background:#292929;
+color:white;
+border:1px solid var(--border);
+}
 .message{
 display:none;
 margin-top:15px;
@@ -102,7 +115,26 @@ font-size:13px;
 color:var(--muted);
 }
 a{color:var(--gold);text-decoration:none}
-.hidden{display:none}
+.hidden{display:none!important}
+.step{
+font-size:12px;
+color:var(--gold);
+text-align:center;
+margin-bottom:12px;
+letter-spacing:1px;
+}
+#recaptcha-container{
+display:flex;
+justify-content:center;
+margin-top:15px;
+overflow:hidden;
+}
+.note{
+font-size:12px;
+color:var(--muted);
+line-height:1.5;
+margin-top:12px;
+}
 </style>
 </head>
 
@@ -113,27 +145,37 @@ a{color:var(--gold);text-decoration:none}
 <div class="logo">GAEL TECH</div>
 <div class="subtitle">Votre espace numérique</div>
 
+<!-- REGISTRATION FORM -->
 <div id="formSection">
+<div class="step">ÉTAPE 1 SUR 3</div>
 <h2>Créer un compte</h2>
 
 <form id="registerForm">
 
 <label for="name">Nom complet</label>
-<input id="name" type="text" placeholder="Entrez votre nom complet" required>
+<input id="name" type="text"
+placeholder="Entrez votre nom complet" required>
 
 <label for="email">Adresse e-mail</label>
-<input id="email" type="email" placeholder="exemple@email.com" required>
+<input id="email" type="email"
+placeholder="exemple@email.com" required>
 
 <label for="phone">Numéro de téléphone</label>
-<input id="phone" type="tel" placeholder="+243..." required>
+<input id="phone" type="tel"
+placeholder="+243..." autocomplete="tel" required>
 
 <label for="password">Mot de passe</label>
-<input id="password" type="password" placeholder="Au moins 6 caractères" minlength="6" required>
+<input id="password" type="password"
+placeholder="Au moins 6 caractères"
+minlength="6" required>
 
 <label for="confirmPassword">Confirmer le mot de passe</label>
-<input id="confirmPassword" type="password" placeholder="Confirmez votre mot de passe" required>
+<input id="confirmPassword" type="password"
+placeholder="Confirmez votre mot de passe" required>
 
-<button id="registerButton" type="submit">CRÉER MON COMPTE</button>
+<button id="registerButton" type="submit">
+CRÉER MON COMPTE
+</button>
 
 </form>
 
@@ -145,15 +187,84 @@ Vous avez déjà un compte ?
 </div>
 </div>
 
-<div id="successSection" class="hidden">
-<h2>Inscription réussie !</h2>
-<div class="message success">
-Votre compte a été créé. Un e-mail de vérification vous a été envoyé.
-<br><br>
-Veuillez vérifier votre boîte e-mail avant de vous connecter.
-<br><br>
-Vous devrez ensuite vérifier votre numéro de téléphone et payer les frais d'inscription pour accéder à votre espace.
+<!-- EMAIL VERIFICATION -->
+<div id="emailSection" class="hidden">
+<div class="step">ÉTAPE 2 SUR 3</div>
+<h2>Vérification e-mail</h2>
+
+<p class="info">
+Un lien de vérification a été envoyé à votre adresse e-mail.
+Ouvrez votre boîte de réception et cliquez sur ce lien.
+Vérifiez également vos courriers indésirables.
+</p>
+
+<div id="emailMessage" class="message success">
+En attente de la vérification de votre adresse e-mail.
 </div>
+
+<button id="checkEmailButton">
+J'AI VÉRIFIÉ MON E-MAIL
+</button>
+
+<button id="resendEmailButton" class="secondary">
+RENVOYER L'E-MAIL
+</button>
+
+<div id="emailError" class="message"></div>
+</div>
+
+<!-- PHONE VERIFICATION -->
+<div id="phoneSection" class="hidden">
+<div class="step">ÉTAPE 3 SUR 3</div>
+<h2>Vérification du téléphone</h2>
+
+<p class="info">
+Votre adresse e-mail est vérifiée.
+Envoyez maintenant un code SMS à votre numéro.
+</p>
+
+<label for="verificationPhone">Numéro de téléphone</label>
+<input id="verificationPhone" type="tel" readonly>
+
+<div id="recaptcha-container"></div>
+
+<button id="sendCodeButton">
+ENVOYER LE CODE SMS
+</button>
+
+<div id="codeSection" class="hidden">
+
+<label for="smsCode">Code de vérification (6 chiffres)</label>
+<input id="smsCode" type="text"
+inputmode="numeric"
+maxlength="6"
+placeholder="Entrez le code SMS">
+
+<button id="verifyCodeButton">
+VÉRIFIER MON NUMÉRO
+</button>
+
+</div>
+
+<div id="phoneMessage" class="message"></div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successSection" class="hidden">
+<h2>Vérification réussie !</h2>
+
+<div class="message success">
+Votre adresse e-mail et votre numéro de téléphone sont vérifiés.
+
+<br><br>
+
+Votre compte GAEL TECH est maintenant en attente de paiement.
+
+<br><br>
+
+L'accès à votre espace sera activé uniquement après confirmation de votre paiement d'inscription par l'administration.
+</div>
+
 <button onclick="location.href='./login.html'">
 ALLER À LA CONNEXION
 </button>
@@ -163,8 +274,14 @@ ALLER À LA CONNEXION
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+
+// ============================================
+// FIREBASE CONFIGURATION
+// ============================================
+
 const firebaseConfig = {
 apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
 authDomain: "gael-tech.firebaseapp.com",
@@ -177,87 +294,624 @@ measurementId: "G-7RVJGGXPD1"
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
+const db = firebase.firestore();
+
+auth.languageCode = "fr";
+
+// ============================================
+// ELEMENTS
+// ============================================
 
 const form = document.getElementById("registerForm");
-const button = document.getElementById("registerButton");
-const message = document.getElementById("message");
 
-function showMessage(text,type){
-message.className="message "+type;
-message.textContent=text;
+const registerButton =
+document.getElementById("registerButton");
+
+const message =
+document.getElementById("message");
+
+const emailError =
+document.getElementById("emailError");
+
+const phoneMessage =
+document.getElementById("phoneMessage");
+
+let registrationName = "";
+let registrationEmail = "";
+let registrationPhone = "";
+
+let recaptchaVerifier = null;
+let confirmationId = null;
+
+// ============================================
+// DISPLAY HELPERS
+// ============================================
+
+function showMessage(element,text,type){
+
+element.className = "message " + type;
+element.textContent = text;
+
 }
+
+function showSection(sectionId){
+
+[
+"formSection",
+"emailSection",
+"phoneSection",
+"successSection"
+].forEach(id => {
+
+document.getElementById(id)
+.classList.add("hidden");
+
+});
+
+document.getElementById(sectionId)
+.classList.remove("hidden");
+
+}
+
+function setButton(button,text,disabled){
+
+button.textContent = text;
+button.disabled = disabled;
+
+}
+
+// ============================================
+// GENERATE REFERRAL CODE
+// ============================================
+
+function generateReferralCode(){
+
+return "GT" +
+Math.random().toString(36)
+.substring(2,8).toUpperCase();
+
+}
+
+// ============================================
+// CREATE ACCOUNT
+// ============================================
 
 form.addEventListener("submit",async function(e){
+
 e.preventDefault();
 
-const name=document.getElementById("name").value.trim();
-const email=document.getElementById("email").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const password=document.getElementById("password").value;
-const confirmPassword=document.getElementById("confirmPassword").value;
+registrationName =
+document.getElementById("name").value.trim();
 
-if(password!==confirmPassword){
-showMessage("Les mots de passe ne correspondent pas.","error");
+registrationEmail =
+document.getElementById("email").value.trim();
+
+registrationPhone =
+document.getElementById("phone").value.trim();
+
+const password =
+document.getElementById("password").value;
+
+const confirmPassword =
+document.getElementById("confirmPassword").value;
+
+if(password !== confirmPassword){
+
+showMessage(
+message,
+"Les mots de passe ne correspondent pas.",
+"error"
+);
+
 return;
+
 }
 
-if(password.length<6){
-showMessage("Le mot de passe doit contenir au moins 6 caractères.","error");
+if(password.length < 6){
+
+showMessage(
+message,
+"Le mot de passe doit contenir au moins 6 caractères.",
+"error"
+);
+
 return;
+
 }
 
-button.disabled=true;
-button.textContent="CRÉATION DU COMPTE...";
+if(!registrationPhone.startsWith("+")){
+
+showMessage(
+message,
+"Veuillez saisir votre numéro au format international, par exemple +243...",
+"error"
+);
+
+return;
+
+}
+
+setButton(
+registerButton,
+"CRÉATION DU COMPTE...",
+true
+);
 
 try{
-const credential=await auth.createUserWithEmailAndPassword(email,password);
+
+const credential =
+await auth.createUserWithEmailAndPassword(
+registrationEmail,
+password
+);
 
 await credential.user.updateProfile({
-displayName:name
+displayName: registrationName
 });
 
 await credential.user.sendEmailVerification();
 
-sessionStorage.setItem("gt_registration_name",name);
-sessionStorage.setItem("gt_registration_phone",phone);
-sessionStorage.setItem("gt_registration_email",email);
+sessionStorage.setItem(
+"gt_registration_name",
+registrationName
+);
 
-await auth.signOut();
+sessionStorage.setItem(
+"gt_registration_phone",
+registrationPhone
+);
 
-document.getElementById("formSection").classList.add("hidden");
-document.getElementById("successSection").classList.remove("hidden");
+sessionStorage.setItem(
+"gt_registration_email",
+registrationEmail
+);
+
+document.getElementById("verificationPhone").value =
+registrationPhone;
+
+showSection("emailSection");
 
 }catch(error){
 
-let text="Une erreur est survenue. Veuillez réessayer.";
+let text = "Une erreur est survenue. Veuillez réessayer.";
 
 switch(error.code){
+
 case "auth/email-already-in-use":
-text="Cette adresse e-mail possède déjà un compte.";
+text = "Cette adresse e-mail possède déjà un compte.";
 break;
+
 case "auth/invalid-email":
-text="Veuillez saisir une adresse e-mail valide.";
+text = "Veuillez saisir une adresse e-mail valide.";
 break;
+
 case "auth/weak-password":
-text="Votre mot de passe est trop faible.";
+text = "Votre mot de passe est trop faible.";
 break;
+
 case "auth/too-many-requests":
-text="Trop de tentatives. Veuillez réessayer plus tard.";
+text = "Trop de tentatives. Veuillez réessayer plus tard.";
 break;
+
 case "auth/network-request-failed":
-text="Problème de connexion Internet.";
+text = "Problème de connexion Internet.";
 break;
+
 case "auth/operation-not-allowed":
-text="L'inscription par e-mail n'est pas activée.";
+text = "L'inscription par e-mail n'est pas activée.";
 break;
+
 }
 
-showMessage(text,"error");
-button.disabled=false;
-button.textContent="CRÉER MON COMPTE";
+showMessage(message,text,"error");
+
+setButton(
+registerButton,
+"CRÉER MON COMPTE",
+false
+);
+
 }
+
 });
+
+// ============================================
+// RESEND EMAIL VERIFICATION
+// ============================================
+
+document.getElementById("resendEmailButton")
+.addEventListener("click",async function(){
+
+const user = auth.currentUser;
+
+if(!user){
+
+showMessage(
+emailError,
+"Session expirée. Veuillez recommencer l'inscription.",
+"error"
+);
+
+return;
+
+}
+
+const button = this;
+
+setButton(button,"ENVOI...",true);
+
+try{
+
+await user.sendEmailVerification();
+
+showMessage(
+emailError,
+"Un nouveau lien de vérification a été envoyé.",
+"success"
+);
+
+}catch(error){
+
+showMessage(
+emailError,
+"Impossible d'envoyer l'e-mail. Réessayez plus tard.",
+"error"
+);
+
+}
+
+setButton(button,"RENVOYER L'E-MAIL",false);
+
+});
+
+// ============================================
+// CHECK EMAIL VERIFICATION
+// ============================================
+
+document.getElementById("checkEmailButton")
+.addEventListener("click",async function(){
+
+const button = this;
+const user = auth.currentUser;
+
+if(!user){
+
+showMessage(
+emailError,
+"Session expirée. Veuillez vous reconnecter.",
+"error"
+);
+
+return;
+
+}
+
+setButton(button,"VÉRIFICATION...",true);
+
+try{
+
+await user.reload();
+
+const refreshedUser = auth.currentUser;
+
+if(!refreshedUser.emailVerified){
+
+showMessage(
+emailError,
+"Votre e-mail n'est pas encore vérifié. Cliquez sur le lien reçu dans votre boîte e-mail.",
+"error"
+);
+
+setButton(
+button,
+"J'AI VÉRIFIÉ MON E-MAIL",
+false
+);
+
+return;
+
+}
+
+showSection("phoneSection");
+
+}catch(error){
+
+showMessage(
+emailError,
+"Erreur pendant la vérification. Réessayez.",
+"error"
+);
+
+setButton(
+button,
+"J'AI VÉRIFIÉ MON E-MAIL",
+false
+);
+
+}
+
+});
+
+// ============================================
+// INITIALIZE RECAPTCHA
+// ============================================
+
+function initializeRecaptcha(){
+
+if(recaptchaVerifier) return;
+
+recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+"recaptcha-container",
+{
+size: "normal",
+callback: function(){
+
+},
+"expired-callback": function(){
+
+recaptchaVerifier = null;
+
+showMessage(
+phoneMessage,
+"Le contrôle reCAPTCHA a expiré. Réessayez.",
+"error"
+);
+
+}
+}
+);
+
+recaptchaVerifier.render();
+
+}
+
+// ============================================
+// SEND PHONE VERIFICATION SMS
+// ============================================
+
+document.getElementById("sendCodeButton")
+.addEventListener("click",async function(){
+
+const button = this;
+const user = auth.currentUser;
+
+if(!user){
+
+showMessage(
+phoneMessage,
+"Session expirée. Veuillez recommencer.",
+"error"
+);
+
+return;
+
+}
+
+if(!user.emailVerified){
+
+showMessage(
+phoneMessage,
+"Veuillez d'abord vérifier votre adresse e-mail.",
+"error"
+);
+
+return;
+
+}
+
+setButton(button,"PRÉPARATION...",true);
+
+try{
+
+initializeRecaptcha();
+
+await recaptchaVerifier.render();
+
+const phoneNumber = registrationPhone;
+
+confirmationId =
+await auth.verifyPhoneNumber(
+phoneNumber,
+recaptchaVerifier
+);
+
+document.getElementById("codeSection")
+.classList.remove("hidden");
+
+showMessage(
+phoneMessage,
+"Code SMS envoyé. Vérifiez votre téléphone.",
+"success"
+);
+
+setButton(button,"CODE ENVOYÉ",true);
+
+}catch(error){
+
+let text =
+"Impossible d'envoyer le SMS. Vérifiez le numéro et réessayez.";
+
+if(error.code === "auth/invalid-phone-number"){
+text = "Le numéro de téléphone n'est pas valide.";
+}
+
+if(error.code === "auth/too-many-requests"){
+text = "Trop de tentatives. Réessayez plus tard.";
+}
+
+if(error.code === "auth/captcha-check-failed"){
+text = "La vérification reCAPTCHA a échoué. Réessayez.";
+}
+
+showMessage(phoneMessage,text,"error");
+
+setButton(button,"RÉESSAYER L'ENVOI DU CODE",false);
+
+}
+
+});
+
+// ============================================
+// VERIFY SMS AND LINK PHONE TO ACCOUNT
+// ============================================
+
+document.getElementById("verifyCodeButton")
+.addEventListener("click",async function(){
+
+const button = this;
+
+const code =
+document.getElementById("smsCode")
+.value.trim();
+
+const user = auth.currentUser;
+
+if(!user || !user.emailVerified){
+
+showMessage(
+phoneMessage,
+"Votre session de vérification n'est plus valide.",
+"error"
+);
+
+return;
+
+}
+
+if(!confirmationId){
+
+showMessage(
+phoneMessage,
+"Veuillez d'abord demander un code SMS.",
+"error"
+);
+
+return;
+
+}
+
+if(!/^[0-9]{6}$/.test(code)){
+
+showMessage(
+phoneMessage,
+"Entrez un code valide de 6 chiffres.",
+"error"
+);
+
+return;
+
+}
+
+setButton(button,"VÉRIFICATION...",true);
+
+try{
+
+const credential =
+firebase.auth.PhoneAuthProvider.credential(
+confirmationId,
+code
+);
+
+// Link phone number to the same email account.
+await user.linkWithCredential(credential);
+
+// Save pending user profile.
+await savePendingUser(user);
+
+// Do not keep the user signed in.
+await auth.signOut();
+
+sessionStorage.removeItem("gt_registration_name");
+sessionStorage.removeItem("gt_registration_phone");
+sessionStorage.removeItem("gt_registration_email");
+
+showSection("successSection");
+
+}catch(error){
+
+let text = "Code incorrect ou vérification impossible.";
+
+if(error.code === "auth/invalid-verification-code"){
+text = "Le code SMS est incorrect.";
+}
+
+if(error.code === "auth/code-expired"){
+text = "Le code a expiré. Demandez un nouveau code.";
+}
+
+if(error.code === "auth/credential-already-in-use"){
+text = "Ce numéro de téléphone est déjà associé à un autre compte.";
+}
+
+if(error.code === "auth/provider-already-linked"){
+text = "Un numéro de téléphone est déjà associé à ce compte.";
+}
+
+if(error.code === "auth/requires-recent-login"){
+text = "Veuillez vous reconnecter et recommencer la vérification.";
+}
+
+showMessage(phoneMessage,text,"error");
+
+setButton(
+button,
+"VÉRIFIER MON NUMÉRO",
+false
+);
+
+}
+
+});
+
+// ============================================
+// SAVE PENDING USER IN FIRESTORE
+// ============================================
+
+async function savePendingUser(user){
+
+const userRef = db.collection("users").doc(user.uid);
+
+const existing = await userRef.get();
+
+const userData = {
+
+uid: user.uid,
+
+displayName: registrationName,
+
+email: user.email,
+
+phone: user.phoneNumber || registrationPhone,
+
+status: "pending",
+
+paymentStatus: "unpaid",
+
+balanceFc: 0,
+
+updatedAt:
+firebase.firestore.FieldValue.serverTimestamp()
+
+};
+
+if(!existing.exists){
+
+userData.createdAt =
+firebase.firestore.FieldValue.serverTimestamp();
+
+userData.referralCode =
+generateReferralCode();
+
+userData.referredBy = "";
+
+}
+
+await userRef.set(userData,{merge:true});
+
+}
+
 </script>
 
 </body>
