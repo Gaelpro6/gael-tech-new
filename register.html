@@ -446,8 +446,31 @@ form.addEventListener("submit", async function(event) {
     }, 2500);
 
   } catch (error) {
-    console.error("Registration error:", error);
+  console.error("Registration error:", error);
+  console.error("Error code:", error.code);
+  console.error("Error message:", error.message);
 
+  let errorMessage = "Registration failed. Please try again.";
+
+  if (error.code === "permission-denied" ||
+      error.code === "firestore/permission-denied") {
+    errorMessage = "Firestore permission denied. Check your Firebase security rules.";
+  } else if (error.code === "auth/email-already-in-use") {
+    errorMessage = "This email address is already registered.";
+  } else if (error.code === "auth/invalid-email") {
+    errorMessage = "Please enter a valid email address.";
+  } else if (error.code === "auth/weak-password") {
+    errorMessage = "Your password must contain at least 6 characters.";
+  } else {
+    errorMessage = error.message || errorMessage;
+  }
+
+  showMessage(errorMessage, "error");
+
+} finally {
+  button.disabled = false;
+  button.textContent = "CREATE ACCOUNT →";
+  }
     // Clean up an account if its profile could not be saved.
     if (createdUser) {
       try {
