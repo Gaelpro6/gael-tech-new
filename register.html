@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -119,34 +120,15 @@ a:hover{color:var(--lightgold);text-decoration:underline}
   text-align:center;color:#666;font-size:10px;
   margin-top:25px;letter-spacing:1px;
 }
-.verify-box{
-  display:none;margin-top:22px;padding:18px;
-  border:1px solid #705b22;border-radius:12px;
-  background:#151109;
-}
-.verify-box h3{
-  color:var(--lightgold);font-size:15px;margin-bottom:10px;
-}
-.verify-box p{
-  color:#aaa;font-size:12px;line-height:1.6;margin-bottom:12px;
-}
-.verify-box input{
-  width:100%;padding:14px;border-radius:9px;
-  border:1px solid #403522;background:#080808;
-  color:white;font-size:16px;letter-spacing:4px;
-}
-.secondary-button{
-  background:#242019;color:var(--lightgold);
-  border:1px solid #705b22;box-shadow:none;
-}
-#recaptcha-container{margin-top:12px}
 @media(max-width:420px){
   .container{padding:28px 20px}
   .logo{font-size:26px}
   h2{font-size:22px}
 }
 </style>
-</head><body>
+</head>
+
+<body>
 <div class="container">
 
   <div class="logo">GAEL <span>TECH</span></div>
@@ -209,40 +191,11 @@ a:hover{color:var(--lightgold);text-decoration:underline}
     <div id="message" class="message"></div>
   </form>
 
-  <div id="verificationBox" class="verify-box">
-    <h3>Vérification de votre compte</h3>
-
-    <p id="verificationInstructions">
-      Suivez les étapes ci-dessous pour vérifier votre compte.
-    </p>
-
-    <label for="smsCode">CODE DE VÉRIFICATION SMS</label>
-    <input id="smsCode" type="text"
-      inputmode="numeric" autocomplete="one-time-code"
-      placeholder="000000" maxlength="6">
-
-    <button id="verifyPhoneButton" type="button">
-      VÉRIFIER MON TÉLÉPHONE
-    </button>
-
-    <button id="resendSmsButton" type="button"
-      class="secondary-button">
-      RENVOYER LE CODE SMS
-    </button>
-
-    <button id="verifyEmailButton" type="button"
-      class="secondary-button">
-      J'AI VÉRIFIÉ MON E-MAIL
-    </button>
-
-    <div id="recaptcha-container"></div>
-  </div>
-
   <div class="fee-box">
     <div class="fee-label">Frais d'inscription</div>
     <div class="fee-amount">5 000 FC</div>
     <div class="fee-note">
-      Votre compte restera en attente jusqu'à la vérification
+      Votre compte restera en attente jusqu'à la soumission
       et à l'approbation manuelle de votre paiement.
     </div>
   </div>
@@ -259,7 +212,9 @@ a:hover{color:var(--lightgold);text-decoration:underline}
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
@@ -278,25 +233,9 @@ if (!firebase.apps.length) {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const WORKER_URL =
-  "https://gael-tech-admin-v4.gaelmpango080.workers.dev";
-
 const form = document.getElementById("registerForm");
 const registerButton = document.getElementById("registerButton");
 const message = document.getElementById("message");
-const verificationBox = document.getElementById("verificationBox");
-const verificationInstructions =
-  document.getElementById("verificationInstructions");
-
-const verifyPhoneButton =
-  document.getElementById("verifyPhoneButton");
-const resendSmsButton =
-  document.getElementById("resendSmsButton");
-const verifyEmailButton =
-  document.getElementById("verifyEmailButton");
-
-let confirmationId = sessionStorage.getItem("gaelTechPhoneVerificationId") || "";
-let recaptchaVerifier = null;
 
 function showMessage(text, type) {
   message.textContent = text;
@@ -325,119 +264,6 @@ function normalizePhone(phone) {
   }
 
   return value;
-}
-
-function getRegistrationData() {
-  try {
-    return JSON.parse(
-      sessionStorage.getItem("gaelTechRegistration") || "null"
-    );
-  } catch {
-    return null;
-  }
-}
-
-function setRegistrationData(data) {
-  sessionStorage.setItem(
-    "gaelTechRegistration",
-    JSON.stringify(data)
-  );
-}
-
-function showVerification() {
-  form.style.display = "none";
-  verificationBox.style.display = "block";
-}
-
-async function createRecaptcha() {
-  if (recaptchaVerifier) {
-    try {
-      await recaptchaVerifier.clear();
-    } catch (error) {}
-    recaptchaVerifier = null;
-  }
-
-  document.getElementById("recaptcha-container").innerHTML = "";
-
-  recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-    "recaptcha-container",
-    {
-      size: "normal",
-      callback: function() {},
-      "expired-callback": function() {
-        showMessage(
-          "Le contrôle reCAPTCHA a expiré. Veuillez réessayer.",
-          "error"
-        );
-      }
-    }
-  );
-
-  await recaptchaVerifier.render();
-}
-
-async function sendSmsCode(phone) {
-  const user = auth.currentUser;
-
-  if (!user) {
-    throw new Error(
-      "Session introuvable. Recommencez l'inscription."
-    );
-  }
-
-  await createRecaptcha();
-
-  const provider = new firebase.auth.PhoneAuthProvider();
-
-  confirmationId = await provider.verifyPhoneNumber(
-    phone,
-    recaptchaVerifier
-  );
-
-  sessionStorage.setItem(
-    "gaelTechPhoneVerificationId",
-    confirmationId
-  );
-
-  showMessage(
-    "Un code de vérification a été envoyé par SMS à " + phone,
-    "success"
-  );
-}
-
-async function sendEmailVerification(user) {
-  await user.sendEmailVerification({
-    url: "https://gaelpro1.github.io/gael-tech-new/register.html",
-    handleCodeInApp: false
-  });
-}
-
-async function startRegistrationVerification(user, data) {
-  showVerification();
-
-  verificationInstructions.textContent =
-    "Un e-mail de vérification et un SMS vont être envoyés. " +
-    "Vérifiez votre boîte e-mail et saisissez le code reçu par SMS.";
-
-  try {
-    await sendEmailVerification(user);
-
-    const phone = normalizePhone(data.phone);
-    await sendSmsCode(phone);
-
-    verificationInstructions.textContent =
-      "1. Ouvrez le lien envoyé à votre adresse e-mail. " +
-      "2. Saisissez le code reçu par SMS. " +
-      "3. Cliquez sur les boutons de vérification.";
-
-  } catch (error) {
-    console.error(error);
-    showMessage(
-      "Votre compte a été créé, mais la vérification n'a pas pu démarrer : " +
-      (error.message || "Erreur inconnue"),
-      "error"
-    );
-  }
 }
 
 form.addEventListener("submit", async function(event) {
@@ -480,7 +306,7 @@ form.addEventListener("submit", async function(event) {
       );
     }
 
-    // Validate sponsor code before creating the account.
+    // Check sponsor code.
     const referralDoc = await db
       .collection("referralCodes")
       .doc(sponsorCode)
@@ -496,6 +322,11 @@ form.addEventListener("submit", async function(event) {
       throw new Error("Ce code de parrainage est invalide ou désactivé.");
     }
 
+    if (referral.uid === auth.currentUser?.uid) {
+      throw new Error("Vous ne pouvez pas utiliser votre propre code.");
+    }
+
+    // Create Firebase account without email or SMS verification.
     const credential =
       await auth.createUserWithEmailAndPassword(email, password);
 
@@ -507,8 +338,7 @@ form.addEventListener("submit", async function(event) {
 
     const uid = createdUser.uid;
 
-    // Create the pending profile. The Worker assigns the
-    // referral ancestry only after both verifications.
+    // Create pending user profile.
     const userData = {
       uid: uid,
       name: name,
@@ -528,22 +358,33 @@ form.addEventListener("submit", async function(event) {
 
     await db.collection("users").doc(uid).set(userData);
 
-    const registrationData = {
-      uid: uid,
-      name: name,
-      email: email,
-      phone: phone,
-      sponsorCode: sponsorCode,
-      status: "pending",
-      paymentStatus: "unpaid"
-    };
-
-    setRegistrationData(registrationData);
-
-    await startRegistrationVerification(
-      createdUser,
-      registrationData
+    // Keep registration details for the next login/payment step.
+    sessionStorage.setItem(
+      "gaelTechRegistration",
+      JSON.stringify({
+        uid: uid,
+        name: name,
+        email: email,
+        phone: phone,
+        sponsorCode: sponsorCode,
+        status: "pending",
+        paymentStatus: "unpaid"
+      })
     );
+
+    // No automatic login after registration.
+    await auth.signOut();
+
+    showMessage(
+      "Votre compte a été créé avec succès ! Votre compte est en attente. Connectez-vous pour continuer vers le paiement de 5 000 FC. L'activation sera effectuée après approbation manuelle.",
+      "success"
+    );
+
+    registerButton.textContent = "COMPTE CRÉÉ";
+
+    setTimeout(function() {
+      window.location.href = "login.html?next=payment.html";
+    }, 3000);
 
   } catch (error) {
     console.error("REGISTRATION ERROR:", error);
@@ -556,228 +397,36 @@ form.addEventListener("submit", async function(event) {
       errorText = "Veuillez saisir une adresse e-mail valide.";
     } else if (error.code === "auth/weak-password") {
       errorText = "Votre mot de passe est trop faible.";
-    } else if (error.code === "permission-denied" ||
-               error.code === "firestore/permission-denied") {
+    } else if (
+      error.code === "permission-denied" ||
+      error.code === "firestore/permission-denied"
+    ) {
       errorText =
         "Accès refusé par Firestore. Vérifiez les règles de sécurité.";
     }
 
-    showMessage(errorText, "error");
-
-    // Do not automatically delete an account after it has been created.
-    if (!createdUser) {
-      registerButton.disabled = false;
-      registerButton.textContent = "CRÉER MON COMPTE →";
-    }
-
-  } finally {
-    if (!createdUser) {
-      registerButton.disabled = false;
-    }
-  }
-});
-
-// Verify the SMS code and link the phone number to the email account.
-verifyPhoneButton.addEventListener("click", async function() {
-  verifyPhoneButton.disabled = true;
-  verifyPhoneButton.textContent = "VÉRIFICATION...";
-
-  try {
-    const user = auth.currentUser;
-    const code = document.getElementById("smsCode").value.trim();
-
-    if (!user) {
-      throw new Error("Session expirée. Reconnectez-vous.");
-    }
-
-    if (!confirmationId) {
-      throw new Error("Aucun code SMS en attente. Renvoyez le SMS.");
-    }
-
-    if (!/^\d{6}$/.test(code)) {
-      throw new Error("Saisissez le code SMS à 6 chiffres.");
-    }
-
-    const credential =
-      firebase.auth.PhoneAuthProvider.credential(
-        confirmationId,
-        code
-      );
-
-    if (user.phoneNumber) {
-      if (user.phoneNumber !== normalizePhone(
-        (getRegistrationData() || {}).phone || ""
-      )) {
-        throw new Error(
-          "Un autre numéro est déjà lié à ce compte."
-        );
+    // If the account was created but the profile failed,
+    // keep the user signed out and report the issue.
+    if (createdUser) {
+      try {
+        await auth.signOut();
+      } catch (signOutError) {
+        console.error(signOutError);
       }
-    } else {
-      await user.linkWithCredential(credential);
-    }
 
-    await user.reload();
-    await user.getIdToken(true);
-
-    showMessage(
-      "Téléphone vérifié avec succès. Vérifiez également votre e-mail.",
-      "success"
-    );
-
-    verifyPhoneButton.textContent = "TÉLÉPHONE VÉRIFIÉ";
-
-  } catch (error) {
-    console.error("PHONE VERIFICATION ERROR:", error);
-
-    let errorText = error.message || "Échec de la vérification SMS.";
-
-    if (error.code === "auth/invalid-verification-code") {
-      errorText = "Le code SMS est incorrect.";
-    } else if (error.code === "auth/credential-already-in-use") {
-      errorText = "Ce numéro est déjà associé à un autre compte.";
-    } else if (error.code === "auth/provider-already-linked") {
-      errorText = "Un numéro est déjà associé à ce compte.";
+      errorText +=
+        " Un compte Firebase a peut-être déjà été créé. Vérifiez avant de recommencer.";
     }
 
     showMessage(errorText, "error");
 
-  } finally {
-    if (verifyPhoneButton.textContent !== "TÉLÉPHONE VÉRIFIÉ") {
-      verifyPhoneButton.disabled = false;
-      verifyPhoneButton.textContent = "VÉRIFIER MON TÉLÉPHONE";
-    }
-  }
-});
-
-// Resend SMS code.
-resendSmsButton.addEventListener("click", async function() {
-  resendSmsButton.disabled = true;
-  resendSmsButton.textContent = "ENVOI...";
-
-  try {
-    const data = getRegistrationData();
-
-    if (!data) {
-      throw new Error("Informations d'inscription introuvables.");
-    }
-
-    await sendSmsCode(normalizePhone(data.phone));
-
-  } catch (error) {
-    showMessage(
-      error.message || "Impossible de renvoyer le SMS.",
-      "error"
-    );
+    registerButton.disabled = false;
+    registerButton.textContent = "CRÉER MON COMPTE →";
 
   } finally {
-    resendSmsButton.disabled = false;
-    resendSmsButton.textContent = "RENVOYER LE CODE SMS";
-  }
-});
-
-// Confirm email verification, then register the referral with Worker v4.
-verifyEmailButton.addEventListener("click", async function() {
-  verifyEmailButton.disabled = true;
-  verifyEmailButton.textContent = "VÉRIFICATION...";
-
-  try {
-    const user = auth.currentUser;
-    const data = getRegistrationData();
-
-    if (!user || !data) {
-      throw new Error(
-        "Session ou informations d'inscription introuvables."
-      );
+    if (registerButton.textContent !== "COMPTE CRÉÉ") {
+      registerButton.disabled = false;
     }
-
-    await user.reload();
-
-    const refreshedUser = auth.currentUser;
-
-    if (!refreshedUser.emailVerified) {
-      throw new Error(
-        "Votre e-mail n'est pas encore vérifié. Ouvrez le lien reçu par e-mail, puis réessayez."
-      );
-    }
-
-    if (!refreshedUser.phoneNumber) {
-      throw new Error(
-        "Votre téléphone n'est pas encore vérifié. Vérifiez d'abord le code SMS."
-      );
-    }
-
-    const token = await refreshedUser.getIdToken(true);
-
-    const response = await fetch(
-      WORKER_URL + "/referral/register",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify({
-          sponsorCode: data.sponsorCode
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || result.success !== true) {
-      throw new Error(
-        result.message || "Impossible d'enregistrer le parrainage."
-      );
-    }
-
-    // Save the member's own referral code for later display.
-    sessionStorage.setItem(
-      "gaelTechMyReferralCode",
-      result.myReferralCode || ""
-    );
-
-    // No automatic login after registration.
-    await auth.signOut();
-
-    sessionStorage.removeItem("gaelTechRegistration");
-    sessionStorage.removeItem("gaelTechPhoneVerificationId");
-
-    showMessage(
-      "Félicitations ! Votre e-mail, votre téléphone et votre parrainage sont vérifiés. Votre compte attend maintenant l'approbation du paiement de 5 000 FC.",
-      "success"
-    );
-
-    verifyEmailButton.textContent = "INSCRIPTION TERMINÉE";
-
-    setTimeout(function() {
-      window.location.href = "login.html?next=payment.html";
-    }, 3500);
-
-  } catch (error) {
-    console.error("FINAL VERIFICATION ERROR:", error);
-
-    showMessage(
-      error.message || "La finalisation de l'inscription a échoué.",
-      "error"
-    );
-
-  } finally {
-    if (verifyEmailButton.textContent !== "INSCRIPTION TERMINÉE") {
-      verifyEmailButton.disabled = false;
-      verifyEmailButton.textContent = "J'AI VÉRIFIÉ MON E-MAIL";
-    }
-  }
-});
-
-// Restore the verification panel if the page is refreshed during signup.
-auth.onAuthStateChanged(function(user) {
-  const data = getRegistrationData();
-
-  if (user && data && user.uid === data.uid) {
-    showVerification();
-    verificationInstructions.textContent =
-      "Continuez votre vérification : confirmez votre téléphone par SMS " +
-      "et votre adresse e-mail.";
   }
 });
 </script>
