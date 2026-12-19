@@ -1537,42 +1537,554 @@ function renderStatistics() {
 }
 
 
+
+<script>
+/* =========================================
+   GAEL TECH ADMIN CONTROL CENTER
+   JAVASCRIPT - PART 3
+   VERSION 4.4 - FINANCIAL TOTALS CONNECTED
+========================================= */
+
+/* =========================================
+   FIREBASE CONFIGURATION
+========================================= */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+  authDomain: "gael-tech.firebaseapp.com",
+  databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gael-tech",
+  storageBucket: "gael-tech.firebasestorage.app",
+  messagingSenderId: "530378369290",
+  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+  measurementId: "G-7RVJGGXPD1"
+};
+
+const ADMIN_API_URL =
+  "https://gael-tech-admin-v4.gaelmpango080.workers.dev/admin";
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+let currentAdmin = null;
+let dashboardLoading = false;
+
+let dashboardData = {
+  users: [],
+  referrals: [],
+  withdrawals: [],
+  adminLogs: [],
+  registrationPayments: [],
+  deposits: [],
+  notifications: [],
+  transactions: [],
+
+  // Financial totals returned by Worker v4.4
+  registrationFeesReceived: null,
+  depositsReceived: null,
+  totalAmountReceived: null
+};
+
+/* =========================================
+   GENERAL HELPERS
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+function text(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value ?? "";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function money(value) {
+  const number = Number(value || 0);
+
+  return number.toLocaleString("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  }) + " FC";
+}
+
+function getDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value);
+  }
+
+  return date.toLocaleString();
+}
+
+function getStatus(item) {
+  return String(
+    item?.status ||
+    item?.accountStatus ||
+    item?.paymentStatus ||
+    "pending"
+  ).toLowerCase();
+}
+
+function statusBadge(status) {
+  const safeStatus = String(status || "pending").toLowerCase();
+
+  return `
+    <span class="status-badge status-${escapeHTML(safeStatus)}">
+      ${escapeHTML(safeStatus)}
+    </span>
+  `;
+}
+
+function showMessage(id, message, type = "success") {
+  const element = $(id);
+  if (!element) return;
+
+  element.textContent = message;
+  element.className = `status-message show ${type}`;
+}
+
+function hideMessage(id) {
+  const element = $(id);
+
+  if (element) {
+    element.className = "status-message";
+    element.textContent = "";
+  }
+}
+
+function getUserName(user) {
+  return (
+    user?.fullName ||
+    user?.name ||
+    user?.displayName ||
+    user?.username ||
+    user?.email ||
+    "Unknown User"
+  );
+}
+
+function getUserEmail(user) {
+  return user?.email || "—";
+}
+
+function getUserPhone(user) {
+  return user?.phone || user?.phoneNumber || "—";
+}
+
+function getUserBalance(user) {
+  return Number(
+    user?.balance ??
+    user?.walletBalance ??
+    user?.wallet ??
+    0
+  );
+}
+
+function getUserStatus(user) {
+  return getStatus(user);
+}
+
+function getRecordId(record) {
+  return record?.id || record?.uid || record?.userId || "";
+}
+
+function normalizeArray(value) {
+  if (Array.isArray(value)) return value;
+
+  if (value && typeof value === "object") {
+    return Object.entries(value).map(([id, item]) => ({
+      id,
+      ...(item || {})
+    }));
+  }
+
+  return [];
+}
+
+/* =========================================
+   FINANCIAL DATA HELPERS
+========================================= */
+
+function optionalNumber(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return null;
+  }
+
+  const number = Number(value);
+
+  return Number.isFinite(number) ? number : null;
+}
+
+function getFinancialAmount(record, fallback = 0) {
+  const currency = String(
+    record?.currency || "FC"
+  ).trim().toUpperCase();
+
+  // This dashboard reports received revenue in FC.
+  if (currency !== "FC") {
+    return 0;
+  }
+
+  const rawAmount =
+    record?.amount ??
+    record?.amountFc ??
+    record?.amountFC ??
+    record?.value ??
+    fallback;
+
+  const amount = Number(rawAmount);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return 0;
+  }
+
+  return amount;
+}
+
+function isReceivedDeposit(record) {
+  return [
+    "approved",
+    "completed",
+    "paid",
+    "success",
+    "successful",
+    "confirmed"
+  ].includes(getStatus(record));
+}
+
+/* =========================================
+   ADMIN API REQUEST SYSTEM
+========================================= */
+
+async function requestAPI(method = "GET", body = null) {
+
+  if (!auth.currentUser) {
+    throw new Error("Administrator authentication required.");
+  }
+
+  const token = await auth.currentUser.getIdToken();
+
+  const options = {
+    method,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/json"
+    }
+  };
+
+  if (body) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(ADMIN_API_URL, options);
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Invalid response from Admin API.");
+  }
+
+  if (!response.ok || result?.success === false) {
+    throw new Error(
+      result?.message ||
+      result?.error ||
+      `Admin API error (${response.status})`
+    );
+  }
+
+  if (result?.role && result.role !== "admin") {
+    throw new Error("Administrator access denied.");
+  }
+
+  return result;
+}
+
+async function apiGet() {
+  return requestAPI("GET");
+}
+
+async function apiPost(action, payload = {}) {
+  return requestAPI("POST", {
+    action,
+    ...payload
+  });
+}
+
+/* =========================================
+   LOAD DASHBOARD DATA
+========================================= */
+
+async function loadDashboard() {
+
+  if (dashboardLoading) return;
+
+  dashboardLoading = true;
+
+  try {
+
+    const result = await apiGet();
+
+    // Main dashboard collections
+    dashboardData.users =
+      normalizeArray(result.users);
+
+    dashboardData.referrals =
+      normalizeArray(result.referrals);
+
+    dashboardData.withdrawals =
+      normalizeArray(result.withdrawals);
+
+    dashboardData.adminLogs =
+      normalizeArray(
+        result.adminLogs || result.auditLogs
+      );
+
+    dashboardData.registrationPayments =
+      normalizeArray(result.registrationPayments);
+
+    dashboardData.deposits =
+      normalizeArray(result.deposits);
+
+    dashboardData.notifications =
+      normalizeArray(result.notifications);
+
+    dashboardData.transactions =
+      normalizeArray(result.transactions);
+
+    // Financial totals supplied by Worker v4.4
+    dashboardData.registrationFeesReceived =
+      optionalNumber(result.registrationFeesReceived);
+
+    dashboardData.depositsReceived =
+      optionalNumber(result.depositsReceived);
+
+    dashboardData.totalAmountReceived =
+      optionalNumber(result.totalAmountReceived);
+
+    // Refresh the complete dashboard
+    renderDashboard();
+
+    $("dashboardStatus")?.classList.remove("hidden");
+
+    text(
+      "dashboardStatus",
+      "Connected successfully. Dashboard data and financial totals loaded."
+    );
+
+  } catch (error) {
+
+    console.error("Dashboard loading error:", error);
+
+    text(
+      "dashboardStatus",
+      error.message || "Unable to load dashboard data."
+    );
+
+  } finally {
+
+    dashboardLoading = false;
+
+  }
+}
+
+/* =========================================
+   RENDER COMPLETE DASHBOARD
+========================================= */
+
+function renderDashboard() {
+
+  renderStatistics();
+
+  renderRecentUsers();
+
+  renderUsers(dashboardData.users);
+
+  renderRegistrationPayments(
+    dashboardData.registrationPayments
+  );
+
+  renderDeposits(dashboardData.deposits);
+
+  renderWithdrawals(dashboardData.withdrawals);
+
+  renderReferrals(dashboardData.referrals);
+
+  renderNotifications(dashboardData.notifications);
+
+  renderLogs(dashboardData.adminLogs);
+}
+
 /* =========================================
    FINANCIAL SUMMARY
 ========================================= */
 
 function renderFinancialSummary() {
 
-  const approvedDeposits = dashboardData.deposits
-    .filter(item =>
-      ["approved", "completed", "success", "paid"].includes(getStatus(item))
-    );
+  // Local fallback calculations
+  const localRegistrationFees =
+    dashboardData.registrationPayments
+      .filter(payment =>
+        getStatus(payment) === "approved"
+      )
+      .reduce((sum, payment) =>
+        sum + getFinancialAmount(payment, 5000),
+        0
+      );
 
-  const approvedRegistrations = dashboardData.registrationPayments
-    .filter(item =>
-      ["approved", "completed", "paid"].includes(getStatus(item))
-    );
+  const localDeposits =
+    dashboardData.deposits
+      .filter(isReceivedDeposit)
+      .reduce((sum, deposit) =>
+        sum + getFinancialAmount(deposit),
+        0
+      );
 
-  const completedWithdrawals = dashboardData.withdrawals
-    .filter(item =>
-      ["approved", "completed", "paid"].includes(getStatus(item))
-    );
+  // Prefer authoritative values from Worker v4.4
+  const registrationFees =
+    dashboardData.registrationFeesReceived !== null
+      ? dashboardData.registrationFeesReceived
+      : localRegistrationFees;
+
+  const deposits =
+    dashboardData.depositsReceived !== null
+      ? dashboardData.depositsReceived
+      : localDeposits;
+
+  const totalReceived =
+    dashboardData.totalAmountReceived !== null
+      ? dashboardData.totalAmountReceived
+      : registrationFees + deposits;
 
   return {
-    deposits: approvedDeposits.reduce(
-      (sum, item) => sum + Number(item.amount || 0), 0
-    ),
-
-    registrations: approvedRegistrations.reduce(
-      (sum, item) => sum + Number(item.amount || 5000), 0
-    ),
-
-    withdrawals: completedWithdrawals.reduce(
-      (sum, item) => sum + Number(item.amount || 0), 0
-    )
+    registrations: registrationFees,
+    deposits,
+    totalReceived
   };
 }
 
+/* =========================================
+   GENERAL STATISTICS
+========================================= */
+
+function renderStatistics() {
+
+  const users = dashboardData.users;
+
+  const pendingPayments =
+    dashboardData.registrationPayments.filter(payment =>
+      getStatus(payment) === "pending"
+    ).length;
+
+  // User statistics
+  text("totalUsers", users.length);
+
+  text(
+    "activeUsers",
+    users.filter(user =>
+      getUserStatus(user) === "active"
+    ).length
+  );
+
+  text(
+    "pendingUsers",
+    users.filter(user =>
+      getUserStatus(user) === "pending"
+    ).length
+  );
+
+  text(
+    "totalReferrals",
+    dashboardData.referrals.length
+  );
+
+  text(
+    "pendingRegistrationPayments",
+    pendingPayments
+  );
+
+  // Financial summary from Worker v4.4
+  const financial = renderFinancialSummary();
+
+  // Withdrawal statistics
+  const totalWithdrawals =
+    dashboardData.withdrawals
+      .filter(item =>
+        ["approved", "completed", "paid"].includes(
+          getStatus(item)
+        )
+      )
+      .reduce((sum, item) =>
+        sum + getFinancialAmount(item),
+        0
+      );
+
+  // User balances
+  const totalUserBalances =
+    users.reduce((sum, user) =>
+      sum + getUserBalance(user),
+      0
+    );
+
+  // Platform net funds
+  const platformNetFunds =
+    financial.totalReceived -
+    totalWithdrawals -
+    totalUserBalances;
+
+  // Update all financial cards
+  text(
+    "totalWithdrawals",
+    money(totalWithdrawals)
+  );
+
+  text(
+    "totalDeposits",
+    money(financial.deposits)
+  );
+
+  // This is the existing ID in your HTML.
+  // Includes approved registration fees immediately.
+  text(
+    "totalMoneyReceived",
+    money(financial.totalReceived)
+  );
+
+  text(
+    "totalUserBalances",
+    money(totalUserBalances)
+  );
+
+  text(
+    "platformNetFunds",
+    money(platformNetFunds)
+  );
+
+}
 
 /* =========================================
    RECENT USERS
@@ -1581,6 +2093,7 @@ function renderFinancialSummary() {
 function renderRecentUsers() {
 
   const tbody = $("recentUsersTable");
+
   if (!tbody) return;
 
   const users = [...dashboardData.users]
@@ -1613,7 +2126,9 @@ function renderRecentUsers() {
 
       <td>${statusBadge(getUserStatus(user))}</td>
 
-      <td>${escapeHTML(getDate(user.createdAt || user.date))}</td>
+      <td>${escapeHTML(
+        getDate(user.createdAt || user.date)
+      )}</td>
     </tr>
   `).join("");
 
