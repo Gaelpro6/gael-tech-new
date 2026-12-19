@@ -1,165 +1,285 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>GAEL TECH | Connexion</title>
+<title>GAEL TECH | Connexion</title><style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
 :root{
---bg:#080808;
---panel:#151515;
---gold:#d6ad55;
---lightgold:#f5d98b;
---muted:#aaa;
---border:#39301e;
+  --bg:#080808;
+  --panel:#111;
+  --gold:#d6ad55;
+  --lightgold:#f5d98b;
+  --muted:#929292;
+  --border:#44371f;
 }
+
 body{
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:white;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+  min-height:100vh;
+  padding:25px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 15% 15%,#79571930,transparent 35%),
+    radial-gradient(circle at 85% 85%,#79571920,transparent 35%),
+    var(--bg);
 }
+
 .container{
-width:100%;
-max-width:420px;
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:18px;
-padding:28px 22px;
-box-shadow:0 10px 40px #000;
+  width:100%;
+  max-width:450px;
+  position:relative;
+  padding:35px 27px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:linear-gradient(145deg,#191919,#0d0d0d);
+  box-shadow:0 20px 60px #000b,0 0 30px #d6ad5510;
+  overflow:hidden;
 }
+
+.container:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  box-shadow:0 0 15px var(--gold);
+}
+
 .logo{
-text-align:center;
-font-size:28px;
-font-weight:bold;
-color:var(--gold);
-letter-spacing:3px;
-margin-bottom:8px;
+  text-align:center;
+  font-size:31px;
+  font-weight:900;
+  letter-spacing:4px;
+  color:var(--gold);
+  text-shadow:0 0 18px #d6ad5540;
 }
+
+.logo span{
+  color:white;
+}
+
 .subtitle{
-text-align:center;
-color:var(--muted);
-font-size:13px;
-margin-bottom:28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:9px;
+  margin-bottom:30px;
 }
+
+.badge{
+  width:max-content;
+  margin:0 auto 18px;
+  padding:7px 14px;
+  border:1px solid #6d5428;
+  border-radius:30px;
+  background:#302412;
+  color:var(--lightgold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+
 h2{
-text-align:center;
-font-size:23px;
-margin-bottom:22px;
+  text-align:center;
+  font-size:25px;
+  margin-bottom:9px;
 }
+
+.description{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:27px;
+  line-height:1.5;
+}
+
 label{
-display:block;
-font-size:13px;
-color:var(--lightgold);
-margin:15px 0 7px;
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--lightgold);
+  margin:18px 0 8px;
+  letter-spacing:.5px;
 }
-input{
-width:100%;
-padding:14px;
-border-radius:9px;
-border:1px solid var(--border);
-background:#090909;
-color:white;
-outline:none;
-font-size:14px;
+
+.input-box input{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #403522;
+  outline:none;
+  background:#080808;
+  color:white;
+  font-size:14px;
+  transition:.25s;
 }
-input:focus{border-color:var(--gold)}
+
+.input-box input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 13px #d6ad5520;
+}
+
+.input-box input::placeholder{
+  color:#666;
+}
+
 button{
-width:100%;
-padding:15px;
-margin-top:20px;
-border:0;
-border-radius:9px;
-background:var(--gold);
-color:#080808;
-font-weight:bold;
-font-size:14px;
-cursor:pointer;
+  width:100%;
+  margin-top:26px;
+  padding:16px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#bd913d,#f0ce79);
+  color:#100d06;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 5px 22px #d6ad5525;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px #d6ad5550;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+
 .message{
-display:none;
-margin-top:15px;
-padding:12px;
-border-radius:8px;
-font-size:13px;
-line-height:1.5;
+  display:none;
+  margin-top:18px;
+  padding:14px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
-.error{display:block;background:#391616;color:#ffb0b0}
-.success{display:block;background:#15351f;color:#a9f5bd}
+
+.error{
+  display:block;
+  color:#ffbaba;
+  background:#351414;
+  border:1px solid #702727;
+}
+
+.success{
+  display:block;
+  color:#a9ffc0;
+  background:#12351e;
+  border:1px solid #246c39;
+}
+
 .links{
-display:flex;
-justify-content:space-between;
-gap:10px;
-margin-top:18px;
-font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:23px;
+  font-size:12px;
 }
-a{color:var(--gold);text-decoration:none}
+
+a{
+  color:var(--gold);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+a:hover{
+  color:var(--lightgold);
+  text-decoration:underline;
+}
+
 .footer{
-text-align:center;
-margin-top:25px;
-font-size:13px;
-color:var(--muted);
+  text-align:center;
+  margin-top:30px;
+  font-size:11px;
+  color:#666;
+  letter-spacing:1px;
 }
-</style>
-</head>
 
-<body>
-<div class="container">
-<div class="logo">GAEL TECH</div>
-<div class="subtitle">Bienvenue dans votre espace numérique</div>
+@media(max-width:420px){
+  .container{
+    padding:29px 20px;
+  }
 
-<h2>Connexion</h2>
+  .logo{
+    font-size:27px;
+  }
 
-<form id="loginForm">
-<label for="email">Adresse e-mail</label>
-<input id="email" type="email"
-placeholder="Entrez votre adresse e-mail" required>
+  h2{
+    font-size:23px;
+  }
+}
+</style></head><body><div class="container">  <div class="logo">GAEL <span>TECH</span></div>  <div class="subtitle">
+    BIENVENUE DANS VOTRE ESPACE NUMÉRIQUE
+  </div>  <div class="badge">MEMBER ACCESS</div>  <h2>Connexion</h2>  <p class="description">
+    Connectez-vous pour accéder à votre espace GAEL TECH.
+  </p>  <form id="loginForm"><label for="email">ADRESSE E-MAIL</label>
 
-<label for="password">Mot de passe</label>
-<input id="password" type="password"
-placeholder="Entrez votre mot de passe" required>
+<div class="input-box">
+  <input
+    id="email"
+    type="email"
+    placeholder="Entrez votre adresse e-mail"
+    autocomplete="email"
+    required>
+</div>
+
+<label for="password">MOT DE PASSE</label>
+
+<div class="input-box">
+  <input
+    id="password"
+    type="password"
+    placeholder="Entrez votre mot de passe"
+    autocomplete="current-password"
+    required>
+</div>
 
 <button id="loginButton" type="submit">
-SE CONNECTER
+  SE CONNECTER →
 </button>
-</form>
 
-<div id="message" class="message"></div>
+  </form>  <div id="message" class="message"></div>  <div class="links">
+    <a href="#" id="forgotPassword">
+      Mot de passe oublié ?
+    </a><a href="./register.html">
+  Créer un compte
+</a>
 
-<div class="links">
-<a href="#" id="forgotPassword">Mot de passe oublié ?</a>
-<a href="./register.html">Créer un compte</a>
-</div>
-
-<div class="footer">GAEL TECH © 2026</div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-<script>
+  </div>  <div class="footer">
+    GAEL TECH © 2026 — ALL RIGHTS RESERVED
+  </div></div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
 const firebaseConfig = {
-apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
-authDomain: "gael-tech.firebaseapp.com",
-databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
-projectId: "gael-tech",
-storageBucket: "gael-tech.firebasestorage.app",
-messagingSenderId: "530378369290",
-appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
-measurementId: "G-7RVJGGXPD1"
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+  authDomain: "gael-tech.firebaseapp.com",
+  databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "gael-tech",
+  storageBucket: "gael-tech.firebasestorage.app",
+  messagingSenderId: "530378369290",
+  appId: "1:530378369290:web:156477ce36fbe522e3b2f3",
+  measurementId: "G-7RVJGGXPD1"
 };
 
 if(!firebase.apps.length){
-firebase.initializeApp(firebaseConfig);
+  firebase.initializeApp(firebaseConfig);
 }
 
 const auth = firebase.auth();
@@ -170,149 +290,185 @@ const button = document.getElementById("loginButton");
 const message = document.getElementById("message");
 
 function showMessage(text,type){
-message.className = "message " + type;
-message.textContent = text;
-message.style.display = "block";
+  message.className = "message " + type;
+  message.textContent = text;
 }
 
 function errorText(error){
-switch(error.code){
-case "auth/invalid-email":
-return "Veuillez saisir une adresse e-mail valide.";
 
-case "auth/user-not-found":
-case "auth/wrong-password":
-case "auth/invalid-credential":
-return "Adresse e-mail ou mot de passe incorrect.";
+  switch(error.code){
 
-case "auth/user-disabled":
-return "Ce compte a été désactivé.";
+    case "auth/invalid-email":
+      return "Veuillez saisir une adresse e-mail valide.";
 
-case "auth/too-many-requests":
-return "Trop de tentatives. Réessayez plus tard.";
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Adresse e-mail ou mot de passe incorrect.";
 
-case "auth/network-request-failed":
-return "Problème de connexion Internet.";
+    case "auth/user-disabled":
+      return "Ce compte a été désactivé.";
 
-case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
-return "Clé API Firebase invalide. Vérifiez la configuration.";
+    case "auth/too-many-requests":
+      return "Trop de tentatives. Réessayez plus tard.";
 
-default:
-return error.message || "Une erreur est survenue.";
-}
+    case "auth/network-request-failed":
+      return "Problème de connexion Internet.";
+
+    case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
+      return "Clé API Firebase invalide. Vérifiez la configuration.";
+
+    default:
+      return error.message || "Une erreur est survenue.";
+  }
 }
 
 form.addEventListener("submit",async function(e){
-e.preventDefault();
 
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
+  e.preventDefault();
 
-button.disabled = true;
-button.textContent = "CONNEXION EN COURS...";
+  const email =
+    document.getElementById("email").value.trim();
 
-try{
-const result = await auth.signInWithEmailAndPassword(email,password);
-const user = result.user;
+  const password =
+    document.getElementById("password").value;
 
-const userDoc = await db.collection("users").doc(user.uid).get();
+  button.disabled = true;
+  button.textContent = "CONNEXION EN COURS...";
 
-if(!userDoc.exists){
-await auth.signOut();
-throw new Error("Profil utilisateur introuvable. Contactez l'administrateur.");
-}
+  try{
 
-const profile = userDoc.data();
+    const result =
+      await auth.signInWithEmailAndPassword(email,password);
 
-if(
-profile.role === "admin" &&
-user.email === "gaelmpango080@gmail.com"
-){
-showMessage("Connexion administrateur réussie.","success");
-window.location.href = "./admin.html";
-return;
-}
+    const user = result.user;
 
-if(
-profile.status === "suspended" ||
-profile.status === "blocked"
-){
-await auth.signOut();
-throw new Error("Votre compte est suspendu. Contactez l'administrateur.");
-}
+    const userDoc =
+      await db.collection("users").doc(user.uid).get();
 
-if(
-profile.status === "active" &&
-profile.paymentStatus === "approved"
-){
-showMessage("Connexion réussie. Redirection...","success");
-window.location.href = "./index.html";
-return;
-}
+    if(!userDoc.exists){
+      await auth.signOut();
+      throw new Error(
+        "Profil utilisateur introuvable. Contactez l'administrateur."
+      );
+    }
 
-if(
-profile.status === "pending" ||
-profile.paymentStatus === "unpaid" ||
-profile.paymentStatus === "pending" ||
-profile.paymentStatus === "rejected"
-){
-showMessage(
-"Votre compte attend la confirmation du paiement. Redirection vers le paiement...",
-"success"
-);
-window.location.href = "./payment.html";
-return;
-}
+    const profile = userDoc.data();
 
-await auth.signOut();
+    if(
+      profile.role === "admin" &&
+      user.email === "gaelmpango080@gmail.com"
+    ){
 
-throw new Error(
-"Votre compte n'est pas encore autorisé. Contactez l'administrateur."
-);
+      showMessage(
+        "Connexion administrateur réussie.",
+        "success"
+      );
 
-}catch(error){
-console.error("Login error:",error);
+      window.location.href = "./admin.html";
+      return;
+    }
 
-if(auth.currentUser){
-try{
-await auth.signOut();
-}catch(signOutError){
-console.error(signOutError);
-}
-}
+    if(
+      profile.status === "suspended" ||
+      profile.status === "blocked"
+    ){
 
-showMessage(errorText(error),"error");
+      await auth.signOut();
 
-button.disabled = false;
-button.textContent = "SE CONNECTER";
-}
+      throw new Error(
+        "Votre compte est suspendu. Contactez l'administrateur."
+      );
+    }
+
+    if(
+      profile.status === "active" &&
+      profile.paymentStatus === "approved"
+    ){
+
+      showMessage(
+        "Connexion réussie. Redirection...",
+        "success"
+      );
+
+      window.location.href = "./index.html";
+      return;
+    }
+
+    if(
+      profile.status === "pending" ||
+      profile.paymentStatus === "unpaid" ||
+      profile.paymentStatus === "pending" ||
+      profile.paymentStatus === "rejected"
+    ){
+
+      showMessage(
+        "Votre compte attend la confirmation du paiement. Redirection vers le paiement...",
+        "success"
+      );
+
+      window.location.href = "./payment.html";
+      return;
+    }
+
+    await auth.signOut();
+
+    throw new Error(
+      "Votre compte n'est pas encore autorisé. Contactez l'administrateur."
+    );
+
+  }catch(error){
+
+    console.error("Login error:",error);
+
+    if(auth.currentUser){
+      try{
+        await auth.signOut();
+      }catch(signOutError){
+        console.error(signOutError);
+      }
+    }
+
+    showMessage(errorText(error),"error");
+
+    button.disabled = false;
+    button.textContent = "SE CONNECTER →";
+  }
+
 });
 
 document.getElementById("forgotPassword")
 .addEventListener("click",async function(e){
-e.preventDefault();
 
-const email = document.getElementById("email").value.trim();
+  e.preventDefault();
 
-if(!email){
-showMessage(
-"Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.",
-"error"
-);
-return;
-}
+  const email =
+    document.getElementById("email").value.trim();
 
-try{
-await auth.sendPasswordResetEmail(email);
+  if(!email){
 
-showMessage(
-"Un lien de réinitialisation a été envoyé à votre adresse e-mail.",
-"success"
-);
-}catch(error){
-showMessage(errorText(error),"error");
-}
+    showMessage(
+      "Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.",
+      "error"
+    );
+
+    return;
+  }
+
+  try{
+
+    await auth.sendPasswordResetEmail(email);
+
+    showMessage(
+      "Un lien de réinitialisation a été envoyé à votre adresse e-mail.",
+      "success"
+    );
+
+  }catch(error){
+
+    showMessage(errorText(error),"error");
+  }
+
 });
-</script>
-</body>
+</script></body>
 </html>
