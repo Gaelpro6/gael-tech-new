@@ -1933,9 +1933,10 @@ function renderDashboard() {
 // STATISTICS
 // ============================================
 
+
 function renderStatistics() {
 
-  const users = dashboardData.users;
+  const users = dashboardData.users || [];
 
   const active = users.filter(
     user => getUserStatus(user) === "active"
@@ -1950,33 +1951,32 @@ function renderStatistics() {
   ).length;
 
   setText("totalUsers", users.length);
-
   setText("activeUsers", active);
-
   setText("pendingUsers", pending);
+  setText("suspendedUsers", suspended);
 
-  setText("suspendedUser  setText(
+  setText(
     "usersCount",
     users.length + " users found"
   );
 
   setText(
     "withdrawalsCount",
-    dashboardData.withdrawals.length + " requests"
+    (dashboardData.withdrawals || []).length + " requests"
   );
 
   setText(
     "referralsCount",
-    dashboardData.referrals.length + " referral records"
+    (dashboardData.referrals || []).length + " referral records"
   );
 
   setText(
     "logsCount",
-    dashboardData.adminLogs.length + " records"
+    (dashboardData.adminLogs || []).length + " records"
   );
 
 }
-
+  
 // ============================================
 // RECENT USERS
 // ============================================
