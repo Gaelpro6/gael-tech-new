@@ -147,7 +147,8 @@ margin-top:12px;
 
 <!-- REGISTRATION FORM -->
 <div id="formSection">
-<div class="step">ÉTAPE 1 SUR 3</div>
+
+<div class="step">ÉTAPE 1 SUR 2</div>
 <h2>Créer un compte</h2>
 
 <form id="registerForm">
@@ -187,40 +188,15 @@ Vous avez déjà un compte ?
 </div>
 </div>
 
-<!-- EMAIL VERIFICATION -->
-<div id="emailSection" class="hidden">
-<div class="step">ÉTAPE 2 SUR 3</div>
-<h2>Vérification e-mail</h2>
-
-<p class="info">
-Un lien de vérification a été envoyé à votre adresse e-mail.
-Ouvrez votre boîte de réception et cliquez sur ce lien.
-Vérifiez également vos courriers indésirables.
-</p>
-
-<div id="emailMessage" class="message success">
-En attente de la vérification de votre adresse e-mail.
-</div>
-
-<button id="checkEmailButton">
-J'AI VÉRIFIÉ MON E-MAIL
-</button>
-
-<button id="resendEmailButton" class="secondary">
-RENVOYER L'E-MAIL
-</button>
-
-<div id="emailError" class="message"></div>
-</div>
-
 <!-- PHONE VERIFICATION -->
 <div id="phoneSection" class="hidden">
-<div class="step">ÉTAPE 3 SUR 3</div>
+
+<div class="step">ÉTAPE 2 SUR 2</div>
 <h2>Vérification du téléphone</h2>
 
 <p class="info">
-Votre adresse e-mail est vérifiée.
-Envoyez maintenant un code SMS à votre numéro.
+Un code de vérification sera envoyé par SMS à votre numéro.
+Votre adresse e-mail est conservée pour votre compte, sans vérification Gmail.
 </p>
 
 <label for="verificationPhone">Numéro de téléphone</label>
@@ -247,14 +223,16 @@ VÉRIFIER MON NUMÉRO
 </div>
 
 <div id="phoneMessage" class="message"></div>
+
 </div>
 
 <!-- SUCCESS -->
 <div id="successSection" class="hidden">
-<h2>Vérification réussie !</h2>
+
+<h2>Inscription réussie !</h2>
 
 <div class="message success">
-Votre adresse e-mail et votre numéro de téléphone sont vérifiés.
+Votre numéro de téléphone est vérifié.
 
 <br><br>
 
@@ -268,6 +246,7 @@ L'accès à votre espace sera activé uniquement après confirmation de votre pa
 <button onclick="location.href='./login.html'">
 ALLER À LA CONNEXION
 </button>
+
 </div>
 
 </div>
@@ -312,9 +291,6 @@ document.getElementById("registerButton");
 const message =
 document.getElementById("message");
 
-const emailError =
-document.getElementById("emailError");
-
 const phoneMessage =
 document.getElementById("phoneMessage");
 
@@ -340,7 +316,6 @@ function showSection(sectionId){
 
 [
 "formSection",
-"emailSection",
 "phoneSection",
 "successSection"
 ].forEach(id => {
@@ -451,8 +426,6 @@ await credential.user.updateProfile({
 displayName: registrationName
 });
 
-await credential.user.sendEmailVerification();
-
 sessionStorage.setItem(
 "gt_registration_name",
 registrationName
@@ -471,7 +444,7 @@ registrationEmail
 document.getElementById("verificationPhone").value =
 registrationPhone;
 
-showSection("emailSection");
+showSection("phoneSection");
 
 }catch(error){
 
@@ -518,127 +491,10 @@ false
 });
 
 // ============================================
-// RESEND EMAIL VERIFICATION
-// ============================================
-
-document.getElementById("resendEmailButton")
-.addEventListener("click",async function(){
-
-const user = auth.currentUser;
-
-if(!user){
-
-showMessage(
-emailError,
-"Session expirée. Veuillez recommencer l'inscription.",
-"error"
-);
-
-return;
-
-}
-
-const button = this;
-
-setButton(button,"ENVOI...",true);
-
-try{
-
-await user.sendEmailVerification();
-
-showMessage(
-emailError,
-"Un nouveau lien de vérification a été envoyé.",
-"success"
-);
-
-}catch(error){
-
-showMessage(
-emailError,
-"Impossible d'envoyer l'e-mail. Réessayez plus tard.",
-"error"
-);
-
-}
-
-setButton(button,"RENVOYER L'E-MAIL",false);
-
-});
-
-// ============================================
-// CHECK EMAIL VERIFICATION
-// ============================================
-
-document.getElementById("checkEmailButton")
-.addEventListener("click",async function(){
-
-const button = this;
-const user = auth.currentUser;
-
-if(!user){
-
-showMessage(
-emailError,
-"Session expirée. Veuillez vous reconnecter.",
-"error"
-);
-
-return;
-
-}
-
-setButton(button,"VÉRIFICATION...",true);
-
-try{
-
-await user.reload();
-
-const refreshedUser = auth.currentUser;
-
-if(!refreshedUser.emailVerified){
-
-showMessage(
-emailError,
-"Votre e-mail n'est pas encore vérifié. Cliquez sur le lien reçu dans votre boîte e-mail.",
-"error"
-);
-
-setButton(
-button,
-"J'AI VÉRIFIÉ MON E-MAIL",
-false
-);
-
-return;
-
-}
-
-showSection("phoneSection");
-
-}catch(error){
-
-showMessage(
-emailError,
-"Erreur pendant la vérification. Réessayez.",
-"error"
-);
-
-setButton(
-button,
-"J'AI VÉRIFIÉ MON E-MAIL",
-false
-);
-
-}
-
-});
-
-// ============================================
 // INITIALIZE RECAPTCHA
 // ============================================
 
-function initializeRecaptcha(){
+async function initializeRecaptcha(){
 
 if(recaptchaVerifier) return;
 
@@ -663,7 +519,7 @@ phoneMessage,
 }
 );
 
-recaptchaVerifier.render();
+await recaptchaVerifier.render();
 
 }
 
@@ -689,25 +545,11 @@ return;
 
 }
 
-if(!user.emailVerified){
-
-showMessage(
-phoneMessage,
-"Veuillez d'abord vérifier votre adresse e-mail.",
-"error"
-);
-
-return;
-
-}
-
 setButton(button,"PRÉPARATION...",true);
 
 try{
 
-initializeRecaptcha();
-
-await recaptchaVerifier.render();
+await initializeRecaptcha();
 
 const phoneNumber = registrationPhone;
 
@@ -768,7 +610,7 @@ document.getElementById("smsCode")
 
 const user = auth.currentUser;
 
-if(!user || !user.emailVerified){
+if(!user){
 
 showMessage(
 phoneMessage,
@@ -881,9 +723,11 @@ uid: user.uid,
 
 displayName: registrationName,
 
-email: user.email,
+email: registrationEmail,
 
 phone: user.phoneNumber || registrationPhone,
+
+phoneVerified: true,
 
 status: "pending",
 
