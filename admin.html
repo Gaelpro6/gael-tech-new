@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -878,7 +877,8 @@ tbody tr:hover {
     </header>
 
     <div class="content">
-     <!-- =========================================
+
+<!-- =========================================
      OVERVIEW PAGE
 ========================================= -->
 
@@ -996,9 +996,7 @@ tbody tr:hover {
       </table>
     </div>
 
-  </div>
-
-  <div class="panel">
+  </div>  <div class="panel">
     <div class="panel-header">
       <div>
         <h3>System Information</h3>
@@ -1008,7 +1006,6 @@ tbody tr:hover {
   </div>
 
 </section>
-
 
 <!-- =========================================
      USERS MANAGEMENT
@@ -1082,7 +1079,6 @@ tbody tr:hover {
 
 </section>
 
-
 <!-- =========================================
      DEPOSITS
 ========================================= -->
@@ -1120,7 +1116,6 @@ tbody tr:hover {
   </div>
 
 </section>
-
 
 <!-- =========================================
      WITHDRAWALS
@@ -1191,7 +1186,6 @@ tbody tr:hover {
 
 </section>
 
-
 <!-- =========================================
      REFERRALS
 ========================================= -->
@@ -1243,7 +1237,6 @@ tbody tr:hover {
   </div>
 
 </section>
-
 
 <!-- =========================================
      NOTIFICATIONS
@@ -1327,7 +1320,6 @@ tbody tr:hover {
 
 </section>
 
-
 <!-- =========================================
      ADMIN LOGS
 ========================================= -->
@@ -1378,7 +1370,6 @@ tbody tr:hover {
   </div>
 
 </section>
-
 
 <!-- =========================================
      USER PROFILE MODAL
@@ -1433,7 +1424,9 @@ tbody tr:hover {
 
   </div>
 
-       </div><!-- =========================================
+</div>
+
+<!-- =========================================
      JAVASCRIPT AND FIREBASE
 ========================================= -->
 
@@ -1457,14 +1450,12 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-
 // ============================================
 // ADMIN API CONFIGURATION
 // ============================================
 
 const ADMIN_API_URL =
   "https://gael-tech-admin-v4.gaelmpango080.workers.dev/admin";
-
 
 // ============================================
 // INITIALIZE FIREBASE
@@ -1475,7 +1466,6 @@ if (!firebase.apps.length) {
 }
 
 const auth = firebase.auth();
-
 
 // ============================================
 // GLOBAL DATA
@@ -1492,7 +1482,6 @@ let dashboardData = {
 
 let dashboardLoading = false;
 
-
 // ============================================
 // HTML ESCAPE
 // ============================================
@@ -1508,7 +1497,6 @@ function escapeHTML(value) {
 
 }
 
-
 // ============================================
 // ELEMENT HELPERS
 // ============================================
@@ -1516,7 +1504,6 @@ function escapeHTML(value) {
 function getElement(id) {
   return document.getElementById(id);
 }
-
 
 function setText(id, value) {
 
@@ -1527,7 +1514,6 @@ function setText(id, value) {
   }
 
 }
-
 
 // ============================================
 // STATUS MESSAGE
@@ -1547,7 +1533,6 @@ function showStatus(id, message, isError = false) {
 
 }
 
-
 // ============================================
 // HIDE STATUS MESSAGE
 // ============================================
@@ -1562,7 +1547,6 @@ function hideStatus(id) {
   element.textContent = "";
 
 }
-
 
 // ============================================
 // NORMALIZE ARRAY DATA
@@ -1597,7 +1581,6 @@ function normalizeArray(value) {
   return [];
 
 }
-
 
 // ============================================
 // DATE FORMAT
@@ -1639,7 +1622,6 @@ function dateValue(value) {
 
 }
 
-
 // ============================================
 // USER STATUS
 // ============================================
@@ -1676,12 +1658,9 @@ function getUserStatus(user) {
     return "active";
   }
 
-  // Preserve the existing default for records
-  // that do not contain a status field.
   return rawStatus || "active";
 
 }
-
 
 // ============================================
 // STATUS BADGE
@@ -1717,7 +1696,6 @@ function statusBadge(status) {
 
 }
 
-
 // ============================================
 // FIREBASE TOKEN
 // ============================================
@@ -1734,7 +1712,6 @@ async function getAuthToken() {
 
 }
 
-
 // ============================================
 // API GET
 // ============================================
@@ -1742,44 +1719,54 @@ async function getAuthToken() {
 async function apiGet() {
 
   const token = await getAuthToken();
-
-  const response = await fetch(ADMIN_API_URL, {
-
-    method: "GET",
-
-    headers: {
-      "Authorization": "Bearer " + token,
-      "Accept": "application/json"
-    }
-
-  });
-
-  let result;
+  let response;
 
   try {
-    result = await response.json();
+    response = await fetch(ADMIN_API_URL, {
+      method: "GET",
+      mode: "cors",
+      cache: "no-store",
+      credentials: "omit",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/json"
+      }
+    });
+  } catch (error) {
+    console.error("GAEL TECH Admin API network/CORS error:", error);
+    throw new Error(
+      "Firebase sign-in succeeded, but the browser could not reach the Admin API. Check the Worker CORS settings for https://gaelpro1.github.io and confirm the Worker is deployed. Details: " + (error.message || "Network request failed")
+    );
+  }
+
+  let result;
+  const responseText = await response.text();
+
+  try {
+    result = responseText ? JSON.parse(responseText) : {};
   } catch {
-    throw new Error("The server returned an invalid response.");
+    throw new Error(
+      "The Admin API returned a non-JSON response (HTTP " + response.status + "). Check the Worker deployment and logs."
+    );
   }
 
   if (!response.ok || result.success === false) {
-
-    throw new Error(
-      result.error ||
-      result.message ||
-      "Unable to load administrator data."
+    const apiError = new Error(
+      result.error || result.message || "Unable to load administrator data. HTTP " + response.status
     );
-
+    apiError.status = response.status;
+    throw apiError;
   }
 
   if (result.role && result.role !== "admin") {
-    throw new Error("Administrator access is required.");
+    const roleError = new Error("Administrator access is required.");
+    roleError.status = 403;
+    throw roleError;
   }
 
   return result;
 
 }
-
 
 // ============================================
 // API POST
@@ -1828,7 +1815,6 @@ async function apiPost(action, payload = {}) {
 
 }
 
-
 // ============================================
 // SHOW LOGIN SCREEN
 // ============================================
@@ -1841,7 +1827,6 @@ function showLoginScreen() {
 
 }
 
-
 // ============================================
 // SHOW DASHBOARD SCREEN
 // ============================================
@@ -1853,7 +1838,6 @@ function showDashboardScreen() {
   getElement("dashboardScreen").classList.remove("hidden");
 
 }
-
 
 // ============================================
 // LOAD DASHBOARD
@@ -1899,28 +1883,22 @@ async function loadDashboard() {
 
   } catch (error) {
 
-    console.error("Dashboard error:", error);
+    console.error("Dashboard/API error:", error);
 
-    showLoginScreen();
+    const message = error && error.message
+      ? error.message
+      : "Unable to access administrator dashboard.";
 
-    showStatus(
-      "loginStatus",
-      error.message || "Unable to access administrator dashboard.",
-      true
-    );
+    const isAuthorizationError =
+      error && (error.status === 401 || error.status === 403);
 
-    if (
-      auth.currentUser &&
-      error.message &&
-      (
-        error.message.toLowerCase().includes("admin") ||
-        error.message.toLowerCase().includes("unauthorized") ||
-        error.message.toLowerCase().includes("permission")
-      )
-    ) {
-
+    if (isAuthorizationError) {
       await auth.signOut();
-
+      showLoginScreen();
+      showStatus("loginStatus", message, true);
+    } else {
+      showDashboardScreen();
+      setText("dashboardStatus", "API CONNECTION ERROR: " + message);
     }
 
   } finally {
@@ -1930,7 +1908,6 @@ async function loadDashboard() {
   }
 
 }
-
 
 // ============================================
 // RENDER DASHBOARD
@@ -1951,7 +1928,6 @@ function renderDashboard() {
   renderLogs();
 
 }
-
 
 // ============================================
 // STATISTICS
@@ -1979,19 +1955,7 @@ function renderStatistics() {
 
   setText("pendingUsers", pending);
 
-  setText("suspendedUsers", suspended);
-
-  setText(
-    "totalReferrals",
-    dashboardData.referrals.length
-  );
-
-  setText(
-    "totalWithdrawals",
-    dashboardData.withdrawals.length
-  );
-
-  setText(
+  setText("suspendedUser  setText(
     "usersCount",
     users.length + " users found"
   );
@@ -2013,21 +1977,17 @@ function renderStatistics() {
 
 }
 
-
 // ============================================
 // RECENT USERS
 // ============================================
 
 function renderRecentUsers() {
-
   const tbody = getElement("recentUsersTable");
-
   if (!tbody) return;
 
   const users = [...dashboardData.users];
 
   users.sort((a, b) => {
-
     const dateA = new Date(
       a.createdAt || a.created_at || a.registrationDate || 0
     ).getTime();
@@ -2037,13 +1997,11 @@ function renderRecentUsers() {
     ).getTime();
 
     return dateB - dateA;
-
   });
 
   const recent = users.slice(0, 10);
 
   if (!recent.length) {
-
     tbody.innerHTML = `
       <tr>
         <td colspan="5" class="empty-state">
@@ -2051,23 +2009,13 @@ function renderRecentUsers() {
         </td>
       </tr>
     `;
-
     return;
-
   }
 
   tbody.innerHTML = recent.map(user => {
-
     const uid = user.uid || user.id || "";
-
-    const name =
-      user.name ||
-      user.fullName ||
-      user.username ||
-      "User";
-
+    const name = user.name || user.fullName || user.username || "User";
     const email = user.email || "—";
-
     const status = getUserStatus(user);
 
     const created =
@@ -2077,15 +2025,10 @@ function renderRecentUsers() {
 
     return `
       <tr>
-
         <td>${escapeHTML(name)}</td>
-
         <td>${escapeHTML(email)}</td>
-
         <td>${statusBadge(status)}</td>
-
         <td>${escapeHTML(dateValue(created))}</td>
-
         <td>
           <button
             class="action-btn action-view"
@@ -2094,23 +2037,17 @@ function renderRecentUsers() {
             View
           </button>
         </td>
-
       </tr>
     `;
-
   }).join("");
-
 }
-
 
 // ============================================
 // RENDER USERS TABLE
 // ============================================
 
 function renderUsers() {
-
   const tbody = getElement("usersTable");
-
   if (!tbody) return;
 
   const search = (
@@ -2121,7 +2058,6 @@ function renderUsers() {
     getElement("userStatusFilter")?.value || "all";
 
   const users = dashboardData.users.filter(user => {
-
     const uid = String(user.uid || user.id || "");
 
     const name = String(
@@ -2148,16 +2084,11 @@ function renderUsers() {
       getUserStatus(user) === filter;
 
     return matchesSearch && matchesStatus;
-
   });
 
-  setText(
-    "usersCount",
-    users.length + " users found"
-  );
+  setText("usersCount", users.length + " users found");
 
   if (!users.length) {
-
     tbody.innerHTML = `
       <tr>
         <td colspan="7" class="empty-state">
@@ -2165,13 +2096,10 @@ function renderUsers() {
         </td>
       </tr>
     `;
-
     return;
-
   }
 
   tbody.innerHTML = users.map(user => {
-
     const uid = user.uid || user.id || "";
 
     const name =
@@ -2202,7 +2130,6 @@ function renderUsers() {
     let actionButton = "";
 
     if (status === "suspended") {
-
       actionButton = `
         <button
           class="action-btn action-activate"
@@ -2212,9 +2139,7 @@ function renderUsers() {
           Activate
         </button>
       `;
-
     } else {
-
       actionButton = `
         <button
           class="action-btn action-suspend"
@@ -2224,59 +2149,41 @@ function renderUsers() {
           Suspend
         </button>
       `;
-
     }
 
     return `
       <tr>
-
         <td>${escapeHTML(name)}</td>
-
         <td>${escapeHTML(email)}</td>
-
         <td>${escapeHTML(phone)}</td>
-
         <td>${escapeHTML(balance)}</td>
-
         <td>${statusBadge(status)}</td>
-
         <td>${escapeHTML(dateValue(created))}</td>
-
         <td>
-
           <button
             class="action-btn action-view"
             data-profile="${escapeHTML(uid)}"
           >
             View
           </button>
-
           ${actionButton}
-
         </td>
-
       </tr>
     `;
-
   }).join("");
-
 }
-
 
 // ============================================
 // RENDER WITHDRAWALS
 // ============================================
 
 function renderWithdrawals() {
-
   const tbody = getElement("withdrawalsTable");
-
   if (!tbody) return;
 
   const withdrawals = dashboardData.withdrawals;
 
   if (!withdrawals.length) {
-
     tbody.innerHTML = `
       <tr>
         <td colspan="7" class="empty-state">
@@ -2284,13 +2191,10 @@ function renderWithdrawals() {
         </td>
       </tr>
     `;
-
     return;
-
   }
 
   tbody.innerHTML = withdrawals.map(item => {
-
     const id =
       item.id ||
       item.withdrawalId ||
@@ -2312,8 +2216,9 @@ function renderWithdrawals() {
       item.paymentMethod ||
       "—";
 
-    const status =
-      String(item.status || "pending").toLowerCase();
+    const status = String(
+      item.status || "pending"
+    ).toLowerCase();
 
     const date =
       item.createdAt ||
@@ -2323,7 +2228,6 @@ function renderWithdrawals() {
     let actions = "";
 
     if (status === "pending") {
-
       actions = `
         <button
           class="action-btn action-activate"
@@ -2341,52 +2245,35 @@ function renderWithdrawals() {
           Reject
         </button>
       `;
-
     } else {
-
       actions = "—";
-
     }
 
     return `
       <tr>
-
         <td>${escapeHTML(id)}</td>
-
         <td>${escapeHTML(uid)}</td>
-
         <td>${escapeHTML(amount)}</td>
-
         <td>${escapeHTML(method)}</td>
-
         <td>${statusBadge(status)}</td>
-
         <td>${escapeHTML(dateValue(date))}</td>
-
         <td>${actions}</td>
-
       </tr>
     `;
-
   }).join("");
-
 }
-
 
 // ============================================
 // RENDER REFERRALS
 // ============================================
 
 function renderReferrals() {
-
   const tbody = getElement("referralsTable");
-
   if (!tbody) return;
 
   const referrals = dashboardData.referrals;
 
   if (!referrals.length) {
-
     tbody.innerHTML = `
       <tr>
         <td colspan="5" class="empty-state">
@@ -2394,17 +2281,11 @@ function renderReferrals() {
         </td>
       </tr>
     `;
-
     return;
-
   }
 
   tbody.innerHTML = referrals.map(item => {
-
-    const id =
-      item.id ||
-      item.referralId ||
-      "—";
+    const id = item.id || item.referralId || "—";
 
     const referrer =
       item.referrerId ||
@@ -2418,8 +2299,7 @@ function renderReferrals() {
       item.userId ||
       "—";
 
-    const status =
-      item.status || "recorded";
+    const status = item.status || "recorded";
 
     const date =
       item.createdAt ||
@@ -2428,39 +2308,27 @@ function renderReferrals() {
 
     return `
       <tr>
-
         <td>${escapeHTML(id)}</td>
-
         <td>${escapeHTML(referrer)}</td>
-
         <td>${escapeHTML(referred)}</td>
-
         <td>${statusBadge(status)}</td>
-
         <td>${escapeHTML(dateValue(date))}</td>
-
       </tr>
     `;
-
   }).join("");
-
 }
-
 
 // ============================================
 // RENDER ADMIN LOGS
 // ============================================
 
 function renderLogs() {
-
   const tbody = getElement("logsTable");
-
   if (!tbody) return;
 
   const logs = dashboardData.adminLogs;
 
   if (!logs.length) {
-
     tbody.innerHTML = `
       <tr>
         <td colspan="4" class="empty-state">
@@ -2468,17 +2336,11 @@ function renderLogs() {
         </td>
       </tr>
     `;
-
     return;
-
   }
 
   tbody.innerHTML = logs.map(item => {
-
-    const action =
-      item.action ||
-      item.type ||
-      "Activity";
+    const action = item.action || item.type || "Activity";
 
     const admin =
       item.adminEmail ||
@@ -2499,29 +2361,20 @@ function renderLogs() {
 
     return `
       <tr>
-
         <td>${escapeHTML(action)}</td>
-
         <td>${escapeHTML(admin)}</td>
-
         <td>${escapeHTML(details)}</td>
-
         <td>${escapeHTML(dateValue(date))}</td>
-
       </tr>
     `;
-
   }).join("");
-
 }
-
 
 // ============================================
 // USER PROFILE MODAL
 // ============================================
 
 function openUserProfile(uid) {
-
   const user = dashboardData.users.find(item =>
     String(item.uid || item.id || "") === String(uid)
   );
@@ -2574,7 +2427,6 @@ function openUserProfile(uid) {
   getElement("profileModal").classList.remove("hidden");
 }
 
-
 // ============================================
 // CLOSE PROFILE
 // ============================================
@@ -2589,13 +2441,11 @@ getElement("profileModal").addEventListener("click", event => {
   }
 });
 
-
 // ============================================
 // USER ACTIONS
 // ============================================
 
 async function changeUserStatus(action, uid) {
-
   if (!uid) return;
 
   const confirmation = action === "suspend"
@@ -2605,7 +2455,6 @@ async function changeUserStatus(action, uid) {
   if (!confirm(confirmation)) return;
 
   try {
-
     await apiPost(action, { uid });
 
     alert(
@@ -2615,21 +2464,16 @@ async function changeUserStatus(action, uid) {
     );
 
     await refreshDashboard();
-
   } catch (error) {
-
     alert(error.message || "Unable to update user.");
-
   }
 }
-
 
 // ============================================
 // WITHDRAWAL ACTIONS
 // ============================================
 
 async function handleWithdrawal(action, withdrawalId) {
-
   if (!withdrawalId) return;
 
   const confirmation = action === "approveWithdrawal"
@@ -2639,7 +2483,6 @@ async function handleWithdrawal(action, withdrawalId) {
   if (!confirm(confirmation)) return;
 
   try {
-
     await apiPost(action, { withdrawalId });
 
     alert(
@@ -2649,24 +2492,19 @@ async function handleWithdrawal(action, withdrawalId) {
     );
 
     await refreshDashboard();
-
   } catch (error) {
-
     alert(
       error.message ||
       "Unable to update withdrawal request."
     );
-
   }
 }
-
 
 // ============================================
 // REFRESH DASHBOARD
 // ============================================
 
 async function refreshDashboard() {
-
   const result = await apiGet();
 
   dashboardData = {
@@ -2679,16 +2517,13 @@ async function refreshDashboard() {
   };
 
   renderDashboard();
-
 }
-
 
 // ============================================
 // NAVIGATION
 // ============================================
 
 function showPage(pageName) {
-
   document.querySelectorAll(".page-section").forEach(section => {
     section.classList.remove("active");
   });
@@ -2714,19 +2549,15 @@ function showPage(pageName) {
   getElement("sidebar").classList.remove("open");
 }
 
-
 // ============================================
 // NAVIGATION BUTTON EVENTS
 // ============================================
 
 document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
-
   button.addEventListener("click", () => {
     showPage(button.dataset.page);
   });
-
 });
-
 
 // ============================================
 // MOBILE MENU
@@ -2736,7 +2567,6 @@ getElement("mobileMenu").addEventListener("click", () => {
   getElement("sidebar").classList.toggle("open");
 });
 
-
 // ============================================
 // USER SEARCH
 // ============================================
@@ -2744,7 +2574,6 @@ getElement("mobileMenu").addEventListener("click", () => {
 getElement("userSearch").addEventListener("input", () => {
   renderUsers();
 });
-
 
 // ============================================
 // USER STATUS FILTER
@@ -2754,13 +2583,11 @@ getElement("userStatusFilter").addEventListener("change", () => {
   renderUsers();
 });
 
-
 // ============================================
 // TABLE ACTION EVENTS
 // ============================================
 
 document.addEventListener("click", event => {
-
   const profileButton = event.target.closest("[data-profile]");
 
   if (profileButton) {
@@ -2788,9 +2615,7 @@ document.addEventListener("click", event => {
       withdrawalButton.dataset.withdrawalId
     );
   }
-
 });
-
 
 // ============================================
 // REFRESH BUTTONS
@@ -2828,13 +2653,11 @@ getElement("refreshLogs").addEventListener("click", async () => {
   }
 });
 
-
 // ============================================
 // NOTIFICATION FORM
 // ============================================
 
 getElement("notificationForm").addEventListener("submit", event => {
-
   event.preventDefault();
 
   showStatus(
@@ -2842,37 +2665,27 @@ getElement("notificationForm").addEventListener("submit", event => {
     "Notifications are not enabled in the current Admin API.",
     true
   );
-
 });
-
 
 // ============================================
 // LOGIN FORM
 // ============================================
 
 getElement("loginForm").addEventListener("submit", async event => {
-
   event.preventDefault();
 
   hideStatus("loginStatus");
 
   const email = getElement("adminEmail").value.trim();
   const password = getElement("adminPassword").value;
-
   const loginButton = getElement("loginBtn");
 
   loginButton.disabled = true;
   loginButton.textContent = "Signing in...";
 
   try {
-
     await auth.signInWithEmailAndPassword(email, password);
-
-    // The authentication-state listener will load
-    // the dashboard and verify authorization with the Worker.
-
   } catch (error) {
-
     console.error("Login error:", error);
 
     showStatus(
@@ -2880,29 +2693,22 @@ getElement("loginForm").addEventListener("submit", async event => {
       error.message || "Login failed.",
       true
     );
-
   } finally {
-
     loginButton.disabled = false;
     loginButton.textContent = "Sign In to Admin Panel";
-
   }
-
 });
-
 
 // ============================================
 // LOGOUT
 // ============================================
 
 async function logoutAdmin() {
-
   if (!confirm("Are you sure you want to sign out?")) {
     return;
   }
 
   try {
-
     await auth.signOut();
 
     currentAdmin = null;
@@ -2915,15 +2721,10 @@ async function logoutAdmin() {
     };
 
     showLoginScreen();
-
   } catch (error) {
-
     alert(error.message || "Unable to sign out.");
-
   }
-
 }
-
 
 getElement("logoutBtn").addEventListener(
   "click",
@@ -2935,36 +2736,51 @@ getElement("sidebarLogout").addEventListener(
   logoutAdmin
 );
 
-
 // ============================================
 // FIREBASE AUTHENTICATION STATE
 // ============================================
 
 auth.onAuthStateChanged(async user => {
-
   if (user) {
-
     currentAdmin = user;
+
+    try {
+      await user.reload();
+    } catch (refreshError) {
+      console.warn(
+        "Could not refresh Firebase user profile:",
+        refreshError
+      );
+    }
+
+    const activeUser = auth.currentUser || user;
 
     setText(
       "loggedAdmin",
-      user.email || "Administrator"
+      activeUser.email || "Administrator"
     );
 
-    showDashboardScreen();
+    if (!activeUser.emailVerified) {
+      showLoginScreen();
 
+      showStatus(
+        "loginStatus",
+        "Your Firebase email address is not verified. Verify the email first, then sign in again. The Admin API requires a verified email address.",
+        true
+      );
+
+      return;
+    }
+
+    showDashboardScreen();
     await loadDashboard();
 
   } else {
-
     currentAdmin = null;
-
+    dashboardLoading = false;
     showLoginScreen();
-
   }
-
 });
-
 
 // ============================================
 // END OF GAEL TECH ADMIN PANEL
