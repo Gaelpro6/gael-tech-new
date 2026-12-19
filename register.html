@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,9 +102,7 @@ a{color:#00e5ff;text-decoration:none}
 </head>
 
 <body>
-
 <div class="container">
-
   <div class="logo">GAEL TECH</div>
   <div class="subtitle">Create your account</div>
 
@@ -123,6 +122,11 @@ a{color:#00e5ff;text-decoration:none}
     <input id="phone" type="tel"
       placeholder="Enter your phone number" required>
 
+    <label for="referralCode">Referral code</label>
+    <input id="referralCode" type="text"
+      placeholder="Enter your referral code"
+      autocomplete="off" required>
+
     <label for="password">Password</label>
     <input id="password" type="password"
       placeholder="At least 6 characters"
@@ -138,7 +142,6 @@ a{color:#00e5ff;text-decoration:none}
     </button>
 
     <div id="message" class="message"></div>
-
   </form>
 
   <div class="note">
@@ -151,7 +154,6 @@ a{color:#00e5ff;text-decoration:none}
     Already have an account?
     <a href="login.html">Login</a>
   </div>
-
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -159,7 +161,6 @@ a{color:#00e5ff;text-decoration:none}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
@@ -171,7 +172,9 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-firebase.initializeApp(firebaseConfig);
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+}
 
 const auth = firebase.auth();
 const db = firebase.firestore();
@@ -183,6 +186,30 @@ const message = document.getElementById("message");
 function showMessage(text,type){
   message.textContent = text;
   message.className = "message " + type;
+}
+
+async function validateReferralCode(code){
+
+  const referralDoc = await db
+    .collection("referralCodes")
+    .doc(code)
+    .get();
+
+  if(!referralDoc.exists){
+    throw new Error("Referral code does not exist.");
+  }
+
+  const referral = referralDoc.data();
+
+  if(referral.active !== true){
+    throw new Error("This referral code is inactive.");
+  }
+
+  if(!referral.uid){
+    throw new Error("This referral code has no valid owner.");
+  }
+
+  return referral;
 }
 
 form.addEventListener("submit",async function(event){
@@ -201,13 +228,16 @@ form.addEventListener("submit",async function(event){
   const phone =
     document.getElementById("phone").value.trim();
 
+  const referralCode =
+    document.getElementById("referralCode").value.trim().toUpperCase();
+
   const password =
     document.getElementById("password").value;
 
   const confirmPassword =
     document.getElementById("confirmPassword").value;
 
-  if(!name || !email || !phone || !password){
+  if(!name || !email || !phone || !referralCode || !password){
     showMessage("Please complete all fields.","error");
     return;
   }
@@ -230,9 +260,14 @@ form.addEventListener("submit",async function(event){
 
   try{
 
-    // CREATE FIREBASE ACCOUNT
-    registrationStep = "Creating Firebase account";
+    // STEP 1: VALIDATE REFERRAL CODE
+    registrationStep = "Checking referral code";
+    console.log("REGISTRATION STEP:",registrationStep);
 
+    const referral = await validateReferralCode(referralCode);
+
+    // STEP 2: CREATE FIREBASE ACCOUNT
+    registrationStep = "Creating Firebase account";
     console.log("REGISTRATION STEP:",registrationStep);
 
     const credential =
@@ -243,63 +278,42 @@ form.addEventListener("submit",async function(event){
 
     createdUser = credential.user;
 
-    // UPDATE AUTH PROFILE
+    // STEP 3: UPDATE AUTH PROFILE
     registrationStep = "Updating Firebase profile";
-
     console.log("REGISTRATION STEP:",registrationStep);
 
     await createdUser.updateProfile({
       displayName:name
     });
 
-    // SAVE USER PROFILE
+    // STEP 4: SAVE USER PROFILE
     registrationStep = "Saving user profile to Firestore";
-
     console.log("REGISTRATION STEP:",registrationStep);
 
     const uid = createdUser.uid;
 
     const userData = {
-
       uid:uid,
-
       name:name,
-
       fullName:name,
-
       email:email,
-
       phone:phone,
-
-      referralCode:"",
-
-      referredBy:"",
-
+      referralCode:referralCode,
+      referredBy:referral.uid,
       role:"user",
-
       status:"pending",
-
       paymentStatus:"unpaid",
-
       registrationFee:5000,
-
       currency:"FC",
-
       balanceFc:0,
-
-      createdAt:
-        firebase.firestore.FieldValue.serverTimestamp(),
-
-      updatedAt:
-        firebase.firestore.FieldValue.serverTimestamp()
-
+      createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
     };
 
     await db.collection("users").doc(uid).set(userData);
 
-    // SAVE REGISTRATION INFORMATION
+    // STEP 5: SAVE REGISTRATION INFORMATION
     registrationStep = "Saving registration information";
-
     console.log("REGISTRATION STEP:",registrationStep);
 
     sessionStorage.setItem(
@@ -308,14 +322,14 @@ form.addEventListener("submit",async function(event){
         uid:uid,
         email:email,
         phone:phone,
+        referralCode:referralCode,
         status:"pending",
         paymentStatus:"unpaid"
       })
     );
 
-    // SIGN OUT - NO AUTOMATIC LOGIN
+    // STEP 6: SIGN OUT
     registrationStep = "Signing out after registration";
-
     console.log("REGISTRATION STEP:",registrationStep);
 
     await auth.signOut();
@@ -328,18 +342,14 @@ form.addEventListener("submit",async function(event){
     button.textContent = "ACCOUNT CREATED";
 
     setTimeout(function(){
-      window.location.href =
-        "login.html?next=payment.html";
+      window.location.href = "login.html?next=payment.html";
     },2500);
 
   }catch(error){
 
     console.error("REGISTRATION ERROR:",error);
-
     console.error("FAILED AT:",registrationStep);
-
     console.error("ERROR CODE:",error.code);
-
     console.error("ERROR MESSAGE:",error.message);
 
     if(createdUser){
@@ -355,21 +365,12 @@ form.addEventListener("submit",async function(event){
     if(error.code === "permission-denied"){
       errorText =
         "Firestore permission denied. Check FAILED AT in your browser console.";
-    }
-
-    else if(error.code === "auth/email-already-in-use"){
-      errorText =
-        "This email address is already registered.";
-    }
-
-    else if(error.code === "auth/invalid-email"){
-      errorText =
-        "Please enter a valid email address.";
-    }
-
-    else if(error.code === "auth/weak-password"){
-      errorText =
-        "Your password is too weak.";
+    }else if(error.code === "auth/email-already-in-use"){
+      errorText = "This email address is already registered.";
+    }else if(error.code === "auth/invalid-email"){
+      errorText = "Please enter a valid email address.";
+    }else if(error.code === "auth/weak-password"){
+      errorText = "Your password is too weak.";
     }
 
     showMessage(errorText,"error");
@@ -387,7 +388,6 @@ form.addEventListener("submit",async function(event){
   }
 
 });
-
 </script>
 
 </body>
