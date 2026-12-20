@@ -2845,55 +2845,6 @@ function renderReferrals() {
   }).join("");
 }
 
-/* ================= ADMIN LOGS ================= */
-
-function renderAdminLogs() {
-  const table = getElement("adminLogsTable");
-  if (!table) return;
-
-  if (!dashboardData.adminLogs.length) {
-    showTableMessage("adminLogsTable", 4, "No admin activity records found.");
-    return;
-  }
-
-  table.innerHTML = getLatestRecords(
-    dashboardData.adminLogs,
-    100
-  ).map(item => {
-    const action = item.action ||
-      item.type ||
-      item.event ||
-      "Administrative activity";
-
-    const target = item.target ||
-      item.uid ||
-      item.withdrawalId ||
-      item.targetId ||
-      "—";
-
-          const administrator = item.adminEmail ||
-        item.admin ||
-        item.email ||
-        ADMIN_EMAIL;
-
-      return `
-        <tr>
-          <td>${escapeHTML(administrator)}</td>
-          <td>${escapeHTML(item.action || item.type || "—")}</td>
-          <td>${escapeHTML(item.details || item.message || item.description || "—")}</td>
-          <td>${escapeHTML(formatDate(item.createdAt || item.timestamp || item.date))}</td>
-        </tr>
-      `;
-    }).join("");
-
-    if (!logs.length) {
-      logsBody.innerHTML = `
-        <tr>
-          <td colspan="4" class="empty-state">No admin activity found.</td>
-        </tr>
-      `;
-    }
-  }
 
   /* =========================================
      DASHBOARD REFRESH
@@ -2950,80 +2901,132 @@ function renderAdminLogs() {
       return;
     }
 
-    const actionButton = event.target.closest("[data-action]");
+/* ================= ADMIN LOGS ================= */
 
-    if (actionButton) {
-      const action = actionButton.dataset.action;
-      const uid = actionButton.dataset.uid;
+function renderAdminLogs() {
+  const table = getElement("adminLogsTable");
+  if (!table) return;
 
-      if (action === "refresh") {
-        await refreshDashboard();
-      }
+  const logs = getLatestRecords(dashboardData.adminLogs, 100);
 
-      if (action === "suspend-user" && uid) {
-        await changeUserStatus(uid, "suspended");
-      }
-
-      if (action === "approve-registration" && uid) {
-        await reviewRegistrationPayment(uid, "approveRegistrationPayment");
-      }
-
-      if (action === "reject-registration" && uid) {
-        await reviewRegistrationPayment(uid, "rejectRegistrationPayment");
-      }
-
-      if (action === "approve-withdrawal" && uid) {
-        await reviewWithdrawal(uid, "approveWithdrawal");
-      }
-
-      if (action === "reject-withdrawal" && uid) {
-        await reviewWithdrawal(uid, "rejectWithdrawal");
-      }
-    }
-  });
-
-  const refreshButton = document.getElementById("refreshButton");
-
-  if (refreshButton) {
-    refreshButton.addEventListener("click", refreshDashboard);
-  }
-
-  const searchInput = document.getElementById("userSearch");
-
-  if (searchInput) {
-    searchInput.addEventListener("input", renderUsers);
-  }
-
-  const paymentSearch = document.getElementById("paymentSearch");
-
-  if (paymentSearch) {
-    paymentSearch.addEventListener("input", renderRegistrationPayments);
-  }
-
-  const paymentStatusFilter = document.getElementById("paymentStatusFilter");
-
-  if (paymentStatusFilter) {
-    paymentStatusFilter.addEventListener(
-      "change",
-      renderRegistrationPayments
+  if (!logs.length) {
+    showTableMessage(
+      "adminLogsTable",
+      4,
+      "No admin activity records found."
     );
+    return;
   }
 
-  /* =========================================
-     INITIALIZE ADMIN PANEL
-  ========================================= */
+  table.innerHTML = logs.map(item => {
+    const action = item.action ||
+      item.type ||
+      item.event ||
+      "Administrative activity";
 
-  async function initializeAdminPanel() {
-    try {
-      await loadDashboard();
-      showPage("overview");
-    } catch (error) {
-      console.error("Admin initialization error:", error);
-      showToast("Unable to load the admin dashboard.", "error");
+    const target = item.target ||
+      item.uid ||
+      item.withdrawalId ||
+      item.targetId ||
+      "—";
+
+    const administrator = item.adminEmail ||
+      item.admin ||
+      item.email ||
+      ADMIN_EMAIL;
+
+    return `
+      <tr>
+        <td>${escapeHTML(action)}</td>
+        <td>${escapeHTML(target)}</td>
+        <td>${escapeHTML(administrator)}</td>
+        <td>${escapeHTML(formatDate(getRecordDate(item)))}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+/* ================= DASHBOARD REFRESH ================= */
+
+async function refreshDashboard() {
+  if (!currentAdmin) return;
+
+  try {
+    await loadDashboard();
+  } catch (error) {
+    console.error("Dashboard refresh error:", error);
+    alert("Unable to refresh dashboard: " + error.message);
+  }
+}
+
+/* ================= ADMIN ACTIONS ================= */
+
+document.addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  const action = button.dataset.action;
+  const uid = button.dataset.uid;
+  const withdrawalId = button.dataset.withdrawalId;
+
+  if (button.disabled) return;
+
+  try {
+    button.disabled = true;
+
+    switch (action) {
+
+      case "viewUser":
+        viewUser(uid);
+        break;
+
+      case "suspendUser":
+        await changeUserStatus(uid, "suspend");
+        break;
+
+      case "approveRegistrationPayment":
+        await reviewRegistrationPayment(
+          uid,
+          "approveRegistrationPayment"
+        );
+        break;
+
+      case "rejectRegistrationPayment":
+        await reviewRegistrationPayment(
+          uid,
+          "rejectRegistrationPayment"
+        );
+        break;
+
+      case "approveWithdrawal":
+        await updateWithdrawal(
+          withdrawalId,
+          "approveWithdrawal"
+        );
+        break;
+
+      case "rejectWithdrawal":
+        await updateWithdrawal(
+          withdrawalId,
+          "rejectWithdrawal"
+        );
+        break;
+
+      default:
+        console.warn("Unknown admin action:", action);
     }
-  }
 
-  initializeAdminPanel();
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* ================= FINAL INITIALIZATION ================= */
+
+// The authenticated admin listener in Part 3 loads the dashboard.
+// Do not make an unauthenticated dashboard request here.
+
+console.log("GAEL TECH Admin Panel script loaded.");
 
 </script>
 </body>
