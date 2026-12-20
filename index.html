@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -346,6 +345,161 @@ td{color:#dce5f5}
   margin-top:15px;
 }
 
+/* TASKS */
+
+.task-summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.task-summary-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+}
+
+.task-summary-card small{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.task-summary-card strong{
+  display:block;
+  font-size:23px;
+  margin-top:9px;
+}
+
+.task-filters{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  margin-bottom:18px;
+  padding-bottom:5px;
+}
+
+.task-filter{
+  flex:0 0 auto;
+  padding:10px 15px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--muted);
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.task-filter.active{
+  background:rgba(57,120,255,.17);
+  border-color:var(--blue);
+  color:white;
+}
+
+.tasks-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.task-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  min-width:0;
+}
+
+.task-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.task-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(57,120,255,.15);
+  font-size:21px;
+}
+
+.task-category{
+  color:#8eb0ff;
+  background:rgba(57,120,255,.12);
+  padding:7px 10px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.task-card h3{
+  font-size:15px;
+  margin-bottom:8px;
+}
+
+.task-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  min-height:38px;
+}
+
+.task-card-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:17px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+}
+
+.task-reward{
+  color:var(--green);
+  font-size:12px;
+  font-weight:700;
+}
+
+.task-status{
+  color:var(--orange);
+  font-size:10px;
+  font-weight:700;
+}
+
+.task-action{
+  width:100%;
+  margin-top:15px;
+  padding:11px;
+  border:1px solid rgba(57,120,255,.35);
+  border-radius:9px;
+  background:rgba(57,120,255,.12);
+  color:#a9c4ff;
+  font-weight:700;
+  font-size:12px;
+}
+
+.task-action:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.task-info{
+  margin-top:18px;
+  padding:15px;
+  border-radius:10px;
+  background:rgba(255,173,66,.07);
+  border:1px solid rgba(255,173,66,.2);
+  color:#ffc36e;
+  font-size:12px;
+  line-height:1.7;
+}
+
 .loading-screen{
   position:fixed;
   inset:0;
@@ -405,6 +559,10 @@ td{color:#dce5f5}
   .action-area,.profile-grid{grid-template-columns:1fr}
   .user-label{display:none}
   .referral-link-box{flex-direction:column}
+  .tasks-grid{grid-template-columns:1fr}
+  .task-summary{gap:8px}
+  .task-summary-card{padding:12px}
+  .task-summary-card strong{font-size:19px}
 }
 </style>
 </head>
@@ -437,6 +595,7 @@ td{color:#dce5f5}
   <div class="sidebar-title">MENU PRINCIPAL</div>
   <button class="nav-link active" data-section="overview">🏠 Tableau de bord</button>
   <button class="nav-link" data-section="referrals">👥 Parrainage</button>
+  <button class="nav-link" data-section="tasks">🎯 Tâches</button>
   <button class="nav-link" data-section="activities">📋 Activités</button>
   <button class="nav-link" data-section="wallet">💰 Portefeuille</button>
   <button class="nav-link" data-section="profile">👤 Mon profil</button>
@@ -576,6 +735,151 @@ td{color:#dce5f5}
   </div>
 </section>
 
+<!-- TASKS SECTION -->
+
+<section id="tasks" class="dashboard-section hidden">
+
+  <div class="section-heading">
+    <h2>🎯 Centre des tâches</h2>
+    <p>Découvrez les activités proposées sur GAEL TECH.</p>
+  </div>
+
+  <div class="task-summary">
+
+    <div class="task-summary-card">
+      <small>Tâches disponibles</small>
+      <strong id="availableTasks">6</strong>
+    </div>
+
+    <div class="task-summary-card">
+      <small>Tâches terminées</small>
+      <strong id="completedTasks">0</strong>
+    </div>
+
+    <div class="task-summary-card">
+      <small>Points gagnés grâce aux tâches</small>
+      <strong id="taskPoints">0</strong>
+    </div>
+
+  </div>
+
+  <div class="task-filters">
+    <button class="task-filter active" data-filter="all">Toutes</button>
+    <button class="task-filter" data-filter="daily">Quotidiennes</button>
+    <button class="task-filter" data-filter="video">Vidéos</button>
+    <button class="task-filter" data-filter="social">Réseaux sociaux</button>
+    <button class="task-filter" data-filter="survey">Sondages</button>
+  </div>
+
+  <div class="tasks-grid" id="tasksGrid">
+
+    <article class="task-card" data-category="daily">
+      <div class="task-card-top">
+        <div class="task-icon">📅</div>
+        <span class="task-category">Quotidienne</span>
+      </div>
+      <h3>Connexion quotidienne</h3>
+      <p>Consultez votre espace membre et découvrez les nouvelles activités du jour.</p>
+      <div class="task-card-bottom">
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Disponible</span>
+      </div>
+      <button class="task-action" data-task="daily">
+        Consulter la tâche
+      </button>
+    </article>
+
+    <article class="task-card" data-category="video">
+      <div class="task-card-top">
+        <div class="task-icon">🎬</div>
+        <span class="task-category">Vidéo</span>
+      </div>
+      <h3>Regarder une vidéo</h3>
+      <p>Regardez une vidéo proposée par GAEL TECH lorsqu'un contenu est disponible.</p>
+      <div class="task-card-bottom">
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
+      </div>
+      <button class="task-action" disabled>
+        Contenu non configuré
+      </button>
+    </article>
+
+    <article class="task-card" data-category="social">
+      <div class="task-card-top">
+        <div class="task-icon">📱</div>
+        <span class="task-category">Réseaux sociaux</span>
+      </div>
+      <h3>Suivre une page</h3>
+      <p>Découvrez et suivez les pages officielles de GAEL TECH lorsqu'elles seront configurées.</p>
+      <div class="task-card-bottom">
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
+      </div>
+      <button class="task-action" disabled>
+        Page non configurée
+      </button>
+    </article>
+
+    <article class="task-card" data-category="survey">
+      <div class="task-card-top">
+        <div class="task-icon">📝</div>
+        <span class="task-category">Sondage</span>
+      </div>
+      <h3>Participer à un sondage</h3>
+      <p>Répondez aux questionnaires proposés lorsque les sondages seront disponibles.</p>
+      <div class="task-card-bottom">
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
+      </div>
+      <button class="task-action" disabled>
+        Sondage non configuré
+      </button>
+    </article>
+
+    <article class="task-card" data-category="daily">
+      <div class="task-card-top">
+        <div class="task-icon">🔔</div>
+        <span class="task-category">Quotidienne</span>
+      </div>
+      <h3>Découvrir les nouveautés</h3>
+      <p>Consultez les annonces et les informations publiées dans votre espace membre.</p>
+      <div class="task-card-bottom">
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
+      </div>
+      <button class="task-action" disabled>
+        Bientôt disponible
+      </button>
+    </article>
+
+    <article class="task-card" data-category="social">
+      <div class="task-card-top">
+        <div class="task-icon">🌐</div>
+        <span class="task-category">Communauté</span>
+      </div>
+      <h3>Découvrir la communauté</h3>
+      <p>Retrouvez les espaces communautaires officiels de GAEL TECH.</p>
+      <div class="task-card-bottom">
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
+      </div>
+      <button class="task-action" disabled>
+        Bientôt disponible
+      </button>
+    </article>
+
+  </div>
+
+  <div class="task-info">
+    <strong>Information importante :</strong><br>
+    Les tâches et leurs récompenses nécessitent une validation sécurisée.
+    Aucun point n'est ajouté automatiquement par cette page.
+    Les points de divertissement restent séparés du solde en FC.
+  </div>
+
+</section>
+
 <section id="activities" class="dashboard-section hidden">
   <div class="section-heading">
     <h2>Historique des activités</h2>
@@ -589,7 +893,7 @@ td{color:#dce5f5}
           <tr>
             <th>Type</th>
             <th>Description</th>
-            <th>Montant</th>
+                        <th>Montant</th>
             <th>Statut</th>
             <th>Date</th>
           </tr>
@@ -680,10 +984,8 @@ td{color:#dce5f5}
 
 </main>
 </div>
-</div>
-
-<script type="module">
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+</div><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
@@ -700,10 +1002,11 @@ import {
   collection,
   query,
   where,
-  getDocs,
-  limit
+  getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+
+/* FIREBASE CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
@@ -715,352 +1018,297 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-const firebaseApp = getApps().length
-  ? getApps()[0]
-  : initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
 
+/* HELPERS */
 const $ = id => document.getElementById(id);
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
 
 function formatFC(value) {
   return Number(value || 0).toLocaleString("fr-FR") + " FC";
 }
 
-function safeText(value) {
-  return String(value ?? "—");
-}
-
 function formatDate(value) {
   if (!value) return "—";
 
-  let date;
+  const date = value.toDate
+    ? value.toDate()
+    : new Date(value);
 
-  if (value.seconds) {
-    date = new Date(value.seconds * 1000);
-  } else if (typeof value.toDate === "function") {
-    date = value.toDate();
-  } else {
-    date = new Date(value);
-  }
+  if (isNaN(date.getTime())) return "—";
 
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : date.toLocaleString("fr-FR");
+  return date.toLocaleDateString("fr-FR");
 }
 
 function hideLoading() {
-  $("loadingScreen").classList.add("hidden");
+  $("loading")?.classList.add("hidden");
+  $("loader")?.classList.add("hidden");
 }
 
 function showError(message) {
   hideLoading();
-  $("app").classList.remove("hidden");
 
-  let error = $("dashboardError");
+  const errorBox = $("errorMessage");
 
-  if (!error) {
-    error = document.createElement("div");
-    error.id = "dashboardError";
-    error.className = "notice";
-    document.querySelector(".main").prepend(error);
+  if (errorBox) {
+    errorBox.textContent = message;
+    errorBox.classList.remove("hidden");
+  } else {
+    alert(message);
   }
-
-  error.textContent = message;
 }
 
-function showSection(sectionId) {
+
+/* SECTION NAVIGATION */
+function showSection(sectionName) {
   document.querySelectorAll(".dashboard-section").forEach(section => {
     section.classList.add("hidden");
   });
 
-  const selected = $(sectionId);
+  const selected = $(sectionName);
 
   if (selected) {
     selected.classList.remove("hidden");
   }
 
-  document.querySelectorAll(".nav-link").forEach(button => {
+  document.querySelectorAll("[data-section]").forEach(button => {
     button.classList.toggle(
       "active",
-      button.dataset.section === sectionId
+      button.dataset.section === sectionName
     );
   });
 }
 
-document.querySelectorAll(".nav-link").forEach(button => {
+document.querySelectorAll("[data-section]").forEach(button => {
   button.addEventListener("click", () => {
     showSection(button.dataset.section);
   });
 });
 
-/* MEMBER PROFILE */
 
+/* LOAD MEMBER PROFILE */
 async function loadMemberProfile(user) {
   const profileRef = doc(db, "users", user.uid);
   const profileSnap = await getDoc(profileRef);
 
   if (!profileSnap.exists()) {
-    throw new Error("Profil membre introuvable dans Firebase.");
+    throw new Error("Profil utilisateur introuvable.");
   }
 
   return profileSnap.data();
 }
 
-/* OPTIONAL MEMBER RECORDS */
 
-async function loadMemberCollection(name, uid) {
-  try {
-    const recordsRef = collection(db, name);
+/* LOAD MEMBER COLLECTIONS */
+async function loadMemberCollection(collectionName, uid) {
+  const reference = collection(db, collectionName);
+  const memberQuery = query(reference, where("uid", "==", uid));
+  const snapshot = await getDocs(memberQuery);
 
-    const recordsQuery = query(
-      recordsRef,
-      where("uid", "==", uid),
-      limit(50)
-    );
-
-    const snapshot = await getDocs(recordsQuery);
-
-    return snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-  } catch (error) {
-    console.warn("Collection unavailable:", name, error);
-    return [];
-  }
+  return snapshot.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
 }
 
-/* PROFILE DISPLAY */
 
+/* DISPLAY PROFILE */
 function renderProfile(profile, user) {
   const name =
     profile.fullName ||
     profile.name ||
+    user.displayName ||
+    user.email ||
     "Membre";
 
-  $("welcomeName").textContent = name;
+  const values = {
+    memberName: name,
+    profileName: name,
+    userName: name,
+    memberEmail: user.email || "",
+    profileEmail: user.email || "",
+    balanceFc: formatFC(profile.balanceFc),
+    cashBalance: formatFC(profile.balanceFc),
+    entertainmentPoints: Number(profile.entertainmentPoints || 0).toLocaleString("fr-FR"),
+    referralEarnings: formatFC(profile.referralEarnings),
+    accountStatus: profile.status || "—",
+    paymentStatus: profile.paymentStatus || "—"
+  };
 
-  $("topUserEmail").textContent =
-    user.email || profile.email || "";
+  Object.entries(values).forEach(([id, value]) => {
+    if ($(id)) $(id).textContent = value;
+  });
 
-  $("profileName").textContent = name;
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part.charAt(0).toUpperCase())
+    .join("");
 
-  $("profileEmail").textContent =
-    user.email || profile.email || "—";
-
-  $("profilePhone").textContent =
-    profile.phone || "—";
-
-  $("profileStatus").textContent =
-    profile.status || "—";
-
-  $("profilePayment").textContent =
-    profile.paymentStatus || "—";
-
-  const code =
-    profile.referralCode ||
-    profile.sponsorCode ||
-    "";
-
-  $("profileReferralCode").textContent =
-    code || "—";
-
-  const balance = Number(
-    profile.balanceFc ?? profile.cashBalance ?? 0
-  );
-
-  $("cashBalance").textContent = formatFC(balance);
-  $("walletBalance").textContent = formatFC(balance);
-
-  $("pointsBalance").textContent =
-    Number(profile.entertainmentPoints || 0)
-      .toLocaleString("fr-FR");
-
-  $("referralBalance").textContent =
-    formatFC(profile.referralEarnings || 0);
-
-  $("accountStatus").textContent =
-    "✓ Votre compte est actif et votre paiement est approuvé.";
+  if ($("memberInitials")) {
+    $("memberInitials").textContent = initials;
+  }
 }
+
 
 /* REFERRAL LINK */
-
 function setupReferralLink(profile) {
-  const code =
-    profile.referralCode ||
-    profile.sponsorCode ||
-    "";
+  const code = profile.myReferralCode || profile.referralCode || "";
 
-  const basePath =
-    window.location.pathname.replace(/[^/]*$/, "");
+  if ($("referralCode")) {
+    $("referralCode").textContent = code || "Non disponible";
+  }
 
   const link = code
-    ? `${window.location.origin}${basePath}register.html?ref=${encodeURIComponent(code)}`
+    ? `${window.location.origin}/gael-tech-new/register.html?ref=${encodeURIComponent(code)}`
     : "";
 
-  $("referralLink").value =
-    link || "Code de parrainage indisponible";
+  if ($("referralLink")) {
+    $("referralLink").value = link;
+  }
 
-  $("copyReferralBtn").disabled = !link;
+  if ($("copyReferral")) {
+    $("copyReferral").disabled = !link;
+  }
 }
 
-$("copyReferralBtn").addEventListener("click", async () => {
-  const input = $("referralLink");
+$("copyReferral")?.addEventListener("click", async () => {
+  const link = $("referralLink")?.value;
 
-  if (!input.value || input.value.includes("indisponible")) {
+  if (!link) {
+    alert("Votre lien de parrainage n'est pas disponible.");
     return;
   }
 
   try {
-    await navigator.clipboard.writeText(input.value);
-
-    $("copyReferralBtn").textContent = "Copié ✓";
-
-    setTimeout(() => {
-      $("copyReferralBtn").textContent = "Copier";
-    }, 2000);
-
-  } catch (error) {
-    input.select();
-    document.execCommand("copy");
+    await navigator.clipboard.writeText(link);
+    alert("Lien de parrainage copié !");
+  } catch {
+    alert("Impossible de copier le lien.");
   }
 });
 
-/* TABLES */
 
-function renderReferrals(rows) {
-  const tbody = $("referralsTable");
-  tbody.innerHTML = "";
+/* DISPLAY REFERRALS */
+function renderReferrals(referrals) {
+  const table = $("referralsTable");
+  if (!table) return;
 
-  if (!rows.length) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="4" class="empty-state">
-          Aucun parrainage enregistré.
-        </td>
-      </tr>
-    `;
-    return;
-  }
-
-  rows.forEach(row => {
-    const tr = document.createElement("tr");
-
-    const values = [
-      row.fullName || row.name || row.referredUid || "Membre",
-      row.email || "—",
-      row.status || "—",
-      formatDate(row.createdAt || row.date)
-    ];
-
-    values.forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = safeText(value);
-      tr.appendChild(td);
-    });
-
-    tbody.appendChild(tr);
-  });
-}
-
-function renderTransactions(transactions, ledger) {
-  const rows = [...transactions, ...ledger];
-
-  rows.sort((a, b) => {
-    const dateA = new Date(a.createdAt || a.date || 0).getTime();
-    const dateB = new Date(b.createdAt || b.date || 0).getTime();
-
-    return dateB - dateA;
-  });
-
-  const tbody = $("transactionsTable");
-  tbody.innerHTML = "";
-
-  if (!rows.length) {
-    tbody.innerHTML = `
+  if (!referrals.length) {
+    table.innerHTML = `
       <tr>
         <td colspan="5" class="empty-state">
-          Aucune activité enregistrée.
+          Aucun parrainage pour le moment.
         </td>
-      </tr>
-    `;
-
-    $("recentActivities").innerHTML = `
-      <tr>
-        <td colspan="4" class="empty-state">
-          Aucune activité récente.
-        </td>
-      </tr>
-    `;
-
+      </tr>`;
     return;
   }
 
-  rows.forEach(row => {
-    const tr = document.createElement("tr");
-
-    const values = [
-      row.type || row.category || "Opération",
-      row.description || row.title || "—",
-      formatFC(row.amount || 0),
-      row.status || "Enregistré",
-      formatDate(row.createdAt || row.date || row.timestamp)
-    ];
-
-    values.forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = safeText(value);
-      tr.appendChild(td);
-    });
-
-    tbody.appendChild(tr);
-  });
-
-  $("recentActivities").innerHTML = "";
-
-  rows.slice(0, 5).forEach(row => {
-    const tr = document.createElement("tr");
-
-    const values = [
-      row.description || row.type || "Opération",
-      formatFC(row.amount || 0),
-      row.status || "Enregistré",
-      formatDate(row.createdAt || row.date || row.timestamp)
-    ];
-
-    values.forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = safeText(value);
-      tr.appendChild(td);
-    });
-
-    $("recentActivities").appendChild(tr);
-  });
+  table.innerHTML = referrals.map(item => `
+    <tr>
+      <td>${safeText(item.name || item.fullName || "Membre")}</td>
+      <td>${safeText(item.level || "—")}</td>
+      <td>${formatFC(item.commission || item.amount || 0)}</td>
+      <td>${safeText(item.status || "En attente")}</td>
+      <td>${formatDate(item.createdAt)}</td>
+    </tr>
+  `).join("");
 }
 
-/* INITIALIZE DASHBOARD */
 
+/* DISPLAY TRANSACTIONS */
+function renderTransactions(transactions, ledger = []) {
+  const table = $("transactionsTable");
+  if (!table) return;
+
+  const records = [...transactions, ...ledger]
+    .sort((a, b) => {
+      const dateA = a.createdAt?.toDate
+        ? a.createdAt.toDate().getTime()
+        : new Date(a.createdAt || 0).getTime();
+
+      const dateB = b.createdAt?.toDate
+        ? b.createdAt.toDate().getTime()
+        : new Date(b.createdAt || 0).getTime();
+
+      return dateB - dateA;
+    });
+
+  if (!records.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty-state">
+          Aucune transaction disponible.
+        </td>
+      </tr>`;
+    return;
+  }
+
+  table.innerHTML = records.map(item => `
+    <tr>
+      <td>${safeText(item.type || "Transaction")}</td>
+      <td>${safeText(item.description || "—")}</td>
+      <td>${formatFC(item.amount || 0)}</td>
+      <td>${safeText(item.status || "—")}</td>
+      <td>${formatDate(item.createdAt)}</td>
+    </tr>
+  `).join("");
+}
+
+
+/* TASK FILTERS */
+document.querySelectorAll(".task-filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".task-filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    document.querySelectorAll(".task-card").forEach(card => {
+      const matches =
+        filter === "all" ||
+        card.dataset.category === filter;
+
+      card.classList.toggle("hidden", !matches);
+    });
+  });
+});
+
+
+/* TASK CONSULTATION — NO AUTOMATIC POINT CREDIT */
+document.querySelector('[data-task="daily"]')?.addEventListener("click", () => {
+  alert(
+    "Tâche consultée. La validation et les points seront disponibles après la configuration sécurisée du système de tâches."
+  );
+});
+
+
+/* INITIALIZE DASHBOARD */
 async function initializeDashboard(user) {
   try {
-
-    // IMPORTANT:
-    // Email verification is NOT required to enter this dashboard.
-    // Firebase login session is still required.
-
-    if (
-      user.email?.toLowerCase() ===
-      "gaelmpango080@gmail.com"
-    ) {
+    if (user.email?.toLowerCase() === "gaelmpango080@gmail.com") {
       window.location.replace("admin.html");
       return;
     }
 
     const profile = await loadMemberProfile(user);
 
-    // Keep the original account approval requirements.
     if (
       profile.status !== "active" ||
       profile.paymentStatus !== "approved"
@@ -1072,44 +1320,63 @@ async function initializeDashboard(user) {
     renderProfile(profile, user);
     setupReferralLink(profile);
 
-    const [referrals, transactions, ledger] =
-      await Promise.all([
-        loadMemberCollection("referrals", user.uid),
-        loadMemberCollection("transactions", user.uid),
-        loadMemberCollection("ledger", user.uid)
-      ]);
+    const [referrals, transactions, ledger] = await Promise.all([
+      loadMemberCollection("referrals", user.uid),
+      loadMemberCollection("transactions", user.uid),
+      loadMemberCollection("ledger", user.uid)
+    ]);
 
     renderReferrals(referrals);
     renderTransactions(transactions, ledger);
 
-    $("app").classList.remove("hidden");
+    const taskCards = [
+      ...document.querySelectorAll(".task-card")
+    ];
+
+    const available = taskCards.filter(card => {
+      const action = card.querySelector(".task-action");
+      return action && !action.disabled;
+    }).length;
+
+    if ($("availableTasks")) {
+      $("availableTasks").textContent = String(available);
+    }
+
+    if ($("completedTasks")) {
+      $("completedTasks").textContent = "0";
+    }
+
+    if ($("taskPoints")) {
+      $("taskPoints").textContent = "0";
+    }
+
+    if ($("tasksToday")) {
+      $("tasksToday").textContent = String(available);
+    }
+
+    $("app")?.classList.remove("hidden");
     hideLoading();
 
   } catch (error) {
     console.error("Dashboard error:", error);
-
-    showError(
-      "Impossible de charger votre compte : " +
-      error.message
-    );
+    showError("Impossible de charger votre compte : " + error.message);
   }
 }
 
-/* LOGOUT */
 
-$("logoutBtn").addEventListener("click", async () => {
+/* LOGOUT */
+$("logoutBtn")?.addEventListener("click", async () => {
   try {
     await signOut(auth);
     window.location.replace("login.html");
-
   } catch (error) {
     console.error("Logout error:", error);
-    alert("La déconnexion a échoué.");
+    alert("Erreur lors de la déconnexion.");
   }
 });
 
-/* AUTH PERSISTENCE */
 
+/* AUTHENTICATION */
 async function startDashboard() {
   try {
     await setPersistence(auth, browserLocalPersistence);
@@ -1124,18 +1391,13 @@ async function startDashboard() {
     });
 
   } catch (error) {
-    console.error("Firebase initialization error:", error);
-
-    showError(
-      "Erreur de connexion Firebase : " +
-      error.message
-    );
+    console.error("Authentication error:", error);
+    showError("Erreur de connexion : " + error.message);
   }
 }
 
 startDashboard();
 
 </script>
-
 </body>
 </html>
