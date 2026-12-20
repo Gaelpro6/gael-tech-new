@@ -3,320 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b16">
+<meta name="theme-color" content="#080808">
 <title>GAEL TECH | Connexion</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#070b16;
-  --panel:#101a2d;
-  --panel2:#16233b;
-  --text:#f4f7ff;
-  --muted:#9aa9c2;
-  --accent:#19d3a2;
-  --blue:#3985ff;
-  --danger:#ff5d70;
-  --border:rgba(255,255,255,.09);
+  --bg:#080808;
+  --panel:#111;
+  --gold:#d6ad55;
+  --lightgold:#f5d98b;
+  --muted:#929292;
+  --border:#44371f;
 }
 
 body{
   min-height:100vh;
-  font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(circle at 15% 10%,rgba(25,211,162,.13),transparent 32%),
-    radial-gradient(circle at 90% 90%,rgba(57,133,255,.15),transparent 35%),
-    var(--bg);
-  color:var(--text);
+  padding:25px 16px;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:22px;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 15% 15%,#79571930,transparent 35%),
+    radial-gradient(circle at 85% 85%,#79571920,transparent 35%),
+    var(--bg);
 }
 
-.login-container{
+.container{
   width:100%;
-  max-width:430px;
+  max-width:450px;
+  position:relative;
+  padding:35px 27px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:linear-gradient(145deg,#191919,#0d0d0d);
+  box-shadow:0 20px 60px #000b,0 0 30px #d6ad5510;
+  overflow:hidden;
+}
+
+.container:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  box-shadow:0 0 15px var(--gold);
 }
 
 .logo{
   text-align:center;
-  margin-bottom:28px;
-}
-
-.logo h1{
-  font-size:30px;
+  font-size:31px;
   font-weight:900;
-  letter-spacing:2px;
-  color:var(--accent);
+  letter-spacing:4px;
+  color:var(--gold);
+  text-shadow:0 0 18px #d6ad5540;
 }
 
-.logo p{
-  margin-top:8px;
-  font-size:13px;
-  color:var(--muted);
-}
-
-.login-card{
-  background:linear-gradient(145deg,var(--panel),#0c1425);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:30px 25px;
-  box-shadow:0 20px 60px rgba(0,0,0,.4);
-}
-
-.login-card h2{
-  font-size:24px;
-  margin-bottom:9px;
-}
+.logo span{color:white}
 
 .subtitle{
-  font-size:13px;
+  text-align:center;
   color:var(--muted);
-  margin-bottom:27px;
-  line-height:1.6;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:9px;
+  margin-bottom:30px;
 }
 
-.form-group{
-  margin-bottom:19px;
+.badge{
+  width:max-content;
+  margin:0 auto 18px;
+  padding:7px 14px;
+  border:1px solid #6d5428;
+  border-radius:30px;
+  background:#302412;
+  color:var(--lightgold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
 }
 
-.form-group label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
+h2{
+  text-align:center;
+  font-size:25px;
   margin-bottom:9px;
 }
 
-.form-group input{
+.description{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:27px;
+  line-height:1.5;
+}
+
+label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--lightgold);
+  margin:18px 0 8px;
+  letter-spacing:.5px;
+}
+
+.input-box input{
   width:100%;
   padding:15px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:white;
+  border-radius:10px;
+  border:1px solid #403522;
   outline:none;
+  background:#080808;
+  color:white;
   font-size:14px;
-  transition:.2s;
+  transition:.25s;
 }
 
-.form-group input:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(25,211,162,.1);
+.input-box input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 13px #d6ad5520;
 }
 
-.form-group input::placeholder{
-  color:#71809b;
-}
+.input-box input::placeholder{color:#666}
 
-.password-box{
-  position:relative;
-}
-
-.password-box input{
-  padding-right:65px;
-}
-
-.show-password{
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  background:none;
-  border:none;
-  color:var(--accent);
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.forgot-row{
-  display:flex;
-  justify-content:flex-end;
-  margin-top:-7px;
-  margin-bottom:22px;
-}
-
-.forgot-row button{
-  border:none;
-  background:none;
-  color:var(--accent);
-  font-size:12px;
-  cursor:pointer;
-}
-
-.login-btn{
+button{
   width:100%;
+  margin-top:26px;
   padding:16px;
-  border:none;
-  border-radius:12px;
-  background:linear-gradient(100deg,var(--accent),#0eaf91);
-  color:#04130f;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#bd913d,#f0ce79);
+  color:#100d06;
   font-size:14px;
   font-weight:900;
+  letter-spacing:1.5px;
   cursor:pointer;
-  transition:.2s;
+  transition:.25s;
+  box-shadow:0 5px 22px #d6ad5525;
 }
 
-.login-btn:hover{
-  filter:brightness(1.08);
-  transform:translateY(-1px);
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px #d6ad5550;
 }
 
-.login-btn:disabled{
-  opacity:.65;
+button:disabled{
+  opacity:.55;
   cursor:not-allowed;
   transform:none;
 }
 
 .message{
   display:none;
-  padding:13px;
-  border-radius:10px;
-  margin-bottom:17px;
+  margin-top:18px;
+  padding:14px;
+  border-radius:9px;
   font-size:13px;
-  line-height:1.5;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 
-.message.error{
+.error{
   display:block;
-  background:rgba(255,93,112,.12);
-  border:1px solid rgba(255,93,112,.3);
-  color:#ff8795;
+  color:#ffbaba;
+  background:#351414;
+  border:1px solid #702727;
 }
 
-.message.success{
+.success{
   display:block;
-  background:rgba(25,211,162,.1);
-  border:1px solid rgba(25,211,162,.3);
-  color:var(--accent);
+  color:#a9ffc0;
+  background:#12351e;
+  border:1px solid #246c39;
 }
 
-.register-link{
-  text-align:center;
-  margin-top:24px;
-  font-size:13px;
-  color:var(--muted);
+.links{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:23px;
+  font-size:12px;
 }
 
-.register-link a{
-  color:var(--accent);
+a{
+  color:var(--gold);
   text-decoration:none;
-  font-weight:700;
+  font-weight:bold;
 }
 
-.security-note{
+a:hover{
+  color:var(--lightgold);
+  text-decoration:underline;
+}
+
+.footer{
   text-align:center;
-  margin-top:22px;
+  margin-top:30px;
   font-size:11px;
-  color:#71809b;
+  color:#666;
+  letter-spacing:1px;
 }
 
-@media(max-width:400px){
-  .login-card{
-    padding:25px 19px;
-  }
-
-  .logo h1{
-    font-size:26px;
-  }
+@media(max-width:420px){
+  .container{padding:29px 20px}
+  .logo{font-size:27px}
+  h2{font-size:23px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="login-container">
+<div class="container">
 
-  <div class="logo">
-    <h1>GAEL TECH</h1>
-    <p>Votre espace membre sécurisé</p>
+  <div class="logo">GAEL <span>TECH</span></div>
+
+  <div class="subtitle">
+    BIENVENUE DANS VOTRE ESPACE NUMÉRIQUE
   </div>
 
-  <div class="login-card">
+  <div class="badge">MEMBER ACCESS</div>
 
-    <h2>Bienvenue !</h2>
+  <h2>Connexion</h2>
 
-    <p class="subtitle">
-      Connectez-vous à votre compte GAEL TECH pour accéder
-      à votre espace membre.
-    </p>
+  <p class="description">
+    Connectez-vous pour accéder à votre espace GAEL TECH.
+  </p>
 
-    <div id="message" class="message"></div>
+  <form id="loginForm">
 
-    <form id="loginForm">
+    <label for="email">ADRESSE E-MAIL</label>
 
-      <div class="form-group">
-        <label for="email">Adresse e-mail</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Entrez votre adresse e-mail"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="password">Mot de passe</label>
-
-        <div class="password-box">
-          <input
-            type="password"
-            id="password"
-            placeholder="Entrez votre mot de passe"
-            autocomplete="current-password"
-            required
-          >
-
-          <button
-            type="button"
-            class="show-password"
-            id="togglePassword"
-          >Afficher</button>
-        </div>
-      </div>
-
-      <div class="forgot-row">
-        <button type="button" id="forgotPassword">
-          Mot de passe oublié ?
-        </button>
-      </div>
-
-      <button type="submit" class="login-btn" id="loginBtn">
-        SE CONNECTER →
-      </button>
-
-    </form>
-
-    <div class="register-link">
-      Vous n'avez pas de compte ?
-      <a href="./register.html">Créer un compte</a>
+    <div class="input-box">
+      <input
+        id="email"
+        type="email"
+        placeholder="Entrez votre adresse e-mail"
+        autocomplete="email"
+        required>
     </div>
 
+    <label for="password">MOT DE PASSE</label>
+
+    <div class="input-box">
+      <input
+        id="password"
+        type="password"
+        placeholder="Entrez votre mot de passe"
+        autocomplete="current-password"
+        required>
+    </div>
+
+    <button id="loginButton" type="submit">
+      SE CONNECTER →
+    </button>
+
+  </form>
+
+  <div id="message" class="message"></div>
+
+  <div class="links">
+    <a href="#" id="forgotPassword">
+      Mot de passe oublié ?
+    </a>
+
+    <a href="./register.html">
+      Créer un compte
+    </a>
   </div>
 
-  <div class="security-note">
-    GAEL TECH © 2026 — Connexion sécurisée
+  <div class="footer">
+    GAEL TECH © 2026 — ALL RIGHTS RESERVED
   </div>
 
-</div><!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-/* ==============================
-   GAEL TECH FIREBASE CONFIG
-============================== */
-
 const firebaseConfig = {
-  apiKey: "AIzaSyCgNAYXZJ0tlQtpEQpvoY6t-UytmFP-mI",
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
   databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "gael-tech",
@@ -326,223 +297,260 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-if (!firebase.apps.length) {
+if(!firebase.apps.length){
   firebase.initializeApp(firebaseConfig);
 }
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
 const ADMIN_EMAIL = "gaelmpango080@gmail.com";
+const PROFILE_TIMEOUT = 12000;
 
-const loginForm = document.getElementById("loginForm");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const loginBtn = document.getElementById("loginBtn");
-const messageBox = document.getElementById("message");
-const togglePassword = document.getElementById("togglePassword");
-const forgotPassword = document.getElementById("forgotPassword");
-
-let loginInProgress = false;
-
-/* ==============================
-   MESSAGE DISPLAY
-============================== */
-
-function showMessage(message, type = "error") {
-  messageBox.textContent = message;
-  messageBox.className = "message " + type;
+function showMessage(text,type){
+  message.className = "message " + type;
+  message.textContent = text;
 }
 
-function hideMessage() {
-  messageBox.textContent = "";
-  messageBox.className = "message";
+function setLoading(loading){
+  button.disabled = loading;
+  button.textContent = loading
+    ? "CONNEXION EN COURS..."
+    : "SE CONNECTER →";
 }
 
-/* ==============================
-   PASSWORD VISIBILITY
-============================== */
+function withTimeout(promise,milliseconds){
+  return Promise.race([
+    promise,
+    new Promise((resolve,reject)=>{
+      setTimeout(()=>{
+        reject(new Error(
+          "Le serveur met trop de temps à répondre. Vérifiez votre connexion et réessayez."
+        ));
+      },milliseconds);
+    })
+  ]);
+}
 
-togglePassword.addEventListener("click", function () {
-  const isPassword = passwordInput.type === "password";
+function errorText(error){
+  switch(error.code){
 
-  passwordInput.type = isPassword ? "text" : "password";
-  togglePassword.textContent = isPassword ? "Masquer" : "Afficher";
-});
+    case "auth/invalid-email":
+      return "Veuillez saisir une adresse e-mail valide.";
 
-/* ==============================
-   LOGIN
-============================== */
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Adresse e-mail ou mot de passe incorrect.";
 
-loginForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
+    case "auth/user-disabled":
+      return "Ce compte a été désactivé.";
 
-  if (loginInProgress) return;
+    case "auth/too-many-requests":
+      return "Trop de tentatives. Réessayez plus tard.";
 
-  hideMessage();
+    case "auth/network-request-failed":
+      return "Problème de connexion Internet.";
 
-  const email = emailInput.value.trim().toLowerCase();
-  const password = passwordInput.value;
+    case "permission-denied":
+    case "firestore/permission-denied":
+      return "Accès au profil refusé par Firebase. Vérifiez les règles Firestore.";
 
-  if (!email || !password) {
-    showMessage("Veuillez remplir tous les champs.");
-    return;
+    default:
+      return error.message || "Une erreur est survenue.";
   }
+}
 
-  loginInProgress = true;
-  loginBtn.disabled = true;
-  loginBtn.textContent = "CONNEXION EN COURS...";
+form.addEventListener("submit",async function(e){
 
-  try {
-    const credential = await auth.signInWithEmailAndPassword(
+  e.preventDefault();
+
+  const email = document
+    .getElementById("email")
+    .value.trim()
+    .toLowerCase();
+
+  const password = document
+    .getElementById("password")
+    .value;
+
+  setLoading(true);
+  message.className = "message";
+  message.textContent = "";
+
+  try{
+
+    // FIX: Keep the Firebase login session on this browser.
+    await auth.setPersistence(
+      firebase.auth.Auth.Persistence.LOCAL
+    );
+
+    // STEP 1: Firebase authentication
+    const result = await auth.signInWithEmailAndPassword(
       email,
       password
     );
 
-    const user = credential.user;
+    const user = result.user;
 
-    if (!user) {
-      throw new Error("Impossible de récupérer votre compte.");
+    if(!user){
+      throw new Error("Authentification impossible. Réessayez.");
     }
 
-    /* ADMIN REDIRECTION */
+    // STEP 2: Administrator login
+    if(user.email && user.email.toLowerCase() === ADMIN_EMAIL){
 
-    if (user.email &&
-        user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      showMessage(
+        "Connexion administrateur réussie. Redirection...",
+        "success"
+      );
 
       window.location.replace("./admin.html");
       return;
     }
 
-    /* VERIFY EMAIL */
+    // STEP 3: Retrieve member profile
+    let userDoc;
 
-    if (!user.emailVerified) {
-      await auth.signOut();
+    try{
 
-      showMessage(
-        "Veuillez vérifier votre adresse e-mail avant de continuer."
+      userDoc = await withTimeout(
+        db.collection("users").doc(user.uid).get(),
+        PROFILE_TIMEOUT
       );
 
-      return;
-    }
+    }catch(profileError){
 
-    /* LOAD MEMBER PROFILE */
+      console.error("Firestore profile error:",profileError);
 
-    const userDoc = await db
-      .collection("users")
-      .doc(user.uid)
-      .get();
+      if(profileError.message &&
+         profileError.message.includes("trop de temps")){
 
-    if (!userDoc.exists) {
-      await auth.signOut();
+        throw profileError;
+      }
 
-      showMessage(
-        "Profil introuvable. Veuillez contacter l'administration."
+      if(profileError.code === "permission-denied"){
+        throw new Error(
+          "Firebase refuse l'accès à votre profil. Contactez l'administrateur."
+        );
+      }
+
+      throw new Error(
+        "Impossible de charger votre profil utilisateur. Vérifiez votre connexion et réessayez."
       );
-
-      return;
     }
 
-    const profile = userDoc.data();
+    // STEP 4: Verify profile exists
+    if(!userDoc.exists){
 
-    /* CHECK ACCOUNT STATUS */
+      throw new Error(
+        "Profil utilisateur introuvable. Contactez l'administrateur."
+      );
+    }
 
-    const status = String(profile.status || "").toLowerCase();
+    const profile = userDoc.data() || {};
+
+    const status = String(
+      profile.status || ""
+    ).toLowerCase().trim();
+
     const paymentStatus = String(
       profile.paymentStatus || ""
-    ).toLowerCase();
+    ).toLowerCase().trim();
 
-    if (status !== "active" || paymentStatus !== "approved") {
-      await auth.signOut();
+    // STEP 5: Suspended accounts
+    if(
+      status === "suspended" ||
+      status === "blocked"
+    ){
 
-      if (status === "rejected") {
-        showMessage("Votre compte a été refusé. Contactez l'administration.");
-      } else {
-        window.location.replace("./payment.html");
-      }
+      throw new Error(
+        "Votre compte est suspendu. Contactez l'administrateur."
+      );
+    }
 
+    // STEP 6: Active and approved accounts
+    if(
+      status === "active" &&
+      paymentStatus === "approved"
+    ){
+
+      showMessage(
+        "Connexion réussie. Redirection vers votre espace...",
+        "success"
+      );
+
+      window.location.replace("./index.html");
       return;
     }
 
-    /* SUCCESS */
+    // STEP 7: Accounts awaiting payment
+    if(
+      status === "pending" ||
+      paymentStatus === "unpaid" ||
+      paymentStatus === "pending" ||
+      paymentStatus === "rejected"
+    ){
 
-    showMessage("Connexion réussie. Ouverture de votre espace...", "success");
+      showMessage(
+        "Votre compte attend la confirmation du paiement. Redirection...",
+        "success"
+      );
 
-    window.location.replace("./index.html");
-
-  } catch (error) {
-
-    console.error("GAEL TECH login error:", error);
-
-    let errorMessage = "Une erreur est survenue. Veuillez réessayer.";
-
-    switch (error.code) {
-      case "auth/invalid-email":
-        errorMessage = "Adresse e-mail invalide.";
-        break;
-
-      case "auth/user-not-found":
-      case "auth/invalid-credential":
-        errorMessage = "Adresse e-mail ou mot de passe incorrect.";
-        break;
-
-      case "auth/wrong-password":
-        errorMessage = "Mot de passe incorrect.";
-        break;
-
-      case "auth/user-disabled":
-        errorMessage = "Ce compte a été désactivé.";
-        break;
-
-      case "auth/too-many-requests":
-        errorMessage = "Trop de tentatives. Réessayez plus tard.";
-        break;
-
-      case "auth/network-request-failed":
-        errorMessage = "Problème de connexion Internet.";
-        break;
-
-      case "permission-denied":
-        errorMessage = "Accès refusé à votre profil. Contactez l'administration.";
-        break;
+      window.location.replace("./payment.html");
+      return;
     }
 
-    showMessage(errorMessage);
+    // STEP 8: Other account statuses
+    throw new Error(
+      "Votre compte n'est pas encore autorisé. Contactez l'administrateur."
+    );
 
-    if (auth.currentUser) {
-      try {
+  }catch(error){
+
+    console.error("GAEL TECH login error:",error);
+
+    if(auth.currentUser){
+      try{
         await auth.signOut();
-      } catch (signOutError) {
-        console.error("Sign out error:", signOutError);
+      }catch(signOutError){
+        console.error("Sign out error:",signOutError);
       }
     }
 
-  } finally {
+    showMessage(errorText(error),"error");
 
-    loginInProgress = false;
-    loginBtn.disabled = false;
-    loginBtn.textContent = "SE CONNECTER →";
-
+    setLoading(false);
   }
+
 });
 
-/* ==============================
-   PASSWORD RESET
-============================== */
+// FORGOT PASSWORD
+document.getElementById("forgotPassword")
+.addEventListener("click",async function(e){
 
-forgotPassword.addEventListener("click", async function () {
+  e.preventDefault();
 
-  hideMessage();
+  const email = document
+    .getElementById("email")
+    .value.trim();
 
-  const email = emailInput.value.trim().toLowerCase();
+  if(!email){
 
-  if (!email) {
-    showMessage("Entrez votre adresse e-mail d'abord.");
-    emailInput.focus();
+    showMessage(
+      "Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.",
+      "error"
+    );
+
     return;
   }
 
-  try {
+  try{
+
     await auth.sendPasswordResetEmail(email);
 
     showMessage(
@@ -550,18 +558,16 @@ forgotPassword.addEventListener("click", async function () {
       "success"
     );
 
-  } catch (error) {
+  }catch(error){
 
-    console.error("Password reset error:", error);
+    console.error("Password reset error:",error);
 
-    if (error.code === "auth/user-not-found") {
-      showMessage("Aucun compte trouvé avec cette adresse e-mail.");
-    } else if (error.code === "auth/invalid-email") {
-      showMessage("Adresse e-mail invalide.");
-    } else {
-      showMessage("Impossible d'envoyer le lien. Réessayez plus tard.");
-    }
+    showMessage(
+      errorText(error),
+      "error"
+    );
   }
+
 });
 </script>
 
