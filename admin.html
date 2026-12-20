@@ -232,7 +232,61 @@ $('closeProfile').addEventListener('click',()=>$('profileModal').classList.add('
 ['refreshDashboard','refreshUsers','refreshRegistrationPayments','refreshDeposits','refreshWithdrawals','refreshReferrals','refreshNotifications','refreshLogs'].forEach(id=>$(id).addEventListener('click',async()=>{const b=$(id);b.disabled=true;try{await refreshDashboard()}catch(e){alert(e.message)}finally{b.disabled=false}}));
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();hideStatus('loginStatus');const b=$('loginBtn');b.disabled=true;b.textContent='Signing in...';try{await auth.signInWithEmailAndPassword($('adminEmail').value.trim(),$('adminPassword').value)}catch(err){showStatus('loginStatus',err.message||'Login failed.',true)}finally{b.disabled=false;b.textContent='Sign In to Admin Panel'}});
 async function logoutAdmin(){if(!confirm('Are you sure you want to sign out?'))return;try{await auth.signOut();currentAdmin=null;showLoginScreen()}catch(e){alert(e.message)}}$('logoutBtn').addEventListener('click',logoutAdmin);$('sidebarLogout').addEventListener('click',logoutAdmin);
-auth.onAuthStateChanged(async user=>{if(!user){currentAdmin=null;dashboardLoading=false;showLoginScreen();return}try{await user.reload()}catch(e){console.warn(e)}const active=auth.currentUser||user;if(String(active.email||'').toLowerCase()!=='gaelmpango080@gmail.com'||!active.emailVerified){await auth.signOut();currentAdmin=null;showLoginScreen();showStatus('loginStatus','Access denied. Use the verified GAEL TECH administrator account.',true);return}currentAdmin=active;text('loggedAdmin',active.email||'Administrator');showDashboardScreen();await loadDashboard()});
+
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+  .then(() => {
+
+    auth.onAuthStateChanged(async user => {
+
+      if (!user) {
+        currentAdmin = null;
+        dashboardLoading = false;
+        showLoginScreen();
+        return;
+      }
+
+      const activeUser = auth.currentUser || user;
+
+      if (
+        String(activeUser.email || "").toLowerCase() !==
+        "gaelmpango080@gmail.com"
+      ) {
+        await auth.signOut();
+
+        currentAdmin = null;
+        showLoginScreen();
+
+        showStatus(
+          "loginStatus",
+          "Access denied. Use the GAEL TECH administrator account.",
+          true
+        );
+
+        return;
+      }
+
+      currentAdmin = activeUser;
+
+      text("loggedAdmin", activeUser.email);
+
+      showDashboardScreen();
+
+      await loadDashboard();
+
+    });
+
+  })
+  .catch(error => {
+    console.error("Firebase persistence error:", error);
+
+    showLoginScreen();
+
+    showStatus(
+      "loginStatus",
+      "Could not restore your Firebase session: " + error.message,
+      true
+    );
+  });
 </script>
 </body>
 </html>
