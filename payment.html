@@ -3,28 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#2563eb">
 <title>GAEL TECH | Paiement sécurisé</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#080808;
-  --panel:#111;
-  --gold:#d6ad55;
-  --lightgold:#f5d98b;
-  --muted:#929292;
-  --border:#44371f;
+  --bg:#f4f7fc;
+  --panel:#ffffff;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --light-blue:#eff6ff;
+  --text:#172033;
+  --muted:#64748b;
+  --border:#dce5f1;
 }
 
 body{
   min-height:100vh;
   padding:30px 16px;
   font-family:Arial,sans-serif;
-  color:#fff;
+  color:var(--text);
   background:
-    radial-gradient(circle at 15% 15%,#79571930,transparent 35%),
-    radial-gradient(circle at 85% 85%,#79571920,transparent 35%),
+    radial-gradient(circle at 15% 15%,#2563eb12,transparent 35%),
+    radial-gradient(circle at 85% 85%,#60a5fa18,transparent 35%),
     var(--bg);
 }
 
@@ -44,17 +47,17 @@ body{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  background:linear-gradient(135deg,#f5d36b,#b8860b);
-  color:#080808;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  color:#fff;
   border-radius:20px;
   font-size:28px;
   font-weight:900;
-  box-shadow:0 0 30px #d6ad5530;
+  box-shadow:0 8px 25px #2563eb30;
   margin-bottom:14px;
 }
 
 .brand h1{
-  color:var(--gold);
+  color:var(--blue);
   letter-spacing:4px;
   font-size:29px;
   font-weight:900;
@@ -71,10 +74,10 @@ body{
   display:inline-block;
   margin-top:15px;
   padding:7px 15px;
-  border:1px solid #6d5428;
+  border:1px solid #bfdbfe;
   border-radius:30px;
-  background:#302412;
-  color:var(--lightgold);
+  background:#eff6ff;
+  color:#1d4ed8;
   font-size:10px;
   font-weight:bold;
   letter-spacing:1.5px;
@@ -82,216 +85,11 @@ body{
 
 .card{
   position:relative;
-  background:linear-gradient(145deg,#191919,#0d0d0d);
+  background:var(--panel);
   border:1px solid var(--border);
   border-radius:20px;
   padding:27px 24px;
-  box-shadow:0 20px 60px #000b,0 0 30px #d6ad5510;
-  overflow:hidden;
-}
-
-.card:before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:15%;
-  width:70%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
-  box-shadow:0 0 15px var(--gold);
-}
-
-h2{
-  font-size:23px;
-  margin-bottom:9px;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:24px;
-}
-
-.amount{
-  position:relative;
-  background:linear-gradient(135deg,#302412,#151109);
-  border:1px solid #80652b;
-  border-radius:14px;
-  padding:23px;
-  text-align:center;
-  margin-bottom:26px;
-  box-shadow:inset 0 0 25px #d6ad5508;
-}
-
-.amount span{
-  display:block;
-  color:#b7a67e;
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin-bottom:10px;
-  text-transform:uppercase;
-}
-
-.amount strong{
-  color:var(--lightgold);
-  font-size:34px;
-  font-weight:900;
-  text-shadow:0 0 18px #d6ad5530;
-}
-
-.group{
-  margin-bottom:18px;
-}
-
-label{
-  display:block;
-  color:var(--lightgold);
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:.5px;
-  margin-bottom:9px;
-}
-
-input,select{
-  width:100%;
-  padding:15px;
-  background:#080808;
-  border:1px solid #403522;
-  border-radius:10px;
-  color:white;
-  font-size:14px;
-  outline:none;
-  transition:.25s;
-}
-
-input::placeholder{
-  color:#666;
-}
-
-input:focus,select:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 13px #d6ad5520;
-}
-
-select option{
-  background:#111;
-  color:white;
-}
-
-.notice{
-  background:#211b0d;
-  border:1px solid #705b22;
-  border-radius:11px;
-  padding:15px;
-  margin:23px 0;
-  color:#d9c58a;
-  font-size:12px;
-  line-height:1.7;
-}
-
-.notice strong{
-  color:var(--lightgold);
-}
-
-button{
-  width:100%;
-  padding:16px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(90deg,#bd913d,#f0ce79);
-  color:#100d06;
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:1.3px;
-<style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-:root{
-  --bg:#ffffff;
-  --panel:#ffffff;
-  --purple:#7c3aed;
-  --deep-purple:#6d28d9;
-  --light-purple:#ede5ff;
-  --muted:#77718a;
-  --border:#e9e3f5;
-  --text:#211b32;
-}
-
-body{
-  min-height:100vh;
-  padding:30px 16px;
-  font-family:Arial,sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(circle at 15% 15%,#ede5ff,transparent 38%),
-    radial-gradient(circle at 85% 85%,#f2edff,transparent 38%),
-    #ffffff;
-}
-
-.container{
-  max-width:490px;
-  margin:15px auto;
-}
-
-.brand{
-  text-align:center;
-  margin-bottom:27px;
-}
-
-.logo{
-  width:72px;
-  height:72px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#a78bfa,#6d28d9);
-  color:#ffffff;
-  border-radius:20px;
-  font-size:28px;
-  font-weight:900;
-  box-shadow:0 8px 25px #7c3aed30;
-  margin-bottom:14px;
-}
-
-.brand h1{
-  color:var(--purple);
-  letter-spacing:4px;
-  font-size:29px;
-  font-weight:900;
-}
-
-.brand p{
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:2px;
-  margin-top:9px;
-}
-
-.badge{
-  display:inline-block;
-  margin-top:15px;
-  padding:7px 15px;
-  border:1px solid #ddd0ff;
-  border-radius:30px;
-  background:#f3edff;
-  color:var(--deep-purple);
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-}
-
-.card{
-  position:relative;
-  background:#ffffff;
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:27px 24px;
-  box-shadow:0 18px 50px rgba(83,45,145,.10);
+  box-shadow:0 15px 45px #1e293b0d;
   overflow:hidden;
 }
 
@@ -302,12 +100,7 @@ body{
   left:15%;
   width:70%;
   height:3px;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    var(--purple),
-    transparent
-  );
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
 }
 
 h2{
@@ -325,8 +118,8 @@ h2{
 
 .amount{
   position:relative;
-  background:linear-gradient(135deg,#f3edff,#ffffff);
-  border:1px solid #ddd0ff;
+  background:linear-gradient(135deg,#eff6ff,#e0ecff);
+  border:1px solid #bfdbfe;
   border-radius:14px;
   padding:23px;
   text-align:center;
@@ -335,7 +128,7 @@ h2{
 
 .amount span{
   display:block;
-  color:#77718a;
+  color:#64748b;
   font-size:11px;
   letter-spacing:1.5px;
   margin-bottom:10px;
@@ -343,7 +136,7 @@ h2{
 }
 
 .amount strong{
-  color:var(--purple);
+  color:var(--blue-dark);
   font-size:34px;
   font-weight:900;
 }
@@ -354,7 +147,7 @@ h2{
 
 label{
   display:block;
-  color:var(--deep-purple);
+  color:#334155;
   font-size:12px;
   font-weight:bold;
   letter-spacing:.5px;
@@ -364,66 +157,62 @@ label{
 input,select{
   width:100%;
   padding:15px;
-  background:#ffffff;
+  background:#fff;
   border:1px solid var(--border);
-  border-radius:11px;
+  border-radius:10px;
   color:var(--text);
   font-size:14px;
   outline:none;
-  transition:.25s;
+  transition:.2s;
 }
 
 input::placeholder{
-  color:#aaa3b8;
+  color:#94a3b8;
 }
 
 input:focus,select:focus{
-  border-color:var(--purple);
-  box-shadow:0 0 0 3px #7c3aed15;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #2563eb18;
 }
 
 select option{
-  background:#ffffff;
+  background:#fff;
   color:var(--text);
 }
 
 .notice{
-  background:#f5f0ff;
-  border:1px solid #ddd0ff;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
   border-radius:11px;
   padding:15px;
   margin:23px 0;
-  color:#62547d;
+  color:#475569;
   font-size:12px;
   line-height:1.7;
 }
 
 .notice strong{
-  color:var(--deep-purple);
+  color:#1d4ed8;
 }
 
 button{
   width:100%;
   padding:16px;
   border:0;
-  border-radius:11px;
-  background:linear-gradient(
-    90deg,
-    #7c3aed,
-    #6d28d9
-  );
-  color:#ffffff;
+  border-radius:10px;
+  background:linear-gradient(90deg,#2563eb,#1d4ed8);
+  color:#fff;
   font-size:14px;
   font-weight:900;
-  letter-spacing:1px;
+  letter-spacing:1.3px;
   cursor:pointer;
-  transition:.25s;
-  box-shadow:0 6px 20px #7c3aed25;
+  transition:.2s;
+  box-shadow:0 5px 18px #2563eb25;
 }
 
 button:hover{
   transform:translateY(-2px);
-  box-shadow:0 9px 25px #7c3aed35;
+  box-shadow:0 8px 24px #2563eb35;
 }
 
 button:disabled{
@@ -436,7 +225,7 @@ button:disabled{
   display:none;
   padding:14px;
   margin-top:17px;
-  border-radius:10px;
+  border-radius:9px;
   font-size:13px;
   line-height:1.6;
   overflow-wrap:anywhere;
@@ -444,23 +233,23 @@ button:disabled{
 
 .error{
   display:block;
-  background:#fff1f0;
-  border:1px solid #ffc9c5;
-  color:#b42318;
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  color:#b91c1c;
 }
 
 .success{
   display:block;
-  background:#edfff3;
-  border:1px solid #b8ebc8;
-  color:#16703a;
+  background:#f0fdf4;
+  border:1px solid #bbf7d0;
+  color:#166534;
 }
 
 .pending{
   display:block;
-  background:#f5f0ff;
-  border:1px solid #ddd0ff;
-  color:#6d28d9;
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  color:#92400e;
 }
 
 .status-icon{
@@ -471,14 +260,14 @@ button:disabled{
   justify-content:center;
   border-radius:50%;
   margin-bottom:15px;
-  background:#ede5ff;
-  color:var(--purple);
+  background:#eff6ff;
+  color:var(--blue);
   font-size:25px;
 }
 
 .footer{
   text-align:center;
-  color:#aaa3b8;
+  color:#94a3b8;
   font-size:10px;
   margin-top:25px;
   letter-spacing:1px;
@@ -486,17 +275,9 @@ button:disabled{
 }
 
 @media(max-width:420px){
-  .card{
-    padding:23px 18px;
-  }
-
-  .brand h1{
-    font-size:26px;
-  }
-
-  .amount strong{
-    font-size:30px;
-  }
+  .card{padding:23px 18px}
+  .brand h1{font-size:26px}
+  .amount strong{font-size:30px}
 }
 </style>
 </head>
@@ -547,6 +328,7 @@ button:disabled{
           type="text"
           maxlength="100"
           placeholder="Entrez le nom complet du payeur"
+          autocomplete="name"
           required>
       </div>
 
@@ -557,6 +339,7 @@ button:disabled{
           type="tel"
           maxlength="25"
           placeholder="Entrez le numéro utilisé pour le paiement"
+          autocomplete="tel"
           required>
       </div>
 
@@ -601,13 +384,12 @@ button:disabled{
     VÉRIFICATION SÉCURISÉE DES PAIEMENTS
   </div>
 
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-<script>const firebaseConfig = {
+<script>
+const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
   databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
@@ -690,39 +472,12 @@ function friendlyError(error) {
   return "Une erreur est survenue. Veuillez réessayer.";
 }
 
-function validateVerifiedAccount(user, profile, tokenResult) {
+function validateVerifiedAccount(user, tokenResult) {
   const claims = tokenResult.claims || {};
 
   if (!user.emailVerified || claims.email_verified !== true) {
     throw new Error(
       "Votre adresse e-mail doit être vérifiée avant de soumettre le paiement."
-    );
-  }
-
-  const verifiedPhone = claims.phone_number;
-
-  if (!verifiedPhone) {
-    throw new Error(
-      "Votre numéro de téléphone n'est pas vérifié dans Firebase. Retournez à l'inscription et terminez la vérification SMS."
-    );
-  }
-
-  if (
-    profile.phoneVerified !== true ||
-    !profile.verifiedPhone ||
-    profile.verifiedPhone !== verifiedPhone
-  ) {
-    throw new Error(
-      "La vérification du téléphone n'est pas confirmée dans votre profil GAEL TECH. Contactez l'administration si vous avez déjà terminé la vérification SMS."
-    );
-  }
-
-  if (
-    profile.phone &&
-    profile.phone !== verifiedPhone
-  ) {
-    throw new Error(
-      "Le numéro vérifié ne correspond pas au numéro enregistré sur votre profil. Contactez l'administration."
     );
   }
 }
@@ -749,10 +504,7 @@ function displayPaymentStatus(payment) {
     alreadySubmitted = true;
     hideForm();
 
-    if (
-      userProfile &&
-      isAccountActivated(userProfile)
-    ) {
+    if (userProfile && isAccountActivated(userProfile)) {
       showStatus(
         "Votre paiement a été approuvé et votre compte GAEL TECH est activé.",
         "success",
@@ -774,7 +526,7 @@ function displayPaymentStatus(payment) {
     hideForm();
 
     showStatus(
-      "Votre paiement a été rejeté par l'administration. Veuillez contacter l'administrateur avant toute nouvelle soumission.",
+      "Votre paiement a été rejeté par l'administration. Veuillez contacter l'administrateur.",
       "error",
       "!"
     );
@@ -785,7 +537,7 @@ function displayPaymentStatus(payment) {
   return false;
 }
 
-// Load the authenticated member and payment status.
+// Initialize the authenticated member and payment status.
 async function initializePaymentPage(user) {
   if (initializationStarted) return;
 
@@ -822,7 +574,7 @@ async function initializePaymentPage(user) {
       return;
     }
 
-    userProfile = userDoc.data();
+    userProfile = userDoc.data() || {};
 
     if (isAccountActivated(userProfile)) {
       hideForm();
@@ -847,34 +599,17 @@ async function initializePaymentPage(user) {
       return;
     }
 
-    // Verify the actual Firebase token claims.
     const tokenResult = await currentUser.getIdTokenResult(true);
 
-    try {
-      validateVerifiedAccount(
-        currentUser,
-        userProfile,
-        tokenResult
-      );
-    } catch (verificationError) {
-      hideForm();
+    validateVerifiedAccount(currentUser, tokenResult);
 
-      showMessage(
-        verificationError.message,
-        "error"
-      );
-
-      return;
-    }
-
-    // Read the member's existing payment record.
     const paymentDoc = await db
       .collection("registrationPayments")
       .doc(currentUser.uid)
       .get();
 
     if (paymentDoc.exists) {
-      const payment = paymentDoc.data();
+      const payment = paymentDoc.data() || {};
 
       if (displayPaymentStatus(payment)) {
         return;
@@ -888,10 +623,7 @@ async function initializePaymentPage(user) {
     button.textContent = "ENVOYER MON PAIEMENT →";
 
   } catch (error) {
-    console.error(
-      "PAYMENT INITIALIZATION ERROR:",
-      error
-    );
+    console.error("PAYMENT INITIALIZATION ERROR:", error);
 
     hideForm();
 
@@ -905,7 +637,7 @@ async function initializePaymentPage(user) {
   }
 }
 
-// Listen for Firebase authentication.
+// Firebase authentication listener.
 auth.onAuthStateChanged(async function(user) {
   if (!user) {
     window.location.href = "login.html?next=payment.html";
@@ -915,7 +647,7 @@ auth.onAuthStateChanged(async function(user) {
   await initializePaymentPage(user);
 });
 
-// Submit the registration payment securely through the Worker.
+// Submit payment confirmation through the secure Worker.
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -923,16 +655,11 @@ form.addEventListener("submit", async function(event) {
 
   clearMessage();
 
-  if (
-    !currentUser ||
-    !userProfile ||
-    !profileLoaded
-  ) {
+  if (!currentUser || !userProfile || !profileLoaded) {
     showMessage(
       "Les informations de votre compte ne sont pas encore chargées. Veuillez patienter.",
       "error"
     );
-
     return;
   }
 
@@ -941,7 +668,6 @@ form.addEventListener("submit", async function(event) {
       "Une confirmation de paiement existe déjà pour votre compte.",
       "error"
     );
-
     return;
   }
 
@@ -957,44 +683,26 @@ form.addEventListener("submit", async function(event) {
   const transactionReference =
     document.getElementById("transactionReference").value.trim();
 
-  if (
-    !paymentMethod ||
-    !payerName ||
-    !payerPhone ||
-    !transactionReference
-  ) {
+  if (!paymentMethod || !payerName || !payerPhone || !transactionReference) {
     showMessage(
       "Veuillez remplir tous les champs de paiement.",
       "error"
     );
-
     return;
   }
 
   if (payerName.length > 100) {
-    showMessage(
-      "Le nom du payeur est trop long.",
-      "error"
-    );
-
+    showMessage("Le nom du payeur est trop long.", "error");
     return;
   }
 
   if (payerPhone.length > 25) {
-    showMessage(
-      "Le numéro de paiement est trop long.",
-      "error"
-    );
-
+    showMessage("Le numéro de paiement est trop long.", "error");
     return;
   }
 
   if (transactionReference.length > 120) {
-    showMessage(
-      "La référence de transaction est trop longue.",
-      "error"
-    );
-
+    showMessage("La référence de transaction est trop longue.", "error");
     return;
   }
 
@@ -1003,7 +711,6 @@ form.addEventListener("submit", async function(event) {
   button.textContent = "ENVOI EN COURS...";
 
   try {
-    // Refresh Firebase authentication before submission.
     await currentUser.reload();
 
     currentUser = auth.currentUser;
@@ -1017,16 +724,10 @@ form.addEventListener("submit", async function(event) {
     const tokenResult =
       await currentUser.getIdTokenResult(true);
 
-    validateVerifiedAccount(
-      currentUser,
-      userProfile,
-      tokenResult
-    );
+    validateVerifiedAccount(currentUser, tokenResult);
 
     const token = await currentUser.getIdToken(true);
 
-    // The Worker validates the Firebase token and profile,
-    // then creates the pending payment record server-side.
     const response = await fetch(
       WORKER_URL + "/registration-payment/submit",
       {
@@ -1071,10 +772,7 @@ form.addEventListener("submit", async function(event) {
     );
 
   } catch (error) {
-    console.error(
-      "PAYMENT SUBMISSION ERROR:",
-      error
-    );
+    console.error("PAYMENT SUBMISSION ERROR:", error);
 
     showMessage(
       friendlyError(error),
@@ -1088,7 +786,6 @@ form.addEventListener("submit", async function(event) {
     submitting = false;
   }
 });
-
 </script>
 
 </body>
