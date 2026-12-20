@@ -942,11 +942,9 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
   </aside>
 
-<!-- PART 2 STARTS HERE -->  <!-- MAIN CONTENT -->
+<!-- END PART 1 — CONTINUE WITH PART 2 -->  <!-- MAIN CONTENT -->
 
   <main class="main-content">
-
-    <!-- TOPBAR -->
 
     <header class="topbar">
 
@@ -957,7 +955,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         </button>
 
         <div class="topbar-title">
-          <h1>Admin Dashboard</h1>
+          <h1 id="topbarTitle">Admin Dashboard</h1>
           <p>Monitor and manage your GAEL TECH platform.</p>
         </div>
 
@@ -1026,6 +1024,15 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
           <div class="stat-card">
             <div class="stat-top">
+              <span class="stat-label">Pending Registration Payments</span>
+              <span class="stat-icon">FC</span>
+            </div>
+            <div class="stat-value" id="pendingRegistrationPayments">0</div>
+            <div class="stat-note">Payments waiting for admin review</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
               <span class="stat-label">Pending Tasks</span>
               <span class="stat-icon">▤</span>
             </div>
@@ -1066,12 +1073,10 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
               <span class="stat-icon">FC</span>
             </div>
             <div class="stat-value" id="registrationRevenue">N/A</div>
-            <div class="stat-note">Payment records unavailable</div>
+            <div class="stat-note">Confirmed registration payments</div>
           </div>
 
         </div>
-
-        <!-- RECENT USERS -->
 
         <div class="panel">
 
@@ -1087,7 +1092,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1104,7 +1108,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1118,7 +1121,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         <div class="page-heading">
           <div>
             <h2>User Management</h2>
-            <p>View, search, activate and suspend platform users.</p>
+            <p>View, search and suspend platform users. Account activation is handled by approved registration payments.</p>
           </div>
         </div>
 
@@ -1154,7 +1157,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1173,7 +1175,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1187,15 +1188,17 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         <div class="page-heading">
           <div>
             <h2>Registration Payments</h2>
-            <p>Registration payment monitoring.</p>
+            <p>Verify registration payments before activating member accounts.</p>
           </div>
+
+          <button class="action-btn" type="button" id="refreshPaymentsButton">
+            ↻ Refresh Payments
+          </button>
         </div>
 
         <div class="notice-box">
-          <strong>Registration payment records unavailable.</strong><br>
-          Your current Worker API does not expose registration payment
-          records or payment approval actions. This panel will not
-          display simulated payments or confirm unverified transactions.
+          <strong>Registration fee: 5,000 FC</strong><br>
+          Check the payment method, payer details and transaction reference against your actual mobile-money records before approving. Approval activates the registration through the secure Worker API. Never approve a payment based only on a screenshot or an unverified claim.
         </div>
 
         <div class="panel">
@@ -1203,34 +1206,55 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           <div class="panel-header">
             <div>
               <h3>Registration Payment Records</h3>
-              <p>Waiting for backend support.</p>
+              <p>Pending payments can be approved or rejected after verification.</p>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="toolbar">
+
+              <input
+                type="search"
+                id="paymentSearch"
+                class="search-input"
+                placeholder="Search name, email, UID or transaction reference..."
+              >
+
+              <select id="paymentStatusFilter" class="filter-select">
+                <option value="all">All Payments</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+
             </div>
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
-                  <th>User</th>
-                  <th>Payment Method</th>
+                  <th>Member</th>
+                  <th>Email</th>
+                  <th>Method</th>
+                  <th>Payer</th>
+                  <th>Payer Phone</th>
                   <th>Reference</th>
                   <th>Amount</th>
                   <th>Status</th>
                   <th>Date</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
 
               <tbody id="registrationPaymentsTable">
                 <tr>
-                  <td colspan="6" class="empty-state">
-                    Registration payment records are not currently
-                    available through the Worker API.
+                  <td colspan="10" class="empty-state">
+                    Loading registration payments...
                   </td>
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1250,9 +1274,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
         <div class="notice-box">
           <strong>Deposit records unavailable.</strong><br>
-          The current Worker API does not provide deposit records
-          or deposit approval actions. No deposit will be marked
-          as confirmed without verified backend information.
+          The current Worker API does not provide deposit records or deposit approval actions. No deposit will be marked as confirmed without verified backend information.
         </div>
 
         <div class="panel">
@@ -1265,7 +1287,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1286,7 +1307,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1305,9 +1325,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         </div>
 
         <div class="notice-box">
-          Withdrawal records and supported approval actions are
-          supplied by your connected Worker API. Review each request
-          before approving or rejecting it.
+          Withdrawal approval in this panel records an administrative review status only. It does not transfer money or guarantee that a payout has been sent. Verify and process any payout separately.
         </div>
 
         <div class="panel">
@@ -1320,7 +1338,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1342,7 +1359,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1362,9 +1378,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
         <div class="notice-box">
           <strong>Task review is not yet connected.</strong><br>
-          Your current Worker API does not expose task submission
-          records or task approval/rejection actions. No task will
-          be approved and no points will be credited from this panel.
+          Your current Worker API does not expose task submission records or task approval/rejection actions. No task will be approved and no points will be credited from this panel.
         </div>
 
         <div class="panel">
@@ -1377,7 +1391,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1397,7 +1410,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1425,7 +1437,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1445,7 +1456,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1465,8 +1475,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
         <div class="notice-box">
           <strong>Notifications are not connected to this Worker.</strong><br>
-          Your current Worker API does not expose notification
-          records or notification management actions.
+          Your current Worker API does not expose notification records or notification management actions.
         </div>
 
         <div class="panel">
@@ -1479,7 +1488,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1499,7 +1507,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1527,7 +1534,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -1546,7 +1552,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
                 </tr>
               </tbody>
             </table>
-
           </div>
 
         </div>
@@ -1564,7 +1569,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <div class="modal-box">
 
       <div class="modal-header">
-
         <h3>User Details</h3>
 
         <button
@@ -1573,7 +1577,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
           type="button"
           aria-label="Close"
         >×</button>
-
       </div>
 
       <div class="modal-content" id="userModalContent">
@@ -1586,13 +1589,13 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
 </div>
 
-<!-- PART 3 STARTS HERE --><!-- FIREBASE COMPAT LIBRARIES -->
+<!-- FIREBASE COMPAT LIBRARIES -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-<script>
+<!-- PART 2 ENDS HERE. PART 3 CONTINUES WITH THE MAIN SCRIPT. --><script>
 "use strict";
 
 /* ================= CONFIGURATION ================= */
@@ -1618,14 +1621,20 @@ const ADMIN_API =
 let auth = null;
 let database = null;
 let currentAdmin = null;
+
 let dashboardData = {
   users: [],
   referrals: [],
+  registrationPayments: [],
+  deposits: [],
   withdrawals: [],
+  tasks: [],
+  notifications: [],
   adminLogs: []
 };
 
 let dashboardLoading = false;
+let authCheckInProgress = false;
 
 try {
   if (!firebase.apps.length) {
@@ -1637,7 +1646,6 @@ try {
 
 } catch (error) {
   console.error("Firebase initialization failed:", error);
-  showLoginMessage("Firebase initialization failed. Check configuration.");
 }
 
 /* ================= DOM HELPERS ================= */
@@ -1648,7 +1656,6 @@ function getElement(id) {
 
 function showLoginMessage(message, success = false) {
   const element = getElement("loginMessage");
-
   if (!element) return;
 
   element.textContent = message;
@@ -1657,11 +1664,12 @@ function showLoginMessage(message, success = false) {
 
 function setLoginLoading(loading) {
   const button = getElement("loginButton");
-
   if (!button) return;
 
   button.disabled = loading;
-  button.textContent = loading ? "PLEASE WAIT..." : "LOGIN TO ADMIN PANEL";
+  button.textContent = loading
+    ? "PLEASE WAIT..."
+    : "LOGIN TO ADMIN PANEL";
 }
 
 /* ================= SAFE HTML ================= */
@@ -1681,8 +1689,10 @@ function formatDate(value) {
   let date;
 
   if (typeof value === "object") {
-    if (value.seconds) {
+    if (typeof value.seconds === "number") {
       date = new Date(value.seconds * 1000);
+    } else if (typeof value._seconds === "number") {
+      date = new Date(value._seconds * 1000);
     } else if (typeof value.toDate === "function") {
       date = value.toDate();
     } else {
@@ -1740,14 +1750,14 @@ function getRecordDate(record) {
 function toArray(value) {
   if (Array.isArray(value)) {
     return value.map((item, index) => ({
-      ...item,
+      ...(item && typeof item === "object" ? item : {}),
       id: item?.id || item?.uid || String(index)
     }));
   }
 
   if (value && typeof value === "object") {
     return Object.entries(value).map(([key, item]) => ({
-      ...(item || {}),
+      ...(item && typeof item === "object" ? item : {}),
       id: item?.id || item?.uid || key
     }));
   }
@@ -1764,10 +1774,6 @@ async function adminRequest(action = "", payload = null) {
 
   const token = await auth.currentUser.getIdToken(true);
 
-  const url = action
-    ? `${ADMIN_API}?action=${encodeURIComponent(action)}`
-    : ADMIN_API;
-
   const options = {
     method: payload ? "POST" : "GET",
     headers: {
@@ -1777,10 +1783,13 @@ async function adminRequest(action = "", payload = null) {
   };
 
   if (payload) {
-    options.body = JSON.stringify(payload);
+    options.body = JSON.stringify({
+      ...payload,
+      action: action || payload.action || ""
+    });
   }
 
-  const response = await fetch(url, options);
+  const response = await fetch(ADMIN_API, options);
 
   let result;
 
@@ -1805,7 +1814,6 @@ async function adminRequest(action = "", payload = null) {
 
 function setBackendStatus(message, type = "normal") {
   const box = getElement("backendStatus");
-
   if (!box) return;
 
   box.className = "notice-box";
@@ -1838,7 +1846,9 @@ if (loginForm) {
     const password = getElement("adminPassword").value;
 
     if (email !== ADMIN_EMAIL) {
-      showLoginMessage("This email is not authorized for administrator access.");
+      showLoginMessage(
+        "This email is not authorized for administrator access."
+      );
       return;
     }
 
@@ -1848,7 +1858,10 @@ if (loginForm) {
     try {
       await auth.signInWithEmailAndPassword(email, password);
 
-      showLoginMessage("Login successful. Verifying administrator access...", true);
+      showLoginMessage(
+        "Login successful. Verifying administrator access...",
+        true
+      );
 
     } catch (error) {
       console.error("Login error:", error);
@@ -1869,6 +1882,8 @@ if (loginForm) {
 if (auth) {
   auth.onAuthStateChanged(async function(user) {
 
+    if (authCheckInProgress) return;
+
     if (!user) {
       currentAdmin = null;
 
@@ -1887,17 +1902,15 @@ if (auth) {
       return;
     }
 
+    authCheckInProgress = true;
     currentAdmin = user;
 
     setLoginLoading(true);
     showLoginMessage("Verifying Worker authorization...", true);
 
     try {
-      /*
-       * The Worker verifies the Firebase token and administrator email.
-       * Its successful response confirms access.
-       */
-
+      // The Worker must independently verify the Firebase token
+      // and authorize the administrator email.
       await adminRequest();
 
       getElement("loginScreen").classList.add("hidden");
@@ -1922,10 +1935,13 @@ if (auth) {
         "error"
       );
 
+      currentAdmin = null;
       await auth.signOut();
-    }
 
-    setLoginLoading(false);
+    } finally {
+      authCheckInProgress = false;
+      setLoginLoading(false);
+    }
   });
 }
 
@@ -1953,24 +1969,18 @@ function showPage(pageId) {
 
   const title = target.querySelector(".page-heading h2");
 
-  if (title) {
-    getElement("topbarTitle")?.replaceChildren(
-      document.createTextNode(title.textContent)
-    );
+  if (title && getElement("topbarTitle")) {
+    getElement("topbarTitle").textContent = title.textContent;
   }
 
   closeSidebar();
 }
-
-/* NAV BUTTONS */
 
 document.querySelectorAll(".nav-btn").forEach(button => {
   button.addEventListener("click", function() {
     showPage(this.dataset.page);
   });
 });
-
-/* OVERVIEW VIEW ALL BUTTON */
 
 document.querySelectorAll("[data-goto]").forEach(button => {
   button.addEventListener("click", function() {
@@ -2005,6 +2015,7 @@ document.addEventListener("click", function(event) {
   if (
     sidebar.classList.contains("open") &&
     !sidebar.contains(event.target) &&
+    toggle &&
     !toggle.contains(event.target)
   ) {
     closeSidebar();
@@ -2031,16 +2042,31 @@ if (refreshButton) {
   });
 }
 
+const refreshPaymentsButton = getElement("refreshPaymentsButton");
+
+if (refreshPaymentsButton) {
+  refreshPaymentsButton.addEventListener("click", async function() {
+    if (!currentAdmin) return;
+
+    refreshPaymentsButton.disabled = true;
+    refreshPaymentsButton.textContent = "Loading...";
+
+    try {
+      await loadDashboard();
+    } finally {
+      refreshPaymentsButton.disabled = false;
+      refreshPaymentsButton.textContent = "↻ Refresh Payments";
+    }
+  });
+}
+
 /* ================= LOGOUT ================= */
 
 const logoutButton = getElement("logoutButton");
 
 if (logoutButton) {
   logoutButton.addEventListener("click", async function() {
-
-    if (!confirm("Are you sure you want to logout?")) {
-      return;
-    }
+    if (!confirm("Are you sure you want to logout?")) return;
 
     try {
       await auth.signOut();
@@ -2048,7 +2074,6 @@ if (logoutButton) {
       console.error("Logout error:", error);
       alert("Logout failed: " + error.message);
     }
-
   });
 }
 
@@ -2082,10 +2107,10 @@ document.addEventListener("keydown", function(event) {
   }
 });
 
-/* ================= END PART 3 ================= */
+/* ================= END PART 3 SCRIPT ================= */
 </script>
 
-<!-- PART 4 STARTS HERE --><script>
+<!-- PART 4 CONTINUES BELOW --><script>
 /* ================= DASHBOARD DATA ================= */
 
 async function loadDashboard() {
@@ -2102,15 +2127,18 @@ async function loadDashboard() {
 
     dashboardData.users = toArray(result.users);
     dashboardData.referrals = toArray(result.referrals);
+    dashboardData.registrationPayments = toArray(result.registrationPayments);
+    dashboardData.deposits = toArray(result.deposits);
     dashboardData.withdrawals = toArray(result.withdrawals);
+    dashboardData.tasks = toArray(result.tasks);
+    dashboardData.notifications = toArray(result.notifications);
     dashboardData.adminLogs = toArray(result.adminLogs);
 
     renderDashboard();
 
     setBackendStatus(
       "<strong>Backend connected successfully.</strong><br>" +
-      "Your Worker supplied user, referral, withdrawal and admin activity records. " +
-      "Other features remain unavailable until their API endpoints are implemented.",
+      "User, registration payment, referral, withdrawal and activity records have been loaded from the Worker.",
       "success"
     );
 
@@ -2125,6 +2153,8 @@ async function loadDashboard() {
 
     showTableMessage("recentUsersTable", 4, "Unable to load user records.");
     showTableMessage("usersTable", 6, "Unable to load user records.");
+    showTableMessage("registrationPaymentsTable", 10, "Unable to load registration payments.");
+    showTableMessage("depositsTable", 6, "Unable to load deposits.");
     showTableMessage("withdrawalsTable", 7, "Unable to load withdrawals.");
     showTableMessage("referralsTable", 5, "Unable to load referrals.");
     showTableMessage("adminLogsTable", 4, "Unable to load admin logs.");
@@ -2138,7 +2168,6 @@ async function loadDashboard() {
 
 function showTableMessage(tableId, columns, message) {
   const table = getElement(tableId);
-
   if (!table) return;
 
   table.innerHTML = `
@@ -2156,11 +2185,11 @@ function getStatusBadge(status) {
   let className = "pending";
 
   if (["active", "approved", "completed", "success"].includes(safeStatus)) {
-    className = "active";
+    className = "approved";
   }
 
   if (["suspended", "blocked", "rejected", "failed"].includes(safeStatus)) {
-    className = "suspended";
+    className = "rejected";
   }
 
   return `
@@ -2171,14 +2200,60 @@ function getStatusBadge(status) {
 }
 
 function getLatestRecords(records, limit = 10) {
-  return [...records]
-    .sort((a, b) => {
-      const dateA = new Date(getRecordDate(a) || 0).getTime();
-      const dateB = new Date(getRecordDate(b) || 0).getTime();
+  function timestamp(record) {
+    const value = getRecordDate(record);
 
-      return dateB - dateA;
-    })
+    if (!value) return 0;
+
+    if (typeof value === "object") {
+      if (typeof value.seconds === "number") return value.seconds * 1000;
+      if (typeof value._seconds === "number") return value._seconds * 1000;
+      if (typeof value.toDate === "function") return value.toDate().getTime();
+    }
+
+    const parsed = typeof value === "number"
+      ? value
+      : new Date(value).getTime();
+
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  return [...records]
+    .sort((a, b) => timestamp(b) - timestamp(a))
     .slice(0, limit);
+}
+
+function getPaymentStatus(payment) {
+  return String(
+    payment.status ||
+    payment.paymentStatus ||
+    "pending"
+  ).toLowerCase();
+}
+
+function getPaymentUid(payment) {
+  return String(
+    payment.uid ||
+    payment.userId ||
+    payment.memberUid ||
+    payment.id ||
+    ""
+  );
+}
+
+function getPaymentAmount(payment) {
+  return payment.amount ??
+    payment.amountFc ??
+    payment.amountFC ??
+    5000;
+}
+
+function getPaymentReference(payment) {
+  return payment.transactionReference ||
+    payment.reference ||
+    payment.transactionId ||
+    payment.transactionCode ||
+    "—";
 }
 
 /* ================= RENDER DASHBOARD ================= */
@@ -2187,15 +2262,10 @@ function renderDashboard() {
   renderStatistics();
   renderRecentUsers();
   renderUsers();
+  renderRegistrationPayments();
   renderWithdrawals();
   renderReferrals();
   renderAdminLogs();
-
-  showTableMessage(
-    "registrationPaymentsTable",
-    6,
-    "Registration payment records are not available through the current Worker API."
-  );
 
   showTableMessage(
     "depositsTable",
@@ -2222,6 +2292,7 @@ function renderStatistics() {
   const users = dashboardData.users;
   const referrals = dashboardData.referrals;
   const withdrawals = dashboardData.withdrawals;
+  const payments = dashboardData.registrationPayments;
 
   const activeUsers = users.filter(user =>
     getUserStatus(user) === "active"
@@ -2235,22 +2306,38 @@ function renderStatistics() {
     String(item.status || "pending").toLowerCase() === "pending"
   ).length;
 
+  const pendingPayments = payments.filter(payment =>
+    getPaymentStatus(payment) === "pending"
+  ).length;
+
+  const approvedPayments = payments.filter(payment =>
+    getPaymentStatus(payment) === "approved"
+  );
+
+  const revenue = approvedPayments.reduce((total, payment) => {
+    const amount = Number(getPaymentAmount(payment));
+    return total + (Number.isFinite(amount) ? amount : 0);
+  }, 0);
+
   getElement("totalUsers").textContent = users.length;
   getElement("activeUsers").textContent = activeUsers;
   getElement("pendingUsers").textContent = pendingUsers;
   getElement("pendingWithdrawals").textContent = pendingWithdrawals;
   getElement("totalReferrals").textContent = referrals.length;
 
+  getElement("pendingRegistrationPayments").textContent = pendingPayments;
+
   getElement("pendingTasks").textContent = "N/A";
   getElement("approvedTaskPoints").textContent = "N/A";
-  getElement("registrationRevenue").textContent = "N/A";
+
+  getElement("registrationRevenue").textContent =
+    formatMoney(revenue, "FC");
 }
 
 /* ================= RECENT USERS ================= */
 
 function renderRecentUsers() {
   const table = getElement("recentUsersTable");
-
   if (!table) return;
 
   const users = getLatestRecords(dashboardData.users, 8);
@@ -2274,7 +2361,6 @@ function renderRecentUsers() {
 
 function renderUsers() {
   const table = getElement("usersTable");
-
   if (!table) return;
 
   const search = (
@@ -2285,11 +2371,11 @@ function renderUsers() {
     getElement("userStatusFilter")?.value || "all";
 
   const filteredUsers = dashboardData.users.filter(user => {
-
     const searchable = [
       getUserName(user),
       getUserEmail(user),
       user.phone,
+      user.phoneNumber,
       user.uid,
       user.id
     ].join(" ").toLowerCase();
@@ -2309,21 +2395,17 @@ function renderUsers() {
   }
 
   table.innerHTML = filteredUsers.map(user => {
-
-    const uid = user.uid || user.id;
+    const uid = String(user.uid || user.id || "");
     const status = getUserStatus(user);
 
     const actionButton = status === "suspended"
-      ? `
-        <button
-          class="small-btn approve-btn"
-          onclick="changeUserStatus('${escapeHTML(uid)}','activate')"
-        >Activate</button>
-      `
+      ? `<span class="status-badge suspended">Suspended</span>`
       : `
         <button
           class="small-btn reject-btn"
-          onclick="changeUserStatus('${escapeHTML(uid)}','suspend')"
+          type="button"
+          data-action="suspendUser"
+          data-uid="${escapeHTML(uid)}"
         >Suspend</button>
       `;
 
@@ -2337,7 +2419,9 @@ function renderUsers() {
         <td>
           <button
             class="small-btn"
-            onclick="viewUser('${escapeHTML(uid)}')"
+            type="button"
+            data-action="viewUser"
+            data-uid="${escapeHTML(uid)}"
           >View</button>
 
           ${actionButton}
@@ -2347,10 +2431,7 @@ function renderUsers() {
   }).join("");
 }
 
-/* USER SEARCH */
-
 getElement("userSearch")?.addEventListener("input", renderUsers);
-
 getElement("userStatusFilter")?.addEventListener("change", renderUsers);
 
 /* ================= VIEW USER ================= */
@@ -2414,7 +2495,7 @@ function viewUser(uid) {
   getElement("userModal").classList.add("show");
 }
 
-/* ================= USER ACTIVATION / SUSPENSION ================= */
+/* ================= USER SUSPENSION ================= */
 
 async function changeUserStatus(uid, action) {
   if (!uid) {
@@ -2422,24 +2503,19 @@ async function changeUserStatus(uid, action) {
     return;
   }
 
-  const message = action === "activate"
-    ? "Activate this user account?"
-    : "Suspend this user account?";
+  if (action !== "suspend") {
+    alert("Account activation is only available through approved registration payments.");
+    return;
+  }
 
-  if (!confirm(message)) return;
+  if (!confirm("Are you sure you want to suspend this user account?")) {
+    return;
+  }
 
   try {
-    const result = await adminRequest(action, { uid });
+    await adminRequest("suspend", { uid });
 
-    if (result.success === false) {
-      throw new Error(result.message || "Action failed.");
-    }
-
-    alert(
-      action === "activate"
-        ? "User activated successfully."
-        : "User suspended successfully."
-    );
+    alert("User suspended successfully.");
 
     await loadDashboard();
 
@@ -2449,11 +2525,183 @@ async function changeUserStatus(uid, action) {
   }
 }
 
+/* ================= REGISTRATION PAYMENTS ================= */
+
+function renderRegistrationPayments() {
+  const table = getElement("registrationPaymentsTable");
+  if (!table) return;
+
+  const search = (
+    getElement("paymentSearch")?.value || ""
+  ).trim().toLowerCase();
+
+  const statusFilter =
+    getElement("paymentStatusFilter")?.value || "all";
+
+  const filteredPayments = dashboardData.registrationPayments.filter(payment => {
+    const searchable = [
+      payment.fullName,
+      payment.name,
+      payment.email,
+      payment.uid,
+      payment.userId,
+      payment.payerName,
+      payment.payerPhone,
+      payment.paymentMethod,
+      payment.method,
+      getPaymentReference(payment)
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = searchable.includes(search);
+
+    const matchesStatus =
+      statusFilter === "all" ||
+      getPaymentStatus(payment) === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  if (!filteredPayments.length) {
+    showTableMessage(
+      "registrationPaymentsTable",
+      10,
+      "No matching registration payment records found."
+    );
+    return;
+  }
+
+  table.innerHTML = getLatestRecords(filteredPayments, 500)
+    .map(payment => {
+      const status = getPaymentStatus(payment);
+      const uid = getPaymentUid(payment);
+
+      const member = payment.fullName ||
+        payment.name ||
+        payment.email ||
+        payment.uid ||
+        payment.userId ||
+        "Unknown User";
+
+      const email = payment.email ||
+        payment.userEmail ||
+        "—";
+
+      const method = payment.paymentMethod ||
+        payment.method ||
+        "—";
+
+      const payerName = payment.payerName || "—";
+      const payerPhone = payment.payerPhone || "—";
+      const reference = getPaymentReference(payment);
+      const amount = getPaymentAmount(payment);
+
+      let actions = "—";
+
+      if (status === "pending" && uid) {
+        actions = `
+          <button
+            class="small-btn approve-btn"
+            type="button"
+            data-action="approveRegistrationPayment"
+            data-uid="${escapeHTML(uid)}"
+          >Approve</button>
+
+          <button
+            class="small-btn reject-btn"
+            type="button"
+            data-action="rejectRegistrationPayment"
+            data-uid="${escapeHTML(uid)}"
+          >Reject</button>
+        `;
+      }
+
+      return `
+        <tr>
+          <td>${escapeHTML(member)}</td>
+          <td>${escapeHTML(email)}</td>
+          <td>${escapeHTML(method)}</td>
+          <td>${escapeHTML(payerName)}</td>
+          <td>${escapeHTML(payerPhone)}</td>
+          <td>${escapeHTML(reference)}</td>
+          <td>${escapeHTML(formatMoney(amount, "FC"))}</td>
+          <td>${getStatusBadge(status)}</td>
+          <td>${escapeHTML(formatDate(getRecordDate(payment)))}</td>
+          <td>${actions}</td>
+        </tr>
+      `;
+    }).join("");
+}
+
+getElement("paymentSearch")?.addEventListener(
+  "input",
+  renderRegistrationPayments
+);
+
+getElement("paymentStatusFilter")?.addEventListener(
+  "change",
+  renderRegistrationPayments
+);
+
+/* ================= PAYMENT APPROVAL / REJECTION ================= */
+
+async function reviewRegistrationPayment(uid, action) {
+  if (!uid) {
+    alert("Payment member UID is missing. No action was performed.");
+    return;
+  }
+
+  const payment = dashboardData.registrationPayments.find(item =>
+    getPaymentUid(item) === String(uid)
+  );
+
+  if (!payment) {
+    alert("Payment record could not be found. Refresh the dashboard.");
+    return;
+  }
+
+  if (getPaymentStatus(payment) !== "pending") {
+    alert("This payment is no longer pending. Refresh the dashboard.");
+    return;
+  }
+
+  const reference = getPaymentReference(payment);
+  const approve = action === "approveRegistrationPayment";
+
+  const message = approve
+    ? `Have you independently verified this 5,000 FC payment?\n\nReference: ${reference}\n\nApproving will activate the member through the Worker API.`
+    : `Are you sure you want to reject this registration payment?\n\nReference: ${reference}`;
+
+  if (!confirm(message)) return;
+
+  try {
+    const result = await adminRequest(action, { uid });
+
+    if (result.success === false) {
+      throw new Error(result.message || "Payment review failed.");
+    }
+
+    alert(
+      approve
+        ? "Registration payment approved. The Worker has processed the activation request."
+        : "Registration payment rejected."
+    );
+
+    await loadDashboard();
+
+  } catch (error) {
+    console.error("Registration payment review failed:", error);
+
+    alert(
+      "Payment review failed: " + error.message +
+      "\n\nRefresh the dashboard to check the current payment status."
+    );
+  }
+}
+
 /* ================= WITHDRAWALS ================= */
 
 function renderWithdrawals() {
   const table = getElement("withdrawalsTable");
-
   if (!table) return;
 
   if (!dashboardData.withdrawals.length) {
@@ -2465,7 +2713,6 @@ function renderWithdrawals() {
     dashboardData.withdrawals,
     100
   ).map(item => {
-
     const status = String(item.status || "pending").toLowerCase();
 
     const amount = item.amount ?? item.requestedAmount ?? 0;
@@ -2487,7 +2734,7 @@ function renderWithdrawals() {
       item.userId ||
       "Unknown User";
 
-    const withdrawalId = item.withdrawalId || item.id;
+    const withdrawalId = String(item.withdrawalId || item.id || "");
 
     let actions = "—";
 
@@ -2495,12 +2742,16 @@ function renderWithdrawals() {
       actions = `
         <button
           class="small-btn approve-btn"
-          onclick="updateWithdrawal('${escapeHTML(withdrawalId)}','approveWithdrawal')"
+          type="button"
+          data-action="approveWithdrawal"
+          data-withdrawal-id="${escapeHTML(withdrawalId)}"
         >Approve</button>
 
         <button
           class="small-btn reject-btn"
-          onclick="updateWithdrawal('${escapeHTML(withdrawalId)}','rejectWithdrawal')"
+          type="button"
+          data-action="rejectWithdrawal"
+          data-withdrawal-id="${escapeHTML(withdrawalId)}"
         >Reject</button>
       `;
     }
@@ -2516,7 +2767,6 @@ function renderWithdrawals() {
         <td>${actions}</td>
       </tr>
     `;
-
   }).join("");
 }
 
@@ -2529,24 +2779,18 @@ async function updateWithdrawal(withdrawalId, action) {
   const approve = action === "approveWithdrawal";
 
   const confirmation = approve
-    ? "Are you sure you want to approve this withdrawal?"
-    : "Are you sure you want to reject this withdrawal?";
+    ? "Approve this withdrawal review status? This does not send money."
+    : "Reject this withdrawal request?";
 
   if (!confirm(confirmation)) return;
 
   try {
-    const result = await adminRequest(action, {
-      withdrawalId
-    });
-
-    if (result.success === false) {
-      throw new Error(result.message || "Withdrawal action failed.");
-    }
+    await adminRequest(action, { withdrawalId });
 
     alert(
       approve
-        ? "Withdrawal approved successfully."
-        : "Withdrawal rejected successfully."
+        ? "Withdrawal review status approved. No money has been transferred."
+        : "Withdrawal request rejected."
     );
 
     await loadDashboard();
@@ -2561,7 +2805,6 @@ async function updateWithdrawal(withdrawalId, action) {
 
 function renderReferrals() {
   const table = getElement("referralsTable");
-
   if (!table) return;
 
   if (!dashboardData.referrals.length) {
@@ -2573,11 +2816,11 @@ function renderReferrals() {
     dashboardData.referrals,
     100
   ).map(item => {
-
     const referrer = item.referrerName ||
       item.referrerEmail ||
       item.referrerUid ||
       item.referrerId ||
+      item.sponsorUid ||
       "—";
 
     const referred = item.referredName ||
@@ -2588,7 +2831,6 @@ function renderReferrals() {
       "—";
 
     const level = item.level || item.referralLevel || "—";
-
     const status = item.status || "pending";
 
     return `
@@ -2600,7 +2842,6 @@ function renderReferrals() {
         <td>${escapeHTML(formatDate(getRecordDate(item)))}</td>
       </tr>
     `;
-
   }).join("");
 }
 
@@ -2608,7 +2849,6 @@ function renderReferrals() {
 
 function renderAdminLogs() {
   const table = getElement("adminLogsTable");
-
   if (!table) return;
 
   if (!dashboardData.adminLogs.length) {
@@ -2620,7 +2860,6 @@ function renderAdminLogs() {
     dashboardData.adminLogs,
     100
   ).map(item => {
-
     const action = item.action ||
       item.type ||
       item.event ||
@@ -2632,25 +2871,160 @@ function renderAdminLogs() {
       item.targetId ||
       "—";
 
-    const administrator = item.adminEmail ||
-      item.admin ||
-      item.email ||
-      ADMIN_EMAIL;
+          const administrator = item.adminEmail ||
+        item.admin ||
+        item.email ||
+        ADMIN_EMAIL;
 
-    return `
-      <tr>
-        <td>${escapeHTML(action)}</td>
-        <td>${escapeHTML(target)}</td>
-        <td>${escapeHTML(administrator)}</td>
-        <td>${escapeHTML(formatDate(getRecordDate(item)))}</td>
-      </tr>
-    `;
+      return `
+        <tr>
+          <td>${escapeHTML(administrator)}</td>
+          <td>${escapeHTML(item.action || item.type || "—")}</td>
+          <td>${escapeHTML(item.details || item.message || item.description || "—")}</td>
+          <td>${escapeHTML(formatDate(item.createdAt || item.timestamp || item.date))}</td>
+        </tr>
+      `;
+    }).join("");
 
-  }).join("");
-}
+    if (!logs.length) {
+      logsBody.innerHTML = `
+        <tr>
+          <td colspan="4" class="empty-state">No admin activity found.</td>
+        </tr>
+      `;
+    }
+  }
 
-/* ================= END ADMIN PANEL ================= */
+  /* =========================================
+     DASHBOARD REFRESH
+  ========================================= */
+
+  async function refreshDashboard() {
+    try {
+      await loadDashboard();
+      showToast("Dashboard refreshed successfully.", "success");
+    } catch (error) {
+      console.error("Dashboard refresh error:", error);
+      showToast("Unable to refresh dashboard.", "error");
+    }
+  }
+
+  /* =========================================
+     NAVIGATION
+  ========================================= */
+
+  function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+      page.style.display = "none";
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+      selectedPage.style.display = "block";
+    }
+
+    document.querySelectorAll("[data-page]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageId
+      );
+    });
+
+    const sidebar = document.getElementById("sidebar");
+
+    if (sidebar) {
+      sidebar.classList.remove("open");
+    }
+  }
+
+  /* =========================================
+     EVENT LISTENERS
+  ========================================= */
+
+  document.addEventListener("click", async event => {
+    const pageButton = event.target.closest("[data-page]");
+
+    if (pageButton) {
+      showPage(pageButton.dataset.page);
+      return;
+    }
+
+    const actionButton = event.target.closest("[data-action]");
+
+    if (actionButton) {
+      const action = actionButton.dataset.action;
+      const uid = actionButton.dataset.uid;
+
+      if (action === "refresh") {
+        await refreshDashboard();
+      }
+
+      if (action === "suspend-user" && uid) {
+        await changeUserStatus(uid, "suspended");
+      }
+
+      if (action === "approve-registration" && uid) {
+        await reviewRegistrationPayment(uid, "approveRegistrationPayment");
+      }
+
+      if (action === "reject-registration" && uid) {
+        await reviewRegistrationPayment(uid, "rejectRegistrationPayment");
+      }
+
+      if (action === "approve-withdrawal" && uid) {
+        await reviewWithdrawal(uid, "approveWithdrawal");
+      }
+
+      if (action === "reject-withdrawal" && uid) {
+        await reviewWithdrawal(uid, "rejectWithdrawal");
+      }
+    }
+  });
+
+  const refreshButton = document.getElementById("refreshButton");
+
+  if (refreshButton) {
+    refreshButton.addEventListener("click", refreshDashboard);
+  }
+
+  const searchInput = document.getElementById("userSearch");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", renderUsers);
+  }
+
+  const paymentSearch = document.getElementById("paymentSearch");
+
+  if (paymentSearch) {
+    paymentSearch.addEventListener("input", renderRegistrationPayments);
+  }
+
+  const paymentStatusFilter = document.getElementById("paymentStatusFilter");
+
+  if (paymentStatusFilter) {
+    paymentStatusFilter.addEventListener(
+      "change",
+      renderRegistrationPayments
+    );
+  }
+
+  /* =========================================
+     INITIALIZE ADMIN PANEL
+  ========================================= */
+
+  async function initializeAdminPanel() {
+    try {
+      await loadDashboard();
+      showPage("overview");
+    } catch (error) {
+      console.error("Admin initialization error:", error);
+      showToast("Unable to load the admin dashboard.", "error");
+    }
+  }
+
+  initializeAdminPanel();
+
 </script>
-
 </body>
 </html>
