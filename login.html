@@ -7,15 +7,21 @@
 <title>GAEL TECH | Connexion</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 :root{
-  --bg:#080808;
-  --panel:#111;
-  --gold:#d6ad55;
-  --lightgold:#f5d98b;
-  --muted:#929292;
-  --border:#44371f;
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --purple:#7c3aed;
+  --deep-purple:#6d28d9;
+  --light-purple:#ede5ff;
+  --muted:#77718a;
+  --border:#e9e3f5;
+  --text:#211b32;
 }
 
 body{
@@ -25,24 +31,223 @@ body{
   align-items:center;
   justify-content:center;
   font-family:Arial,sans-serif;
-  color:white;
+  color:var(--text);
   background:
-    radial-gradient(circle at 15% 15%,#79571930,transparent 35%),
-    radial-gradient(circle at 85% 85%,#79571920,transparent 35%),
-    var(--bg);
+    radial-gradient(circle at 15% 15%,#ede5ff,transparent 38%),
+    radial-gradient(circle at 85% 85%,#f2edff,transparent 38%),
+    #ffffff;
 }
 
 .container{
   width:100%;
-  max-width:450px;
+  max-width:460px;
   position:relative;
-  padding:35px 27px;
+  padding:35px 28px;
   border:1px solid var(--border);
   border-radius:20px;
-  background:linear-gradient(145deg,#191919,#0d0d0d);
-  box-shadow:0 20px 60px #000b,0 0 30px #d6ad5510;
+  background:#ffffff;
+  box-shadow:0 18px 50px rgba(83,45,145,.10);
   overflow:hidden;
 }
+
+.container:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:3px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--purple),
+    transparent
+  );
+}
+
+.logo{
+  text-align:center;
+  font-size:31px;
+  font-weight:900;
+  letter-spacing:4px;
+  color:var(--purple);
+}
+
+.logo span{
+  color:#211b32;
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:9px;
+  margin-bottom:30px;
+  line-height:1.5;
+}
+
+.badge{
+  width:max-content;
+  margin:0 auto 18px;
+  padding:7px 14px;
+  border:1px solid #ddd0ff;
+  border-radius:30px;
+  background:#f3edff;
+  color:var(--deep-purple);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+
+h2{
+  text-align:center;
+  font-size:25px;
+  color:#211b32;
+  margin-bottom:9px;
+}
+
+.description{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:27px;
+  line-height:1.6;
+}
+
+label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--deep-purple);
+  margin:18px 0 8px;
+  letter-spacing:.5px;
+}
+
+.input-box input{
+  width:100%;
+  padding:15px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  outline:none;
+  background:#ffffff;
+  color:#211b32;
+  font-size:14px;
+  transition:.25s;
+}
+
+.input-box input:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px #7c3aed15;
+}
+
+.input-box input::placeholder{
+  color:#aaa3b8;
+}
+
+button{
+  width:100%;
+  margin-top:26px;
+  padding:16px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(
+    90deg,
+    #7c3aed,
+    #6d28d9
+  );
+  color:white;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 6px 20px #7c3aed25;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 25px #7c3aed35;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.message{
+  display:none;
+  margin-top:18px;
+  padding:14px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.error{
+  display:block;
+  color:#b42318;
+  background:#fff1f0;
+  border:1px solid #ffc9c5;
+}
+
+.success{
+  display:block;
+  color:#16703a;
+  background:#edfff3;
+  border:1px solid #b8ebc8;
+}
+
+.links{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:23px;
+  font-size:12px;
+}
+
+a{
+  color:var(--purple);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+a:hover{
+  color:var(--deep-purple);
+  text-decoration:underline;
+}
+
+.footer{
+  text-align:center;
+  margin-top:30px;
+  font-size:11px;
+  color:#aaa3b8;
+  letter-spacing:1px;
+}
+
+@media(max-width:420px){
+
+  .container{
+    padding:29px 20px;
+  }
+
+  .logo{
+    font-size:27px;
+  }
+
+  h2{
+    font-size:23px;
+  }
+
+  .links{
+    justify-content:center;
+  }
+
+}
+</style>
 
 .container:before{
   content:"";
