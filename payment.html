@@ -326,6 +326,7 @@ button:disabled{
         <input
           id="payerName"
           type="text"
+          maxlength="100"
           placeholder="Entrez le nom complet du payeur"
           required>
       </div>
@@ -335,6 +336,7 @@ button:disabled{
         <input
           id="payerPhone"
           type="tel"
+          maxlength="25"
           placeholder="Entrez le numéro utilisé pour le paiement"
           required>
       </div>
@@ -344,6 +346,7 @@ button:disabled{
         <input
           id="transactionReference"
           type="text"
+          maxlength="120"
           placeholder="Entrez l'identifiant de la transaction"
           required>
       </div>
@@ -379,9 +382,7 @@ button:disabled{
     VÉRIFICATION SÉCURISÉE DES PAIEMENTS
   </div>
 
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
@@ -413,6 +414,7 @@ let currentUser = null;
 let userProfile = null;
 let alreadySubmitted = false;
 let profileLoaded = false;
+let submitting = false;
 
 function showMessage(text,type){
   message.textContent = text;
@@ -435,6 +437,18 @@ function showStatus(text){
   statusBox.append(icon,description);
 }
 
+function hideForm(){
+  form.style.display = "none";
+}
+
+function isAccountActivated(profile){
+  return (
+    String(profile.status || "").toLowerCase() === "active" ||
+    String(profile.registrationStatus || "").toLowerCase() === "approved" ||
+    String(profile.paymentStatus || "").toLowerCase() === "approved"
+  );
+}
+
 auth.onAuthStateChanged(async function(user){
 
   if(!user){
@@ -444,44 +458,55 @@ auth.onAuthStateChanged(async function(user){
 
   currentUser = user;
   button.disabled = true;
+  profileLoaded = false;
 
   try{
 
-    const userDoc = await db
-      .collection("users")
-      .doc(user.uid)
-      .get();
+    await user.reload();
+    currentUser = auth.currentUser;
 
-    if(!userDoc.exists){
+    if(!currentUser.emailVerified){
+      hideForm();
+
       showMessage(
-        "Le profil de votre compte est introuvable.",
+        "Veuillez d'abord vérifier votre adresse email avant de procéder au paiement.",
         "error"
       );
 
-      form.style.display = "none";
+      return;
+    }
+
+    const userDoc = await db
+      .collection("users")
+      .doc(currentUser.uid)
+      .get();
+
+    if(!userDoc.exists){
+      hideForm();
+
+      showMessage(
+        "Le profil de votre compte est introuvable. Veuillez contacter l'administration.",
+        "error"
+      );
+
       return;
     }
 
     userProfile = userDoc.data();
 
-    if(
-      userProfile.status === "active" &&
-      userProfile.paymentStatus === "approved"
-    ){
-      form.style.display = "none";
-      showStatus("Votre compte est déjà activé.");
-      return;
-    }
+    if(isAccountActivated(userProfile)){
+      hideForm();
 
-    if(userProfile.paymentStatus === "approved"){
-      form.style.display = "none";
-      showStatus("Votre paiement a déjà été approuvé.");
+      showStatus(
+        "Votre paiement a été approuvé et votre compte GAEL TECH est déjà activé."
+      );
+
       return;
     }
 
     const paymentDoc = await db
       .collection("registrationPayments")
-      .doc(user.uid)
+      .doc(currentUser.uid)
       .get();
 
     if(paymentDoc.exists){
@@ -490,7 +515,7 @@ auth.onAuthStateChanged(async function(user){
 
       if(payment.status === "pending"){
         alreadySubmitted = true;
-        form.style.display = "none";
+        hideForm();
 
         showStatus(
           "Votre confirmation de paiement a été envoyée. Elle est en attente de vérification par l'administration."
@@ -501,10 +526,10 @@ auth.onAuthStateChanged(async function(user){
 
       if(payment.status === "approved"){
         alreadySubmitted = true;
-        form.style.display = "none";
+        hideForm();
 
         showStatus(
-          "Votre paiement a été approuvé. L'activation de votre compte est en cours."
+          "Votre paiement a été approuvé. Votre compte est activé."
         );
 
         return;
@@ -526,7 +551,7 @@ auth.onAuthStateChanged(async function(user){
     console.error("ERREUR DE CHARGEMENT DU PAIEMENT:",error);
 
     showMessage(
-      "Impossible de charger vos informations de paiement. Veuillez actualiser la page.",
+      "Impossible de charger vos informations de paiement. Vérifiez votre connexion et actualisez la page.",
       "error"
     );
 
@@ -537,6 +562,8 @@ auth.onAuthStateChanged(async function(user){
 form.addEventListener("submit",async function(e){
 
   e.preventDefault();
+
+  if(submitting) return;
 
   if(!currentUser || !userProfile || !profileLoaded){
     showMessage(
@@ -579,6 +606,17 @@ form.addEventListener("submit",async function(e){
     return;
   }
 
+  if(
+    !currentUser.emailVerified
+  ){
+    showMessage(
+      "Votre adresse email doit être vérifiée avant de soumettre le paiement.",
+      "error"
+    );
+    return;
+  }
+
+  submitting = true;
   button.disabled = true;
   button.textContent = "ENVOI EN COURS...";
 
@@ -592,7 +630,9 @@ form.addEventListener("submit",async function(e){
 
     if(
       existing.exists &&
-      ["pending","approved"].includes(existing.data().status)
+      ["pending","approved"].includes(
+        String(existing.data().status || "").toLowerCase()
+      )
     ){
       alreadySubmitted = true;
 
@@ -628,8 +668,7 @@ form.addEventListener("submit",async function(e){
     });
 
     alreadySubmitted = true;
-
-    form.style.display = "none";
+    hideForm();
 
     showStatus(
       "Votre confirmation de paiement a été envoyée avec succès. Votre transaction est en attente de vérification par l'administration. Votre compte sera activé uniquement après approbation."
@@ -646,6 +685,10 @@ form.addEventListener("submit",async function(e){
 
     button.disabled = false;
     button.textContent = "ENVOYER MON PAIEMENT →";
+
+  }finally{
+
+    submitting = false;
 
   }
 
