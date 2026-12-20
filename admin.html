@@ -2101,10 +2101,15 @@ async function loadDashboard() {
     const result = await adminRequest();
 
     dashboardData.users = toArray(result.users);
-    dashboardData.referrals = toArray(result.referrals);
-    dashboardData.withdrawals = toArray(result.withdrawals);
-    dashboardData.adminLogs = toArray(result.adminLogs);
+dashboardData.referrals = toArray(result.referrals);
+dashboardData.withdrawals = toArray(result.withdrawals);
+dashboardData.adminLogs = toArray(result.adminLogs);
 
+registrationPaymentsAvailable =
+  Object.prototype.hasOwnProperty.call(result, "registrationPayments");
+
+dashboardData.registrationPayments =
+  toArray(result.registrationPayments);
     renderDashboard();
 
     setBackendStatus(
