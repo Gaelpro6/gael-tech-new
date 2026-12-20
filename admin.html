@@ -324,13 +324,18 @@ button {
   gap: 10px;
 }
 
-.admin-profile img {
+.admin-avatar {
   width: 39px;
   height: 39px;
   border-radius: 50%;
-  object-fit: cover;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  color: var(--gold);
   border: 2px solid var(--gold);
-  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .admin-profile span {
@@ -400,9 +405,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background:
-    linear-gradient(90deg,rgba(7,11,22,.97),rgba(7,11,22,.55)),
-    url("gael-tech-admin.jpg") center/cover;
+  background: linear-gradient(90deg,rgba(7,11,22,.97),rgba(16,26,45,.88));
   border: 1px solid rgba(244,198,94,.2);
   box-shadow: var(--shadow);
 }
@@ -587,9 +590,9 @@ tbody tr:hover {
 .status-failed {
   background: rgba(240,93,104,.12);
   color: #ff858e;
-}
+}/* SEARCH AND FILTERS */
 
-/* SEARCH AND FILTERS */.toolbar {
+.toolbar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -858,11 +861,7 @@ tbody tr:hover {
       <div class="topbar-right">
 
         <div class="admin-profile">
-          <img
-            src="gael-tech-admin.jpg"
-            alt="Administrator"
-            id="adminProfileImage"
-          >
+          <span class="admin-avatar" aria-label="Administrator">GT</span>
           <span id="loggedAdmin">Administrator</span>
         </div>
 
@@ -1180,9 +1179,9 @@ tbody tr:hover {
             </td>
           </tr>
         </tbody>
-      </table>    </div>
+      </table>
 
-  </div>
+    </div>  </div>
 
 </section>
 
@@ -2355,7 +2354,15 @@ function renderWithdrawals() {
 
 // ============================================
 // RENDER REFERRALS
-// ============================================  if (!referrals.length) {
+// ============================================
+
+function renderReferrals() {
+
+  const tbody = getElement("referralsTable");
+
+  if (!tbody) return;
+
+  const referrals = dashboardData.referrals;  if (!referrals.length) {
 
     tbody.innerHTML = `
       <tr>
@@ -2682,7 +2689,6 @@ function showPage(pageName) {
   }
 
   getElement("sidebar").classList.remove("open");
-
 }
 
 
