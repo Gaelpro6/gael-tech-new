@@ -281,9 +281,7 @@ a:hover{
     GAEL TECH © 2026 — ALL RIGHTS RESERVED
   </div>
 
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
@@ -365,7 +363,9 @@ function errorText(error){
     default:
       return error.message || "Une erreur est survenue.";
   }
-}form.addEventListener("submit",async function(e){
+}
+
+form.addEventListener("submit",async function(e){
 
   e.preventDefault();
 
@@ -384,6 +384,11 @@ function errorText(error){
 
   try{
 
+    // FIX: Keep the Firebase login session on this browser.
+    await auth.setPersistence(
+      firebase.auth.Auth.Persistence.LOCAL
+    );
+
     // STEP 1: Firebase authentication
     const result = await auth.signInWithEmailAndPassword(
       email,
@@ -397,7 +402,6 @@ function errorText(error){
     }
 
     // STEP 2: Administrator login
-    // The admin panel performs its own administrator authorization.
     if(user.email && user.email.toLowerCase() === ADMIN_EMAIL){
 
       showMessage(
@@ -409,7 +413,7 @@ function errorText(error){
       return;
     }
 
-    // STEP 3: Retrieve member profile with timeout
+    // STEP 3: Retrieve member profile
     let userDoc;
 
     try{
@@ -510,7 +514,6 @@ function errorText(error){
 
     console.error("GAEL TECH login error:",error);
 
-    // Sign out after a failed login/profile check
     if(auth.currentUser){
       try{
         await auth.signOut();
