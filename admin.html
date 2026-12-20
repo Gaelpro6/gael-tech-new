@@ -401,7 +401,8 @@ button {
   justify-content: space-between;
   gap: 20px;
   background:
-    linear-gradient(135deg,rgba(7,11,22,.97),rgba(16,26,45,.85));
+    linear-gradient(90deg,rgba(7,11,22,.97),rgba(7,11,22,.55)),
+    url("gael-tech-admin.jpg") center/cover;
   border: 1px solid rgba(244,198,94,.2);
   box-shadow: var(--shadow);
 }
@@ -588,9 +589,7 @@ tbody tr:hover {
   color: #ff858e;
 }
 
-/* SEARCH AND FILTERS */
-
-.toolbar {
+/* SEARCH AND FILTERS */.toolbar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -645,7 +644,9 @@ tbody tr:hover {
 .action-view {
   color: #8ebdff;
   background: rgba(76,154,255,.13);
-}/* RESPONSIVE */
+}
+
+/* RESPONSIVE */
 
 @media(max-width:1100px) {
   .stats-grid {
@@ -857,7 +858,11 @@ tbody tr:hover {
       <div class="topbar-right">
 
         <div class="admin-profile">
-          <div class="logo-mark">G</div>
+          <img
+            src="gael-tech-admin.jpg"
+            alt="Administrator"
+            id="adminProfileImage"
+          >
           <span id="loggedAdmin">Administrator</span>
         </div>
 
@@ -1175,9 +1180,7 @@ tbody tr:hover {
             </td>
           </tr>
         </tbody>
-      </table>
-
-    </div>
+      </table>    </div>
 
   </div>
 
@@ -1289,7 +1292,8 @@ tbody tr:hover {
           rows="5"
           placeholder="Write your notification..."
           disabled
-          style="            width:100%;
+          style="
+            width:100%;
             padding:14px;
             border-radius:11px;
             outline:none;
@@ -1733,57 +1737,43 @@ async function getAuthToken() {
 async function apiGet() {
 
   const token = await getAuthToken();
-  let response;
 
-  try {
-    response = await fetch(ADMIN_API_URL, {
-      method: "GET",
-      mode: "cors",
-      cache: "no-store",
-      credentials: "omit",
-      headers: {
-        "Authorization": "Bearer " + token,
-        "Accept": "application/json"
-      }
-    });
-  } catch (error) {
-    console.error("GAEL TECH Admin API network/CORS error:", error);
-    throw new Error(
-      "Firebase sign-in succeeded, but the browser could not reach the Admin API. Check the Worker CORS settings for https://gaelpro1.github.io and confirm the Worker is deployed. Details: " + (error.message || "Network request failed")
-    );
-  }
+  const response = await fetch(ADMIN_API_URL, {
+
+    method: "GET",
+
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/json"
+    }
+
+  });
 
   let result;
-  const responseText = await response.text();
 
   try {
-    result = responseText ? JSON.parse(responseText) : {};
+    result = await response.json();
   } catch {
-    throw new Error(
-      "The Admin API returned a non-JSON response (HTTP " + response.status + "). Check the Worker deployment and logs."
-    );
+    throw new Error("The server returned an invalid response.");
   }
 
   if (!response.ok || result.success === false) {
-    const apiError = new Error(
-      result.error || result.message || "Unable to load administrator data. HTTP " + response.status
+
+    throw new Error(
+      result.error ||
+      result.message ||
+      "Unable to load administrator data."
     );
-    apiError.status = response.status;
-    throw apiError;
+
   }
 
   if (result.role && result.role !== "admin") {
-    const roleError = new Error("Administrator access is required.");
-    roleError.status = 403;
-    throw roleError;
+    throw new Error("Administrator access is required.");
   }
 
   return result;
 
-}
-
-
-// ============================================
+}// ============================================
 // API POST
 // ============================================
 
@@ -1901,26 +1891,17 @@ async function loadDashboard() {
 
   } catch (error) {
 
-    console.error("Dashboard/API error:", error);
+    console.error("Dashboard API error:", error);
 
-    const message = error && error.message
-      ? error.message
-      : "Unable to access administrator dashboard.";
+    // Keep the signed-in administrator on the dashboard.
+    // An API/network error must not send the user back to login.
+    showDashboardScreen();
 
-    // Keep the authenticated session visible when the API is temporarily
-    // unavailable. Returning to the login screen here can leave the user
-    // signed in but unable to submit the login form again.
-    const isAuthorizationError =
-      error && (error.status === 401 || error.status === 403);
-
-    if (isAuthorizationError) {
-      await auth.signOut();
-      showLoginScreen();
-      showStatus("loginStatus", message, true);
-    } else {
-      showDashboardScreen();
-      setText("dashboardStatus", "API CONNECTION ERROR: " + message);
-    }
+    setText(
+      "dashboardStatus",
+      "Dashboard opened, but server data could not be loaded: " +
+      (error.message || "Unknown server error")
+    );
 
   } finally {
 
@@ -1937,7 +1918,9 @@ async function loadDashboard() {
 
 function renderDashboard() {
 
-  renderStatistics();  renderRecentUsers();
+  renderStatistics();
+
+  renderRecentUsers();
 
   renderUsers();
 
@@ -2372,17 +2355,7 @@ function renderWithdrawals() {
 
 // ============================================
 // RENDER REFERRALS
-// ============================================
-
-function renderReferrals() {
-
-  const tbody = getElement("referralsTable");
-
-  if (!tbody) return;
-
-  const referrals = dashboardData.referrals;
-
-  if (!referrals.length) {
+// ============================================  if (!referrals.length) {
 
     tbody.innerHTML = `
       <tr>
@@ -2584,7 +2557,10 @@ getElement("profileModal").addEventListener("click", event => {
   if (event.target.id === "profileModal") {
     getElement("profileModal").classList.add("hidden");
   }
-});// ============================================
+});
+
+
+// ============================================
 // USER ACTIONS
 // ============================================
 
@@ -2706,6 +2682,7 @@ function showPage(pageName) {
   }
 
   getElement("sidebar").classList.remove("open");
+
 }
 
 
@@ -2940,38 +2917,19 @@ auth.onAuthStateChanged(async user => {
 
     currentAdmin = user;
 
-    // Refresh the Firebase user profile before requesting a token so the
-    // Worker receives the latest email_verified claim.
-    try {
-      await user.reload();
-    } catch (refreshError) {
-      console.warn("Could not refresh Firebase user profile:", refreshError);
-    }
-
-    const activeUser = auth.currentUser || user;
-
     setText(
       "loggedAdmin",
-      activeUser.email || "Administrator"
+      user.email || "Administrator"
     );
 
-    if (!activeUser.emailVerified) {
-      showLoginScreen();
-      showStatus(
-        "loginStatus",
-        "Your Firebase email address is not verified. Verify the email first, then sign in again. The Admin API requires a verified email address.",
-        true
-      );
-      return;
-    }
-
     showDashboardScreen();
+
     await loadDashboard();
 
   } else {
 
     currentAdmin = null;
-    dashboardLoading = false;
+
     showLoginScreen();
 
   }
