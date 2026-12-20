@@ -63,8 +63,88 @@ function normalizeArray(v){if(Array.isArray(v))return v;if(v&&typeof v==="object
 function timestamp(v){if(!v)return 0;if(typeof v==="number")return v<1e12?v*1000:v;if(typeof v==="string"){const n=Date.parse(v);return Number.isFinite(n)?n:0}if(typeof v==="object"){if(typeof v.toMillis==="function")return v.toMillis();if(v.seconds!=null)return Number(v.seconds)*1000;if(v._seconds!=null)return Number(v._seconds)*1000}return 0}
 function dateValue(v){const n=timestamp(v);return n?new Date(n).toLocaleString():"—"}
 function getUserStatus(u){const s=String(u.status||u.accountStatus||u.account_status||"").toLowerCase();const p=String(u.paymentStatus||u.payment_status||"").toLowerCase();if(u.suspended===true||["suspended","blocked"].includes(s))return "suspended";if(["unpaid","pending","rejected"].includes(p))return "pending";if(["pending","awaiting_payment","unverified"].includes(s))return "pending";if(["active","approved"].includes(s)&&(!p||p==="approved"))return "active";return s||"pending"}function statusBadge(s){const v=String(s||"unknown").toLowerCase();let c="status-pending";if(["active","approved","completed","paid"].includes(v))c="status-active";if(["suspended","rejected","failed","unpaid"].includes(v))c="status-suspended";return `<span class="status-badge ${c}">${escapeHTML(v)}</span>`}
-async function getAuthToken(forceRefresh=false){if(!auth.currentUser)throw new Error("Please sign in again.");return auth.currentUser.getIdToken(forceRefresh)}
-async function requestAPI(method="GET",body=null){
+
+async function getAuthToken(forceRefresh = false) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Your Firebase session is unavailable. Please sign in again.");
+  }
+
+  return await user.getIdToken(forceRefresh);
+}
+
+async function requestAPI(method = "GET", body = null) {
+  async function sendRequest(forceRefresh) {
+    const token = await getAuthToken(forceRefresh);
+
+    let response;
+
+    try {
+      response = await fetch(ADMIN_API_URL, {
+        method,
+        mode: "cors",
+        cache: "no-store",
+        credentials: "omit",
+        headers: {
+          Authorization: "Bearer " + token,
+          Accept: "application/json",
+          ...(body ? { "Content-Type": "application/json" } : {})
+        },
+        ...(body ? { body: JSON.stringify(body) } : {})
+      });
+    } catch (error) {
+      throw new Error(
+        "Cannot reach the Admin API. Check your internet connection and Worker deployment."
+      );
+    }
+
+    const raw = await response.text();
+    let result;
+
+    try {
+      result = raw ? JSON.parse(raw) : {};
+    } catch {
+      throw new Error(
+        "The Admin API returned invalid JSON. HTTP " + response.status
+      );
+    }
+
+    return { response, result };
+  }
+
+  let { response, result } = await sendRequest(false);
+
+  // Refresh the Firebase token and retry once after HTTP 401.
+  if (response.status === 401 && auth.currentUser) {
+    ({ response, result } = await sendRequest(true));
+  }
+
+  if (!response.ok || result.success === false) {
+    const error = new Error(
+      result.error ||
+      result.message ||
+      "Admin API request failed. HTTP " + response.status
+    );
+
+    error.status = response.status;
+    throw error;
+  }
+
+  if (result.role && result.role !== "admin") {
+    const error = new Error("Administrator access is required.");
+    error.status = 403;
+    throw error;
+  }
+
+  return result;
+}
+
+const apiGet = () => requestAPI("GET");
+
+const apiPost = (action, payload = {}) =>
+  requestAPI("POST", { action, ...payload });
+
   async function sendRequest(forceRefresh){
     const token=await getAuthToken(forceRefresh);
     let response;
@@ -86,8 +166,50 @@ async function requestAPI(method="GET",body=null){
 const apiGet=()=>requestAPI("GET");const apiPost=(action,payload={})=>requestAPI("POST",{action,...payload});
 function showLoginScreen(){$("loginScreen").classList.remove("hidden");$("dashboardScreen").classList.add("hidden")};function showDashboardScreen(){$("loginScreen").classList.add("hidden");$("dashboardScreen").classList.remove("hidden")}
 function applyData(r){dashboardData={users:normalizeArray(r.users),referrals:normalizeArray(r.referrals),withdrawals:normalizeArray(r.withdrawals),adminLogs:normalizeArray(r.adminLogs||r.auditLogs),registrationPayments:normalizeArray(r.registrationPayments),deposits:normalizeArray(r.deposits),notifications:normalizeArray(r.notifications),transactions:normalizeArray(r.transactions)};}
-async function loadDashboard(){if(dashboardLoading)return;dashboardLoading=true;text("dashboardStatus","Connecting to GAEL TECH Admin API...");try{const r=await apiGet();applyData(r);renderDashboard();showDashboardScreen();text("dashboardStatus","Connected securely to GAEL TECH Admin API v4.3.2.")}catch(e){console.error(e);if(e.status===401||e.status===403){await auth.signOut();showLoginScreen();showStatus("loginStatus",e.message,true)}else{showDashboardScreen();text("dashboardStatus","API CONNECTION ERROR: "+e.message)}}finally{dashboardLoading=false}}
-async function refreshDashboard(){const r=await apiGet();applyData(r);renderDashboard();text("dashboardStatus","Data refreshed successfully.")}
+
+async function loadDashboard() {
+  if (dashboardLoading) return;
+
+  dashboardLoading = true;
+
+  text("dashboardStatus", "Connecting to GAEL TECH Admin API...");
+
+  try {
+    const result = await apiGet();
+
+    dashboardData = {
+      users: normalizeArray(result.users),
+      referrals: normalizeArray(result.referrals),
+      withdrawals: normalizeArray(result.withdrawals),
+      adminLogs: normalizeArray(
+        result.adminLogs || result.auditLogs
+      )
+    };
+
+    renderDashboard();
+    showDashboardScreen();
+
+    text(
+      "dashboardStatus",
+      "Connected successfully to GAEL TECH Admin API."
+    );
+
+  } catch (error) {
+    console.error("Dashboard/API error:", error);
+
+    // Do not destroy a valid Firebase login because an API request failed.
+    showDashboardScreen();
+
+    text(
+      "dashboardStatus",
+      "API ERROR: " + (error.message || "Unable to load dashboard data.")
+    );
+
+  } finally {
+    dashboardLoading = false;
+  }
+}
+  
 function renderDashboard(){renderStatistics();renderRecentUsers();renderUsers();renderRegistrationPayments();renderDeposits();renderWithdrawals();renderReferrals();renderNotifications();renderLogs()}
 function renderStatistics(){const u=dashboardData.users;const pendingPayments=dashboardData.registrationPayments.filter(p=>String(p.status||"pending").toLowerCase()==="pending").length;text("totalUsers",u.length);text("activeUsers",u.filter(x=>getUserStatus(x)==="active").length);text("pendingUsers",u.filter(x=>getUserStatus(x)==="pending").length);text("suspendedUsers",u.filter(x=>getUserStatus(x)==="suspended").length);text("totalReferrals",dashboardData.referrals.length);text("totalWithdrawals",dashboardData.withdrawals.length);text("pendingRegistrationPayments",pendingPayments);text("pendingPaymentNav",pendingPayments?String(pendingPayments):"");text("totalDeposits",dashboardData.deposits.length);text("usersCount",u.length+" users found");text("registrationPaymentsCount",dashboardData.registrationPayments.length+" requests");text("depositsCount",dashboardData.deposits.length+" records");text("withdrawalsCount",dashboardData.withdrawals.length+" requests");text("referralsCount",dashboardData.referrals.length+" referral records");text("notificationsCount",dashboardData.notifications.length+" records");text("logsCount",dashboardData.adminLogs.length+" records")}
 function userName(u){return u.name||u.fullName||u.username||u.email||"User"}function userId(u){return u.uid||u.userId||u.id||""}function created(u){return u.createdAt||u.created_at||u.registrationDate||u.submittedAt||u.timestamp}
