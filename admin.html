@@ -503,10 +503,7 @@ function openUserModal(uid) {
 function closeUserModal() { $("userModal").classList.add("hidden"); }
 $("closeUserModal").addEventListener("click", closeUserModal);
 $("modalCloseButton").addEventListener("click", closeUserModal);
-    const result = preloadedResult || await apiRequest("GET");
-      </div>
 
-<script>
 document.addEventListener("click", async event => {
   const viewButton = event.target.closest("[data-view-user]");
   if (viewButton) { openUserModal(viewButton.dataset.viewUser); return; }
