@@ -146,7 +146,9 @@ td{color:#ddd}tbody tr:hover{background:#191919}
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="brand-icon">GT</div>
-        <div><h2>GAEL TECH</h2><small>ADMIN CONTROL</small></div>      <nav class="sidebar-menu" aria-label="Admin navigation">
+        <div><h2>GAEL TECH</h2><small>ADMIN CONTROL</small></div>
+      </div>
+      <nav class="sidebar-menu" aria-label="Admin navigation">
         <p class="menu-label">MAIN MENU</p>
         <button class="nav-item active" data-page="overview"><span>▦</span>Overview</button>
         <button class="nav-item" data-page="users"><span>♙</span>Users</button>
@@ -165,9 +167,7 @@ td{color:#ddd}tbody tr:hover{background:#191919}
         <button id="logoutBtn" class="logout-btn">↪ Sign Out</button>
       </div>
     </aside>
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <main class="main-content">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>    <main class="main-content">
       <header class="topbar">
         <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation">☰</button>
         <div><h1 id="pageTitle">Overview</h1><p>Welcome to your GAEL TECH control center.</p></div>
@@ -248,57 +248,116 @@ const firebaseConfig = {
   messagingSenderId: "530378369290",
   appId: "1:530378369290:web:156477ce36fbe522e3b2f3"
 };
+
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const API_URL = "https://gael-tech-admin-v4.gaelmpango080.workers.dev/admin";
+
 let currentUser = null;
 let allUsers = [];
 let isLoading = false;
+
 const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[c]));
 }
+
 function formatDate(value) {
   if (value === null || value === undefined || value === "") return "—";
+
   let date;
-  if (typeof value === "object" && value.seconds) date = new Date(value.seconds * 1000);
-  else if (typeof value === "number" || (typeof value === "string" && /^\d{10,13}$/.test(value))) {
-    const n = Number(value); date = new Date(n < 1e12 ? n * 1000 : n);
-  } else date = new Date(value);  return Number.isNaN(date.getTime()) ? escapeHTML(typeof value === "object" ? "—" : value) : date.toLocaleString();
+
+  if (typeof value === "object" && value.seconds) {
+    date = new Date(value.seconds * 1000);
+  } else if (typeof value === "number" || (typeof value === "string" && /^\d{10,13}$/.test(value))) {
+    const n = Number(value);
+    date = new Date(n < 1e12 ? n * 1000 : n);
+  } else {
+    date = new Date(value);
+  }
+
+  return Number.isNaN(date.getTime())
+    ? escapeHTML(typeof value === "object" ? "—" : value)
+    : date.toLocaleString();
 }
+
 function getStatus(item) {
-  return String(item?.status || item?.accountStatus || (item?.suspended ? "suspended" : "active")).toLowerCase();
+  return String(
+    item?.status ||
+    item?.accountStatus ||
+    (item?.suspended ? "suspended" : "active")
+  ).toLowerCase();
 }
+
 function statusBadge(status) {
   const s = String(status || "unknown").toLowerCase();
   let cls = "badge-neutral";
+
   if (["active","approved","completed","paid"].includes(s)) cls = "badge-success";
   if (["suspended","rejected","failed","cancelled"].includes(s)) cls = "badge-danger";
   if (["pending","processing"].includes(s)) cls = "badge-warning";
+
   return `<span class="status-badge ${cls}">${escapeHTML(s)}</span>`;
 }
+
 function showMessage(message, type = "success") {
-  const box = $("globalMessage"); if (!box) return;
-  box.textContent = message; box.className = `global-message ${type}`; box.classList.remove("hidden");
-  clearTimeout(showMessage.timer); showMessage.timer = setTimeout(() => box.classList.add("hidden"), 5000);
+  const box = $("globalMessage");
+  if (!box) return;
+
+  box.textContent = message;
+  box.className = `global-message ${type}`;
+  box.classList.remove("hidden");
+
+  clearTimeout(showMessage.timer);
+  showMessage.timer = setTimeout(() => box.classList.add("hidden"), 5000);
 }
-function showLoginError(message) { $("loginError").textContent = message; }
-function hideLoginError() { $("loginError").textContent = ""; }
+
+function showLoginError(message) {
+  $("loginError").textContent = message;
+}
+
+function hideLoginError() {
+  $("loginError").textContent = "";
+}
 
 async function apiRequest(method = "GET", body = null) {
   if (!currentUser) throw new Error("Please sign in again.");
-  const token = await currentUser.getIdToken();
-  const options = {method, headers: {"Authorization": `Bearer ${token}`, "Content-Type": "application/json"}};
-  if (body) options.body = JSON.stringify(body);
-  const response = await fetch(API_URL, options);
-  let result;
-  try { result = await response.json(); } catch { throw new Error("The server returned an invalid response."); }
-  if (!response.ok || result.success === false) throw new Error(result.message || result.error || `Server error: ${response.status}`);
-  return result;
-}
 
-$("loginForm").addEventListener("submit", async event => {
+  const token = await currentUser.getIdToken();
+
+  const options = {
+    method,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (body) options.body = JSON.stringify(body);
+
+  const response = await fetch(API_URL, options);
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The server returned an invalid response.");
+  }
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || result.error || `Server error: ${response.status}`);
+  }
+
+  return result;
+}$("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   hideLoginError();
 
@@ -315,7 +374,6 @@ $("loginForm").addEventListener("submit", async event => {
   button.textContent = "SIGNING IN...";
 
   try {
-    // Clear any stale session so Firebase emits a fresh sign-in state change.
     if (auth.currentUser) await signOut(auth);
     await signInWithEmailAndPassword(auth, email, password);
   } catch (error) {
@@ -329,6 +387,7 @@ $("loginForm").addEventListener("submit", async event => {
       "auth/unauthorized-domain": "This website domain is not authorized in Firebase.",
       "auth/operation-not-allowed": "Email/password login is not enabled in Firebase."
     };
+
     showLoginError(messages[error.code] || error.message || "Login failed.");
   } finally {
     button.disabled = false;
@@ -337,6 +396,7 @@ $("loginForm").addEventListener("submit", async event => {
 });
 
 let authCheckInProgress = false;
+
 onAuthStateChanged(auth, async user => {
   currentUser = user;
 
@@ -346,7 +406,6 @@ onAuthStateChanged(auth, async user => {
     return;
   }
 
-  // Do not reveal the admin dashboard until the Worker confirms admin access.
   $("loginScreen").classList.remove("hidden");
   $("dashboardScreen").classList.add("hidden");
   hideLoginError();
@@ -356,19 +415,27 @@ onAuthStateChanged(auth, async user => {
 
   try {
     const result = await apiRequest("GET");
+
     if (result.success !== true || result.role !== "admin") {
       throw new Error(result.message || "Administrator access denied.");
     }
 
     await loadDashboard(result);
+
     $("sidebarAdminEmail").textContent = user.email || "Authorized access";
     $("dashboardScreen").classList.remove("hidden");
     $("loginScreen").classList.add("hidden");
+
   } catch (error) {
     currentUser = null;
-    try { await signOut(auth); } catch (_) {}
+
+    try {
+      await signOut(auth);
+    } catch (_) {}
+
     $("loginScreen").classList.remove("hidden");
     $("dashboardScreen").classList.add("hidden");
+
     showLoginError(error.message || "Unable to verify administrator access.");
   } finally {
     authCheckInProgress = false;
@@ -377,119 +444,228 @@ onAuthStateChanged(auth, async user => {
 
 $("logoutBtn").addEventListener("click", async () => {
   if (!confirm("Are you sure you want to sign out?")) return;
-  try { await signOut(auth); } catch (error) { showMessage(error.message, "error"); }
+
+  try {
+    await signOut(auth);
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
 });
 
+/* Corrected dashboard loader: result is now declared before use. */
 async function loadDashboard(preloadedResult = null) {
   if (isLoading) return;
+
   isLoading = true;
-  try {    allUsers = Array.isArray(result.users) ? result.users : [];
-    const withdrawals = Array.isArray(result.withdrawals) ? result.withdrawals : [];
-    const referrals = Array.isArray(result.referrals) ? result.referrals : [];
+
+  try {
+    const result = preloadedResult || await apiRequest("GET");
+
+    allUsers = Array.isArray(result.users) ? result.users : [];
+
+    const withdrawals = Array.isArray(result.withdrawals)
+      ? result.withdrawals
+      : [];
+
+    const referrals = Array.isArray(result.referrals)
+      ? result.referrals
+      : [];
+
     renderStatistics(result, withdrawals, referrals);
-    const recent = Array.isArray(result.recentUsers) ? result.recentUsers : [...allUsers].slice(0,5);
+
+    const recent = Array.isArray(result.recentUsers)
+      ? result.recentUsers
+      : [...allUsers].slice(0, 5);
+
     renderRecentUsers(recent);
     renderUsers(allUsers);
     renderWithdrawals(withdrawals);
     renderReferrals(referrals);
-    renderLogs(Array.isArray(result.adminLogs) ? result.adminLogs : (Array.isArray(result.auditLogs) ? result.auditLogs : []));
+
+    renderLogs(
+      Array.isArray(result.adminLogs)
+        ? result.adminLogs
+        : (Array.isArray(result.auditLogs) ? result.auditLogs : [])
+    );
+
     $("lastUpdated").textContent = formatDate(result.lastUpdated || Date.now());
+
   } catch (error) {
     showMessage(error.message || "Unable to load dashboard.", "error");
     throw error;
-  } finally { isLoading = false; }
+  } finally {
+    isLoading = false;
+  }
 }
 
 function renderStatistics(data, withdrawals, referrals) {
   const stats = data.stats || {};
-  const activeCount = allUsers.filter(u => getStatus(u) === "active").length;
-  const suspendedCount = allUsers.filter(u => getStatus(u) === "suspended").length;
+
+  const activeCount = allUsers.filter(
+    u => getStatus(u) === "active"
+  ).length;
+
+  const suspendedCount = allUsers.filter(
+    u => getStatus(u) === "suspended"
+  ).length;
+
   $("totalUsers").textContent = stats.totalUsers ?? allUsers.length;
   $("activeUsers").textContent = stats.activeUsers ?? activeCount;
   $("suspendedUsers").textContent = stats.suspendedUsers ?? suspendedCount;
   $("totalReferrals").textContent = stats.totalReferrals ?? referrals.length;
   $("totalWithdrawals").textContent = stats.totalWithdrawals ?? withdrawals.length;
 }
+
 function renderRecentUsers(users) {
   const table = $("recentUsersTable");
-  if (!users.length) { table.innerHTML = `<tr><td colspan="4" class="empty-state">No users found.</td></tr>`; return; }
+
+  if (!users.length) {
+    table.innerHTML = `<tr><td colspan="4" class="empty-state">No users found.</td></tr>`;
+    return;
+  }
+
   table.innerHTML = users.map(user => {
     const name = user.name || user.fullName || user.displayName || "Unknown User";
-    return `<tr><td>${escapeHTML(name)}</td><td>${escapeHTML(user.email || "—")}</td><td>${statusBadge(getStatus(user))}</td><td>${formatDate(user.createdAt || user.dateCreated || user.created_at)}</td></tr>`;
+
+    return `<tr>
+      <td>${escapeHTML(name)}</td>
+      <td>${escapeHTML(user.email || "—")}</td>
+      <td>${statusBadge(getStatus(user))}</td>
+      <td>${formatDate(user.createdAt || user.dateCreated || user.created_at)}</td>
+    </tr>`;
   }).join("");
 }
+
 function renderUsers(users) {
   const table = $("usersTable");
-  if (!users.length) { table.innerHTML = `<tr><td colspan="6" class="empty-state">No users found.</td></tr>`; return; }
+
+  if (!users.length) {
+    table.innerHTML = `<tr><td colspan="6" class="empty-state">No users found.</td></tr>`;
+    return;
+  }
+
   table.innerHTML = users.map(user => {
     const name = user.name || user.fullName || user.displayName || "Unknown User";
     const uid = user.uid || user.id || "";
     const status = getStatus(user);
     const action = status === "suspended" ? "activate" : "suspend";
+
     return `<tr>
-      <td><strong>${escapeHTML(name)}</strong></td><td>${escapeHTML(user.email || "—")}</td>
-      <td>${escapeHTML(user.phone || "—")}</td><td>${statusBadge(status)}</td>
+      <td><strong>${escapeHTML(name)}</strong></td>
+      <td>${escapeHTML(user.email || "—")}</td>
+      <td>${escapeHTML(user.phone || "—")}</td>
+      <td>${statusBadge(status)}</td>
       <td>${formatDate(user.createdAt || user.dateCreated || user.created_at)}</td>
-      <td><div class="table-actions">
-        <button class="small-btn" data-view-user="${escapeHTML(uid)}">View</button>
-        <button class="small-btn ${action === "suspend" ? "danger-btn" : "success-btn"}" data-user-action="${action}" data-user-uid="${escapeHTML(uid)}">${action === "suspend" ? "Suspend" : "Activate"}</button>
-      </div></td></tr>`;
+      <td>
+        <div class="table-actions">
+          <button class="small-btn" data-view-user="${escapeHTML(uid)}">View</button>
+          <button
+            class="small-btn ${action === "suspend" ? "danger-btn" : "success-btn"}"
+            data-user-action="${action}"
+            data-user-uid="${escapeHTML(uid)}">
+            ${action === "suspend" ? "Suspend" : "Activate"}
+          </button>
+        </div>
+      </td>
+    </tr>`;
   }).join("");
 }
+
 function filterUsers() {
   const search = ($("userSearch").value || "").toLowerCase();
   const filter = $("userStatusFilter").value || "all";
+
   const filtered = allUsers.filter(user => {
-    const haystack = [user.name,user.fullName,user.displayName,user.email,user.phone,user.uid,user.id].join(" ").toLowerCase();
-    return haystack.includes(search) && (filter === "all" || getStatus(user) === filter);
+    const haystack = [
+      user.name,
+      user.fullName,
+      user.displayName,
+      user.email,
+      user.phone,
+      user.uid,
+      user.id
+    ].join(" ").toLowerCase();
+
+    return haystack.includes(search) &&
+      (filter === "all" || getStatus(user) === filter);
   });
+
   renderUsers(filtered);
 }
+
 $("userSearch").addEventListener("input", filterUsers);
 $("userStatusFilter").addEventListener("change", filterUsers);
 
 function renderWithdrawals(items) {
   const table = $("withdrawalsTable");
-  if (!items.length) { table.innerHTML = `<tr><td colspan="7" class="empty-state">No withdrawal requests found.</td></tr>`; return; }
+
+  if (!items.length) {
+    table.innerHTML = `<tr><td colspan="7" class="empty-state">No withdrawal requests found.</td></tr>`;
+    return;
+  }
+
   table.innerHTML = items.map(item => {
     const id = item.id || item.withdrawalId || item._id || "";
     const status = getStatus(item);
     const pending = status === "pending";
+
     return `<tr>
       <td>${escapeHTML(item.userName || item.email || item.userId || "Unknown")}</td>
       <td>${escapeHTML(item.amount ?? "—")} ${escapeHTML(item.currency || "USD")}</td>
       <td>${escapeHTML(item.paymentMethod || item.method || "—")}</td>
       <td>${escapeHTML(item.accountNumber || item.phone || item.account || "—")}</td>
-      <td>${statusBadge(status)}</td><td>${formatDate(item.createdAt || item.date || item.timestamp)}</td>
-      <td>${pending ? `<div class="table-actions">
-        <button class="small-btn success-btn" data-withdrawal-action="approveWithdrawal" data-withdrawal-id="${escapeHTML(id)}">Approve</button>
-        <button class="small-btn danger-btn" data-withdrawal-action="rejectWithdrawal" data-withdrawal-id="${escapeHTML(id)}">Reject</button>
-      </div>` : "—"}</td></tr>`;
+      <td>${statusBadge(status)}</td>
+      <td>${formatDate(item.createdAt || item.date || item.timestamp)}</td>
+      <td>
+        ${pending ? `<div class="table-actions">
+          <button class="small-btn success-btn" data-withdrawal-action="approveWithdrawal" data-withdrawal-id="${escapeHTML(id)}">Approve</button>
+          <button class="small-btn danger-btn" data-withdrawal-action="rejectWithdrawal" data-withdrawal-id="${escapeHTML(id)}">Reject</button>
+        </div>` : "—"}
+      </td>
+    </tr>`;
   }).join("");
 }
+
 function renderReferrals(items) {
   const table = $("referralsTable");
-  if (!items.length) { table.innerHTML = `<tr><td colspan="5" class="empty-state">No referrals found.</td></tr>`; return; }
+
+  if (!items.length) {
+    table.innerHTML = `<tr><td colspan="5" class="empty-state">No referrals found.</td></tr>`;
+    return;
+  }
+
   table.innerHTML = items.map(item => `<tr>
     <td>${escapeHTML(item.referrerName || item.referrerEmail || item.referrerId || "—")}</td>
     <td>${escapeHTML(item.referredName || item.userEmail || item.userId || "—")}</td>
     <td>${escapeHTML(item.referralCode || item.code || "—")}</td>
     <td>${statusBadge(getStatus(item))}</td>
-    <td>${formatDate(item.createdAt || item.date || item.timestamp)}</td></tr>`).join("");
+    <td>${formatDate(item.createdAt || item.date || item.timestamp)}</td>
+  </tr>`).join("");
 }
+
 function renderLogs(items) {
   const table = $("logsTable");
-  if (!items.length) { table.innerHTML = `<tr><td colspan="4" class="empty-state">No activity logs found.</td></tr>`; return; }
+
+  if (!items.length) {
+    table.innerHTML = `<tr><td colspan="4" class="empty-state">No activity logs found.</td></tr>`;
+    return;
+  }
+
   table.innerHTML = items.map(item => `<tr>
     <td>${escapeHTML(item.action || item.type || "Activity")}</td>
     <td>${escapeHTML(item.adminEmail || item.email || "Administrator")}</td>
     <td>${escapeHTML(item.details || item.description || item.message || "—")}</td>
-    <td>${formatDate(item.createdAt || item.timestamp || item.date)}</td></tr>`).join("");
-}
+    <td>${formatDate(item.createdAt || item.timestamp || item.date)}</td>
+  </tr>`).join("");
+   }function openUserModal(uid) {
+  const user = allUsers.find(
+    item => String(item.uid || item.id) === String(uid)
+  );
 
-function openUserModal(uid) {
-  const user = allUsers.find(item => String(item.uid || item.id) === String(uid));
-  if (!user) return showMessage("User not found.", "error");
+  if (!user) {
+    return showMessage("User not found.", "error");
+  }
+
   $("userDetailsContent").innerHTML = `<div class="user-detail-list">
     <div><span>Name</span><strong>${escapeHTML(user.name || user.fullName || user.displayName || "—")}</strong></div>
     <div><span>Email</span><strong>${escapeHTML(user.email || "—")}</strong></div>
@@ -498,50 +674,101 @@ function openUserModal(uid) {
     <div><span>Status</span><strong>${statusBadge(getStatus(user))}</strong></div>
     <div><span>Registration Date</span><strong>${formatDate(user.createdAt || user.dateCreated || user.created_at)}</strong></div>
   </div>`;
+
   $("userModal").classList.remove("hidden");
 }
-function closeUserModal() { $("userModal").classList.add("hidden"); }
+
+function closeUserModal() {
+  $("userModal").classList.add("hidden");
+}
+
 $("closeUserModal").addEventListener("click", closeUserModal);
 $("modalCloseButton").addEventListener("click", closeUserModal);
 
 document.addEventListener("click", async event => {
   const viewButton = event.target.closest("[data-view-user]");
-  if (viewButton) { openUserModal(viewButton.dataset.viewUser); return; }
+
+  if (viewButton) {
+    openUserModal(viewButton.dataset.viewUser);
+    return;
+  }
 
   const userButton = event.target.closest("[data-user-action]");
+
   if (userButton) {
     const action = userButton.dataset.userAction;
     const uid = userButton.dataset.userUid;
-    if (!uid) return showMessage("User ID is missing.", "error");
-    if (!confirm(action === "suspend" ? "Suspend this user?" : "Activate this user?")) return;
+
+    if (!uid) {
+      return showMessage("User ID is missing.", "error");
+    }
+
+    if (!confirm(action === "suspend" ? "Suspend this user?" : "Activate this user?")) {
+      return;
+    }
+
     userButton.disabled = true;
+
     try {
       await apiRequest("POST", {action, uid});
-      showMessage(action === "suspend" ? "User suspended successfully." : "User activated successfully.");
+
+      showMessage(
+        action === "suspend"
+          ? "User suspended successfully."
+          : "User activated successfully."
+      );
+
       await loadDashboard();
-      if (!$("users").classList.contains("hidden")) filterUsers();
-    } catch (error) { showMessage(error.message, "error"); }
-    finally { userButton.disabled = false; }
+
+      if (!$("users").classList.contains("hidden")) {
+        filterUsers();
+      }
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      userButton.disabled = false;
+    }
+
     return;
   }
 
   const withdrawalButton = event.target.closest("[data-withdrawal-action]");
+
   if (withdrawalButton) {
     const action = withdrawalButton.dataset.withdrawalAction;
     const withdrawalId = withdrawalButton.dataset.withdrawalId;
-    if (!withdrawalId) return showMessage("Withdrawal ID is missing.", "error");
+
+    if (!withdrawalId) {
+      return showMessage("Withdrawal ID is missing.", "error");
+    }
+
     const approve = action === "approveWithdrawal";
+
     const prompt = approve
       ? "Approve this withdrawal request? This changes its status only; it does not transfer money."
       : "Reject this withdrawal request?";
+
     if (!confirm(prompt)) return;
+
     withdrawalButton.disabled = true;
+
     try {
       await apiRequest("POST", {action, withdrawalId});
-      showMessage(approve ? "Withdrawal approved. Complete the payment separately." : "Withdrawal rejected.");
+
+      showMessage(
+        approve
+          ? "Withdrawal approved. Complete the payment separately."
+          : "Withdrawal rejected."
+      );
+
       await loadDashboard();
-    } catch (error) { showMessage(error.message, "error"); }
-    finally { withdrawalButton.disabled = false; }
+
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      withdrawalButton.disabled = false;
+    }
   }
 });
 
@@ -550,47 +777,101 @@ function closeMobileSidebar() {
   $("sidebarOverlay").classList.remove("active");
   $("mobileMenuButton").setAttribute("aria-label", "Open navigation");
 }
+
 function openMobileSidebar() {
   $("sidebar").classList.add("mobile-open");
   $("sidebarOverlay").classList.add("active");
   $("mobileMenuButton").setAttribute("aria-label", "Close navigation");
 }
+
 $("mobileMenuButton").addEventListener("click", () => {
-  $("sidebar").classList.contains("mobile-open") ? closeMobileSidebar() : openMobileSidebar();
+  $("sidebar").classList.contains("mobile-open")
+    ? closeMobileSidebar()
+    : openMobileSidebar();
 });
+
 $("sidebarOverlay").addEventListener("click", closeMobileSidebar);
+
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") { closeMobileSidebar(); closeUserModal(); }
+  if (event.key === "Escape") {
+    closeMobileSidebar();
+    closeUserModal();
+  }
 });
 
 function showPage(pageName) {
   const selected = $(pageName);
   if (!selected) return;
-  document.querySelectorAll(".dashboard-page").forEach(page => page.classList.add("hidden"));
+
+  document.querySelectorAll(".dashboard-page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
   selected.classList.remove("hidden");
-  document.querySelectorAll(".nav-item[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === pageName));
-  const titles = {overview:"Overview",users:"User Management",withdrawals:"Withdrawals",referrals:"Referrals",logs:"Activity Logs",deposits:"Deposits",notifications:"Notifications"};
+
+  document.querySelectorAll(".nav-item[data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageName);
+  });
+
+  const titles = {
+    overview: "Overview",
+    users: "User Management",
+    withdrawals: "Withdrawals",
+    referrals: "Referrals",
+    logs: "Activity Logs",
+    deposits: "Deposits",
+    notifications: "Notifications"
+  };
+
   $("pageTitle").textContent = titles[pageName] || "Dashboard";
+
   closeMobileSidebar();
 }
+
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-page]");
-  if (button) showPage(button.dataset.page);
+
+  if (button) {
+    showPage(button.dataset.page);
+  }
 });
 
 async function refreshWithButton(button) {
   if (!button) return;
+
   const old = button.textContent;
-  button.disabled = true; button.textContent = "Loading...";
-  try { await loadDashboard(); if (!$("users").classList.contains("hidden")) filterUsers(); }
-  catch (_) {}
-  finally { button.disabled = false; button.textContent = old; }
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+
+  try {
+    await loadDashboard();
+
+    if (!$("users").classList.contains("hidden")) {
+      filterUsers();
+    }
+  } catch (_) {
+    // The dashboard loader already displays the error message.
+  } finally {
+    button.disabled = false;
+    button.textContent = old;
+  }
 }
-["refreshDashboard","refreshUsers","refreshWithdrawals","refreshReferrals","refreshLogs"].forEach(id => {
-  $(id).addEventListener("click", event => refreshWithButton(event.currentTarget));
+
+[
+  "refreshDashboard",
+  "refreshUsers",
+  "refreshWithdrawals",
+  "refreshReferrals",
+  "refreshLogs"
+].forEach(id => {
+  $(id).addEventListener("click", event => {
+    refreshWithButton(event.currentTarget);
+  });
 });
 
 showPage("overview");
+
 </script>
 </body>
 </html>
