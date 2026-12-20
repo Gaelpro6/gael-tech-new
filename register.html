@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -140,6 +139,21 @@ a:hover{color:var(--lightgold);text-decoration:underline}
   font-weight:bold;
   overflow-wrap:anywhere;
 }
+.verify-divider{
+  height:1px;background:#514020;margin:22px 0;
+}
+.verify-status{
+  color:#aaa;font-size:12px;line-height:1.6;
+  margin:10px 0;
+}
+.phone-address{
+  color:var(--lightgold);font-weight:bold;
+  overflow-wrap:anywhere;
+}
+#recaptcha-container{
+  display:flex;justify-content:center;
+  margin:14px 0;min-height:0;
+}
 @media(max-width:420px){
   .container{padding:28px 20px}
   .logo{font-size:26px}
@@ -212,18 +226,16 @@ a:hover{color:var(--lightgold);text-decoration:underline}
   </form>
 
   <div id="verificationBox" class="verify-box">
-    <h3>Vérification de votre adresse e-mail</h3>
 
-    <p>
-      Un lien de vérification a été envoyé à :
-    </p>
+    <h3>1. Vérification de votre adresse e-mail</h3>
 
+    <p>Un lien de vérification a été envoyé à :</p>
     <p class="email-address" id="verificationEmail"></p>
 
     <p>
       Ouvrez votre boîte e-mail, cliquez sur le lien envoyé par
-      Firebase, puis revenez ici et cliquez sur le bouton ci-dessous.
-      Vérifiez également vos courriers indésirables.
+      Firebase, puis revenez ici. Vérifiez également vos courriers
+      indésirables.
     </p>
 
     <button id="verifyEmailButton" type="button">
@@ -234,6 +246,46 @@ a:hover{color:var(--lightgold);text-decoration:underline}
       class="secondary-button">
       RENVOYER LE LIEN DE VÉRIFICATION
     </button>
+
+    <div class="verify-divider"></div>
+
+    <h3>2. Vérification de votre numéro de téléphone</h3>
+
+    <p>Un code SMS sera envoyé au numéro :</p>
+    <p class="phone-address" id="verificationPhone"></p>
+
+    <div id="phoneStatus" class="verify-status">
+      Votre numéro doit être vérifié avant de terminer l'inscription.
+    </div>
+
+    <div id="recaptcha-container"></div>
+
+    <button id="sendPhoneCodeButton" type="button">
+      ENVOYER LE CODE SMS
+    </button>
+
+    <div id="phoneCodeArea" style="display:none">
+
+      <label for="phoneCode">CODE DE VÉRIFICATION SMS</label>
+
+      <div class="input-box">
+        <input id="phoneCode" type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          placeholder="Entrez le code à 6 chiffres">
+      </div>
+
+      <button id="verifyPhoneButton" type="button">
+        VÉRIFIER MON TÉLÉPHONE
+      </button>
+
+      <button id="resendPhoneCodeButton" type="button"
+        class="secondary-button">
+        RENVOYER UN CODE SMS
+      </button>
+    </div>
+
   </div>
 
   <div class="fee-box">
@@ -241,7 +293,8 @@ a:hover{color:var(--lightgold);text-decoration:underline}
     <div class="fee-amount">5 000 FC</div>
     <div class="fee-note">
       Votre compte restera en attente jusqu'à la vérification
-      de votre e-mail et à l'approbation manuelle de votre paiement.
+      de votre e-mail, de votre téléphone et à l'approbation
+      manuelle de votre paiement.
     </div>
   </div>
 
@@ -289,13 +342,37 @@ const verificationBox = document.getElementById("verificationBox");
 const verificationEmail =
   document.getElementById("verificationEmail");
 
+const verificationPhone =
+  document.getElementById("verificationPhone");
+
+const phoneStatus =
+  document.getElementById("phoneStatus");
+
 const verifyEmailButton =
   document.getElementById("verifyEmailButton");
 
 const resendEmailButton =
   document.getElementById("resendEmailButton");
 
+const sendPhoneCodeButton =
+  document.getElementById("sendPhoneCodeButton");
+
+const verifyPhoneButton =
+  document.getElementById("verifyPhoneButton");
+
+const resendPhoneCodeButton =
+  document.getElementById("resendPhoneCodeButton");
+
+const phoneCodeArea =
+  document.getElementById("phoneCodeArea");
+
+const phoneCodeInput =
+  document.getElementById("phoneCode");
+
 let registrationInProgress = false;
+let finalizationInProgress = false;
+let recaptchaVerifier = null;
+let phoneVerificationId = null;
 
 function showMessage(text, type) {
   message.textContent = text;
@@ -343,12 +420,16 @@ function setRegistrationData(data) {
   );
 }
 
-function showVerification(email) {
+function showVerification(email, phone) {
   form.style.display = "none";
   verificationBox.style.display = "block";
 
   if (email) {
     verificationEmail.textContent = email;
+  }
+
+  if (phone) {
+    verificationPhone.textContent = phone;
   }
 }
 
@@ -360,29 +441,62 @@ async function sendEmailVerification(user) {
 }
 
 function friendlyAuthError(error) {
-  if (error.code === "auth/email-already-in-use") {
+  const code = error && error.code ? error.code : "";
+
+  if (code === "auth/email-already-in-use") {
     return "Cette adresse e-mail est déjà utilisée.";
   }
 
-  if (error.code === "auth/invalid-email") {
+  if (code === "auth/invalid-email") {
     return "Veuillez saisir une adresse e-mail valide.";
   }
 
-  if (error.code === "auth/weak-password") {
+  if (code === "auth/weak-password") {
     return "Votre mot de passe est trop faible.";
   }
 
-  if (error.code === "auth/too-many-requests") {
+  if (code === "auth/too-many-requests") {
     return "Trop de tentatives. Veuillez réessayer plus tard.";
   }
 
-  if (error.code === "auth/network-request-failed") {
+  if (code === "auth/network-request-failed") {
     return "Erreur de connexion. Vérifiez votre Internet.";
   }
 
+  if (code === "auth/operation-not-allowed") {
+    return "La connexion par téléphone n'est pas activée dans Firebase Authentication.";
+  }
+
+  if (code === "auth/invalid-phone-number") {
+    return "Le numéro de téléphone est invalide.";
+  }
+
+  if (code === "auth/quota-exceeded") {
+    return "La limite d'envoi des SMS Firebase est atteinte. Réessayez plus tard.";
+  }
+
+  if (code === "auth/captcha-check-failed") {
+    return "La vérification reCAPTCHA a échoué. Réessayez.";
+  }
+
+  if (code === "auth/code-expired") {
+    return "Le code SMS a expiré. Demandez un nouveau code.";
+  }
+
+  if (code === "auth/invalid-verification-code") {
+    return "Le code SMS est incorrect.";
+  }
+
   if (
-    error.code === "permission-denied" ||
-    error.code === "firestore/permission-denied"
+    code === "auth/credential-already-in-use" ||
+    code === "auth/phone-number-already-exists"
+  ) {
+    return "Ce numéro est déjà associé à un autre compte GAEL TECH.";
+  }
+
+  if (
+    code === "permission-denied" ||
+    code === "firestore/permission-denied"
   ) {
     return "Accès refusé par Firestore. Vérifiez les règles de sécurité.";
   }
@@ -390,10 +504,79 @@ function friendlyAuthError(error) {
   return error.message || "Une erreur est survenue.";
 }
 
+function getRecaptchaVerifier() {
+  if (recaptchaVerifier) {
+    return recaptchaVerifier;
+  }
+
+  recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+    "recaptcha-container",
+    {
+      size: "normal",
+      callback: function() {
+        phoneStatus.textContent =
+          "Vérification de sécurité réussie. Vous pouvez envoyer le code SMS.";
+      },
+      "expired-callback": function() {
+        phoneStatus.textContent =
+          "La vérification de sécurité a expiré. Réessayez.";
+      }
+    },
+    auth
+  );
+
+  return recaptchaVerifier;
+}
+
+function clearRecaptcha() {
+  if (recaptchaVerifier) {
+    try {
+      recaptchaVerifier.clear();
+    } catch (error) {
+      console.warn("RECAPTCHA CLEAR:", error);
+    }
+
+    recaptchaVerifier = null;
+  }
+
+  document.getElementById("recaptcha-container").innerHTML = "";
+}
+
+function isPhoneLinked(user, expectedPhone) {
+  return !!(
+    user &&
+    user.phoneNumber &&
+    user.phoneNumber === expectedPhone
+  );
+}
+
+function updatePhoneStatus(user, expectedPhone) {
+  if (isPhoneLinked(user, expectedPhone)) {
+    phoneStatus.textContent =
+      "Téléphone vérifié avec succès.";
+    phoneStatus.style.color = "#a9ffc0";
+
+    sendPhoneCodeButton.disabled = true;
+    sendPhoneCodeButton.textContent = "TÉLÉPHONE VÉRIFIÉ";
+
+    phoneCodeArea.style.display = "none";
+    clearRecaptcha();
+
+    return true;
+  }
+
+  phoneStatus.textContent =
+    "Votre numéro doit être vérifié avant de terminer l'inscription.";
+  phoneStatus.style.color = "#aaa";
+
+  return false;
+}// Create the Firebase account and pending member profile.
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   if (registrationInProgress) return;
+
+  registrationInProgress = true;
 
   message.className = "message";
   message.textContent = "";
@@ -405,6 +588,7 @@ form.addEventListener("submit", async function(event) {
 
   try {
     const name = document.getElementById("name").value.trim();
+
     const email = document.getElementById("email")
       .value.trim().toLowerCase();
 
@@ -465,6 +649,18 @@ form.addEventListener("submit", async function(event) {
 
     const uid = createdUser.uid;
 
+    const registrationData = {
+      uid: uid,
+      name: name,
+      email: email,
+      phone: phone,
+      sponsorCode: sponsorCode,
+      status: "pending",
+      paymentStatus: "unpaid"
+    };
+
+    setRegistrationData(registrationData);
+
     // Create a pending user profile.
     const userData = {
       uid: uid,
@@ -485,27 +681,16 @@ form.addEventListener("submit", async function(event) {
 
     await db.collection("users").doc(uid).set(userData);
 
-    const registrationData = {
-      uid: uid,
-      name: name,
-      email: email,
-      phone: phone,
-      sponsorCode: sponsorCode,
-      status: "pending",
-      paymentStatus: "unpaid"
-    };
-
-    setRegistrationData(registrationData);
-
-    // Show the email verification panel.
-    showVerification(email);
+    // Show both verification steps.
+    showVerification(email, phone);
 
     try {
       await sendEmailVerification(createdUser);
 
       showMessage(
-        "Lien de vérification envoyé avec succès à " + email +
-        ". Consultez votre boîte de réception et vos courriers indésirables.",
+        "Votre compte a été créé. Un lien de vérification a été envoyé à " +
+        email +
+        ". Vérifiez votre e-mail, puis vérifiez également votre téléphone par SMS.",
         "success"
       );
 
@@ -531,6 +716,8 @@ form.addEventListener("submit", async function(event) {
     }
 
   } finally {
+    registrationInProgress = false;
+
     if (!createdUser) {
       registerButton.disabled = false;
     }
@@ -547,23 +734,25 @@ resendEmailButton.addEventListener("click", async function() {
 
     if (!user) {
       throw new Error(
-        "Session introuvable. Connectez-vous pour continuer."
+        "Session introuvable. Reconnectez-vous pour continuer."
       );
     }
 
     await user.reload();
 
-    if (auth.currentUser.emailVerified) {
+    const refreshedUser = auth.currentUser;
+
+    if (refreshedUser.emailVerified) {
       showMessage(
-        "Votre adresse e-mail est déjà vérifiée. Cliquez sur le bouton de confirmation.",
+        "Votre adresse e-mail est déjà vérifiée. Vous pouvez continuer.",
         "success"
       );
     } else {
-      await sendEmailVerification(auth.currentUser);
+      await sendEmailVerification(refreshedUser);
 
       showMessage(
         "Un nouveau lien de vérification a été envoyé à " +
-        auth.currentUser.email + ".",
+        refreshedUser.email + ".",
         "success"
       );
     }
@@ -583,10 +772,10 @@ resendEmailButton.addEventListener("click", async function() {
   }
 });
 
-// Confirm email verification and register the referral.
-verifyEmailButton.addEventListener("click", async function() {
-  verifyEmailButton.disabled = true;
-  verifyEmailButton.textContent = "VÉRIFICATION...";
+// Send the SMS verification code.
+async function sendPhoneVerificationCode() {
+  sendPhoneCodeButton.disabled = true;
+  sendPhoneCodeButton.textContent = "PRÉPARATION DU SMS...";
 
   try {
     const user = auth.currentUser;
@@ -594,25 +783,263 @@ verifyEmailButton.addEventListener("click", async function() {
 
     if (!user || !data || user.uid !== data.uid) {
       throw new Error(
-        "Session ou informations d'inscription introuvables. Recommencez la connexion."
+        "Session d'inscription introuvable. Reconnectez-vous."
       );
     }
 
     await user.reload();
 
-    const refreshedUser = auth.currentUser;
+    const currentUser = auth.currentUser;
 
-    if (!refreshedUser.emailVerified) {
+    if (currentUser.phoneNumber) {
+      if (currentUser.phoneNumber === data.phone) {
+        updatePhoneStatus(currentUser, data.phone);
+
+        showMessage(
+          "Votre numéro de téléphone est déjà vérifié.",
+          "success"
+        );
+
+        return;
+      }
+
+      throw new Error(
+        "Un autre numéro est déjà associé à ce compte. Contactez l'administrateur."
+      );
+    }
+
+    if (phoneVerificationId) {
+      phoneStatus.textContent =
+        "Un code a déjà été envoyé. Entrez ce code ou demandez-en un nouveau.";
+      phoneCodeArea.style.display = "block";
+      return;
+    }
+
+    const verifier = getRecaptchaVerifier();
+
+    await verifier.render();
+
+    const provider = new firebase.auth.PhoneAuthProvider();
+
+    phoneVerificationId = await provider.verifyPhoneNumber(
+      data.phone,
+      verifier
+    );
+
+    phoneCodeArea.style.display = "block";
+
+    phoneStatus.textContent =
+      "Un code SMS a été envoyé à " + data.phone +
+      ". Entrez le code reçu pour vérifier votre numéro.";
+
+    phoneStatus.style.color = "#f5d98b";
+
+    phoneCodeInput.focus();
+
+    showMessage(
+      "Code SMS envoyé. Consultez votre téléphone.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("SEND SMS ERROR:", error);
+
+    showMessage(
+      friendlyAuthError(error),
+      "error"
+    );
+
+    // Allow a fresh reCAPTCHA attempt after an error.
+    if (
+      error.code === "auth/captcha-check-failed" ||
+      error.code === "auth/invalid-app-credential" ||
+      error.code === "auth/too-many-requests"
+    ) {
+      clearRecaptcha();
+    }
+
+  } finally {
+    if (!isPhoneLinked(auth.currentUser, (getRegistrationData() || {}).phone)) {
+      sendPhoneCodeButton.disabled = false;
+      sendPhoneCodeButton.textContent = "ENVOYER LE CODE SMS";
+    }
+  }
+}
+
+sendPhoneCodeButton.addEventListener(
+  "click",
+  sendPhoneVerificationCode
+);
+
+// Verify the SMS code and link the phone number to the
+// existing email/password Firebase account.
+verifyPhoneButton.addEventListener("click", async function() {
+  verifyPhoneButton.disabled = true;
+  verifyPhoneButton.textContent = "VÉRIFICATION...";
+
+  try {
+    const user = auth.currentUser;
+    const data = getRegistrationData();
+
+    if (!user || !data || user.uid !== data.uid) {
+      throw new Error(
+        "Session d'inscription introuvable. Reconnectez-vous."
+      );
+    }
+
+    if (!phoneVerificationId) {
+      throw new Error(
+        "Aucun code SMS n'a été envoyé. Demandez d'abord un code."
+      );
+    }
+
+    const code = phoneCodeInput.value.trim();
+
+    if (!/^\d{6}$/.test(code)) {
+      throw new Error(
+        "Entrez le code de vérification à 6 chiffres."
+      );
+    }
+
+    await user.reload();
+
+    const currentUser = auth.currentUser;
+
+    if (currentUser.phoneNumber) {
+      if (currentUser.phoneNumber !== data.phone) {
+        throw new Error(
+          "Le numéro associé à votre compte ne correspond pas au numéro d'inscription."
+        );
+      }
+    } else {
+      const provider = new firebase.auth.PhoneAuthProvider();
+
+      const phoneCredential = provider.credential(
+        phoneVerificationId,
+        code
+      );
+
+      // Link the verified phone to the existing account.
+      // This preserves the same Firebase UID.
+      await currentUser.linkWithCredential(phoneCredential);
+    }
+
+    await auth.currentUser.reload();
+
+    const linkedUser = auth.currentUser;
+
+    if (!isPhoneLinked(linkedUser, data.phone)) {
+      throw new Error(
+        "Firebase n'a pas confirmé le numéro associé à votre compte."
+      );
+    }
+
+    // Refresh the token so the Worker can validate the
+    // verified phone_number claim.
+    const tokenResult = await linkedUser.getIdTokenResult(true);
+
+    if (tokenResult.claims.phone_number !== data.phone) {
+      throw new Error(
+        "Firebase n'a pas encore transmis la vérification du téléphone. Réessayez dans quelques instants."
+      );
+    }
+
+    phoneVerificationId = null;
+
+    updatePhoneStatus(linkedUser, data.phone);
+
+    showMessage(
+      "Votre numéro de téléphone a été vérifié avec succès.",
+      "success"
+    );
+
+    if (linkedUser.emailVerified) {
+      await finalizeRegistration();
+    } else {
+      showMessage(
+        "Téléphone vérifié avec succès. Vérifiez maintenant votre adresse e-mail, puis cliquez sur J'AI VÉRIFIÉ MON E-MAIL.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    console.error("PHONE VERIFICATION ERROR:", error);
+
+    showMessage(
+      friendlyAuthError(error),
+      "error"
+    );
+
+  } finally {
+    verifyPhoneButton.disabled = false;
+    verifyPhoneButton.textContent = "VÉRIFIER MON TÉLÉPHONE";
+  }
+});
+
+// Request another SMS code.
+resendPhoneCodeButton.addEventListener("click", async function() {
+  phoneVerificationId = null;
+  phoneCodeInput.value = "";
+
+  clearRecaptcha();
+
+  await sendPhoneVerificationCode();
+});
+
+// Finalize registration only after both Firebase verifications.
+async function finalizeRegistration() {
+  if (finalizationInProgress) return;
+
+  finalizationInProgress = true;
+
+  verifyEmailButton.disabled = true;
+  verifyEmailButton.textContent = "FINALISATION...";
+
+  try {
+    let user = auth.currentUser;
+    const data = getRegistrationData();
+
+    if (!user || !data || user.uid !== data.uid) {
+      throw new Error(
+        "Session ou informations d'inscription introuvables. Reconnectez-vous."
+      );
+    }
+
+    await user.reload();
+
+    user = auth.currentUser;
+
+    if (!user.emailVerified) {
       throw new Error(
         "Votre e-mail n'est pas encore vérifié. Ouvrez le lien reçu par e-mail, puis réessayez."
       );
     }
 
-    // Refresh the Firebase token so the Worker receives
-    // the email_verified claim.
-    const token = await refreshedUser.getIdToken(true);
+    if (!isPhoneLinked(user, data.phone)) {
+      throw new Error(
+        "Votre numéro de téléphone n'est pas encore vérifié. Terminez la vérification SMS."
+      );
+    }
 
-    // Register the referral with the GAEL TECH Worker.
+    // Force-refresh the Firebase ID token.
+    const tokenResult = await user.getIdTokenResult(true);
+
+    if (tokenResult.claims.email_verified !== true) {
+      throw new Error(
+        "Firebase n'a pas encore confirmé votre adresse e-mail. Réessayez."
+      );
+    }
+
+    if (tokenResult.claims.phone_number !== data.phone) {
+      throw new Error(
+        "La vérification du téléphone n'est pas encore disponible dans votre jeton Firebase. Réessayez."
+      );
+    }
+
+    const token = await user.getIdToken(true);
+
+    // The Worker independently validates both Firebase claims,
+    // the member profile, and the sponsor code.
     const response = await fetch(
       WORKER_URL + "/referral/register",
       {
@@ -656,8 +1083,10 @@ verifyEmailButton.addEventListener("click", async function() {
 
     sessionStorage.removeItem("gaelTechRegistration");
 
+    clearRecaptcha();
+
     showMessage(
-      "Félicitations ! Votre adresse e-mail est vérifiée et votre parrainage est enregistré. Votre compte attend maintenant l'approbation du paiement de 5 000 FC.",
+      "Félicitations ! Votre e-mail et votre téléphone sont vérifiés et votre parrainage est enregistré. Votre compte attend maintenant l'approbation du paiement de 5 000 FC.",
       "success"
     );
 
@@ -678,24 +1107,107 @@ verifyEmailButton.addEventListener("click", async function() {
     verifyEmailButton.disabled = false;
     verifyEmailButton.textContent =
       "J'AI VÉRIFIÉ MON E-MAIL";
+
+  } finally {
+    finalizationInProgress = false;
+  }
+}
+
+// Confirm email verification and continue registration.
+verifyEmailButton.addEventListener("click", async function() {
+  verifyEmailButton.disabled = true;
+  verifyEmailButton.textContent = "VÉRIFICATION...";
+
+  try {
+    const user = auth.currentUser;
+    const data = getRegistrationData();
+
+    if (!user || !data || user.uid !== data.uid) {
+      throw new Error(
+        "Session ou informations d'inscription introuvables. Reconnectez-vous."
+      );
+    }
+
+    await user.reload();
+
+    const refreshedUser = auth.currentUser;
+
+    if (!refreshedUser.emailVerified) {
+      throw new Error(
+        "Votre e-mail n'est pas encore vérifié. Ouvrez le lien reçu par e-mail, puis réessayez."
+      );
+    }
+
+    if (!isPhoneLinked(refreshedUser, data.phone)) {
+      showMessage(
+        "Votre e-mail est vérifié. Vous devez maintenant vérifier votre numéro de téléphone par SMS avant de terminer l'inscription.",
+        "success"
+      );
+
+      verifyEmailButton.disabled = false;
+      verifyEmailButton.textContent =
+        "E-MAIL VÉRIFIÉ — TÉLÉPHONE À VÉRIFIER";
+
+      return;
+    }
+
+    await finalizeRegistration();
+
+  } catch (error) {
+    console.error("EMAIL VERIFICATION ERROR:", error);
+
+    showMessage(
+      friendlyAuthError(error),
+      "error"
+    );
+
+    verifyEmailButton.disabled = false;
+    verifyEmailButton.textContent =
+      "J'AI VÉRIFIÉ MON E-MAIL";
   }
 });
 
-// Restore the verification panel if the user refreshes the page.
+// Restore the verification panel if the member refreshes the page.
 auth.onAuthStateChanged(async function(user) {
-  if (registrationInProgress) return;
+  if (registrationInProgress || !user) return;
 
   const data = getRegistrationData();
 
-  if (user && data && user.uid === data.uid) {
-    showVerification(user.email);
+  if (!data || user.uid !== data.uid) return;
 
-    if (user.emailVerified) {
+  showVerification(user.email, data.phone);
+
+  try {
+    await user.reload();
+
+    const refreshedUser = auth.currentUser;
+
+    updatePhoneStatus(refreshedUser, data.phone);
+
+    if (refreshedUser.emailVerified && refreshedUser.phoneNumber === data.phone) {
       showMessage(
-        "Votre adresse e-mail est vérifiée. Cliquez sur le bouton pour terminer votre inscription.",
+        "Vos deux vérifications sont terminées. Cliquez sur le bouton pour finaliser votre inscription.",
+        "success"
+      );
+    } else if (refreshedUser.emailVerified) {
+      showMessage(
+        "Votre e-mail est vérifié. Il reste à vérifier votre numéro de téléphone.",
+        "success"
+      );
+    } else if (refreshedUser.phoneNumber === data.phone) {
+      showMessage(
+        "Votre téléphone est vérifié. Il reste à vérifier votre adresse e-mail.",
         "success"
       );
     }
+
+  } catch (error) {
+    console.error("RESTORE REGISTRATION ERROR:", error);
+
+    showMessage(
+      "Impossible de restaurer les informations de vérification. Vérifiez votre connexion Internet.",
+      "error"
+    );
   }
 });
 </script>
