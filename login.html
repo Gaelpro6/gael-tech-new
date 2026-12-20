@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,8 +10,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#fff;
-  --panel:#fff;
+  --bg:#ffffff;
+  --panel:#ffffff;
   --purple:#7c3aed;
   --deep-purple:#6d28d9;
   --light-purple:#ede5ff;
@@ -32,7 +31,7 @@ body{
   background:
     radial-gradient(circle at 15% 15%,#ede5ff,transparent 38%),
     radial-gradient(circle at 85% 85%,#f2edff,transparent 38%),
-    #fff;
+    #ffffff;
 }
 
 .container{
@@ -42,7 +41,7 @@ body{
   padding:35px 28px;
   border:1px solid var(--border);
   border-radius:20px;
-  background:#fff;
+  background:#ffffff;
   box-shadow:0 18px 50px rgba(83,45,145,.10);
   overflow:hidden;
 }
@@ -120,7 +119,7 @@ label{
   border-radius:11px;
   border:1px solid var(--border);
   outline:none;
-  background:#fff;
+  background:#ffffff;
   color:#211b32;
   font-size:14px;
   transition:.25s;
@@ -223,6 +222,7 @@ a:hover{
 </head>
 
 <body>
+
 <div class="container">
 
   <div class="logo">GAEL <span>TECH</span></div>
@@ -285,15 +285,11 @@ a:hover{
 
 </div>
 
-<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
 
-<script>
-/* =========================
-   FIREBASE CONFIGURATION
-========================= */
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
@@ -306,69 +302,79 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-/* =========================
-   INITIALIZE FIREBASE
-========================= */
+/* INITIALIZE FIREBASE */
 
-if (!firebase.apps.length) {
+if(!firebase.apps.length){
   firebase.initializeApp(firebaseConfig);
 }
 
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-/* =========================
-   ELEMENTS AND SETTINGS
-========================= */
+/* SETTINGS */
+
+const ADMIN_EMAIL = "gaelmpango080@gmail.com";
+const PROFILE_TIMEOUT = 30000;
 
 const form = document.getElementById("loginForm");
 const button = document.getElementById("loginButton");
 const message = document.getElementById("message");
 
-const ADMIN_EMAIL = "gaelmpango080@gmail.com";
-const PROFILE_TIMEOUT = 30000;
+/* MESSAGE */
 
-/* =========================
-   MESSAGE FUNCTIONS
-========================= */
-
-function showMessage(text, type) {
+function showMessage(text,type){
   message.className = "message " + type;
   message.textContent = text;
 }
 
-function setLoading(loading) {
+function setLoading(loading){
   button.disabled = loading;
   button.textContent = loading
     ? "CONNEXION EN COURS..."
     : "SE CONNECTER →";
 }
 
-/* =========================
-   TIMEOUT
-========================= */
+/* TIMEOUT */
 
-function withTimeout(promise, milliseconds) {
+function withTimeout(promise,milliseconds){
+
   let timer;
 
-  const timeoutPromise = new Promise((resolve, reject) => {
-    timer = setTimeout(() => {
+  const timeoutPromise = new Promise((resolve,reject)=>{
+    timer = setTimeout(()=>{
       reject(new Error(
-        "Le chargement prend trop de temps. Vérifiez votre connexion Internet puis réessayez."
+        "Le chargement prend trop de temps. Vérifiez votre connexion Internet."
       ));
-    }, milliseconds);
+    },milliseconds);
   });
 
-  return Promise.race([promise, timeoutPromise])
-    .finally(() => clearTimeout(timer));
+  return Promise.race([promise,timeoutPromise])
+    .finally(()=>clearTimeout(timer));
 }
 
-/* =========================
-   ERROR MESSAGES
-========================= */
+/* PROFILE VALUE */
 
-function errorText(error) {
-  switch (error.code) {
+function getProfileValue(profile,fields){
+
+  for(const field of fields){
+
+    const value = profile[field];
+
+    if(value !== undefined && value !== null && value !== ""){
+      return String(value).toLowerCase().trim();
+    }
+
+  }
+
+  return "";
+}
+
+/* ERROR MESSAGES */
+
+function errorText(error){
+
+  switch(error.code){
+
     case "auth/invalid-email":
       return "Veuillez saisir une adresse e-mail valide.";
 
@@ -384,10 +390,7 @@ function errorText(error) {
       return "Trop de tentatives. Réessayez plus tard.";
 
     case "auth/network-request-failed":
-      return "Problème de connexion Internet. Vérifiez votre réseau.";
-
-    case "auth/operation-not-allowed":
-      return "La connexion par e-mail n'est pas activée dans Firebase.";
+      return "Problème de connexion Internet.";
 
     case "permission-denied":
     case "firestore/permission-denied":
@@ -396,29 +399,13 @@ function errorText(error) {
     default:
       return error.message || "Une erreur est survenue.";
   }
+
 }
 
-/* =========================
-   PROFILE VALUE HELPERS
-========================= */
+/* LOGIN */
 
-function getProfileValue(profile, fields) {
-  for (const field of fields) {
-    const value = profile[field];
+form.addEventListener("submit",async function(e){
 
-    if (value !== undefined && value !== null && value !== "") {
-      return String(value).toLowerCase().trim();
-    }
-  }
-
-  return "";
-}
-
-/* =========================
-   LOGIN FORM
-========================= */
-
-form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const email = document.getElementById("email")
@@ -426,27 +413,25 @@ form.addEventListener("submit", async function(e) {
 
   const password = document.getElementById("password").value;
 
-  if (!email || !password) {
-    showMessage(
-      "Veuillez remplir tous les champs.",
-      "error"
-    );
+  if(!email || !password){
+    showMessage("Veuillez remplir tous les champs.","error");
     return;
   }
 
   setLoading(true);
+
   message.className = "message";
   message.textContent = "";
 
-  try {
+  try{
 
-    /* STEP 1: KEEP LOGIN SESSION */
+    /* STEP 1: LOCAL PERSISTENCE */
 
     await auth.setPersistence(
       firebase.auth.Auth.Persistence.LOCAL
     );
 
-    /* STEP 2: SIGN IN */
+    /* STEP 2: AUTHENTICATION */
 
     const result = await auth.signInWithEmailAndPassword(
       email,
@@ -455,18 +440,17 @@ form.addEventListener("submit", async function(e) {
 
     const user = result.user;
 
-    if (!user) {
-      throw new Error(
-        "Authentification impossible. Réessayez."
-      );
+    if(!user){
+      throw new Error("Authentification impossible.");
     }
 
-    /* STEP 3: ADMIN REDIRECTION */
+    /* STEP 3: ADMIN ACCESS */
 
-    if (
+    if(
       user.email &&
       user.email.toLowerCase() === ADMIN_EMAIL
-    ) {
+    ){
+
       showMessage(
         "Connexion administrateur réussie. Redirection...",
         "success"
@@ -476,52 +460,36 @@ form.addEventListener("submit", async function(e) {
       return;
     }
 
-    /* STEP 4: EMAIL VERIFICATION */
+    /*
+      EMAIL VERIFICATION IS NOT REQUIRED.
+      Account approval and payment checks remain required.
+    */
 
-    if (!user.emailVerified) {
-      showMessage(
-        "Votre adresse e-mail n'est pas encore vérifiée. Vérifiez votre boîte de réception avant de vous connecter.",
-        "error"
-      );
-
-      setLoading(false);
-      return;
-    }
-
-    /* STEP 5: LOAD FIRESTORE PROFILE */
+    /* STEP 4: LOAD PROFILE */
 
     let userDoc;
 
-    try {
+    try{
+
       userDoc = await withTimeout(
         db.collection("users").doc(user.uid).get(),
         PROFILE_TIMEOUT
       );
 
-    } catch (profileError) {
-      console.error(
-        "Firestore profile error:",
-        profileError
-      );
+    }catch(profileError){
 
-      if (
-        profileError.code === "permission-denied" ||
-        profileError.code === "firestore/permission-denied"
-      ) {
-        throw new Error(
-          "Firebase refuse l'accès à votre profil. Contactez l'administrateur."
-        );
-      }
+      console.error("Profile error:",profileError);
 
       throw new Error(
         profileError.message ||
-        "Impossible de charger votre profil. Vérifiez votre connexion et réessayez."
+        "Impossible de charger votre profil utilisateur."
       );
+
     }
 
-    /* STEP 6: CHECK PROFILE EXISTS */
+    /* STEP 5: CHECK PROFILE */
 
-    if (!userDoc.exists) {
+    if(!userDoc.exists){
       throw new Error(
         "Profil utilisateur introuvable. Contactez l'administrateur."
       );
@@ -529,11 +497,11 @@ form.addEventListener("submit", async function(e) {
 
     const profile = userDoc.data() || {};
 
-    /* STEP 7: READ ACCOUNT STATUS */
+    /* STEP 6: ACCOUNT STATUS */
 
     const status = getProfileValue(
       profile,
-      ["status", "accountStatus"]
+      ["status","accountStatus"]
     );
 
     const paymentStatus = getProfileValue(
@@ -546,11 +514,12 @@ form.addEventListener("submit", async function(e) {
       ["registrationStatus"]
     );
 
-    /* STEP 8: CHECK SUSPENDED ACCOUNTS */
+    /* STEP 7: BLOCK SUSPENDED ACCOUNTS */
 
-    if (
-      ["suspended", "blocked", "disabled"].includes(status)
-    ) {
+    if(
+      ["suspended","blocked","disabled"].includes(status)
+    ){
+
       showMessage(
         "Votre compte est suspendu ou désactivé. Contactez l'administrateur.",
         "error"
@@ -560,21 +529,20 @@ form.addEventListener("submit", async function(e) {
       return;
     }
 
-    /* STEP 9: CHECK APPROVAL */
+    /* STEP 8: VERIFY APPROVAL */
 
     const accountApproved = status === "active";
     const paymentApproved = paymentStatus === "approved";
     const registrationApproved = registrationStatus === "approved";
 
-    /* STEP 10: SEND UNAPPROVED ACCOUNTS TO PAYMENT */
-
-    if (
+    if(
       !accountApproved ||
       !paymentApproved ||
       !registrationApproved
-    ) {
+    ){
+
       showMessage(
-        "Votre compte attend encore une validation ou la confirmation du paiement.",
+        "Votre compte attend encore la validation de son activation ou de son paiement.",
         "success"
       );
 
@@ -582,7 +550,7 @@ form.addEventListener("submit", async function(e) {
       return;
     }
 
-    /* STEP 11: OPEN MEMBER DASHBOARD */
+    /* STEP 9: MEMBER DASHBOARD */
 
     showMessage(
       "Connexion réussie. Ouverture de votre espace...",
@@ -592,55 +560,46 @@ form.addEventListener("submit", async function(e) {
     window.location.replace("./index.html");
     return;
 
-  } catch (error) {
+  }catch(error){
 
-    console.error(
-      "GAEL TECH login error:",
-      error
-    );
+    console.error("GAEL TECH login error:",error);
 
     /*
-      Do not sign the user out here.
-      A slow mobile connection or Firestore
-      loading problem should not destroy
-      a successful Firebase login session.
+      Do not automatically sign out.
+      Preserve the Firebase session if profile loading fails.
     */
 
-    showMessage(
-      errorText(error),
-      "error"
-    );
+    showMessage(errorText(error),"error");
 
     setLoading(false);
+
   }
 
 });
 
-/* =========================
-   FORGOT PASSWORD
-========================= */
+/* FORGOT PASSWORD */
 
 document
   .getElementById("forgotPassword")
-  .addEventListener("click", async function(e) {
+  .addEventListener("click",async function(e){
 
     e.preventDefault();
 
-    const email = document
-      .getElementById("email")
-      .value
-      .trim()
-      .toLowerCase();
+    const email = document.getElementById("email")
+      .value.trim().toLowerCase();
 
-    if (!email) {
+    if(!email){
+
       showMessage(
         "Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.",
         "error"
       );
+
       return;
     }
 
-    try {
+    try{
+
       await auth.sendPasswordResetEmail(email);
 
       showMessage(
@@ -648,16 +607,12 @@ document
         "success"
       );
 
-    } catch (error) {
-      console.error(
-        "Password reset error:",
-        error
-      );
+    }catch(error){
 
-      showMessage(
-        errorText(error),
-        "error"
-      );
+      console.error("Password reset error:",error);
+
+      showMessage(errorText(error),"error");
+
     }
 
   });
