@@ -11,179 +11,212 @@
 
 :root{
   --bg:#f4f7fc;
-  --panel:#fff;
+  --white:#ffffff;
   --blue:#2563eb;
   --blue-dark:#1d4ed8;
-  --light-blue:#eff6ff;
   --text:#172033;
   --muted:#64748b;
-  --border:#dce5f1;
+  --border:#e2e8f0;
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#d97706;
 }
 
 body{
-  min-height:100vh;
-  padding:30px 16px;
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
   color:var(--text);
-  background:
-    radial-gradient(circle at 15% 15%,#2563eb12,transparent 35%),
-    radial-gradient(circle at 85% 85%,#60a5fa18,transparent 35%),
-    var(--bg);
+  min-height:100vh;
+  padding:20px;
 }
 
-.container{max-width:490px;margin:15px auto}
-
-.brand{text-align:center;margin-bottom:27px}
-
-.logo{
-  width:72px;height:72px;
-  display:inline-flex;
-  align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
-  color:#fff;border-radius:20px;
-  font-size:28px;font-weight:900;
-  box-shadow:0 8px 25px #2563eb30;
-  margin-bottom:14px;
-}
-
-.brand h1{
-  color:var(--blue);
-  letter-spacing:4px;
-  font-size:29px;font-weight:900;
-}
-
-.brand p{
-  color:var(--muted);
-  font-size:11px;letter-spacing:2px;
-  margin-top:9px;
-}
-
-.badge{
-  display:inline-block;margin-top:15px;
-  padding:7px 15px;border:1px solid #bfdbfe;
-  border-radius:30px;background:#eff6ff;
-  color:#1d4ed8;font-size:10px;
-  font-weight:bold;letter-spacing:1.5px;
+.container{
+  width:100%;
+  max-width:560px;
+  margin:30px auto;
 }
 
 .card{
-  position:relative;background:var(--panel);
+  background:var(--white);
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(15,23,42,.08);
   border:1px solid var(--border);
-  border-radius:20px;padding:27px 24px;
-  box-shadow:0 15px 45px #1e293b0d;
-  overflow:hidden;
 }
 
-.card:before{
-  content:"";position:absolute;top:0;left:15%;
-  width:70%;height:3px;
-  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+.header{
+  text-align:center;
+  margin-bottom:25px;
 }
 
-h2{font-size:23px;margin-bottom:9px;color:var(--text)}
-
-.subtitle{
-  color:var(--muted);font-size:13px;
-  line-height:1.6;margin-bottom:24px;
+.logo{
+  width:65px;
+  height:65px;
+  margin:0 auto 12px;
+  border-radius:18px;
+  background:var(--blue);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  font-weight:bold;
 }
 
-.amount{
-  position:relative;
-  background:linear-gradient(135deg,#eff6ff,#e0ecff);
-  border:1px solid #bfdbfe;border-radius:14px;
-  padding:23px;text-align:center;margin-bottom:26px;
+.header h1{
+  font-size:25px;
+  margin-bottom:8px;
 }
 
-.amount span{
-  display:block;color:#64748b;
-  font-size:11px;letter-spacing:1.5px;
-  margin-bottom:10px;text-transform:uppercase;
+.header p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
 }
 
-.amount strong{color:var(--blue-dark);font-size:34px;font-weight:900}
+.fee-box{
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  margin-bottom:22px;
+}
 
-.group{margin-bottom:18px}
+.fee-box span{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.fee-box strong{
+  color:var(--blue);
+  font-size:28px;
+}
 
 label{
-  display:block;color:#334155;
-  font-size:12px;font-weight:bold;
-  letter-spacing:.5px;margin-bottom:9px;
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  margin:16px 0 8px;
 }
 
 input,select{
-  width:100%;padding:15px;background:#fff;
+  width:100%;
+  padding:14px;
   border:1px solid var(--border);
-  border-radius:10px;color:var(--text);
-  font-size:14px;outline:none;transition:.2s;
+  border-radius:10px;
+  outline:none;
+  font-size:15px;
+  background:white;
 }
-
-input::placeholder{color:#94a3b8}
 
 input:focus,select:focus{
   border-color:var(--blue);
-  box-shadow:0 0 0 3px #2563eb18;
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);
 }
-
-select option{background:#fff;color:var(--text)}
-
-.notice{
-  background:#eff6ff;border:1px solid #bfdbfe;
-  border-radius:11px;padding:15px;margin:23px 0;
-  color:#475569;font-size:12px;line-height:1.7;
-}
-
-.notice strong{color:#1d4ed8}
 
 button{
-  width:100%;padding:16px;border:0;
+  width:100%;
+  border:none;
   border-radius:10px;
-  background:linear-gradient(90deg,#2563eb,#1d4ed8);
-  color:#fff;font-size:14px;font-weight:900;
-  letter-spacing:1.3px;cursor:pointer;transition:.2s;
-  box-shadow:0 5px 18px #2563eb25;
+  padding:15px;
+  margin-top:22px;
+  background:var(--blue);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #2563eb35}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button:hover{background:var(--blue-dark)}
+button:disabled{opacity:.6;cursor:not-allowed}
+
+.notice{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:10px;
+  margin-top:18px;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--muted);
+}
 
 .message{
-  display:none;padding:14px;margin-top:17px;
-  border-radius:9px;font-size:13px;
-  line-height:1.6;overflow-wrap:anywhere;
+  display:none;
+  padding:14px;
+  border-radius:10px;
+  margin:15px 0;
+  font-size:14px;
+  line-height:1.5;
 }
 
-.error{
-  display:block;background:#fef2f2;
-  border:1px solid #fecaca;color:#b91c1c;
+.message.success{
+  display:block;
+  color:#166534;
+  background:#dcfce7;
+  border:1px solid #bbf7d0;
 }
 
-.success{
-  display:block;background:#f0fdf4;
-  border:1px solid #bbf7d0;color:#166534;
+.message.error{
+  display:block;
+  color:#991b1b;
+  background:#fee2e2;
+  border:1px solid #fecaca;
 }
 
-.pending{
-  display:block;background:#fffbeb;
-  border:1px solid #fde68a;color:#92400e;
+.message.info{
+  display:block;
+  color:#1e40af;
+  background:#dbeafe;
+  border:1px solid #bfdbfe;
 }
 
-.status-icon{
-  width:54px;height:54px;display:flex;
-  align-items:center;justify-content:center;
-  border-radius:50%;margin-bottom:15px;
-  background:#eff6ff;color:var(--blue);font-size:25px;
+.payment-status{
+  display:none;
+  padding:18px;
+  border-radius:12px;
+  margin-top:18px;
+  text-align:center;
+  line-height:1.6;
 }
 
-.footer{
-  text-align:center;color:#94a3b8;
-  font-size:10px;margin-top:25px;
-  letter-spacing:1px;line-height:1.7;
+.payment-status.pending{
+  display:block;
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  color:#92400e;
 }
 
-@media(max-width:420px){
-  .card{padding:23px 18px}
-  .brand h1{font-size:26px}
-  .amount strong{font-size:30px}
+.payment-status.approved{
+  display:block;
+  background:#dcfce7;
+  border:1px solid #bbf7d0;
+  color:#166534;
+}
+
+.payment-status.rejected{
+  display:block;
+  background:#fee2e2;
+  border:1px solid #fecaca;
+  color:#991b1b;
+}
+
+.back-link{
+  display:block;
+  text-align:center;
+  margin-top:20px;
+  color:var(--blue);
+  text-decoration:none;
+  font-size:14px;
+}
+
+@media(max-width:480px){
+  body{padding:12px}
+  .container{margin:12px auto}
+  .card{padding:20px}
 }
 </style>
 </head>
@@ -191,90 +224,74 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 <body>
 
 <div class="container">
-
-  <div class="brand">
-    <div class="logo">GT</div>
-    <h1>GAEL TECH</h1>
-    <p>CENTRE DE PAIEMENT SÉCURISÉ</p>
-    <div class="badge">PAIEMENT D'INSCRIPTION</div>
-  </div>
-
   <div class="card">
 
-    <h2>Confirmer votre paiement</h2>
+    <div class="header">
+      <div class="logo">GT</div>
+      <h1>GAEL TECH</h1>
+      <p>Paiement sécurisé et activation de votre compte</p>
+    </div>
 
-    <p class="subtitle">
-      Soumettez les informations de votre transaction
-      pour vérification manuelle par l'administration
-      de GAEL TECH.
-    </p>
-
-    <div class="amount">
+    <div class="fee-box">
       <span>Frais d'inscription</span>
       <strong>5 000 FC</strong>
     </div>
 
+    <div id="message" class="message"></div>
+    <div id="paymentStatus" class="payment-status"></div>
+
     <form id="paymentForm">
 
-      <div class="group">
-        <label for="paymentMethod">MODE DE PAIEMENT</label>
-        <select id="paymentMethod" required>
-          <option value="">Sélectionnez un mode de paiement</option>
-          <option value="Airtel Money">Airtel Money</option>
-          <option value="M-Pesa">M-Pesa</option>
-          <option value="Orange Money">Orange Money</option>
-          <option value="Afrimoney">Afrimoney</option>
-        </select>
-      </div>
+      <label for="paymentMethod">Méthode de paiement</label>
+      <select id="paymentMethod" required>
+        <option value="">Choisir une méthode</option>
+        <option value="Airtel Money">Airtel Money</option>
+        <option value="M-Pesa">M-Pesa</option>
+        <option value="Orange Money">Orange Money</option>
+        <option value="Afrimoney">Afrimoney</option>
+      </select>
 
-      <div class="group">
-        <label for="payerName">NOM COMPLET DU PAYEUR</label>
-        <input id="payerName" type="text" maxlength="100"
-          placeholder="Entrez le nom complet du payeur"
-          autocomplete="name" required>
-      </div>
+      <label for="payerName">Nom du payeur</label>
+      <input
+        type="text"
+        id="payerName"
+        placeholder="Nom complet"
+        required
+      >
 
-      <div class="group">
-        <label for="payerPhone">NUMÉRO DE TÉLÉPHONE DE PAIEMENT</label>
-        <input id="payerPhone" type="tel" maxlength="25"
-          placeholder="Entrez le numéro utilisé pour le paiement"
-          autocomplete="tel" required>
-      </div>
+      <label for="payerPhone">Numéro utilisé pour le paiement</label>
+      <input
+        type="tel"
+        id="payerPhone"
+        placeholder="+243..."
+        required
+      >
 
-      <div class="group">
-        <label for="transactionReference">RÉFÉRENCE DE LA TRANSACTION</label>
-        <input id="transactionReference" type="text" maxlength="120"
-          placeholder="Entrez l'identifiant de la transaction"
-          required>
-      </div>
-
-      <div class="notice">
-        <strong>AVIS IMPORTANT CONCERNANT LE PAIEMENT</strong><br>
-        Effectuez votre paiement en suivant les instructions
-        officielles de paiement de GAEL TECH fournies par
-        l'administration. Saisissez la référence exacte
-        de votre transaction.
-        <br><br>
-        L'envoi de ce formulaire ne confirme pas automatiquement
-        votre paiement. Un administrateur doit vérifier
-        la transaction avant d'activer votre compte.
-      </div>
+      <label for="transactionReference">Référence de transaction</label>
+      <input
+        type="text"
+        id="transactionReference"
+        placeholder="Entrez la référence du paiement"
+        required
+      >
 
       <button type="submit" id="submitButton">
-        ENVOYER MON PAIEMENT →
+        Envoyer mon paiement
       </button>
 
-      <div id="message" class="message"></div>
     </form>
 
-    <div id="paymentStatus"></div>
-  </div>
+    <div class="notice">
+      Après l'envoi, votre paiement sera vérifié par l'administration.
+      Votre compte sera activé après approbation.
+      Ne partagez jamais votre mot de passe.
+    </div>
 
-  <div class="footer">
-    GAEL TECH © 2026<br>
-    VÉRIFICATION SÉCURISÉE DES PAIEMENTS
-  </div>
+    <a href="./login.html" class="back-link">
+      Retour à la connexion
+    </a>
 
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -317,31 +334,19 @@ let userUnsubscribe = null;
 let paymentUnsubscribe = null;
 let activationRedirecting = false;
 
-function showMessage(text, type) {
+/* PART 2 CONTINUES HERE */function showMessage(text, type = "info") {
   message.textContent = text;
   message.className = "message " + type;
-  message.style.display = "block";
 }
 
-function clearMessage() {
+function hideMessage() {
   message.textContent = "";
   message.className = "message";
-  message.style.display = "none";
 }
 
-function showStatus(text, type = "pending", symbol = "⌛") {
-  statusBox.textContent = "";
-  statusBox.className = "message " + type;
-  statusBox.style.display = "block";
-
-  const icon = document.createElement("div");
-  icon.className = "status-icon";
-  icon.textContent = symbol;
-
-  const description = document.createElement("div");
-  description.textContent = text;
-
-  statusBox.append(icon, description);
+function showStatus(text, type = "pending") {
+  statusBox.textContent = text;
+  statusBox.className = "payment-status " + type;
 }
 
 function hideForm() {
@@ -353,142 +358,48 @@ function showForm() {
 }
 
 function isAccountActivated(profile) {
+  if (!profile) return false;
+
   return (
-    String(profile.status || "").toLowerCase() === "active" &&
-    String(profile.paymentStatus || "").toLowerCase() === "approved" &&
-    String(profile.registrationStatus || "").toLowerCase() === "approved"
+    String(profile.status || "").trim().toLowerCase() === "active" &&
+    String(profile.paymentStatus || "").trim().toLowerCase() === "approved" &&
+    String(profile.registrationStatus || "").trim().toLowerCase() === "approved"
   );
 }
 
-// Redirect only after all three activation fields are approved.
-function checkActivation(profile) {
-  if (!profile || !isAccountActivated(profile)) return;
+function isAccountBlocked(profile) {
+  const status = String(profile?.status || "").trim().toLowerCase();
 
+  return ["blocked", "suspended", "disabled"].includes(status);
+}
+
+function redirectToDashboard() {
   if (activationRedirecting) return;
 
   activationRedirecting = true;
-
   hideForm();
-
   showStatus(
-    "Félicitations ! Votre compte GAEL TECH est activé. Redirection vers votre espace membre...",
-    "success",
-    "✓"
+    "Votre compte est activé. Redirection vers votre espace membre...",
+    "approved"
   );
 
   setTimeout(() => {
     window.location.replace("./index.html");
-  }, 1200);
+  }, 1000);
 }
 
-// Listen to the user's Firestore profile in real time.
-function listenToUserProfile(uid) {
-  if (userUnsubscribe) userUnsubscribe();
+async function handleBlockedAccount() {
+  hideForm();
+  showStatus(
+    "Votre compte est suspendu ou bloqué. Veuillez contacter le service client.",
+    "rejected"
+  );
 
-  userUnsubscribe = db
-    .collection("users")
-    .doc(uid)
-    .onSnapshot(
-      (doc) => {
-        if (!doc.exists) {
-          profileLoaded = false;
-          hideForm();
-          showMessage(
-            "Le profil de votre compte est introuvable. Veuillez contacter l'administration.",
-            "error"
-          );
-          return;
-        }
+  await auth.signOut();
 
-        userProfile = doc.data() || {};
-        profileLoaded = true;
-
-        // This is the important automatic activation check.
-        checkActivation(userProfile);
-
-        if (activationRedirecting) return;
-
-        if (!alreadySubmitted) {
-          showForm();
-          button.disabled = false;
-        }
-      },
-      (error) => {
-        console.error("USER PROFILE LISTENER ERROR:", error);
-        showMessage(
-          "Impossible de suivre le statut de votre compte. Veuillez actualiser la page.",
-          "error"
-        );
-      }
-    );
-}
-
-// Listen to registration payment status in real time.
-function listenToPayment(uid) {
-  if (paymentUnsubscribe) paymentUnsubscribe();
-
-  paymentUnsubscribe = db
-    .collection("registrationPayments")
-    .doc(uid)
-    .onSnapshot(
-      (doc) => {
-        if (!doc.exists) {
-          alreadySubmitted = false;
-
-          if (profileLoaded && !activationRedirecting) {
-            showForm();
-            button.disabled = false;
-          }
-
-          return;
-        }
-
-        const payment = doc.data() || {};
-        const paymentStatus = String(payment.status || "").toLowerCase();
-
-        if (paymentStatus === "pending") {
-          alreadySubmitted = true;
-          hideForm();
-
-          showStatus(
-            "Votre confirmation de paiement a été envoyée. Elle est en attente de vérification par l'administration. Votre compte sera activé après approbation.",
-            "pending",
-            "⌛"
-          );
-        }
-
-        if (paymentStatus === "approved") {
-          alreadySubmitted = true;
-          hideForm();
-
-          // The user profile listener will redirect when activation
-          // is fully completed by the administrator.
-          if (userProfile && isAccountActivated(userProfile)) {
-            checkActivation(userProfile);
-          } else {
-            showStatus(
-              "Votre paiement a été approuvé. Votre compte attend la confirmation finale de son activation.",
-              "pending",
-              "⌛"
-            );
-          }
-        }
-
-        if (paymentStatus === "rejected") {
-          alreadySubmitted = true;
-          hideForm();
-
-          showStatus(
-            "Votre paiement a été rejeté par l'administration. Veuillez contacter l'administrateur.",
-            "error",
-            "!"
-          );
-        }
-      },
-      (error) => {
-        console.error("PAYMENT STATUS LISTENER ERROR:", error);
-      }
-    );
+  setTimeout(() => {
+    window.location.replace("./login.html");
+  }, 1800);
 }
 
 function cleanupListeners() {
@@ -503,68 +414,155 @@ function cleanupListeners() {
   }
 }
 
-// Authentication listener.
-auth.onAuthStateChanged(async function(user) {
-  if (!user) {
-    cleanupListeners();
-    window.location.replace("./login.html?next=payment.html");
-    return;
-  }
+function listenToUserProfile(uid) {
+  if (userUnsubscribe) userUnsubscribe();
 
-  currentUser = user;
-  button.disabled = true;
+  userUnsubscribe = db.collection("users").doc(uid)
+    .onSnapshot(async snapshot => {
+      if (activationRedirecting) return;
 
-  try {
-    await user.reload();
+      if (!snapshot.exists) {
+        hideForm();
+        showMessage(
+          "Profil utilisateur introuvable. Veuillez contacter le service client.",
+          "error"
+        );
+        return;
+      }
 
-    currentUser = auth.currentUser;
+      userProfile = snapshot.data() || {};
+      profileLoaded = true;
 
-    if (!currentUser) {
-      window.location.replace("./login.html?next=payment.html");
-      return;
-    }
+      if (isAccountBlocked(userProfile)) {
+        await handleBlockedAccount();
+        return;
+      }
 
-    // Email verification is intentionally not required here.
-    listenToUserProfile(currentUser.uid);
-    listenToPayment(currentUser.uid);
+      // Account activation takes priority over old payment records.
+      if (isAccountActivated(userProfile)) {
+        redirectToDashboard();
+        return;
+      }
 
-  } catch (error) {
-    console.error("PAYMENT INITIALIZATION ERROR:", error);
+      showForm();
 
-    showMessage(
-      error.message || "Impossible de charger votre compte.",
-      "error"
-    );
+    }, error => {
+      console.error("User profile listener:", error);
+      showMessage(
+        "Impossible de vérifier votre compte. Réessayez plus tard.",
+        "error"
+      );
+    });
+}
 
-    button.disabled = false;
-  }
-});
+function listenToPayment(uid) {
+  if (paymentUnsubscribe) paymentUnsubscribe();
 
-// Submit payment through the secure Cloudflare Worker.
-form.addEventListener("submit", async function(event) {
+  paymentUnsubscribe = db.collection("registrationPayments")
+    .doc(uid)
+    .onSnapshot(snapshot => {
+      if (activationRedirecting) return;
+
+      // Never let an old payment record override an activated profile.
+      if (isAccountActivated(userProfile)) {
+        redirectToDashboard();
+        return;
+      }
+
+      if (!snapshot.exists) {
+        alreadySubmitted = false;
+
+        if (profileLoaded) {
+          showForm();
+          button.disabled = false;
+        }
+
+        return;
+      }
+
+      const payment = snapshot.data() || {};
+      const paymentStatus = String(payment.status || "")
+        .trim()
+        .toLowerCase();
+
+      if (paymentStatus === "pending") {
+        alreadySubmitted = true;
+        hideForm();
+
+        showStatus(
+          "Votre paiement a été envoyé et attend la vérification de l'administration.",
+          "pending"
+        );
+
+      } else if (paymentStatus === "approved") {
+        alreadySubmitted = true;
+        hideForm();
+
+        showStatus(
+          "Votre paiement est approuvé. Votre compte attend encore l'activation par l'administration.",
+          "pending"
+        );
+
+      } else if (paymentStatus === "rejected") {
+        alreadySubmitted = false;
+        showForm();
+
+        showStatus(
+          "Votre paiement a été refusé. Vérifiez les informations et contactez le service client avant de soumettre à nouveau.",
+          "rejected"
+        );
+
+      } else {
+        alreadySubmitted = false;
+        showForm();
+      }
+
+    }, error => {
+      console.error("Payment listener:", error);
+      showMessage(
+        "Impossible de vérifier le statut du paiement.",
+        "error"
+      );
+    });
+}
+
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
   if (submitting) return;
 
-  clearMessage();
+  hideMessage();
 
-  if (!currentUser || !userProfile || !profileLoaded) {
+  if (!currentUser) {
     showMessage(
-      "Les informations de votre compte ne sont pas encore chargées. Veuillez patienter.",
+      "Votre session a expiré. Veuillez vous reconnecter.",
       "error"
+    );
+    return;
+  }
+
+  if (!profileLoaded || !userProfile) {
+    showMessage(
+      "Chargement de votre profil. Veuillez patienter.",
+      "info"
     );
     return;
   }
 
   if (isAccountActivated(userProfile)) {
-    checkActivation(userProfile);
+    redirectToDashboard();
+    return;
+  }
+
+  if (isAccountBlocked(userProfile)) {
+    await handleBlockedAccount();
     return;
   }
 
   if (alreadySubmitted) {
     showMessage(
-      "Une confirmation de paiement existe déjà pour votre compte.",
-      "error"
+      "Votre paiement est déjà soumis et attend une vérification.",
+      "info"
     );
     return;
   }
@@ -581,19 +579,14 @@ form.addEventListener("submit", async function(event) {
   const transactionReference =
     document.getElementById("transactionReference").value.trim();
 
-  if (!paymentMethod || !payerName || !payerPhone || !transactionReference) {
+  if (
+    !paymentMethod ||
+    !payerName ||
+    !payerPhone ||
+    !transactionReference
+  ) {
     showMessage(
-      "Veuillez remplir tous les champs de paiement.",
-      "error"
-    );
-    return;
-  }
-
-  if (payerName.length > 100 ||
-      payerPhone.length > 25 ||
-      transactionReference.length > 120) {
-    showMessage(
-      "Un des champs contient trop de caractères.",
+      "Veuillez remplir tous les champs.",
       "error"
     );
     return;
@@ -601,20 +594,9 @@ form.addEventListener("submit", async function(event) {
 
   submitting = true;
   button.disabled = true;
-  button.textContent = "ENVOI EN COURS...";
+  button.textContent = "Envoi en cours...";
 
   try {
-    await currentUser.reload();
-
-    currentUser = auth.currentUser;
-
-    if (!currentUser) {
-      throw new Error(
-        "Votre session a expiré. Connectez-vous à nouveau."
-      );
-    }
-
-    // No email verification requirement.
     const token = await currentUser.getIdToken(true);
 
     const response = await fetch(
@@ -626,28 +608,27 @@ form.addEventListener("submit", async function(event) {
           "Authorization": "Bearer " + token
         },
         body: JSON.stringify({
-          paymentMethod: paymentMethod,
-          payerName: payerName,
-          payerPhone: payerPhone,
-          transactionReference: transactionReference
+          paymentMethod,
+          payerName,
+          payerPhone,
+          transactionReference
         })
       }
     );
 
-    let result;
+    let result = {};
 
     try {
       result = await response.json();
     } catch {
-      throw new Error(
-        "Le serveur a retourné une réponse invalide."
-      );
+      throw new Error("Réponse invalide du serveur.");
     }
 
     if (!response.ok || result.success !== true) {
       throw new Error(
         result.message ||
-        "Le serveur n'a pas accepté votre demande de paiement."
+        result.error ||
+        "Impossible d'envoyer votre paiement."
       );
     }
 
@@ -655,30 +636,89 @@ form.addEventListener("submit", async function(event) {
     hideForm();
 
     showStatus(
-      "Votre confirmation de paiement a été envoyée avec succès. Votre transaction est maintenant en attente de vérification par l'administration. Votre compte sera activé après approbation.",
-      "success",
-      "✓"
+      "Votre paiement a été envoyé avec succès. Il sera vérifié par l'administration. Votre compte sera activé après approbation.",
+      "pending"
     );
 
   } catch (error) {
-    console.error("PAYMENT SUBMISSION ERROR:", error);
+    console.error("Payment submission:", error);
 
     showMessage(
-      error.message || "Une erreur est survenue. Veuillez réessayer.",
+      error.message || "Une erreur est survenue pendant l'envoi.",
       "error"
     );
 
     button.disabled = false;
-    button.textContent = "ENVOYER MON PAIEMENT →";
+    button.textContent = "Envoyer mon paiement";
 
   } finally {
     submitting = false;
   }
 });
 
-// Clean up Firestore listeners when leaving the page.
-window.addEventListener("beforeunload", cleanupListeners);
+auth.onAuthStateChanged(async user => {
+  cleanupListeners();
 
+  currentUser = user;
+  userProfile = null;
+  profileLoaded = false;
+  alreadySubmitted = false;
+  activationRedirecting = false;
+
+  if (!user) {
+    window.location.replace(
+      "./login.html?next=payment.html"
+    );
+    return;
+  }
+
+  try {
+    // Fetch the user profile first, before checking old payment records.
+    const profileSnapshot = await db.collection("users")
+      .doc(user.uid)
+      .get();
+
+    if (!profileSnapshot.exists) {
+      hideForm();
+      showMessage(
+        "Votre profil utilisateur est introuvable. Contactez le service client.",
+        "error"
+      );
+      return;
+    }
+
+    userProfile = profileSnapshot.data() || {};
+    profileLoaded = true;
+
+    if (isAccountBlocked(userProfile)) {
+      await handleBlockedAccount();
+      return;
+    }
+
+    // If the three activation fields are approved, skip payment page.
+    if (isAccountActivated(userProfile)) {
+      redirectToDashboard();
+      return;
+    }
+
+    showForm();
+
+    listenToUserProfile(user.uid);
+    listenToPayment(user.uid);
+
+  } catch (error) {
+    console.error("Payment page initialization:", error);
+
+    hideForm();
+
+    showMessage(
+      "Impossible de charger votre compte. Vérifiez votre connexion et réessayez.",
+      "error"
+    );
+  }
+});
+
+window.addEventListener("beforeunload", cleanupListeners);
 </script>
 
 </body>
