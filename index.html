@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -677,7 +678,11 @@ td{color:#dce5f5}
   </div>
 </section>
 
-</main><script type="module">
+</main>
+</div>
+</div>
+
+<script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -710,12 +715,12 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-const app = getApps().length
+const firebaseApp = getApps().length
   ? getApps()[0]
   : initializeApp(firebaseConfig);
 
-const auth = getAuth(app);
-const db = getFirestore(app);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
 
 const $ = id => document.getElementById(id);
 
@@ -808,6 +813,7 @@ async function loadMemberProfile(user) {
 async function loadMemberCollection(name, uid) {
   try {
     const recordsRef = collection(db, name);
+
     const recordsQuery = query(
       recordsRef,
       where("uid", "==", uid),
@@ -836,17 +842,31 @@ function renderProfile(profile, user) {
     "Membre";
 
   $("welcomeName").textContent = name;
-  $("topUserEmail").textContent = user.email || profile.email || "";
+
+  $("topUserEmail").textContent =
+    user.email || profile.email || "";
 
   $("profileName").textContent = name;
-  $("profileEmail").textContent = user.email || profile.email || "—";
-  $("profilePhone").textContent = profile.phone || "—";
-  $("profileStatus").textContent = profile.status || "—";
-  $("profilePayment").textContent = profile.paymentStatus || "—";
 
-  const code = profile.referralCode || profile.sponsorCode || "";
+  $("profileEmail").textContent =
+    user.email || profile.email || "—";
 
-  $("profileReferralCode").textContent = code || "—";
+  $("profilePhone").textContent =
+    profile.phone || "—";
+
+  $("profileStatus").textContent =
+    profile.status || "—";
+
+  $("profilePayment").textContent =
+    profile.paymentStatus || "—";
+
+  const code =
+    profile.referralCode ||
+    profile.sponsorCode ||
+    "";
+
+  $("profileReferralCode").textContent =
+    code || "—";
 
   const balance = Number(
     profile.balanceFc ?? profile.cashBalance ?? 0
@@ -869,9 +889,13 @@ function renderProfile(profile, user) {
 /* REFERRAL LINK */
 
 function setupReferralLink(profile) {
-  const code = profile.referralCode || profile.sponsorCode || "";
+  const code =
+    profile.referralCode ||
+    profile.sponsorCode ||
+    "";
 
-  const basePath = window.location.pathname.replace(/[^/]*$/, "");
+  const basePath =
+    window.location.pathname.replace(/[^/]*$/, "");
 
   const link = code
     ? `${window.location.origin}${basePath}register.html?ref=${encodeURIComponent(code)}`
@@ -892,6 +916,7 @@ $("copyReferralBtn").addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(input.value);
+
     $("copyReferralBtn").textContent = "Copié ✓";
 
     setTimeout(() => {
@@ -1020,18 +1045,22 @@ function renderTransactions(transactions, ledger) {
 
 async function initializeDashboard(user) {
   try {
-    if (!user.emailVerified) {
-      window.location.replace("login.html");
-      return;
-    }
 
-    if (user.email?.toLowerCase() === "gaelmpango080@gmail.com") {
+    // IMPORTANT:
+    // Email verification is NOT required to enter this dashboard.
+    // Firebase login session is still required.
+
+    if (
+      user.email?.toLowerCase() ===
+      "gaelmpango080@gmail.com"
+    ) {
       window.location.replace("admin.html");
       return;
     }
 
     const profile = await loadMemberProfile(user);
 
+    // Keep the original account approval requirements.
     if (
       profile.status !== "active" ||
       profile.paymentStatus !== "approved"
@@ -1043,11 +1072,12 @@ async function initializeDashboard(user) {
     renderProfile(profile, user);
     setupReferralLink(profile);
 
-    const [referrals, transactions, ledger] = await Promise.all([
-      loadMemberCollection("referrals", user.uid),
-      loadMemberCollection("transactions", user.uid),
-      loadMemberCollection("ledger", user.uid)
-    ]);
+    const [referrals, transactions, ledger] =
+      await Promise.all([
+        loadMemberCollection("referrals", user.uid),
+        loadMemberCollection("transactions", user.uid),
+        loadMemberCollection("ledger", user.uid)
+      ]);
 
     renderReferrals(referrals);
     renderTransactions(transactions, ledger);
@@ -1059,7 +1089,8 @@ async function initializeDashboard(user) {
     console.error("Dashboard error:", error);
 
     showError(
-      "Impossible de charger votre compte : " + error.message
+      "Impossible de charger votre compte : " +
+      error.message
     );
   }
 }
@@ -1077,7 +1108,7 @@ $("logoutBtn").addEventListener("click", async () => {
   }
 });
 
-/* LOCAL AUTH PERSISTENCE */
+/* AUTH PERSISTENCE */
 
 async function startDashboard() {
   try {
@@ -1096,7 +1127,8 @@ async function startDashboard() {
     console.error("Firebase initialization error:", error);
 
     showError(
-      "Erreur de connexion Firebase : " + error.message
+      "Erreur de connexion Firebase : " +
+      error.message
     );
   }
 }
