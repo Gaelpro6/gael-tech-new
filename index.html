@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -111,7 +112,6 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
 }
 </style>
 </head>
-
 <body>
 
 <div id="loadingScreen" class="loading-screen">
@@ -143,7 +143,6 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
 </aside>
 
 <main class="main">
-
 <section id="overview" class="dashboard-section">
   <div class="welcome">
     <h1>Bienvenue, <span id="welcomeName">Membre</span> 👋</h1>
@@ -175,7 +174,7 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <div class="stat-icon">📋</div>
       <div class="stat-label">Tâches aujourd'hui</div>
       <div class="stat-value" id="tasksToday">0</div>
-      <div class="stat-note">Tâches disponibles</div>
+      <div class="stat-note">Tâches sélectionnées</div>
     </div>
   </div>
 
@@ -235,9 +234,9 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       </table>
     </div>
   </div>
-</section><!-- TASKS SECTION -->
-<section id="tasks" class="dashboard-section hidden">
+</section>
 
+<section id="tasks" class="dashboard-section hidden">
   <div class="section-heading">
     <h2>🎯 Centre des tâches</h2>
     <p>Découvrez les activités proposées sur GAEL TECH.</p>
@@ -246,7 +245,7 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
   <div class="task-summary">
     <div class="task-summary-card">
       <small>Tâches disponibles</small>
-      <strong id="availableTasks">1</strong>
+      <strong id="availableTasks">0</strong>
     </div>
     <div class="task-summary-card">
       <small>Tâches terminées</small>
@@ -268,7 +267,7 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
 
   <div class="tasks-grid" id="tasksGrid">
 
-    <article class="task-card" data-category="daily">
+    <article class="task-card" data-category="daily" data-task-id="daily">
       <div class="task-card-top">
         <div class="task-icon">📅</div>
         <span class="task-category">Quotidienne</span>
@@ -276,15 +275,15 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <h3>Connexion quotidienne</h3>
       <p>Consultez votre espace membre et découvrez les nouvelles activités du jour.</p>
       <div class="task-card-bottom">
-        <span class="task-reward">Points selon validation</span>
-        <span class="task-status">Disponible</span>
+        <span class="task-reward">50 points</span>
+        <span class="task-status">En attente</span>
       </div>
-      <button class="task-action" data-task="daily">
-        Consulter la tâche
+      <button class="task-action" type="button" disabled>
+        Validation sécurisée en attente
       </button>
     </article>
 
-    <article class="task-card" data-category="video">
+    <article class="task-card" data-category="video" data-task-id="video">
       <div class="task-card-top">
         <div class="task-icon">🎬</div>
         <span class="task-category">Vidéo</span>
@@ -292,13 +291,15 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <h3>Regarder une vidéo</h3>
       <p>Regardez une vidéo proposée par GAEL TECH lorsqu'un contenu est disponible.</p>
       <div class="task-card-bottom">
-        <span class="task-reward">Points selon validation</span>
-        <span class="task-status">Bientôt disponible</span>
+        <span class="task-reward">50 points</span>
+        <span class="task-status">En attente</span>
       </div>
-      <button class="task-action" disabled>Contenu non configuré</button>
+      <button class="task-action" type="button" disabled>
+        Contenu non configuré
+      </button>
     </article>
 
-    <article class="task-card" data-category="social">
+    <article class="task-card" data-category="social" data-task-id="social">
       <div class="task-card-top">
         <div class="task-icon">📱</div>
         <span class="task-category">Réseaux sociaux</span>
@@ -306,13 +307,15 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <h3>Suivre une page</h3>
       <p>Découvrez et suivez les pages officielles de GAEL TECH lorsqu'elles seront configurées.</p>
       <div class="task-card-bottom">
-        <span class="task-reward">Points selon validation</span>
-        <span class="task-status">Bientôt disponible</span>
+        <span class="task-reward">50 points</span>
+        <span class="task-status">En attente</span>
       </div>
-      <button class="task-action" disabled>Page non configurée</button>
+      <button class="task-action" type="button" disabled>
+        Page non configurée
+      </button>
     </article>
 
-    <article class="task-card" data-category="survey">
+    <article class="task-card" data-category="survey" data-task-id="survey">
       <div class="task-card-top">
         <div class="task-icon">📝</div>
         <span class="task-category">Sondage</span>
@@ -320,13 +323,15 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <h3>Participer à un sondage</h3>
       <p>Répondez aux questionnaires proposés lorsque les sondages seront disponibles.</p>
       <div class="task-card-bottom">
-        <span class="task-reward">Points selon validation</span>
-        <span class="task-status">Bientôt disponible</span>
+        <span class="task-reward">50 points</span>
+        <span class="task-status">En attente</span>
       </div>
-      <button class="task-action" disabled>Sondage non configuré</button>
+      <button class="task-action" type="button" disabled>
+        Sondage non configuré
+      </button>
     </article>
 
-    <article class="task-card" data-category="daily">
+    <article class="task-card" data-category="daily" data-task-id="news">
       <div class="task-card-top">
         <div class="task-icon">🔔</div>
         <span class="task-category">Quotidienne</span>
@@ -334,13 +339,15 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <h3>Découvrir les nouveautés</h3>
       <p>Consultez les annonces et les informations publiées dans votre espace membre.</p>
       <div class="task-card-bottom">
-        <span class="task-reward">Points selon validation</span>
-        <span class="task-status">Bientôt disponible</span>
+        <span class="task-reward">50 points</span>
+        <span class="task-status">En attente</span>
       </div>
-      <button class="task-action" disabled>Bientôt disponible</button>
+      <button class="task-action" type="button" disabled>
+        Contenu non configuré
+      </button>
     </article>
 
-    <article class="task-card" data-category="social">
+    <article class="task-card" data-category="social" data-task-id="community">
       <div class="task-card-top">
         <div class="task-icon">🌐</div>
         <span class="task-category">Communauté</span>
@@ -348,24 +355,28 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
       <h3>Découvrir la communauté</h3>
       <p>Retrouvez les espaces communautaires officiels de GAEL TECH.</p>
       <div class="task-card-bottom">
-        <span class="task-reward">Points selon validation</span>
-        <span class="task-status">Bientôt disponible</span>
+        <span class="task-reward">50 points</span>
+        <span class="task-status">En attente</span>
       </div>
-      <button class="task-action" disabled>Bientôt disponible</button>
+      <button class="task-action" type="button" disabled>
+        Contenu non configuré
+      </button>
     </article>
 
   </div>
 
   <div class="task-info">
-    <strong>Information importante :</strong><br>
-    Les tâches et leurs récompenses nécessitent une validation sécurisée.
-    Aucun point n'est ajouté automatiquement par cette page.
-    Les points de divertissement restent séparés du solde en FC.
+    <strong>Récompenses quotidiennes :</strong><br>
+    Trois tâches seront sélectionnées individuellement pour chaque membre
+    lorsque le système sécurisé sera activé. Chaque tâche validée rapportera
+    50 points, soit un maximum de 150 points par jour.
+    <br><br>
+    Les points de divertissement sont indépendants du portefeuille en FC.
+    Aucune récompense n'est créditée tant que la validation côté serveur
+    n'est pas activée.
   </div>
 </section>
 
-
-<!-- ACTIVITIES -->
 <section id="activities" class="dashboard-section hidden">
   <div class="section-heading">
     <h2>Historique des activités</h2>
@@ -385,17 +396,13 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
           </tr>
         </thead>
         <tbody id="transactionsTable">
-          <tr>
-            <td colspan="5" class="empty-state">Chargement...</td>
-          </tr>
+          <tr><td colspan="5" class="empty-state">Chargement...</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-
-<!-- WALLET -->
 <section id="wallet" class="dashboard-section hidden">
   <div class="section-heading">
     <h2>Mon portefeuille</h2>
@@ -431,8 +438,6 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
   </div>
 </section>
 
-
-<!-- PROFILE -->
 <section id="profile" class="dashboard-section hidden">
   <div class="section-heading">
     <h2>Mon profil</h2>
@@ -441,44 +446,39 @@ th{color:var(--muted);font-weight:700}td{color:#dce5f5}
 
   <div class="card">
     <div class="profile-grid">
-
       <div class="profile-field">
         <small>Nom complet</small>
         <strong id="profileName">—</strong>
       </div>
-
       <div class="profile-field">
         <small>Adresse email</small>
         <strong id="profileEmail">—</strong>
       </div>
-
       <div class="profile-field">
         <small>Téléphone</small>
         <strong id="profilePhone">—</strong>
       </div>
-
       <div class="profile-field">
         <small>Statut du compte</small>
         <strong id="profileStatus">—</strong>
       </div>
-
       <div class="profile-field">
         <small>Statut du paiement</small>
         <strong id="profilePayment">—</strong>
       </div>
-
       <div class="profile-field">
         <small>Code de parrainage</small>
         <strong id="profileReferralCode">—</strong>
       </div>
-
     </div>
   </div>
 </section>
 
 </main>
 </div>
-</div><script type="module">
+</div>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -499,10 +499,9 @@ import {
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
 /* FIREBASE CONFIG */
 const firebaseConfig = {
-  apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
+  apiKey: "AIzaSyCgNAYXZJ0tlQtpEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
   databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "gael-tech",
@@ -512,14 +511,12 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-
 /* INITIALIZATION */
 const appFirebase = initializeApp(firebaseConfig);
 const auth = getAuth(appFirebase);
 const db = getFirestore(appFirebase);
 
 const $ = id => document.getElementById(id);
-
 
 /* HELPERS */
 function safeText(value) {
@@ -533,8 +530,7 @@ function safeText(value) {
 }
 
 function formatFC(value) {
-  const amount = Number(value || 0);
-  return amount.toLocaleString("fr-FR") + " FC";
+  return Number(value || 0).toLocaleString("fr-FR") + " FC";
 }
 
 function formatDate(value) {
@@ -579,7 +575,6 @@ function showError(message) {
   }
 }
 
-
 /* LOAD MEMBER PROFILE */
 async function loadMemberProfile(user) {
   const userRef = doc(db, "users", user.uid);
@@ -591,7 +586,6 @@ async function loadMemberProfile(user) {
 
   return snapshot.data();
 }
-
 
 /* LOAD COLLECTIONS */
 async function loadMemberCollection(collectionName, uid) {
@@ -607,7 +601,6 @@ async function loadMemberCollection(collectionName, uid) {
     ...d.data()
   }));
 }
-
 
 /* PROFILE DISPLAY */
 function renderProfile(profile, user) {
@@ -648,7 +641,6 @@ function renderProfile(profile, user) {
     "—";
 }
 
-
 /* REFERRAL LINK */
 function setupReferralLink(profile) {
   const code =
@@ -676,7 +668,6 @@ function setupReferralLink(profile) {
   button.disabled = false;
 }
 
-
 /* COPY REFERRAL LINK */
 $("copyReferralBtn")?.addEventListener("click", async () => {
   const input = $("referralLink");
@@ -688,13 +679,12 @@ $("copyReferralBtn")?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(input.value);
     alert("Lien de parrainage copié !");
-  } catch (error) {
+  } catch {
     input.select();
     document.execCommand("copy");
     alert("Lien de parrainage copié !");
   }
 });
-
 
 /* REFERRALS TABLE */
 function renderReferrals(referrals) {
@@ -703,9 +693,7 @@ function renderReferrals(referrals) {
 
   if (!referrals.length) {
     table.innerHTML = `
-      <tr>
-        <td colspan="4">Aucun parrainage pour le moment.</td>
-      </tr>
+      <tr><td colspan="4">Aucun parrainage pour le moment.</td></tr>
     `;
     return;
   }
@@ -719,7 +707,6 @@ function renderReferrals(referrals) {
     </tr>
   `).join("");
 }
-
 
 /* TRANSACTIONS TABLE */
 function renderTransactions(transactions, ledger) {
@@ -735,9 +722,7 @@ function renderTransactions(transactions, ledger) {
 
   if (!records.length) {
     table.innerHTML = `
-      <tr>
-        <td colspan="5">Aucune transaction disponible.</td>
-      </tr>
+      <tr><td colspan="5">Aucune transaction disponible.</td></tr>
     `;
     return;
   }
@@ -762,7 +747,6 @@ function renderTransactions(transactions, ledger) {
   }).join("");
 }
 
-
 /* RECENT ACTIVITIES */
 function renderRecentActivities(transactions, ledger) {
   const table = $("recentActivities");
@@ -778,9 +762,7 @@ function renderRecentActivities(transactions, ledger) {
 
   if (!records.length) {
     table.innerHTML = `
-      <tr>
-        <td colspan="4">Aucune activité récente.</td>
-      </tr>
+      <tr><td colspan="4">Aucune activité récente.</td></tr>
     `;
     return;
   }
@@ -804,7 +786,6 @@ function renderRecentActivities(transactions, ledger) {
   }).join("");
 }
 
-
 /* NAVIGATION */
 document.querySelectorAll("[data-section]").forEach(button => {
   button.addEventListener("click", () => {
@@ -816,9 +797,7 @@ document.querySelectorAll("[data-section]").forEach(button => {
 
     const target = document.getElementById(sectionName);
 
-    if (target) {
-      target.classList.remove("hidden");
-    }
+    if (target) target.classList.remove("hidden");
 
     document.querySelectorAll("[data-section]").forEach(nav => {
       nav.classList.remove("active");
@@ -827,7 +806,6 @@ document.querySelectorAll("[data-section]").forEach(button => {
     button.classList.add("active");
   });
 });
-
 
 /* TASK FILTERS */
 document.querySelectorAll(".task-filter").forEach(button => {
@@ -852,25 +830,13 @@ document.querySelectorAll(".task-filter").forEach(button => {
   });
 });
 
-
-/* TASK ACTIONS */
-document.querySelectorAll("[data-task]").forEach(button => {
-  button.addEventListener("click", () => {
-    alert(
-      "La validation des tâches et l'attribution des points seront disponibles lorsque le système sécurisé sera activé."
-    );
-  });
-});
-
-
-/* TASK COUNTERS */
+/* TASK COUNTERS
+   Rewards stay disabled until secure Worker endpoints exist. */
 function updateTaskCounters() {
-  const enabledTasks = document.querySelectorAll(
-    "[data-task]:not(:disabled)"
-  ).length;
+  const totalTasks = document.querySelectorAll(".task-card").length;
 
   if ($("availableTasks")) {
-    $("availableTasks").textContent = enabledTasks;
+    $("availableTasks").textContent = "0";
   }
 
   if ($("completedTasks")) {
@@ -882,10 +848,14 @@ function updateTaskCounters() {
   }
 
   if ($("tasksToday")) {
-    $("tasksToday").textContent = enabledTasks;
+    $("tasksToday").textContent = "0";
   }
-}
 
+  document.querySelectorAll(".task-card").forEach(card => {
+    const button = card.querySelector(".task-action");
+    if (button) button.disabled = true;
+  });
+}
 
 /* LOGOUT */
 $("logoutBtn")?.addEventListener("click", async () => {
@@ -897,7 +867,6 @@ $("logoutBtn")?.addEventListener("click", async () => {
     alert("Impossible de se déconnecter. Réessayez.");
   }
 });
-
 
 /* DASHBOARD INITIALIZATION */
 async function initializeDashboard(user) {
@@ -933,7 +902,6 @@ async function initializeDashboard(user) {
     updateTaskCounters();
 
     $("app")?.classList.remove("hidden");
-
     hideLoading();
 
   } catch (error) {
@@ -945,7 +913,6 @@ async function initializeDashboard(user) {
     );
   }
 }
-
 
 /* AUTHENTICATION */
 try {
