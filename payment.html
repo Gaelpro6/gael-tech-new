@@ -382,12 +382,13 @@ button:disabled{
     VÉRIFICATION SÉCURISÉE DES PAIEMENTS
   </div>
 
-</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-<script>
-const firebaseConfig = {
+<script>const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
   authDomain: "gael-tech.firebaseapp.com",
   databaseURL: "https://gael-tech-default-rtdb.europe-west1.firebasedatabase.app",
@@ -398,12 +399,15 @@ const firebaseConfig = {
   measurementId: "G-7RVJGGXPD1"
 };
 
-if(!firebase.apps.length){
+if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
 }
 
 const auth = firebase.auth();
 const db = firebase.firestore();
+
+const WORKER_URL =
+  "https://gael-tech-admin-v4.gaelmpango080.workers.dev";
 
 const form = document.getElementById("paymentForm");
 const button = document.getElementById("submitButton");
@@ -415,64 +419,171 @@ let userProfile = null;
 let alreadySubmitted = false;
 let profileLoaded = false;
 let submitting = false;
+let initializationStarted = false;
 
-function showMessage(text,type){
+function showMessage(text, type) {
   message.textContent = text;
   message.className = "message " + type;
   message.style.display = "block";
 }
 
-function showStatus(text){
-  statusBox.innerHTML = "";
-  statusBox.className = "message pending";
+function clearMessage() {
+  message.textContent = "";
+  message.className = "message";
+  message.style.display = "none";
+}
+
+function showStatus(text, type = "pending", symbol = "✓") {
+  statusBox.textContent = "";
+  statusBox.className = "message " + type;
   statusBox.style.display = "block";
 
   const icon = document.createElement("div");
   icon.className = "status-icon";
-  icon.textContent = "✓";
+  icon.textContent = symbol;
 
   const description = document.createElement("div");
   description.textContent = text;
 
-  statusBox.append(icon,description);
+  statusBox.append(icon, description);
 }
 
-function hideForm(){
+function hideForm() {
   form.style.display = "none";
 }
 
-function isAccountActivated(profile){
+function showForm() {
+  form.style.display = "block";
+}
+
+function isAccountActivated(profile) {
   return (
-    String(profile.status || "").toLowerCase() === "active" ||
-    String(profile.registrationStatus || "").toLowerCase() === "approved" ||
+    String(profile.status || "").toLowerCase() === "active" &&
     String(profile.paymentStatus || "").toLowerCase() === "approved"
   );
 }
 
-auth.onAuthStateChanged(async function(user){
-
-  if(!user){
-    window.location.href = "login.html?next=payment.html";
-    return;
+function friendlyError(error) {
+  if (error && error.message) {
+    return error.message;
   }
 
+  return "Une erreur est survenue. Veuillez réessayer.";
+}
+
+function validateVerifiedAccount(user, profile, tokenResult) {
+  const claims = tokenResult.claims || {};
+
+  if (!user.emailVerified || claims.email_verified !== true) {
+    throw new Error(
+      "Votre adresse e-mail doit être vérifiée avant de soumettre le paiement."
+    );
+  }
+
+  const verifiedPhone = claims.phone_number;
+
+  if (!verifiedPhone) {
+    throw new Error(
+      "Votre numéro de téléphone n'est pas vérifié dans Firebase. Retournez à l'inscription et terminez la vérification SMS."
+    );
+  }
+
+  if (
+    profile.phoneVerified !== true ||
+    !profile.verifiedPhone ||
+    profile.verifiedPhone !== verifiedPhone
+  ) {
+    throw new Error(
+      "La vérification du téléphone n'est pas confirmée dans votre profil GAEL TECH. Contactez l'administration si vous avez déjà terminé la vérification SMS."
+    );
+  }
+
+  if (
+    profile.phone &&
+    profile.phone !== verifiedPhone
+  ) {
+    throw new Error(
+      "Le numéro vérifié ne correspond pas au numéro enregistré sur votre profil. Contactez l'administration."
+    );
+  }
+}
+
+function displayPaymentStatus(payment) {
+  const paymentStatus = String(
+    payment.status || ""
+  ).toLowerCase();
+
+  if (paymentStatus === "pending") {
+    alreadySubmitted = true;
+    hideForm();
+
+    showStatus(
+      "Votre confirmation de paiement a été envoyée. Elle est en attente de vérification par l'administration. Votre compte ne sera activé qu'après approbation.",
+      "pending",
+      "⌛"
+    );
+
+    return true;
+  }
+
+  if (paymentStatus === "approved") {
+    alreadySubmitted = true;
+    hideForm();
+
+    if (
+      userProfile &&
+      isAccountActivated(userProfile)
+    ) {
+      showStatus(
+        "Votre paiement a été approuvé et votre compte GAEL TECH est activé.",
+        "success",
+        "✓"
+      );
+    } else {
+      showStatus(
+        "Votre paiement a été approuvé. Votre compte attend la confirmation finale de son activation.",
+        "pending",
+        "⌛"
+      );
+    }
+
+    return true;
+  }
+
+  if (paymentStatus === "rejected") {
+    alreadySubmitted = true;
+    hideForm();
+
+    showStatus(
+      "Votre paiement a été rejeté par l'administration. Veuillez contacter l'administrateur avant toute nouvelle soumission.",
+      "error",
+      "!"
+    );
+
+    return true;
+  }
+
+  return false;
+}
+
+// Load the authenticated member and payment status.
+async function initializePaymentPage(user) {
+  if (initializationStarted) return;
+
+  initializationStarted = true;
   currentUser = user;
+
   button.disabled = true;
   profileLoaded = false;
+  clearMessage();
 
-  try{
-
+  try {
     await user.reload();
+
     currentUser = auth.currentUser;
 
-    if(!currentUser.emailVerified){
-      hideForm();
-
-      showMessage(
-        "Veuillez d'abord vérifier votre adresse email avant de procéder au paiement.",
-        "error"
-      );
-
+    if (!currentUser) {
+      window.location.href = "login.html?next=payment.html";
       return;
     }
 
@@ -481,7 +592,7 @@ auth.onAuthStateChanged(async function(user){
       .doc(currentUser.uid)
       .get();
 
-    if(!userDoc.exists){
+    if (!userDoc.exists) {
       hideForm();
 
       showMessage(
@@ -494,90 +605,124 @@ auth.onAuthStateChanged(async function(user){
 
     userProfile = userDoc.data();
 
-    if(isAccountActivated(userProfile)){
+    if (isAccountActivated(userProfile)) {
       hideForm();
 
       showStatus(
-        "Votre paiement a été approuvé et votre compte GAEL TECH est déjà activé."
+        "Votre compte GAEL TECH est déjà activé. Aucun paiement supplémentaire n'est nécessaire.",
+        "success",
+        "✓"
       );
 
       return;
     }
 
+    if (!currentUser.emailVerified) {
+      hideForm();
+
+      showMessage(
+        "Veuillez d'abord vérifier votre adresse e-mail avant de procéder au paiement.",
+        "error"
+      );
+
+      return;
+    }
+
+    // Verify the actual Firebase token claims.
+    const tokenResult = await currentUser.getIdTokenResult(true);
+
+    try {
+      validateVerifiedAccount(
+        currentUser,
+        userProfile,
+        tokenResult
+      );
+    } catch (verificationError) {
+      hideForm();
+
+      showMessage(
+        verificationError.message,
+        "error"
+      );
+
+      return;
+    }
+
+    // Read the member's existing payment record.
     const paymentDoc = await db
       .collection("registrationPayments")
       .doc(currentUser.uid)
       .get();
 
-    if(paymentDoc.exists){
-
+    if (paymentDoc.exists) {
       const payment = paymentDoc.data();
 
-      if(payment.status === "pending"){
-        alreadySubmitted = true;
-        hideForm();
-
-        showStatus(
-          "Votre confirmation de paiement a été envoyée. Elle est en attente de vérification par l'administration."
-        );
-
+      if (displayPaymentStatus(payment)) {
         return;
-      }
-
-      if(payment.status === "approved"){
-        alreadySubmitted = true;
-        hideForm();
-
-        showStatus(
-          "Votre paiement a été approuvé. Votre compte est activé."
-        );
-
-        return;
-      }
-
-      if(payment.status === "rejected"){
-        showMessage(
-          "Votre précédent paiement a été rejeté. Veuillez contacter l'administration avant de soumettre une nouvelle transaction.",
-          "error"
-        );
       }
     }
 
     profileLoaded = true;
+    showForm();
+
     button.disabled = false;
+    button.textContent = "ENVOYER MON PAIEMENT →";
 
-  }catch(error){
+  } catch (error) {
+    console.error(
+      "PAYMENT INITIALIZATION ERROR:",
+      error
+    );
 
-    console.error("ERREUR DE CHARGEMENT DU PAIEMENT:",error);
+    hideForm();
 
     showMessage(
-      "Impossible de charger vos informations de paiement. Vérifiez votre connexion et actualisez la page.",
+      friendlyError(error),
       "error"
     );
 
+  } finally {
+    initializationStarted = false;
   }
+}
 
-});
-
-form.addEventListener("submit",async function(e){
-
-  e.preventDefault();
-
-  if(submitting) return;
-
-  if(!currentUser || !userProfile || !profileLoaded){
-    showMessage(
-      "Les informations de votre compte sont en cours de chargement. Veuillez patienter.",
-      "error"
-    );
+// Listen for Firebase authentication.
+auth.onAuthStateChanged(async function(user) {
+  if (!user) {
+    window.location.href = "login.html?next=payment.html";
     return;
   }
 
-  if(alreadySubmitted){
+  await initializePaymentPage(user);
+});
+
+// Submit the registration payment securely through the Worker.
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (submitting) return;
+
+  clearMessage();
+
+  if (
+    !currentUser ||
+    !userProfile ||
+    !profileLoaded
+  ) {
     showMessage(
-      "Une confirmation de paiement a déjà été envoyée.",
+      "Les informations de votre compte ne sont pas encore chargées. Veuillez patienter.",
       "error"
     );
+
+    return;
+  }
+
+  if (alreadySubmitted) {
+    showMessage(
+      "Une confirmation de paiement existe déjà pour votre compte.",
+      "error"
+    );
+
     return;
   }
 
@@ -593,26 +738,44 @@ form.addEventListener("submit",async function(e){
   const transactionReference =
     document.getElementById("transactionReference").value.trim();
 
-  if(
+  if (
     !paymentMethod ||
     !payerName ||
     !payerPhone ||
     !transactionReference
-  ){
+  ) {
     showMessage(
       "Veuillez remplir tous les champs de paiement.",
       "error"
     );
+
     return;
   }
 
-  if(
-    !currentUser.emailVerified
-  ){
+  if (payerName.length > 100) {
     showMessage(
-      "Votre adresse email doit être vérifiée avant de soumettre le paiement.",
+      "Le nom du payeur est trop long.",
       "error"
     );
+
+    return;
+  }
+
+  if (payerPhone.length > 25) {
+    showMessage(
+      "Le numéro de paiement est trop long.",
+      "error"
+    );
+
+    return;
+  }
+
+  if (transactionReference.length > 120) {
+    showMessage(
+      "La référence de transaction est trop longue.",
+      "error"
+    );
+
     return;
   }
 
@@ -620,79 +783,93 @@ form.addEventListener("submit",async function(e){
   button.disabled = true;
   button.textContent = "ENVOI EN COURS...";
 
-  try{
+  try {
+    // Refresh Firebase authentication before submission.
+    await currentUser.reload();
 
-    const paymentRef = db
-      .collection("registrationPayments")
-      .doc(currentUser.uid);
+    currentUser = auth.currentUser;
 
-    const existing = await paymentRef.get();
-
-    if(
-      existing.exists &&
-      ["pending","approved"].includes(
-        String(existing.data().status || "").toLowerCase()
-      )
-    ){
-      alreadySubmitted = true;
-
+    if (!currentUser) {
       throw new Error(
-        "Une confirmation de paiement existe déjà."
+        "Votre session a expiré. Connectez-vous à nouveau."
       );
     }
 
-    await paymentRef.set({
+    const tokenResult =
+      await currentUser.getIdTokenResult(true);
 
-      uid:currentUser.uid,
+    validateVerifiedAccount(
+      currentUser,
+      userProfile,
+      tokenResult
+    );
 
-      email:currentUser.email ||
-        userProfile.email || "",
+    const token = await currentUser.getIdToken(true);
 
-      fullName:userProfile.fullName ||
-        userProfile.name || "",
+    // The Worker validates the Firebase token and profile,
+    // then creates the pending payment record server-side.
+    const response = await fetch(
+      WORKER_URL + "/registration-payment/submit",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          paymentMethod: paymentMethod,
+          payerName: payerName,
+          payerPhone: payerPhone,
+          transactionReference: transactionReference
+        })
+      }
+    );
 
-      payerName:payerName,
-      payerPhone:payerPhone,
+    let result;
 
-      paymentMethod:paymentMethod,
-      transactionReference:transactionReference,
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(
+        "Le serveur a retourné une réponse invalide."
+      );
+    }
 
-      amount:5000,
-      currency:"FC",
-
-      status:"pending",
-
-      submittedAt:
-        firebase.firestore.FieldValue.serverTimestamp()
-
-    });
+    if (!response.ok || result.success !== true) {
+      throw new Error(
+        result.message ||
+        "Le serveur n'a pas accepté votre demande de paiement."
+      );
+    }
 
     alreadySubmitted = true;
     hideForm();
 
     showStatus(
-      "Votre confirmation de paiement a été envoyée avec succès. Votre transaction est en attente de vérification par l'administration. Votre compte sera activé uniquement après approbation."
+      "Votre confirmation de paiement a été envoyée avec succès. Votre transaction est maintenant en attente de vérification par l'administration. Votre compte sera activé uniquement après approbation.",
+      "success",
+      "✓"
     );
 
-  }catch(error){
-
-    console.error("ERREUR D'ENVOI DU PAIEMENT:",error);
+  } catch (error) {
+    console.error(
+      "PAYMENT SUBMISSION ERROR:",
+      error
+    );
 
     showMessage(
-      error.message || "L'envoi du paiement a échoué.",
+      friendlyError(error),
       "error"
     );
 
     button.disabled = false;
     button.textContent = "ENVOYER MON PAIEMENT →";
 
-  }finally{
-
+  } finally {
     submitting = false;
-
   }
-
 });
+
 </script>
 
 </body>
