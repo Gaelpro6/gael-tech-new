@@ -1269,12 +1269,14 @@ auth.onAuthStateChanged(async user => {
   if (user && user.email &&
       user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
 
-    if (loginScreen) {
-      loginScreen.style.display = "none";
+    if (dashboardScreen) {
+  dashboardScreen.classList.add("hidden");
+  dashboardScreen.style.display = "";
     }
 
     if (dashboardScreen) {
-      dashboardScreen.style.display = "block";
+  dashboardScreen.classList.remove("hidden");
+  dashboardScreen.style.display = "flex";
     }
 
     await loadDashboard();
