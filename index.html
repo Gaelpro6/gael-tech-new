@@ -1,40 +1,35 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160b2e">
+<meta name="theme-color" content="#ffffff">
 <title>GAEL TECH | Espace membre</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#100820;
-  --bg2:#170d2b;
-  --panel:#211338;
-  --panel2:#2b1944;
-  --panel3:#351d50;
-  --border:rgba(255,255,255,.09);
-  --text:#fffaff;
-  --muted:#b6a9ca;
-  --purple:#9b45f5;
-  --purple2:#7026d9;
-  --pink:#e45bd4;
-  --gold:#ffd36b;
-  --green:#35d6a0;
-  --red:#ff6688;
-  --orange:#ffb45e;
-  --shadow:0 15px 40px rgba(0,0,0,.2);
+  --bg:#ffffff;
+  --bg2:#f7faff;
+  --panel:#ffffff;
+  --panel2:#f3f7ff;
+  --panel3:#eaf1ff;
+  --border:#e2eaf5;
+  --text:#172033;
+  --muted:#718096;
+  --blue:#2563eb;
+  --blue2:#1d4ed8;
+  --lightblue:#60a5fa;
+  --green:#059669;
+  --red:#dc2626;
+  --orange:#d97706;
+  --shadow:0 8px 25px rgba(30,64,175,.07);
 }
 
 body{
   min-height:100vh;
-  background:
-    radial-gradient(ellipse at 10% 0%,rgba(128,47,210,.18),transparent 35%),
-    radial-gradient(ellipse at 95% 20%,rgba(207,65,191,.10),transparent 30%),
-    var(--bg);
+  background:var(--bg);
   color:var(--text);
   font-family:Inter,Arial,Helvetica,sans-serif;
 }
@@ -52,27 +47,22 @@ button{cursor:pointer}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:rgba(23,13,43,.88);
+  background:#fff;
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
   z-index:30;
-  backdrop-filter:blur(18px);
+  box-shadow:0 2px 12px rgba(30,64,175,.04);
 }
 
 .logo{
   font-size:23px;
   font-weight:900;
   letter-spacing:1px;
-  color:white;
+  color:#172033;
 }
 
-.logo span{
-  background:linear-gradient(100deg,#c17aff,#ed72d6);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
+.logo span{color:var(--blue)}
 
 .top-actions{
   display:flex;
@@ -86,18 +76,16 @@ button{cursor:pointer}
 }
 
 .logout-btn{
-  border:1px solid rgba(255,102,136,.3);
-  background:rgba(255,102,136,.09);
-  color:#ff91aa;
+  border:1px solid #fecaca;
+  background:#fff5f5;
+  color:#dc2626;
   padding:11px 17px;
-  border-radius:13px;
+  border-radius:12px;
   font-weight:700;
   transition:.2s;
 }
 
-.logout-btn:hover{
-  background:rgba(255,102,136,.18);
-}
+.logout-btn:hover{background:#fee2e2}
 
 /* MAIN LAYOUT */
 
@@ -108,13 +96,13 @@ button{cursor:pointer}
 }
 
 .sidebar{
-  background:rgba(23,13,43,.75);
+  background:#f8faff;
   border-right:1px solid var(--border);
   padding:28px 17px;
 }
 
 .sidebar-title{
-  color:#88789e;
+  color:#94a3b8;
   font-size:10px;
   font-weight:800;
   letter-spacing:1.8px;
@@ -129,24 +117,24 @@ button{cursor:pointer}
   padding:14px 15px;
   margin-bottom:8px;
   border:1px solid transparent;
-  border-radius:13px;
+  border-radius:12px;
   background:transparent;
-  color:#c1b4d3;
+  color:#64748b;
   text-align:left;
   font-size:13px;
   font-weight:600;
-  transition:.22s;
+  transition:.2s;
 }
 
 .nav-link:hover,
 .nav-link.active{
-  background:linear-gradient(110deg,rgba(151,66,245,.28),rgba(210,77,211,.10));
-  border-color:rgba(177,100,255,.2);
-  color:white;
+  background:#eaf1ff;
+  border-color:#d5e3ff;
+  color:var(--blue);
 }
 
 .nav-link.active{
-  box-shadow:inset 3px 0 0 #c17aff;
+  box-shadow:inset 3px 0 0 var(--blue);
 }
 
 .main{
@@ -159,9 +147,7 @@ button{cursor:pointer}
 
 /* WELCOME */
 
-.welcome{
-  margin-bottom:24px;
-}
+.welcome{margin-bottom:24px}
 
 .welcome h1{
   font-size:28px;
@@ -170,12 +156,7 @@ button{cursor:pointer}
   letter-spacing:-.5px;
 }
 
-.welcome h1 span{
-  background:linear-gradient(100deg,#d39aff,#f28bdc);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
+.welcome h1 span{color:var(--blue)}
 
 .welcome p{
   color:var(--muted);
@@ -185,10 +166,10 @@ button{cursor:pointer}
 
 .status-banner{
   padding:14px 17px;
-  border:1px solid rgba(53,214,160,.22);
-  background:rgba(53,214,160,.08);
-  border-radius:13px;
-  color:#6ce9bd;
+  border:1px solid #a7f3d0;
+  background:#ecfdf5;
+  border-radius:12px;
+  color:#047857;
   font-size:12px;
   margin-bottom:23px;
 }
@@ -205,9 +186,9 @@ button{cursor:pointer}
 .stat-card{
   position:relative;
   overflow:hidden;
-  background:linear-gradient(145deg,#2b1945,#211333);
+  background:#fff;
   border:1px solid var(--border);
-  border-radius:19px;
+  border-radius:17px;
   padding:20px;
   min-width:0;
   box-shadow:var(--shadow);
@@ -221,7 +202,7 @@ button{cursor:pointer}
   right:-45px;
   top:-48px;
   border-radius:50%;
-  background:rgba(183,94,255,.10);
+  background:rgba(37,99,235,.06);
   pointer-events:none;
 }
 
@@ -230,23 +211,16 @@ button{cursor:pointer}
   height:43px;
   display:grid;
   place-items:center;
-  border-radius:14px;
-  background:linear-gradient(145deg,#8739dc,#5420a0);
+  border-radius:13px;
+  background:#eaf1ff;
+  color:var(--blue);
   font-size:20px;
   margin-bottom:17px;
 }
 
-.stat-card:nth-child(2) .stat-icon{
-  background:linear-gradient(145deg,#d94bbd,#8e2c9f);
-}
-
-.stat-card:nth-child(3) .stat-icon{
-  background:linear-gradient(145deg,#edb64c,#bd7625);
-}
-
-.stat-card:nth-child(4) .stat-icon{
-  background:linear-gradient(145deg,#4daddb,#4560c8);
-}
+.stat-card:nth-child(2) .stat-icon{background:#eff6ff}
+.stat-card:nth-child(3) .stat-icon{background:#fff7e6}
+.stat-card:nth-child(4) .stat-icon{background:#ecfdf5}
 
 .stat-label{
   color:var(--muted);
@@ -259,11 +233,12 @@ button{cursor:pointer}
   font-weight:850;
   letter-spacing:-.5px;
   overflow-wrap:anywhere;
+  color:#172033;
 }
 
 .stat-note{
   font-size:10px;
-  color:#9e8db4;
+  color:#94a3b8;
   margin-top:8px;
 }
 
@@ -277,9 +252,9 @@ button{cursor:pointer}
 }
 
 .card{
-  background:linear-gradient(145deg,#28183e,#211332);
+  background:#fff;
   border:1px solid var(--border);
-  border-radius:19px;
+  border-radius:17px;
   padding:22px;
   min-width:0;
   box-shadow:var(--shadow);
@@ -317,29 +292,29 @@ button{cursor:pointer}
   flex:1;
   min-width:0;
   padding:13px;
-  border-radius:11px;
+  border-radius:10px;
   border:1px solid var(--border);
-  background:#170d29;
-  color:white;
+  background:#f8faff;
+  color:#334155;
   outline:none;
   font-size:11px;
 }
 
 .primary-btn{
   border:0;
-  background:linear-gradient(110deg,#a84cf5,#7c31df);
+  background:var(--blue);
   color:white;
-  border-radius:11px;
+  border-radius:10px;
   padding:12px 17px;
   font-weight:800;
   font-size:12px;
-  box-shadow:0 7px 20px rgba(139,57,225,.2);
+  box-shadow:0 5px 14px rgba(37,99,235,.18);
   transition:.2s;
 }
 
 .primary-btn:hover{
+  background:var(--blue2);
   transform:translateY(-1px);
-  filter:brightness(1.1);
 }
 
 .primary-btn:disabled,
@@ -351,10 +326,7 @@ button{cursor:pointer}
 
 /* COMMISSIONS */
 
-.level-list{
-  display:grid;
-  gap:10px;
-}
+.level-list{display:grid;gap:10px}
 
 .level-item{
   display:flex;
@@ -362,25 +334,21 @@ button{cursor:pointer}
   justify-content:space-between;
   padding:14px;
   border:1px solid var(--border);
-  border-radius:12px;
-  background:rgba(15,8,29,.45);
+  border-radius:11px;
+  background:#f8faff;
   font-size:12px;
 }
 
 .level-item span:last-child{
-  color:var(--gold);
+  color:var(--blue);
   font-weight:800;
 }
 
 /* SECTIONS */
 
-.section{
-  margin-top:25px;
-}
+.section{margin-top:25px}
 
-.section-heading{
-  margin-bottom:16px;
-}
+.section-heading{margin-bottom:16px}
 
 .section-heading h2{
   font-size:19px;
@@ -396,10 +364,7 @@ button{cursor:pointer}
 
 /* TABLES */
 
-.table-wrap{
-  width:100%;
-  overflow-x:auto;
-}
+.table-wrap{width:100%;overflow-x:auto}
 
 table{
   width:100%;
@@ -416,13 +381,12 @@ th,td{
 }
 
 th{
-  color:#a997bd;
+  color:#64748b;
   font-weight:800;
+  background:#f8faff;
 }
 
-td{
-  color:#e5dcef;
-}
+td{color:#334155}
 
 .empty-state{
   color:var(--muted);
@@ -439,9 +403,9 @@ td{
 }
 
 .action-box{
-  background:#291940;
+  background:#f8faff;
   border:1px solid var(--border);
-  border-radius:15px;
+  border-radius:13px;
   padding:19px;
 }
 
@@ -460,10 +424,10 @@ td{
 .action-btn{
   width:100%;
   padding:12px;
-  border:1px solid rgba(180,111,255,.2);
-  border-radius:11px;
-  background:rgba(145,63,224,.15);
-  color:#d6b5ff;
+  border:1px solid #bfdbfe;
+  border-radius:10px;
+  background:#eff6ff;
+  color:var(--blue);
   font-weight:700;
   font-size:11px;
 }
@@ -479,8 +443,8 @@ td{
 .profile-field{
   padding:16px;
   border:1px solid var(--border);
-  background:rgba(15,8,29,.4);
-  border-radius:13px;
+  background:#f8faff;
+  border-radius:12px;
   min-width:0;
 }
 
@@ -500,10 +464,10 @@ td{
 
 .notice{
   padding:14px;
-  border:1px solid rgba(255,180,94,.2);
-  background:rgba(255,180,94,.07);
-  border-radius:11px;
-  color:#ffd092;
+  border:1px solid #fde68a;
+  background:#fffbeb;
+  border-radius:10px;
+  color:#92400e;
   font-size:11px;
   line-height:1.7;
   margin-top:15px;
@@ -519,10 +483,11 @@ td{
 }
 
 .task-summary-card{
-  background:linear-gradient(145deg,#2b1945,#211333);
+  background:#fff;
   border:1px solid var(--border);
-  border-radius:15px;
+  border-radius:13px;
   padding:17px;
+  box-shadow:var(--shadow);
 }
 
 .task-summary-card small{
@@ -534,6 +499,7 @@ td{
   display:block;
   font-size:22px;
   margin-top:9px;
+  color:var(--blue);
 }
 
 .task-filters{
@@ -548,7 +514,7 @@ td{
   flex:0 0 auto;
   padding:10px 14px;
   border:1px solid var(--border);
-  background:var(--panel);
+  background:#fff;
   color:var(--muted);
   border-radius:20px;
   font-size:11px;
@@ -556,9 +522,9 @@ td{
 }
 
 .task-filter.active{
-  background:linear-gradient(110deg,#9d45eb,#712bd0);
-  border-color:transparent;
-  color:white;
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
 }
 
 .tasks-grid{
@@ -568,11 +534,12 @@ td{
 }
 
 .task-card{
-  background:linear-gradient(145deg,#291940,#211332);
+  background:#fff;
   border:1px solid var(--border);
-  border-radius:16px;
+  border-radius:14px;
   padding:18px;
   min-width:0;
+  box-shadow:var(--shadow);
 }
 
 .task-card-top{
@@ -588,14 +555,14 @@ td{
   height:43px;
   display:grid;
   place-items:center;
-  border-radius:14px;
-  background:rgba(159,73,239,.19);
+  border-radius:12px;
+  background:#eaf1ff;
   font-size:21px;
 }
 
 .task-category{
-  color:#d5aaff;
-  background:rgba(159,73,239,.14);
+  color:var(--blue);
+  background:#eff6ff;
   padding:7px 10px;
   border-radius:20px;
   font-size:10px;
@@ -640,10 +607,10 @@ td{
   width:100%;
   margin-top:14px;
   padding:11px;
-  border:1px solid rgba(159,73,239,.3);
-  border-radius:10px;
-  background:rgba(145,63,224,.15);
-  color:#d8b9ff;
+  border:1px solid #bfdbfe;
+  border-radius:9px;
+  background:#eff6ff;
+  color:var(--blue);
   font-weight:700;
   font-size:11px;
 }
@@ -656,10 +623,10 @@ td{
 .task-info{
   margin-top:18px;
   padding:15px;
-  border-radius:12px;
-  background:rgba(255,180,94,.07);
-  border:1px solid rgba(255,180,94,.2);
-  color:#ffd092;
+  border-radius:11px;
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  color:#92400e;
   font-size:11px;
   line-height:1.8;
 }
@@ -669,34 +636,30 @@ td{
 .loading-screen{
   position:fixed;
   inset:0;
-  background:#100820;
+  background:#fff;
   display:grid;
   place-items:center;
   z-index:100;
-  color:white;
+  color:#172033;
   text-align:center;
 }
 
-.loading-content{
-  padding:25px;
-}
+.loading-content{padding:25px}
 
 .loader{
   width:40px;
   height:40px;
-  border:3px solid #39244e;
-  border-top-color:#b45cff;
+  border:3px solid #dbeafe;
+  border-top-color:var(--blue);
   border-radius:50%;
   animation:spin .8s linear infinite;
   margin:0 auto 17px;
 }
 
-@keyframes spin{
-  to{transform:rotate(360deg)}
-}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 .error-message{
-  color:#ff91aa;
+  color:#dc2626;
   font-size:13px;
   margin-top:12px;
 }
@@ -704,20 +667,12 @@ td{
 /* RESPONSIVE */
 
 @media(max-width:1100px){
-  .stats-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .content-grid{
-    grid-template-columns:1fr;
-  }
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid{grid-template-columns:1fr}
 }
 
 @media(max-width:700px){
-  .topbar{
-    height:65px;
-    padding:0 15px;
-  }
-
+  .topbar{height:65px;padding:0 15px}
   .logo{font-size:20px}
   .layout{display:block}
 
@@ -729,6 +684,7 @@ td{
     border-right:0;
     border-bottom:1px solid var(--border);
     scrollbar-width:none;
+    background:#fff;
   }
 
   .sidebar::-webkit-scrollbar{display:none}
@@ -740,29 +696,22 @@ td{
     margin:0;
     padding:11px 13px;
     font-size:11px;
-    border-radius:11px;
+    border-radius:10px;
   }
 
   .main{padding:22px 14px}
   .welcome h1{font-size:23px}
-
   .stats-grid{gap:10px}
-  .stat-card{padding:15px;border-radius:16px}
+  .stat-card{padding:15px;border-radius:14px}
   .stat-icon{width:37px;height:37px;font-size:17px;margin-bottom:13px}
   .stat-value{font-size:19px}
   .stat-label{font-size:11px}
   .stat-note{font-size:9px}
-
-  .card{padding:17px;border-radius:16px}
+  .card{padding:17px;border-radius:14px}
   .content-grid{gap:13px}
 
-  .action-area,
-  .profile-grid{
-    grid-template-columns:1fr;
-  }
-
+  .action-area,.profile-grid{grid-template-columns:1fr}
   .user-label{display:none}
-
   .referral-link-box{flex-direction:column}
   .tasks-grid{grid-template-columns:1fr}
   .task-summary{gap:8px}
@@ -779,13 +728,14 @@ td{
 }
 </style>
 </head>
+
 <body>
 
 <div id="loadingScreen" class="loading-screen">
   <div class="loading-content">
     <div class="loader"></div>
     <h3>GAEL TECH</h3>
-    <p style="color:#b6a9ca;margin-top:9px">
+    <p style="color:#718096;margin-top:9px">
       Chargement de votre espace...
     </p>
   </div>
@@ -807,7 +757,6 @@ td{
 <div class="layout">
 
 <aside class="sidebar">
-
   <div class="sidebar-title">MENU PRINCIPAL</div>
 
   <button class="nav-link active" data-section="overview">
@@ -833,22 +782,14 @@ td{
   <button class="nav-link" data-section="profile">
     👤 Mon profil
   </button>
-
 </aside>
 
 <main class="main">
 
-<!-- =========================
-     OVERVIEW
-========================= -->
-
 <section id="overview" class="dashboard-section">
 
   <div class="welcome">
-    <h1>
-      Bienvenue, <span id="welcomeName">Membre</span> 👋
-    </h1>
-
+    <h1>Bienvenue, <span id="welcomeName">Membre</span> 👋</h1>
     <p>
       Heureux de vous retrouver dans votre espace GAEL TECH.
       Découvrez vos gains et suivez votre progression.
@@ -863,58 +804,30 @@ td{
 
     <div class="stat-card">
       <div class="stat-icon">💰</div>
-
       <div class="stat-label">Solde disponible</div>
-
-      <div class="stat-value" id="cashBalance">
-        0 FC
-      </div>
-
-      <div class="stat-note">
-        Solde de votre portefeuille
-      </div>
+      <div class="stat-value" id="cashBalance">0 FC</div>
+      <div class="stat-note">Solde de votre portefeuille</div>
     </div>
 
     <div class="stat-card">
       <div class="stat-icon">⭐</div>
-
       <div class="stat-label">Mes points</div>
-
-      <div class="stat-value" id="pointsBalance">
-        0
-      </div>
-
-      <div class="stat-note">
-        Points de divertissement
-      </div>
+      <div class="stat-value" id="pointsBalance">0</div>
+      <div class="stat-note">Points de divertissement</div>
     </div>
 
     <div class="stat-card">
       <div class="stat-icon">🤝</div>
-
       <div class="stat-label">Gains de parrainage</div>
-
-      <div class="stat-value" id="referralBalance">
-        0 FC
-      </div>
-
-      <div class="stat-note">
-        Commissions enregistrées
-      </div>
+      <div class="stat-value" id="referralBalance">0 FC</div>
+      <div class="stat-note">Commissions enregistrées</div>
     </div>
 
     <div class="stat-card">
       <div class="stat-icon">📋</div>
-
       <div class="stat-label">Tâches aujourd'hui</div>
-
-      <div class="stat-value" id="tasksToday">
-        0
-      </div>
-
-      <div class="stat-note">
-        Tâches disponibles
-      </div>
+      <div class="stat-value" id="tasksToday">0</div>
+      <div class="stat-note">Tâches disponibles</div>
     </div>
 
   </div>
@@ -922,38 +835,22 @@ td{
   <div class="content-grid">
 
     <div class="card">
-
       <div class="card-heading">
         <div>
           <h2>🎁 Mon lien de parrainage</h2>
-          <p>
-            Invitez vos amis et développez votre communauté.
-          </p>
+          <p>Invitez vos amis et développez votre communauté.</p>
         </div>
       </div>
 
       <div class="referral-link-box">
-
-        <input
-          id="referralLink"
-          type="text"
-          readonly
-          value="Chargement..."
-        >
-
-        <button
-          class="primary-btn"
-          id="copyReferralBtn"
-        >
+        <input id="referralLink" type="text" readonly value="Chargement...">
+        <button class="primary-btn" id="copyReferralBtn">
           Copier le lien
         </button>
-
       </div>
-
     </div>
 
     <div class="card">
-
       <div class="card-heading">
         <div>
           <h2>🏆 Commissions</h2>
@@ -962,43 +859,23 @@ td{
       </div>
 
       <div class="level-list">
-
-        <div class="level-item">
-          <span>Niveau 1</span>
-          <span>1 500 FC</span>
-        </div>
-
-        <div class="level-item">
-          <span>Niveau 2</span>
-          <span>750 FC</span>
-        </div>
-
-        <div class="level-item">
-          <span>Niveau 3</span>
-          <span>300 FC</span>
-        </div>
-
+        <div class="level-item"><span>Niveau 1</span><span>1 500 FC</span></div>
+        <div class="level-item"><span>Niveau 2</span><span>750 FC</span></div>
+        <div class="level-item"><span>Niveau 3</span><span>300 FC</span></div>
       </div>
-
     </div>
 
   </div>
 
   <div class="section">
-
     <div class="section-heading">
       <h2>📊 Activités récentes</h2>
-      <p>
-        Retrouvez les dernières opérations de votre compte.
-      </p>
+      <p>Retrouvez les dernières opérations de votre compte.</p>
     </div>
 
     <div class="card">
-
       <div class="table-wrap">
-
         <table>
-
           <thead>
             <tr>
               <th>Description</th>
@@ -1007,29 +884,19 @@ td{
               <th>Date</th>
             </tr>
           </thead>
-
           <tbody id="recentActivities">
-
             <tr>
               <td colspan="4" class="empty-state">
                 Chargement des activités...
               </td>
             </tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </div>
-
   </div>
 
-</section>
-
-
-<!-- =========================
+</section><!-- =========================
      REFERRALS
 ========================= -->
 
@@ -1037,18 +904,12 @@ td{
 
   <div class="section-heading">
     <h2>👥 Mon parrainage</h2>
-
-    <p>
-      Suivez les membres associés à votre compte.
-    </p>
+    <p>Suivez les membres associés à votre compte.</p>
   </div>
 
   <div class="card">
-
     <div class="table-wrap">
-
       <table>
-
         <thead>
           <tr>
             <th>Membre</th>
@@ -1059,19 +920,12 @@ td{
         </thead>
 
         <tbody id="referralsTable">
-
           <tr>
-            <td colspan="4" class="empty-state">
-              Chargement...
-            </td>
+            <td colspan="4" class="empty-state">Chargement...</td>
           </tr>
-
         </tbody>
-
       </table>
-
     </div>
-
   </div>
 
 </section>
@@ -1084,13 +938,8 @@ td{
 <section id="tasks" class="dashboard-section hidden">
 
   <div class="section-heading">
-
     <h2>🎯 Centre des tâches</h2>
-
-    <p>
-      Découvrez les activités proposées sur GAEL TECH.
-    </p>
-
+    <p>Découvrez les activités proposées sur GAEL TECH.</p>
   </div>
 
   <div class="task-summary">
@@ -1113,27 +962,11 @@ td{
   </div>
 
   <div class="task-filters">
-
-    <button class="task-filter active" data-filter="all">
-      Toutes
-    </button>
-
-    <button class="task-filter" data-filter="daily">
-      Quotidiennes
-    </button>
-
-    <button class="task-filter" data-filter="video">
-      Vidéos
-    </button>
-
-    <button class="task-filter" data-filter="social">
-      Réseaux sociaux
-    </button>
-
-    <button class="task-filter" data-filter="survey">
-      Sondages
-    </button>
-
+    <button class="task-filter active" data-filter="all">Toutes</button>
+    <button class="task-filter" data-filter="daily">Quotidiennes</button>
+    <button class="task-filter" data-filter="video">Vidéos</button>
+    <button class="task-filter" data-filter="social">Réseaux sociaux</button>
+    <button class="task-filter" data-filter="survey">Sondages</button>
   </div>
 
   <div class="tasks-grid" id="tasksGrid">
@@ -1153,13 +986,8 @@ td{
       </p>
 
       <div class="task-card-bottom">
-        <span class="task-reward">
-          Points selon validation
-        </span>
-
-        <span class="task-status">
-          Disponible
-        </span>
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Disponible</span>
       </div>
 
       <button class="task-action" data-task="daily">
@@ -1184,13 +1012,8 @@ td{
       </p>
 
       <div class="task-card-bottom">
-        <span class="task-reward">
-          Points selon validation
-        </span>
-
-        <span class="task-status">
-          Bientôt disponible
-        </span>
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
       </div>
 
       <button class="task-action" disabled>
@@ -1215,13 +1038,8 @@ td{
       </p>
 
       <div class="task-card-bottom">
-        <span class="task-reward">
-          Points selon validation
-        </span>
-
-        <span class="task-status">
-          Bientôt disponible
-        </span>
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
       </div>
 
       <button class="task-action" disabled>
@@ -1246,13 +1064,8 @@ td{
       </p>
 
       <div class="task-card-bottom">
-        <span class="task-reward">
-          Points selon validation
-        </span>
-
-        <span class="task-status">
-          Bientôt disponible
-        </span>
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
       </div>
 
       <button class="task-action" disabled>
@@ -1277,13 +1090,8 @@ td{
       </p>
 
       <div class="task-card-bottom">
-        <span class="task-reward">
-          Points selon validation
-        </span>
-
-        <span class="task-status">
-          Bientôt disponible
-        </span>
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
       </div>
 
       <button class="task-action" disabled>
@@ -1308,13 +1116,8 @@ td{
       </p>
 
       <div class="task-card-bottom">
-        <span class="task-reward">
-          Points selon validation
-        </span>
-
-        <span class="task-status">
-          Bientôt disponible
-        </span>
+        <span class="task-reward">Points selon validation</span>
+        <span class="task-status">Bientôt disponible</span>
       </div>
 
       <button class="task-action" disabled>
@@ -1326,9 +1129,7 @@ td{
   </div>
 
   <div class="task-info">
-
     <strong>Information importante :</strong><br>
-
     Les tâches et leurs récompenses nécessitent
     une validation sécurisée.
 
@@ -1336,7 +1137,6 @@ td{
 
     Les points de divertissement restent séparés
     du solde en FC.
-
   </div>
 
 </section>
@@ -1349,19 +1149,12 @@ td{
 <section id="activities" class="dashboard-section hidden">
 
   <div class="section-heading">
-
     <h2>📋 Historique des activités</h2>
-
-    <p>
-      Consultez vos transactions et opérations.
-    </p>
-
+    <p>Consultez vos transactions et opérations.</p>
   </div>
 
   <div class="card">
-
     <div class="table-wrap">
-
       <table>
 
         <thead>
@@ -1375,19 +1168,13 @@ td{
         </thead>
 
         <tbody id="transactionsTable">
-
           <tr>
-            <td colspan="5" class="empty-state">
-              Chargement...
-            </td>
+            <td colspan="5" class="empty-state">Chargement...</td>
           </tr>
-
         </tbody>
 
       </table>
-
     </div>
-
   </div>
 
 </section>
@@ -1400,29 +1187,19 @@ td{
 <section id="wallet" class="dashboard-section hidden">
 
   <div class="section-heading">
-
     <h2>💰 Mon portefeuille</h2>
-
-    <p>
-      Consultez votre solde et les options disponibles.
-    </p>
-
+    <p>Consultez votre solde et les options disponibles.</p>
   </div>
 
   <div class="card">
 
-    <div class="stat-label">
-      Solde actuel
-    </div>
+    <div class="stat-label">Solde actuel</div>
 
-    <div class="stat-value" id="walletBalance">
-      0 FC
-    </div>
+    <div class="stat-value" id="walletBalance">0 FC</div>
 
     <div class="action-area" style="margin-top:22px">
 
       <div class="action-box">
-
         <h3>⭐ Conversion des points</h3>
 
         <p>
@@ -1433,11 +1210,9 @@ td{
         <button class="action-btn" disabled>
           Conversion bientôt disponible
         </button>
-
       </div>
 
       <div class="action-box">
-
         <h3>💸 Retrait</h3>
 
         <p>
@@ -1447,16 +1222,13 @@ td{
         <button class="action-btn" disabled>
           Retrait bientôt disponible
         </button>
-
       </div>
 
     </div>
 
     <div class="notice">
-
       Les conversions et les retraits restent désactivés
       jusqu'à la mise en place de procédures sécurisées.
-
     </div>
 
   </div>
@@ -1471,13 +1243,8 @@ td{
 <section id="profile" class="dashboard-section hidden">
 
   <div class="section-heading">
-
     <h2>👤 Mon profil</h2>
-
-    <p>
-      Informations de votre compte GAEL TECH.
-    </p>
-
+    <p>Informations de votre compte GAEL TECH.</p>
   </div>
 
   <div class="card">
@@ -1581,6 +1348,7 @@ const $ = id => document.getElementById(id);
 ========================= */
 
 function safeText(value) {
+
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -1588,17 +1356,21 @@ function safeText(value) {
     '"': "&quot;",
     "'": "&#039;"
   })[char]);
+
 }
 
 
 function formatFC(value) {
+
   const amount = Number(value || 0);
 
   return amount.toLocaleString("fr-FR") + " FC";
+
 }
 
 
 function formatDate(value) {
+
   if (!value) return "—";
 
   let date;
@@ -1616,18 +1388,23 @@ function formatDate(value) {
   }
 
   return date.toLocaleDateString("fr-FR");
+
 }
 
 
 function hideLoading() {
+
   $("loadingScreen")?.classList.add("hidden");
+
 }
 
 
 function showError(message) {
+
   const screen = $("loadingScreen");
 
   if (screen) {
+
     screen.innerHTML = `
       <div class="loading-content">
 
@@ -1638,13 +1415,13 @@ function showError(message) {
         </p>
 
         <button
-          onclick="location.reload()"
+          id="retryButton"
           style="
             margin-top:15px;
             padding:12px 20px;
             border:0;
             border-radius:10px;
-            background:linear-gradient(110deg,#a84cf5,#7c31df);
+            background:#2563eb;
             color:white;
             font-weight:bold;
           "
@@ -1654,9 +1431,17 @@ function showError(message) {
 
       </div>
     `;
+
+    $("retryButton")?.addEventListener("click", () => {
+      location.reload();
+    });
+
   } else {
+
     alert(message);
+
   }
+
 }
 
 
@@ -1675,6 +1460,7 @@ async function loadMemberProfile(user) {
   }
 
   return snapshot.data();
+
 }
 
 
@@ -1695,6 +1481,7 @@ async function loadMemberCollection(collectionName, uid) {
     id: d.id,
     ...d.data()
   }));
+
 }
 
 
@@ -1760,6 +1547,7 @@ function renderProfile(profile, user) {
     profile.referralCode ||
     profile.sponsorCode ||
     "—";
+
 }
 
 
@@ -1789,6 +1577,7 @@ function setupReferralLink(profile) {
     button.disabled = true;
 
     return;
+
   }
 
 
@@ -1799,6 +1588,7 @@ function setupReferralLink(profile) {
 
 
   button.disabled = false;
+
 }
 
 
@@ -1833,7 +1623,9 @@ $("copyReferralBtn")?.addEventListener(
       document.execCommand("copy");
 
       alert("Lien de parrainage copié !");
+
     }
+
   }
 );
 
@@ -1860,6 +1652,7 @@ function renderReferrals(referrals) {
     `;
 
     return;
+
   }
 
 
@@ -1886,6 +1679,7 @@ function renderReferrals(referrals) {
     </tr>
 
   `).join("");
+
 }
 
 
@@ -1908,6 +1702,7 @@ function renderTransactions(transactions, ledger) {
       const dateB = b.createdAt?.seconds || 0;
 
       return dateB - dateA;
+
     });
 
 
@@ -1922,6 +1717,7 @@ function renderTransactions(transactions, ledger) {
     `;
 
     return;
+
   }
 
 
@@ -1963,6 +1759,7 @@ function renderTransactions(transactions, ledger) {
     `;
 
   }).join("");
+
 }
 
 
@@ -2001,6 +1798,7 @@ function renderRecentActivities(transactions, ledger) {
     `;
 
     return;
+
   }
 
 
@@ -2038,8 +1836,9 @@ function renderRecentActivities(transactions, ledger) {
     `;
 
   }).join("");
+
 }/* =========================
-   NAVIGATION
+   DASHBOARD NAVIGATION
 ========================= */
 
 document.querySelectorAll("[data-section]").forEach(button => {
@@ -2087,7 +1886,7 @@ document.querySelectorAll(".task-filter").forEach(button => {
 
     document.querySelectorAll(".task-card").forEach(card => {
 
-      const category = card.dataset.category || "daily";
+      const category = card.dataset.category;
 
       if (filter === "all" || category === filter) {
         card.classList.remove("hidden");
@@ -2123,29 +1922,24 @@ document.querySelectorAll("[data-task]").forEach(button => {
    TASK COUNTERS
 ========================= */
 
-function updateTaskCounters() {
+const enabledTasks = document.querySelectorAll(
+  "[data-task]:not(:disabled)"
+).length;
 
-  const enabledTasks = document.querySelectorAll(
-    "[data-task]:not(:disabled)"
-  ).length;
+if ($("availableTasks")) {
+  $("availableTasks").textContent = enabledTasks;
+}
 
+if ($("tasksToday")) {
+  $("tasksToday").textContent = enabledTasks;
+}
 
-  if ($("availableTasks")) {
-    $("availableTasks").textContent = enabledTasks;
-  }
+if ($("completedTasks")) {
+  $("completedTasks").textContent = "0";
+}
 
-  if ($("completedTasks")) {
-    $("completedTasks").textContent = "0";
-  }
-
-  if ($("taskPoints")) {
-    $("taskPoints").textContent = "0";
-  }
-
-  if ($("tasksToday")) {
-    $("tasksToday").textContent = enabledTasks;
-  }
-
+if ($("taskPoints")) {
+  $("taskPoints").textContent = "0";
 }
 
 
@@ -2165,7 +1959,7 @@ $("logoutBtn")?.addEventListener("click", async () => {
 
     console.error("Logout error:", error);
 
-    alert("Impossible de se déconnecter. Réessayez.");
+    alert("Impossible de se déconnecter. Veuillez réessayer.");
 
   }
 
@@ -2173,14 +1967,20 @@ $("logoutBtn")?.addEventListener("click", async () => {
 
 
 /* =========================
-   DASHBOARD INITIALIZATION
+   INITIALIZE DASHBOARD
 ========================= */
+
+let dashboardStarted = false;
 
 async function initializeDashboard(user) {
 
+  if (dashboardStarted) return;
+
+  dashboardStarted = true;
+
   try {
 
-    /* Redirect administrator */
+    /* ADMIN REDIRECTION */
 
     if (
       user.email?.toLowerCase() ===
@@ -2190,35 +1990,37 @@ async function initializeDashboard(user) {
       window.location.replace("admin.html");
 
       return;
+
     }
 
 
-    /* Load profile */
+    /* LOAD PROFILE */
 
     const profile = await loadMemberProfile(user);
 
 
-    /* Check account access */
+    /* ACCOUNT ACCESS CHECK */
 
     if (
-      profile.status !== "active" ||
-      profile.paymentStatus !== "approved"
+      String(profile.status || "").toLowerCase() !== "active" ||
+      String(profile.paymentStatus || "").toLowerCase() !== "approved"
     ) {
 
       window.location.replace("payment.html");
 
       return;
+
     }
 
 
-    /* Display profile */
+    /* DISPLAY PROFILE */
 
     renderProfile(profile, user);
 
     setupReferralLink(profile);
 
 
-    /* Load member records */
+    /* LOAD MEMBER DATA */
 
     const [
       referrals,
@@ -2235,7 +2037,7 @@ async function initializeDashboard(user) {
     ]);
 
 
-    /* Render records */
+    /* DISPLAY DATA */
 
     renderReferrals(referrals);
 
@@ -2244,12 +2046,7 @@ async function initializeDashboard(user) {
     renderRecentActivities(transactions, ledger);
 
 
-    /* Update task counters */
-
-    updateTaskCounters();
-
-
-    /* Display dashboard */
+    /* SHOW DASHBOARD */
 
     $("app")?.classList.remove("hidden");
 
@@ -2261,7 +2058,7 @@ async function initializeDashboard(user) {
     console.error("Dashboard error:", error);
 
     showError(
-      "Impossible de charger votre compte : " +
+      "Impossible de charger votre espace membre : " +
       (error.message || "Erreur inconnue.")
     );
 
@@ -2289,6 +2086,7 @@ try {
       window.location.replace("login.html");
 
       return;
+
     }
 
     initializeDashboard(user);
