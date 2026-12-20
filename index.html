@@ -830,26 +830,12 @@ document.querySelectorAll(".task-filter").forEach(button => {
   });
 });
 
-/* TASK COUNTERS
-   Rewards stay disabled until secure Worker endpoints exist. */
+/* TASK COUNTERS */
 function updateTaskCounters() {
-  const totalTasks = document.querySelectorAll(".task-card").length;
-
-  if ($("availableTasks")) {
-    $("availableTasks").textContent = "0";
-  }
-
-  if ($("completedTasks")) {
-    $("completedTasks").textContent = "0";
-  }
-
-  if ($("taskPoints")) {
-    $("taskPoints").textContent = "0";
-  }
-
-  if ($("tasksToday")) {
-    $("tasksToday").textContent = "0";
-  }
+  if ($("availableTasks")) $("availableTasks").textContent = "0";
+  if ($("completedTasks")) $("completedTasks").textContent = "0";
+  if ($("taskPoints")) $("taskPoints").textContent = "0";
+  if ($("tasksToday")) $("tasksToday").textContent = "0";
 
   document.querySelectorAll(".task-card").forEach(card => {
     const button = card.querySelector(".task-action");
@@ -869,9 +855,19 @@ $("logoutBtn")?.addEventListener("click", async () => {
 });
 
 /* DASHBOARD INITIALIZATION */
+let dashboardStartedFor = null;
+let redirecting = false;
+
 async function initializeDashboard(user) {
+  if (!user || dashboardStartedFor === user.uid || redirecting) {
+    return;
+  }
+
+  dashboardStartedFor = user.uid;
+
   try {
     if (user.email?.toLowerCase() === "gaelmpango080@gmail.com") {
+      redirecting = true;
       window.location.replace("admin.html");
       return;
     }
@@ -882,6 +878,7 @@ async function initializeDashboard(user) {
       profile.status !== "active" ||
       profile.paymentStatus !== "approved"
     ) {
+      redirecting = true;
       window.location.replace("payment.html");
       return;
     }
@@ -906,6 +903,7 @@ async function initializeDashboard(user) {
 
   } catch (error) {
     console.error("Dashboard error:", error);
+    dashboardStartedFor = null;
 
     showError(
       "Impossible de charger votre compte : " +
@@ -914,27 +912,36 @@ async function initializeDashboard(user) {
   }
 }
 
-/* AUTHENTICATION */
-try {
-  await setPersistence(auth, browserLocalPersistence);
+/* AUTHENTICATION - WAIT FOR FIREBASE SESSION RESTORATION */
+async function startDashboardAuthentication() {
+  try {
+    await setPersistence(auth, browserLocalPersistence);
 
-  onAuthStateChanged(auth, user => {
-    if (!user) {
-      window.location.replace("login.html");
-      return;
-    }
+    await auth.authStateReady();
 
-    initializeDashboard(user);
-  });
+    onAuthStateChanged(auth, user => {
+      if (redirecting) return;
 
-} catch (error) {
-  console.error("Authentication error:", error);
+      if (!user) {
+        redirecting = true;
+        window.location.replace("login.html");
+        return;
+      }
 
-  showError(
-    "Erreur de connexion : " +
-    (error.message || "Veuillez réessayer.")
-  );
+      initializeDashboard(user);
+    });
+
+  } catch (error) {
+    console.error("Authentication initialization error:", error);
+
+    showError(
+      "Erreur de connexion : " +
+      (error.message || "Veuillez réessayer.")
+    );
+  }
 }
+
+startDashboardAuthentication();
 </script>
 
 </body>
