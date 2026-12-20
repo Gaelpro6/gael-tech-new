@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2563eb">
+
 <title>GAEL TECH | Espace membre</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{
@@ -18,1881 +23,424 @@
   --white:#ffffff;
   --blue:#2563eb;
   --blue-dark:#1d4ed8;
-  --light-blue:#eff6ff;
+  --blue-light:#eff6ff;
   --text:#172033;
   --muted:#64748b;
-  --border:#e2e8f0;
+  --border:#e5eaf2;
   --green:#16a34a;
   --red:#dc2626;
   --orange:#f59e0b;
-  --sidebar:255px;
+  --shadow:0 5px 20px rgba(15,23,42,.05);
 }
 
 body{
-  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
 }
 
-/* LOADING SCREEN */
+button,input{
+  font:inherit;
+}
 
-#loadingScreen{
-  position:fixed;
-  inset:0;
-  z-index:9999;
+button{
+  cursor:pointer;
+  border:none;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.app{
   display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  background:#f4f7fc;
-}
-
-.loader-logo{
-  width:65px;
-  height:65px;
-  border-radius:18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
-  color:white;
-  font-size:25px;
-  font-weight:900;
-  margin-bottom:20px;
-}
-
-.spinner{
-  width:35px;
-  height:35px;
-  border:4px solid #dbeafe;
-  border-top-color:var(--blue);
-  border-radius:50%;
-  animation:spin .8s linear infinite;
-}
-
-@keyframes spin{
-  to{transform:rotate(360deg)}
-}
-
-#loadingText{
-  margin-top:15px;
-  color:var(--muted);
-  font-size:13px;
+  min-height:100vh;
 }
 
 /* SIDEBAR */
 
 .sidebar{
+  width:250px;
+  background:#fff;
+  border-right:1px solid var(--border);
+  padding:25px 16px;
   position:fixed;
   top:0;
-  left:0;
   bottom:0;
-  width:var(--sidebar);
-  background:var(--white);
-  border-right:1px solid var(--border);
-  padding:24px 16px;
-  z-index:1000;
-  display:flex;
-  flex-direction:column;
+  left:0;
   overflow-y:auto;
+  z-index:100;
 }
 
-.sidebar-brand{
+.logo{
   display:flex;
   align-items:center;
   gap:12px;
-  padding:5px 8px 27px;
-  border-bottom:1px solid var(--border);
+  padding:0 10px;
+  margin-bottom:35px;
 }
 
-.sidebar-logo{
-  width:43px;
-  height:43px;
+.logo-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--blue);
+  color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  border-radius:13px;
-  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
-  color:#fff;
-  font-size:18px;
-  font-weight:900;
-  box-shadow:0 5px 15px #2563eb30;
+  font-size:20px;
+  font-weight:800;
 }
 
-.sidebar-brand h2{
+.logo-text{
+  font-size:19px;
+  font-weight:800;
+}
+
+.logo-text span{
   color:var(--blue);
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:1.5px;
 }
 
-.sidebar-brand p{
-  color:var(--muted);
-  font-size:9px;
-  margin-top:4px;
-  letter-spacing:1px;
-}
-
-.sidebar-label{
-  margin:25px 10px 12px;
+.nav-title{
+  font-size:11px;
   color:#94a3b8;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-}
-
-.nav-menu{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
+  font-weight:700;
+  padding:0 12px;
+  margin:20px 0 10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
 
 .nav-link{
   display:flex;
   align-items:center;
   gap:13px;
-  width:100%;
   padding:13px 14px;
-  border:0;
-  border-radius:11px;
-  background:transparent;
+  border-radius:10px;
+  margin-bottom:5px;
   color:#64748b;
   font-size:13px;
   font-weight:600;
-  text-align:left;
-  cursor:pointer;
   transition:.2s;
+  cursor:pointer;
 }
 
-.nav-link:hover{
-  background:#f1f5f9;
-  color:var(--blue);
-}
-
+.nav-link:hover,
 .nav-link.active{
-  background:var(--light-blue);
+  background:var(--blue-light);
   color:var(--blue);
 }
 
 .nav-icon{
-  width:21px;
-  font-size:17px;
+  width:20px;
   text-align:center;
+  font-size:17px;
 }
 
 .sidebar-bottom{
-  margin-top:auto;
-  padding-top:20px;
+  margin-top:35px;
+  border-top:1px solid var(--border);
+  padding-top:15px;
 }
 
-.support-card{
-  padding:15px;
-  border:1px solid #bfdbfe;
-  background:#eff6ff;
-  border-radius:13px;
-}
-
-.support-card strong{
-  display:block;
-  color:#1d4ed8;
-  font-size:12px;
-  margin-bottom:7px;
-}
-
-.support-card p{
-  color:#64748b;
-  font-size:11px;
-  line-height:1.5;
-  margin-bottom:12px;
-}
-
-.support-card a{
-  display:block;
-  padding:10px;
-  text-align:center;
-  text-decoration:none;
-  color:white;
-  background:#2563eb;
-  border-radius:8px;
-  font-size:11px;
-  font-weight:bold;
-}
-
-/* MAIN AREA */
+/* MAIN */
 
 .main{
-  margin-left:var(--sidebar);
-  min-height:100vh;
-  padding:25px 30px;
+  margin-left:250px;
+  width:calc(100% - 250px);
+  min-width:0;
 }
 
-/* TOPBAR */
-
 .topbar{
-  min-height:70px;
+  height:75px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:15px;
-  padding:15px 20px;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:15px;
-  margin-bottom:25px;
+  padding:0 30px;
+  position:sticky;
+  top:0;
+  z-index:50;
 }
 
-.topbar-left{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.topbar h1{
-  font-size:19px;
-  color:var(--text);
-}
-
-.topbar p{
-  margin-top:5px;
-  color:var(--muted);
-  font-size:11px;
+.topbar-title{
+  font-size:18px;
+  font-weight:800;
 }
 
 .topbar-right{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:15px;
 }
 
-.member-avatar{
-  width:39px;
-  height:39px;
+.user-avatar{
+  width:38px;
+  height:38px;
   border-radius:50%;
+  background:var(--blue-light);
+  color:var(--blue);
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#dbeafe;
-  color:var(--blue);
-  font-size:15px;
-  font-weight:900;
+  font-weight:800;
 }
 
-.member-info{
-  text-align:right;
+.user-name{
+  font-size:13px;
+  font-weight:700;
 }
 
-.member-info strong{
-  display:block;
-  font-size:12px;
-  color:var(--text);
+.content{
+  padding:30px;
+  max-width:1500px;
+  margin:auto;
 }
 
-.member-info span{
-  display:block;
-  margin-top:4px;
-  font-size:10px;
-  color:var(--green);
-}
-
-.logout-btn{
-  padding:11px 14px;
-  border:1px solid #fecaca;
-  background:#fef2f2;
-  color:#dc2626;
-  border-radius:9px;
-  font-size:11px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.logout-btn:hover{
-  background:#fee2e2;
-}
-
-.menu-toggle{
-  display:none;
-  border:0;
-  background:#eff6ff;
-  color:var(--blue);
-  border-radius:9px;
-  width:40px;
-  height:40px;
-  font-size:21px;
-  cursor:pointer;
-}
-
-/* CONTENT SECTIONS */
+/* GENERAL COMPONENTS */
 
 .page-section{
   display:none;
-  animation:fadeIn .25s ease;
 }
 
 .page-section.active{
   display:block;
 }
 
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
+.page-heading{
+  margin-bottom:25px;
 }
 
-/* GENERAL COMPONENTS */
-
-.section-heading{
-  margin-bottom:20px;
+.page-heading h1{
+  font-size:25px;
+  font-weight:800;
+  margin-bottom:7px;
 }
 
-.section-heading h2{
-  font-size:22px;
-  color:var(--text);
-}
-
-.section-heading p{
-  margin-top:7px;
+.page-heading p{
   color:var(--muted);
-  font-size:12px;
+  font-size:13px;
   line-height:1.6;
 }
 
-.panel{
-  background:var(--white);
+.card{
+  background:white;
   border:1px solid var(--border);
   border-radius:15px;
   padding:22px;
-  margin-bottom:20px;
-  box-shadow:0 5px 20px #0f172a05;
+  box-shadow:var(--shadow);
 }
 
-.panel-title{
+.card-title{
   font-size:15px;
   font-weight:800;
-  margin-bottom:15px;
-  color:var(--text);
+  margin-bottom:18px;
 }
-
-.muted{
-  color:var(--muted);
-}
-
-.primary-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 17px;
-  border:0;
-  border-radius:9px;
-  background:var(--blue);
-  color:white;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
-}
-
-.primary-btn:hover{
-  background:var(--blue-dark);
-}
-
-.secondary-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 15px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:white;
-  color:var(--text);
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-  :root{
-    --sidebar:240px;
-  }
-
-  .main{
-    padding:18px;
-  }
-}
-
-@media(max-width:700px){
-
-  .sidebar{
-    transform:translateX(-100%);
-    transition:transform .25s ease;
-    box-shadow:none;
-  }
-
-  .sidebar.open{
-    transform:translateX(0);
-    box-shadow:10px 0 35px #0f172a20;
-  }
-
-  .main{
-    margin-left:0;
-    padding:13px;
-  }
-
-  .topbar{
-    padding:12px;
-    min-height:65px;
-  }
-
-  .menu-toggle{
-    display:block;
-  }
-
-  .topbar h1{
-    font-size:16px;
-  }
-
-  .member-info{
-    display:none;
-  }
-
-  .logout-btn{
-    padding:10px;
-    font-size:10px;
-  }
-}
-
-@media(max-width:380px){
-
-  .main{
-    padding:10px;
-  }
-
-  .topbar{
-    gap:7px;
-  }
-
-  .topbar h1{
-    font-size:14px;
-  }
-
-  .member-avatar{
-    width:34px;
-    height:34px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- LOADING SCREEN -->
-
-<div id="loadingScreen">
-  <div class="loader-logo">GT</div>
-  <div class="spinner"></div>
-  <p id="loadingText">Chargement de votre espace...</p>
-</div>
-
-<!-- LEFT SIDEBAR -->
-
-<aside class="sidebar" id="sidebar">
-
-  <div class="sidebar-brand">
-    <div class="sidebar-logo">GT</div>
-
-    <div>
-      <h2>GAEL TECH</h2>
-      <p>ESPACE MEMBRE</p>
-    </div>
-  </div>
-
-  <div class="sidebar-label">MENU PRINCIPAL</div>
-
-  <nav class="nav-menu">
-
-    <button class="nav-link active"
-      data-page="dashboard">
-      <span class="nav-icon">⌂</span>
-      Tableau de bord
-    </button>
-
-    <button class="nav-link"
-      data-page="referrals">
-      <span class="nav-icon">♧</span>
-      Parrainage
-    </button>
-
-    <button class="nav-link"
-      data-page="tasks">
-      <span class="nav-icon">✓</span>
-      Tâches
-    </button>
-
-    <button class="nav-link"
-      data-page="activities">
-      <span class="nav-icon">◷</span>
-      Activités
-    </button>
-
-    <button class="nav-link"
-      data-page="wallet">
-      <span class="nav-icon">▣</span>
-      Portefeuille
-    </button>
-
-    <button class="nav-link"
-      data-page="profile">
-      <span class="nav-icon">♙</span>
-      Mon profil
-    </button>
-
-  </nav>
-
-  <div class="sidebar-label">ASSISTANCE</div>
-
-  <div class="support-card">
-    <strong>Besoin d'aide ?</strong>
-
-    <p>
-      Notre service client est disponible pour
-      vous accompagner.
-    </p>
-
-    <a href="https://wa.me/243844127359"
-       target="_blank"
-       rel="noopener">
-      Contacter le support
-    </a>
-  </div>
-
-  <div class="sidebar-bottom">
-    <p style="font-size:10px;color:#94a3b8;text-align:center;">
-      GAEL TECH © 2026
-    </p>
-  </div>
-
-</aside>
-
-<!-- MAIN CONTENT -->
-
-<main class="main">
-
-  <!-- TOPBAR -->
-
-  <header class="topbar">
-
-    <div class="topbar-left">
-
-      <button class="menu-toggle"
-        id="menuToggle"
-        aria-label="Ouvrir le menu">
-        ☰
-      </button>
-
-      <div>
-        <h1>Mon espace membre</h1>
-        <p>Bienvenue sur votre tableau de bord GAEL TECH.</p>
-      </div>
-
-    </div>
-
-    <div class="topbar-right">
-
-      <div class="member-info">
-        <strong id="topbarName">Membre GAEL TECH</strong>
-        <span id="accountStatus">Vérification du compte...</span>
-      </div>
-
-      <div class="member-avatar" id="memberAvatar">
-        GT
-      </div>
-
-      <button class="logout-btn" id="logoutButton">
-        Déconnexion
-      </button>
-
-    </div>
-
-  </header>
-
-  <!-- PART 2 CONTINUES HERE --><!-- DASHBOARD PAGE -->
-
-<section class="page-section active" id="page-dashboard">
-
-  <div class="section-heading">
-    <h2>Tableau de bord</h2>
-    <p>Suivez vos performances et votre progression sur GAEL TECH.</p>
-  </div>
-
-  <!-- GOJO BANNER -->
-
-  <div class="gojo-banner">
-
-    <div class="gojo-content">
-      <span class="gojo-tag">BIENVENUE SUR GAEL TECH</span>
-
-      <h2>Construisez votre avenir numérique.</h2>
-
-      <p>
-        Découvrez les opportunités, accomplissez des tâches,
-        gagnez des points et développez votre réseau.
-      </p>
-
-      <button class="primary-btn" onclick="showPage('tasks')">
-        Découvrir les tâches →
-      </button>
-    </div>
-
-    <div class="gojo-image">
-      <img
-        src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600"
-        alt="Illustration style anime"
-        loading="lazy">
-    </div>
-
-  </div>
-
-  <!-- STATISTICS -->
-
-  <div class="stats-grid">
-
-    <div class="stat-card">
-      <div class="stat-top">
-        <span>Solde disponible</span>
-        <span class="stat-icon">💰</span>
-      </div>
-      <strong id="cashBalance">0 FC</strong>
-      <small>Votre solde financier</small>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-top">
-        <span>Points de divertissement</span>
-        <span class="stat-icon">⭐</span>
-      </div>
-      <strong id="pointsBalance">0</strong>
-      <small>Points non convertibles actuellement</small>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-top">
-        <span>Gains de parrainage</span>
-        <span class="stat-icon">👥</span>
-      </div>
-      <strong id="referralBalance">0 FC</strong>
-      <small>Commissions de votre réseau</small>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-top">
-        <span>Tâches du jour</span>
-        <span class="stat-icon">✓</span>
-      </div>
-      <strong id="tasksToday">0 / 3</strong>
-      <small>Tâches validées aujourd'hui</small>
-    </div>
-
-  </div>
-
-  <!-- ACCOUNT STATUS -->
-
-  <div class="account-notice" id="accountNotice">
-    <div class="notice-icon">✓</div>
-    <div>
-      <strong>Votre compte est actif.</strong>
-      <p>Vous pouvez profiter des fonctionnalités de GAEL TECH.</p>
-    </div>
-  </div>
-
-  <!-- QUICK ACCESS -->
-
-  <div class="quick-grid">
-
-    <button class="quick-card" onclick="showPage('referrals')">
-      <span>👥</span>
-      <strong>Parrainage</strong>
-      <small>Invitez vos amis</small>
-    </button>
-
-    <button class="quick-card" onclick="showPage('tasks')">
-      <span>✓</span>
-      <strong>Tâches</strong>
-      <small>Découvrez les missions</small>
-    </button>
-
-    <button class="quick-card" onclick="showPage('wallet')">
-      <span>💳</span>
-      <strong>Portefeuille</strong>
-      <small>Consultez votre solde</small>
-    </button>
-
-  </div>
-
-  <!-- RECENT ACTIVITY -->
-
-  <div class="panel">
-    <div class="panel-header">
-      <h3 class="panel-title">Activités récentes</h3>
-
-      <button class="text-btn" onclick="showPage('activities')">
-        Tout voir →
-      </button>
-    </div>
-
-    <div id="recentActivities">
-      <div class="empty-state">
-        <span>◷</span>
-        <p>Aucune activité récente disponible.</p>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<!-- REFERRAL PAGE -->
-
-<section class="page-section" id="page-referrals">
-
-  <div class="section-heading">
-    <h2>Mon parrainage</h2>
-    <p>Invitez de nouveaux membres et développez votre réseau GAEL TECH.</p>
-  </div>
-
-  <div class="referral-hero">
-    <div>
-      <span>VOTRE CODE DE PARRAINAGE</span>
-      <h2 id="referralCode">Chargement...</h2>
-      <p>Partagez votre code avec vos amis.</p>
-    </div>
-
-    <div class="referral-symbol">👥</div>
-  </div>
-
-  <div class="panel">
-
-    <h3 class="panel-title">Votre lien de parrainage</h3>
-
-    <div class="referral-link-box">
-      <input
-        type="text"
-        id="referralLink"
-        readonly
-        placeholder="Chargement du lien...">
-
-      <button class="primary-btn" id="copyReferral">
-        Copier
-      </button>
-    </div>
-
-    <p class="helper-text" id="copyMessage">
-      Partagez ce lien pour inviter de nouveaux membres.
-    </p>
-
-  </div>
-
-  <div class="section-heading">
-    <h2>Commissions de parrainage</h2>
-    <p>Les commissions sont créditées une seule fois lorsque les conditions d'activation sont remplies.</p>
-  </div>
-
-  <div class="commission-grid">
-
-    <div class="commission-card">
-      <span>NIVEAU 1</span>
-      <strong>1 500 FC</strong>
-      <small>Parrainage direct</small>
-    </div>
-
-    <div class="commission-card">
-      <span>NIVEAU 2</span>
-      <strong>750 FC</strong>
-      <small>Deuxième niveau</small>
-    </div>
-
-    <div class="commission-card">
-      <span>NIVEAU 3</span>
-      <strong>300 FC</strong>
-      <small>Troisième niveau</small>
-    </div>
-
-  </div>
-
-  <div class="panel">
-    <h3 class="panel-title">Résumé de votre réseau</h3>
-
-    <div class="network-grid">
-
-      <div>
-        <strong id="directReferrals">0</strong>
-        <span>Parrainages directs</span>
-      </div>
-
-      <div>
-        <strong id="totalReferrals">0</strong>
-        <span>Total du réseau</span>
-      </div>
-
-      <div>
-        <strong id="activeReferrals">0</strong>
-        <span>Membres actifs</span>
-      </div>
-
-    </div>
-  </div>
-
-</section>
-
-<!-- TASKS PAGE -->
-
-<section class="page-section" id="page-tasks">
-
-  <div class="section-heading">
-    <h2>Centre des tâches</h2>
-    <p>Accomplissez les tâches disponibles pour gagner des points de divertissement.</p>
-  </div>
-
-  <div class="task-summary">
-
-    <div>
-      <span>Points par tâche approuvée</span>
-      <strong>50 points</strong>
-    </div>
-
-    <div>
-      <span>Limite quotidienne</span>
-      <strong>3 tâches</strong>
-    </div>
-
-    <div>
-      <span>Vos tâches aujourd'hui</span>
-      <strong id="taskCounter">0 / 3</strong>
-    </div>
-
-  </div>
-
-  <div class="task-filters">
-
-    <button class="task-filter active" data-filter="all">
-      Toutes
-    </button>
-
-    <button class="task-filter" data-filter="daily">
-      Quotidiennes
-    </button>
-
-    <button class="task-filter" data-filter="video">
-      Vidéos
-    </button>
-
-    <button class="task-filter" data-filter="social">
-      Réseaux sociaux
-    </button>
-
-    <button class="task-filter" data-filter="survey">
-      Sondages
-    </button>
-
-  </div>
-
-  <div class="task-list">
-
-    <div class="task-card" data-category="daily">
-
-      <div class="task-icon">📅</div>
-
-      <div class="task-info">
-        <h3>Connexion quotidienne</h3>
-        <p>Connectez-vous régulièrement à votre espace membre.</p>
-        <span class="task-reward">+50 points après validation</span>
-      </div>
-
-      <button class="task-action" data-task="daily_login">
-        Participer
-      </button>
-
-    </div>
-
-    <div class="task-card" data-category="daily">
-
-      <div class="task-icon">📢</div>
-
-      <div class="task-info">
-        <h3>Découvrir les nouveautés</h3>
-        <p>Consultez les dernières informations de GAEL TECH.</p>
-        <span class="task-reward">+50 points après validation</span>
-      </div>
-
-      <button class="task-action" data-task="discover_updates">
-        Participer
-      </button>
-
-    </div>
-
-    <div class="task-card disabled-task" data-category="video">
-
-      <div class="task-icon">▶</div>
-
-      <div class="task-info">
-        <h3>Vidéos</h3>
-        <p>Découvrez les prochaines missions vidéo.</p>
-        <span class="task-reward">Bientôt disponible</span>
-      </div>
-
-      <button disabled class="task-action">
-        Bientôt
-      </button>
-
-    </div>
-
-    <div class="task-card disabled-task" data-category="social">
-
-      <div class="task-icon">🌐</div>
-
-      <div class="task-info">
-        <h3>Réseaux sociaux</h3>
-        <p>Les missions des réseaux sociaux arrivent bientôt.</p>
-        <span class="task-reward">Bientôt disponible</span>
-      </div>
-
-      <button disabled class="task-action">
-        Bientôt
-      </button>
-
-    </div>
-
-    <div class="task-card disabled-task" data-category="survey">
-
-      <div class="task-icon">📝</div>
-
-      <div class="task-info">
-        <h3>Sondages</h3>
-        <p>Participez prochainement à des sondages.</p>
-        <span class="task-reward">Bientôt disponible</span>
-      </div>
-
-      <button disabled class="task-action">
-        Bientôt
-      </button>
-
-    </div>
-
-  </div>
-
-  <div class="notice-box">
-    <strong>Information importante</strong>
-    <p>
-      Les points sont attribués uniquement après validation sécurisée
-      de la tâche. Les points de divertissement ne constituent pas
-      un solde financier et ne sont pas automatiquement convertibles.
-    </p>
-  </div>
-
-</section><!-- ACTIVITIES PAGE -->
-
-<section class="page-section" id="page-activities">
-
-  <div class="section-heading">
-    <h2>Mes activités</h2>
-    <p>Consultez l'historique de vos opérations et activités.</p>
-  </div>
-
-  <div class="panel">
-    <h3 class="panel-title">Historique des activités</h3>
-
-    <div id="activitiesList">
-      <div class="empty-state">
-        <span>◷</span>
-        <p>Aucune activité disponible pour le moment.</p>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<!-- WALLET PAGE -->
-
-<section class="page-section" id="page-wallet">
-
-  <div class="section-heading">
-    <h2>Mon portefeuille</h2>
-    <p>Consultez votre solde et vos informations financières.</p>
-  </div>
-
-  <div class="wallet-hero">
-    <span>SOLDE DISPONIBLE</span>
-    <h2 id="walletBalance">0 FC</h2>
-    <p>Votre solde financier GAEL TECH</p>
-  </div>
-
-  <div class="wallet-grid">
-
-    <div class="wallet-card">
-      <span>💰</span>
-      <p>Solde financier</p>
-      <strong id="walletCash">0 FC</strong>
-    </div>
-
-    <div class="wallet-card">
-      <span>⭐</span>
-      <p>Points de divertissement</p>
-      <strong id="walletPoints">0</strong>
-    </div>
-
-    <div class="wallet-card">
-      <span>👥</span>
-      <p>Gains de parrainage</p>
-      <strong id="walletReferrals">0 FC</strong>
-    </div>
-
-  </div>
-
-  <div class="panel">
-
-    <h3 class="panel-title">Conversion des points</h3>
-
-    <div class="conversion-info">
-      <strong>20 000 points = 10 000 FC</strong>
-      <p>
-        La conversion automatique n'est pas encore disponible.
-        Vos points restent des points de divertissement.
-      </p>
-    </div>
-
-    <button class="disabled-button" disabled>
-      Conversion bientôt disponible
-    </button>
-
-  </div>
-
-  <div class="panel">
-
-    <h3 class="panel-title">Retrait d'argent</h3>
-
-    <p class="wallet-description">
-      Le retrait sera disponible lorsque le système sécurisé
-      de traitement des retraits sera activé.
-    </p>
-
-    <p class="minimum-withdrawal">
-      Montant minimum prévu : <strong>10 000 FC</strong>
-    </p>
-
-    <button class="disabled-button" disabled>
-      Retrait bientôt disponible
-    </button>
-
-  </div>
-
-  <div class="notice-box">
-    <strong>Sécurité financière</strong>
-    <p>
-      Les soldes affichés proviennent des données de votre compte.
-      Aucune conversion ou transaction financière ne doit être
-      considérée comme effectuée sans validation du système sécurisé.
-    </p>
-  </div>
-
-</section>
-
-<!-- PROFILE PAGE -->
-
-<section class="page-section" id="page-profile">
-
-  <div class="section-heading">
-    <h2>Mon profil</h2>
-    <p>Consultez les informations de votre compte GAEL TECH.</p>
-  </div>
-
-  <div class="profile-card">
-
-    <div class="profile-avatar" id="profileAvatar">
-      GT
-    </div>
-
-    <h2 id="profileName">Membre GAEL TECH</h2>
-
-    <p id="profileEmail">Chargement...</p>
-
-    <span class="profile-active" id="profileStatus">
-      Compte actif
-    </span>
-
-  </div>
-
-  <div class="panel">
-
-    <h3 class="panel-title">Informations personnelles</h3>
-
-    <div class="profile-details">
-
-      <div class="profile-row">
-        <span>Nom complet</span>
-        <strong id="detailName">—</strong>
-      </div>
-
-      <div class="profile-row">
-        <span>Adresse e-mail</span>
-        <strong id="detailEmail">—</strong>
-      </div>
-
-      <div class="profile-row">
-        <span>Téléphone</span>
-        <strong id="detailPhone">—</strong>
-      </div>
-
-      <div class="profile-row">
-        <span>Code de parrainage</span>
-        <strong id="detailReferral">—</strong>
-      </div>
-
-      <div class="profile-row">
-        <span>Date d'inscription</span>
-        <strong id="detailDate">—</strong>
-      </div>
-
-      <div class="profile-row">
-        <span>Statut du compte</span>
-        <strong id="detailStatus">Actif</strong>
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="panel">
-
-    <h3 class="panel-title">Sécurité du compte</h3>
-
-    <p class="wallet-description">
-      Pour protéger votre compte, ne partagez jamais votre mot
-      de passe avec une autre personne.
-    </p>
-
-    <button class="secondary-btn" id="changePasswordButton">
-      Réinitialiser mon mot de passe
-    </button>
-
-  </div>
-
-</section>
-
-</main>
-
-<!-- DASHBOARD STYLES -->
-
-<style>
-
-/* GOJO BANNER */
-
-.gojo-banner{
-  position:relative;
-  min-height:235px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  overflow:hidden;
-  padding:30px;
-  margin-bottom:24px;
-  border-radius:18px;
-  background:linear-gradient(115deg,#1d4ed8,#2563eb,#60a5fa);
-  color:white;
-}
-
-.gojo-content{
-  position:relative;
-  z-index:2;
-  max-width:55%;
-}
-
-.gojo-tag{
-  display:inline-block;
-  padding:7px 11px;
-  background:#ffffff25;
-  border:1px solid #ffffff45;
-  border-radius:30px;
-  font-size:9px;
-  letter-spacing:1.5px;
-  font-weight:bold;
-}
-
-.gojo-content h2{
-  margin:16px 0 10px;
-  font-size:27px;
-  line-height:1.3;
-  color:white;
-}
-
-.gojo-content p{
-  max-width:380px;
-  margin-bottom:19px;
-  font-size:12px;
-  line-height:1.7;
-  color:#eff6ff;
-}
-
-.gojo-content .primary-btn{
-  background:white;
-  color:#1d4ed8;
-}
-
-.gojo-image{
-  position:absolute;
-  right:0;
-  top:0;
-  width:42%;
-  height:100%;
-  overflow:hidden;
-}
-
-.gojo-image:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#2563eb,transparent 60%);
-}
-
-.gojo-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:.75;
-}
-
-/* STATISTICS */
 
 .stats-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:22px;
+  gap:18px;
+  margin-bottom:25px;
 }
 
 .stat-card{
-  min-width:0;
-  padding:18px;
   background:white;
   border:1px solid var(--border);
-  border-radius:14px;
-  box-shadow:0 5px 20px #0f172a05;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:var(--shadow);
 }
 
 .stat-top{
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  gap:7px;
-  margin-bottom:15px;
-}
-
-.stat-top span:first-child{
-  color:var(--muted);
-  font-size:11px;
-  font-weight:600;
-}
-
-.stat-icon{
-  width:34px;
-  height:34px;
-  display:flex;
   align-items:center;
-  justify-content:center;
-  border-radius:10px;
-  background:#eff6ff;
-  color:var(--blue);
-  font-size:16px;
-}
-
-.stat-card>strong{
-  display:block;
-  font-size:23px;
-  color:var(--text);
-  overflow-wrap:anywhere;
-}
-
-.stat-card small{
-  display:block;
-  margin-top:8px;
-  color:#94a3b8;
-  font-size:10px;
-  line-height:1.5;
-}
-
-/* ACCOUNT NOTICE */
-
-.account-notice{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:16px;
-  margin-bottom:22px;
-  background:#f0fdf4;
-  border:1px solid #bbf7d0;
-  border-radius:12px;
-}
-
-.notice-icon{
-  width:38px;
-  height:38px;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#dcfce7;
-  border-radius:50%;
-  color:#15803d;
-  font-weight:bold;
-}
-
-.account-notice strong{
-  color:#166534;
-  font-size:13px;
-}
-
-.account-notice p{
-  color:#15803d;
-  margin-top:5px;
-  font-size:11px;
-}
-
-/* QUICK ACCESS */
-
-.quick-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:22px;
-}
-
-.quick-card{
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:white;
-  text-align:left;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.quick-card:hover{
-  border-color:#93c5fd;
-  transform:translateY(-3px);
-  box-shadow:0 8px 22px #2563eb12;
-}
-
-.quick-card span{
-  display:block;
-  font-size:24px;
-  margin-bottom:13px;
-}
-
-.quick-card strong{
-  display:block;
-  color:var(--text);
-  font-size:13px;
-}
-
-.quick-card small{
-  display:block;
-  margin-top:6px;
-  color:var(--muted);
-  font-size:10px;
-}
-
-/* PANEL HEADER */
-
-.panel-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-
-.text-btn{
-  border:0;
-  background:transparent;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-/* EMPTY STATE */
-
-.empty-state{
-  padding:28px 10px;
-  text-align:center;
-  color:var(--muted);
-}
-
-.empty-state span{
-  display:block;
-  margin-bottom:10px;
-  font-size:27px;
-}
-
-.empty-state p{
-  font-size:12px;
-}
-
-/* REFERRALS */
-
-.referral-hero{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:27px;
-  margin-bottom:20px;
-  border-radius:15px;
-  background:linear-gradient(120deg,#1d4ed8,#3b82f6);
-  color:white;
-}
-
-.referral-hero span{
-  font-size:10px;
-  letter-spacing:1.5px;
-  color:#dbeafe;
-}
-
-.referral-hero h2{
-  margin:12px 0;
-  font-size:27px;
-  letter-spacing:2px;
-  color:white;
-}
-
-.referral-hero p{
-  font-size:11px;
-  color:#dbeafe;
-}
-
-.referral-symbol{
-  font-size:48px;
-}
-
-.referral-link-box{
-  display:flex;
-  gap:10px;
-}
-
-.referral-link-box input{
-  min-width:0;
-  flex:1;
-  background:#f8fafc;
-  font-size:12px;
-}
-
-.helper-text{
-  margin-top:10px;
-  font-size:11px;
-  color:var(--muted);
-}
-
-.commission-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:20px;
-}
-
-.commission-card{
-  padding:19px;
-  border:1px solid var(--border);
-  border-radius:13px;
-  background:white;
-}
-
-.commission-card span{
-  display:block;
-  color:var(--blue);
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-
-.commission-card strong{
-  display:block;
-  margin:12px 0 7px;
-  font-size:20px;
-}
-
-.commission-card small{
-  color:var(--muted);
-  font-size:10px;
-}
-
-.network-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-
-.network-grid div{
-  padding:15px;
-  border-radius:10px;
-  background:#f8fafc;
-}
-
-.network-grid strong{
-  display:block;
-  font-size:21px;
-  color:var(--blue);
-}
-
-.network-grid span{
-  display:block;
-  margin-top:7px;
-  font-size:10px;
-  color:var(--muted);
-}
-
-/* TASKS */
-
-.task-summary{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-bottom:22px;
-}
-
-.task-summary div{
-  padding:17px;
-  background:#eff6ff;
-  border:1px solid #bfdbfe;
-  border-radius:12px;
-}
-
-.task-summary span{
-  display:block;
-  color:#64748b;
-  font-size:10px;
-}
-
-.task-summary strong{
-  display:block;
-  margin-top:9px;
-  color:#1d4ed8;
-  font-size:17px;
-}
-
-.task-filters{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
   margin-bottom:18px;
 }
 
-.task-filter{
-  padding:9px 14px;
-  border:1px solid var(--border);
-  background:white;
-  color:var(--muted);
-  border-radius:30px;
-  font-size:10px;
-  cursor:pointer;
-}
-
-.task-filter.active{
-  background:var(--blue);
-  color:white;
-  border-color:var(--blue);
-}
-
-.task-list{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.task-card{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:17px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-}
-
-.task-icon{
-  width:44px;
-  height:44px;
-  flex-shrink:0;
+.stat-icon{
+  width:42px;
+  height:42px;
   display:flex;
   align-items:center;
   justify-content:center;
   border-radius:12px;
-  background:#eff6ff;
+  background:var(--blue-light);
   font-size:20px;
 }
 
-.task-info{
-  min-width:0;
-  flex:1;
-}
-
-.task-info h3{
-  font-size:13px;
-  margin-bottom:6px;
-}
-
-.task-info p{
+.stat-label{
+  font-size:12px;
   color:var(--muted);
-  font-size:11px;
-  line-height:1.5;
+  font-weight:600;
 }
 
-.task-reward{
-  display:block;
+.stat-value{
+  font-size:23px;
+  font-weight:800;
   margin-top:7px;
-  color:var(--green);
-  font-size:10px;
-  font-weight:bold;
 }
 
-.task-action{
-  padding:10px 13px;
-  border:0;
-  border-radius:8px;
+.stat-note{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.status-badge{
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:20px;
+  background:#dcfce7;
+  color:#15803d;
+  font-size:11px;
+  font-weight:800;
+}
+
+.btn{
+  padding:11px 17px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.btn-primary{
   background:var(--blue);
   color:white;
-  font-size:10px;
-  font-weight:bold;
-  cursor:pointer;
 }
 
-.task-action:disabled{
-  background:#e2e8f0;
-  color:#64748b;
-  cursor:not-allowed;
+.btn-primary:hover{
+  background:var(--blue-dark);
 }
 
-.disabled-task{
-  opacity:.65;
+.btn-light{
+  background:var(--blue-light);
+  color:var(--blue);
 }
 
-.notice-box{
-  padding:17px;
-  margin-top:20px;
-  border:1px solid #bfdbfe;
-  background:#eff6ff;
-  border-radius:12px;
+.btn-danger{
+  background:#fee2e2;
+  color:var(--red);
 }
 
-.notice-box strong{
+.form-group{
+  margin-bottom:16px;
+}
+
+.form-group label{
   display:block;
-  color:#1d4ed8;
   font-size:12px;
+  font-weight:700;
   margin-bottom:8px;
 }
 
-.notice-box p{
-  color:#475569;
-  font-size:11px;
-  line-height:1.7;
-}
-
-/* WALLET */
-
-.wallet-hero{
-  padding:30px;
-  margin-bottom:20px;
-  border-radius:16px;
-  background:linear-gradient(120deg,#1d4ed8,#3b82f6);
-  color:white;
-}
-
-.wallet-hero span{
-  font-size:10px;
-  letter-spacing:1.5px;
-  color:#dbeafe;
-}
-
-.wallet-hero h2{
-  margin:13px 0;
-  color:white;
-  font-size:34px;
-}
-
-.wallet-hero p{
-  font-size:11px;
-  color:#dbeafe;
-}
-
-.wallet-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-bottom:20px;
-}
-
-.wallet-card{
-  padding:19px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-}
-
-.wallet-card span{
-  font-size:21px;
-}
-
-.wallet-card p{
-  margin:12px 0 8px;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.wallet-card strong{
-  font-size:18px;
-}
-
-.conversion-info{
-  padding:15px;
-  margin-bottom:15px;
-  border-radius:10px;
-  background:#eff6ff;
-}
-
-.conversion-info strong{
-  color:#1d4ed8;
-  font-size:14px;
-}
-
-.conversion-info p{
-  margin-top:8px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-}
-
-.disabled-button{
+.form-control{
   width:100%;
-  padding:13px;
-  border:0;
-  border-radius:9px;
-  background:#e2e8f0;
-  color:#64748b;
-  font-size:11px;
-  font-weight:bold;
-  cursor:not-allowed;
-}
-
-.wallet-description{
-  margin-bottom:13px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-
-.minimum-withdrawal{
-  margin-bottom:15px;
-  font-size:12px;
-  color:var(--muted);
-}
-
-/* PROFILE */
-
-.profile-card{
-  padding:28px;
-  margin-bottom:20px;
-  background:white;
+  padding:12px;
   border:1px solid var(--border);
-  border-radius:15px;
-  text-align:center;
+  border-radius:9px;
+  outline:none;
+  background:#fff;
+  font-size:13px;
 }
 
-.profile-avatar{
-  width:76px;
-  height:76px;
-  margin:0 auto 15px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:#dbeafe;
-  color:var(--blue);
-  font-size:25px;
-  font-weight:900;
+.form-control:focus{
+  border-color:var(--blue);
 }
 
-.profile-card h2{
-  font-size:19px;
-  margin-bottom:7px;
+.grid-two{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
 }
 
-.profile-card p{
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:13px;
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
 }
 
-.profile-active{
-  display:inline-block;
-  padding:7px 14px;
-  border-radius:30px;
-  background:#dcfce7;
-  color:#15803d;
-  font-size:10px;
-  font-weight:bold;
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:500px;
 }
 
-.profile-details{
-  display:flex;
-  flex-direction:column;
-}
-
-.profile-row{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding:14px 0;
+th,td{
+  padding:14px 12px;
+  text-align:left;
   border-bottom:1px solid var(--border);
+  font-size:12px;
 }
 
-.profile-row:last-child{
-  border-bottom:0;
-}
-
-.profile-row span{
+th{
   color:var(--muted);
-  font-size:11px;
+  font-weight:700;
+  background:#f8fafc;
 }
 
-.profile-row strong{
-  text-align:right;
-  overflow-wrap:anywhere;
-  font-size:11px;
-  max-width:60%;
+td{
+  color:var(--text);
 }
 
-@media(max-width:1050px){
+.empty-state{
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  font-size:13px;
+}
 
+.mobile-menu{
+  display:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
   .stats-grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-
 }
 
-@media(max-width:600px){
-
-  .gojo-banner{
-    min-height:220px;
-    padding:22px;
+@media(max-width:760px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
   }
 
-  .gojo-content{
-    max-width:75%;
+  .sidebar.open{
+    transform:translateX(0);
   }
 
-  .gojo-content h2{
-    font-size:21px;
+  .main{
+    margin-left:0;
+    width:100%;
   }
 
-  .gojo-image{
-    width:45%;
+  .topbar{
+    padding:0 15px;
+    height:65px;
+  }
+
+  .mobile-menu{
+    display:block;
+    background:var(--blue-light);
+    color:var(--blue);
+    padding:9px 12px;
+    border-radius:8px;
+    font-size:18px;
+  }
+
+  .content{
+    padding:18px 13px;
   }
 
   .stats-grid{
@@ -1901,93 +449,608 @@ body{
   }
 
   .stat-card{
-    padding:14px;
+    padding:15px;
   }
 
-  .stat-card>strong{
+  .stat-value{
     font-size:19px;
   }
 
-  .quick-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;
-  }
-
-  .quick-card{
-    padding:13px 9px;
-  }
-
-  .quick-card strong{
-    font-size:11px;
-  }
-
-  .quick-card small{
-    font-size:9px;
-  }
-
-  .commission-grid{
+  .grid-two{
     grid-template-columns:1fr;
   }
 
-  .task-summary{
-    grid-template-columns:1fr;
-  }
-
-  .wallet-grid{
-    grid-template-columns:1fr;
-  }
-
-  .task-card{
-    flex-wrap:wrap;
-  }
-
-  .task-action{
-    margin-left:59px;
-  }
-
-  .referral-hero{
-    padding:20px;
-  }
-
-  .referral-hero h2{
+  .page-heading h1{
     font-size:21px;
   }
 
-  .referral-symbol{
-    font-size:34px;
-  }
-
-  .referral-link-box{
-    flex-direction:column;
-  }
-
-  .network-grid{
-    grid-template-columns:1fr;
-  }
-
-  .network-grid div{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-
-  .profile-row{
-    align-items:flex-start;
+  .user-name{
+    display:none;
   }
 }
-
 </style>
+</head><body>
 
-<!-- PART 4 CONTINUES HERE --><!-- FIREBASE SDK -->
+<div class="app">
 
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">G</div>
+      <div class="logo-text">GAEL <span>TECH</span></div>
+    </div>
+
+    <div class="nav-title">MENU PRINCIPAL</div>
+
+    <div class="nav-link active" data-page="dashboard">
+      <span class="nav-icon">▦</span>
+      Tableau de bord
+    </div>
+
+    <div class="nav-link" data-page="referrals">
+      <span class="nav-icon">♧</span>
+      Parrainage
+    </div>
+
+    <div class="nav-link" data-page="tasks">
+      <span class="nav-icon">✓</span>
+      Tâches
+    </div>
+
+    <div class="nav-link" data-page="activities">
+      <span class="nav-icon">◷</span>
+      Activités
+    </div>
+
+    <div class="nav-link" data-page="wallet">
+      <span class="nav-icon">▣</span>
+      Portefeuille
+    </div>
+
+    <div class="nav-link" data-page="profile">
+      <span class="nav-icon">♙</span>
+      Mon profil
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="nav-title">COMPTE</div>
+
+      <div class="nav-link" id="logoutButton">
+        <span class="nav-icon">⇥</span>
+        Déconnexion
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div style="display:flex;align-items:center;gap:12px">
+
+        <button class="mobile-menu" id="mobileMenu">
+          ☰
+        </button>
+
+        <div class="topbar-title" id="topbarTitle">
+          Tableau de bord
+        </div>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <div>
+          <div class="user-name" id="topUserName">
+            Chargement...
+          </div>
+        </div>
+
+        <div class="user-avatar" id="userAvatar">
+          G
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page-section active" id="dashboard">
+
+        <div class="page-heading">
+
+          <h1>Bienvenue, <span id="welcomeName">Membre</span> 👋</h1>
+
+          <p>
+            Bienvenue dans votre espace membre GAEL TECH.
+            Gérez votre compte et suivez vos activités.
+          </p>
+
+          <div style="margin-top:15px">
+            <span class="status-badge" id="accountStatus">
+              ● Compte actif
+            </span>
+          </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+              <span class="stat-label">Solde disponible</span>
+              <div class="stat-icon">💰</div>
+            </div>
+
+            <div class="stat-value" id="cashBalance">
+              0 FC
+            </div>
+
+            <div class="stat-note">
+              Solde de votre compte
+            </div>
+
+          </div>
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+              <span class="stat-label">Points de divertissement</span>
+              <div class="stat-icon">⭐</div>
+            </div>
+
+            <div class="stat-value" id="pointsBalance">
+              0
+            </div>
+
+            <div class="stat-note">
+              Points non convertis
+            </div>
+
+          </div>
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+              <span class="stat-label">Gains de parrainage</span>
+              <div class="stat-icon">👥</div>
+            </div>
+
+            <div class="stat-value" id="referralBalance">
+              0 FC
+            </div>
+
+            <div class="stat-note">
+              Commissions de parrainage
+            </div>
+
+          </div>
+
+          <div class="stat-card">
+
+            <div class="stat-top">
+              <span class="stat-label">Tâches aujourd'hui</span>
+              <div class="stat-icon">📋</div>
+            </div>
+
+            <div class="stat-value" id="tasksToday">
+              0 / 3
+            </div>
+
+            <div class="stat-note">
+              Maximum 3 tâches par jour
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ACCOUNT INFORMATION -->
+        <div class="grid-two">
+
+          <div class="card">
+
+            <div class="card-title">
+              Informations du compte
+            </div>
+
+            <p style="font-size:13px;color:#64748b;line-height:2">
+              Nom :
+              <strong id="dashboardFullName">-</strong>
+              <br>
+
+              Email :
+              <strong id="dashboardEmail">-</strong>
+              <br>
+
+              Téléphone :
+              <strong id="dashboardPhone">-</strong>
+              <br>
+
+              Statut :
+              <strong style="color:#16a34a">
+                Actif
+              </strong>
+            </p>
+
+          </div>
+
+          <div class="card">
+
+            <div class="card-title">
+              Votre activité
+            </div>
+
+            <p style="font-size:13px;color:#64748b;line-height:1.8">
+              Continuez à utiliser GAEL TECH pour suivre
+              vos activités, vos tâches et votre réseau
+              de parrainage.
+            </p>
+
+            <button class="btn btn-primary"
+              style="margin-top:18px"
+              onclick="showPage('tasks')">
+              Voir les tâches
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- REFERRALS -->
+      <section class="page-section" id="referrals">
+
+        <div class="page-heading">
+
+          <h1>Parrainage</h1>
+
+          <p>
+            Invitez de nouveaux membres et consultez
+            vos commissions de parrainage.
+          </p>
+
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+
+          <div class="card-title">
+            Votre code de parrainage
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+
+            <input
+              class="form-control"
+              id="referralCode"
+              readonly
+              placeholder="Chargement du code..."
+              style="max-width:350px"
+            >
+
+            <button class="btn btn-primary"
+              id="copyReferral">
+              Copier le code
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+
+          <div class="card-title">
+            Commissions de parrainage
+          </div>
+
+          <div class="grid-two">
+
+            <div>
+              <p style="font-size:12px;color:#64748b">
+                Niveau 1 — Direct
+              </p>
+              <h2 style="margin-top:8px;color:#2563eb">
+                1 500 FC
+              </h2>
+            </div>
+
+            <div>
+              <p style="font-size:12px;color:#64748b">
+                Niveau 2
+              </p>
+              <h2 style="margin-top:8px;color:#2563eb">
+                750 FC
+              </h2>
+            </div>
+
+            <div>
+              <p style="font-size:12px;color:#64748b">
+                Niveau 3
+              </p>
+              <h2 style="margin-top:8px;color:#2563eb">
+                300 FC
+              </h2>
+            </div>
+
+            <div>
+              <p style="font-size:12px;color:#64748b">
+                Total potentiel
+              </p>
+              <h2 style="margin-top:8px;color:#16a34a">
+                2 550 FC
+              </h2>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-title">
+            Mes filleuls
+          </div>
+
+          <div class="empty-state">
+            Vos informations de parrainage apparaîtront ici.
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- TASKS -->
+      <section class="page-section" id="tasks">
+
+        <div class="page-heading">
+
+          <h1>Mes tâches</h1>
+
+          <p>
+            Consultez les activités disponibles sur GAEL TECH.
+          </p>
+
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+
+          <div class="card-title">
+            Règles des tâches
+          </div>
+
+          <p style="font-size:13px;color:#64748b;line-height:1.9">
+            • 50 points par tâche approuvée.<br>
+            • Maximum 3 tâches par jour.<br>
+            • Les points ne représentent pas directement de l'argent.<br>
+            • Les récompenses sont attribuées après validation.
+          </p>
+
+        </div>
+
+        <div class="grid-two">
+
+          <div class="card">
+
+            <div class="stat-top">
+              <div class="card-title" style="margin:0">
+                Connexion quotidienne
+              </div>
+              <div class="stat-icon">📅</div>
+            </div>
+
+            <p style="font-size:12px;color:#64748b;line-height:1.7">
+              Consultez votre espace membre chaque jour.
+            </p>
+
+            <div style="margin-top:18px">
+              <span class="status-badge">
+                50 points
+              </span>
+            </div>
+
+            <button class="btn btn-light"
+              style="margin-top:18px"
+              disabled>
+              Validation bientôt disponible
+            </button>
+
+          </div>
+
+          <div class="card">
+
+            <div class="stat-top">
+              <div class="card-title" style="margin:0">
+                Découvrir les nouveautés
+              </div>
+              <div class="stat-icon">🔎</div>
+            </div>
+
+            <p style="font-size:12px;color:#64748b;line-height:1.7">
+              Découvrez les nouveautés et informations
+              de GAEL TECH.
+            </p>
+
+            <div style="margin-top:18px">
+              <span class="status-badge">
+                50 points
+              </span>
+            </div>
+
+            <button class="btn btn-light"
+              style="margin-top:18px"
+              disabled>
+              Bientôt disponible
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ACTIVITIES -->
+      <section class="page-section" id="activities">
+
+        <div class="page-heading">
+
+          <h1>Mes activités</h1>
+
+          <p>
+            Consultez l'historique de vos activités.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <div class="card-title">
+            Historique
+          </div>
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Activité</th>
+                  <th>Date</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+
+              <tbody id="activitiesTable">
+
+                <tr>
+                  <td colspan="4" class="empty-state">
+                    Aucune activité disponible.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </section>      <!-- WALLET -->
+      <section class="page-section" id="wallet">
+
+        <div class="page-heading">
+          <h1>Mon portefeuille</h1>
+          <p>Consultez votre solde et vos informations financières.</p>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Solde disponible</span>
+              <div class="stat-icon">💰</div>
+            </div>
+            <div class="stat-value" id="walletBalance">0 FC</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Points</span>
+              <div class="stat-icon">⭐</div>
+            </div>
+            <div class="stat-value" id="walletPoints">0</div>
+          </div>
+
+        </div>
+
+        <div class="card">
+          <div class="card-title">Informations importantes</div>
+
+          <p style="font-size:13px;color:#64748b;line-height:1.9">
+            Les points de divertissement sont distincts du solde en FC.
+            <br>
+            Conversion indicative : 20 000 points = 10 000 FC.
+            <br>
+            Retrait minimum : 10 000 FC.
+            <br>
+            Les opérations financières seront disponibles lorsque
+            le système sécurisé sera activé.
+          </p>
+
+          <button class="btn btn-light" style="margin-top:18px" disabled>
+            Retrait bientôt disponible
+          </button>
+        </div>
+
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page-section" id="profile">
+
+        <div class="page-heading">
+          <h1>Mon profil</h1>
+          <p>Consultez les informations de votre compte.</p>
+        </div>
+
+        <div class="card">
+
+          <div class="card-title">Informations personnelles</div>
+
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input class="form-control" id="profileName" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Adresse email</label>
+            <input class="form-control" id="profileEmail" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input class="form-control" id="profilePhone" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Code de parrainage</label>
+            <input class="form-control" id="profileReferral" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Statut du compte</label>
+            <input class="form-control" id="profileStatus" readonly>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-/* =====================================
-   FIREBASE CONFIGURATION
-===================================== */
+
+// ======================================
+// FIREBASE CONFIGURATION
+// ======================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
@@ -2010,106 +1073,251 @@ const db = firebase.firestore();
 const ADMIN_EMAIL = "gaelmpango080@gmail.com";
 
 let currentUser = null;
-let currentProfile = {};
-let unsubscribeProfile = null;
+let currentProfile = null;
+let profileUnsubscribe = null;
 
+// ======================================
+// HELPERS
+// ======================================
 
-/* =====================================
-   HELPERS
-===================================== */
-
-function getNumber(value) {
+function numberValue(value) {
   const number = Number(value);
   return Number.isFinite(number) ? number : 0;
 }
 
 function formatFC(value) {
-  return getNumber(value).toLocaleString("fr-FR") + " FC";
+  return numberValue(value).toLocaleString("fr-FR") + " FC";
 }
 
-function formatPoints(value) {
-  return getNumber(value).toLocaleString("fr-FR");
+function safeText(value) {
+  return String(value || "").trim();
 }
 
-function getMemberName(profile, user) {
-  return (
-    profile.fullName ||
-    profile.name ||
-    profile.displayName ||
-    user.displayName ||
-    user.email ||
-    "Membre GAEL TECH"
-  );
-}
-
-function setText(id, value) {
-  const element = document.getElementById(id);
-
-  if (element) {
-    element.textContent = value;
-  }
-}
-
-function getInitials(name) {
-  return String(name || "GT")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map(word => word.charAt(0))
-    .join("")
-    .toUpperCase();
-}
-
-function showMessage(message) {
-  alert(message);
-}
-
-
-/* =====================================
-   ACCOUNT ACCESS
-===================================== */
-
-function isAccountBlocked(profile) {
-  const status = String(profile.status || "").toLowerCase();
-
-  return (
-    status === "suspended" ||
-    status === "blocked" ||
-    status === "disabled"
-  );
-}
+// ======================================
+// ACCESS CHECK
+// ONLY STATUS ACTIVE IS REQUIRED
+// ======================================
 
 function hasApprovedAccess(profile) {
-  return (
-    String(profile.status || "").toLowerCase() === "active" &&
-    String(profile.paymentStatus || "").toLowerCase() === "approved" &&
-    String(profile.registrationStatus || "").toLowerCase() === "approved"
+  return safeText(profile.status).toLowerCase() === "active";
+}
+
+// ======================================
+// PAGE NAVIGATION
+// ======================================
+
+function showPage(pageId) {
+
+  document.querySelectorAll(".page-section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-link[data-page]").forEach(link => {
+    link.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
+
+  const selectedLink = document.querySelector(
+    '.nav-link[data-page="' + pageId + '"]'
   );
+
+  if (selectedLink) {
+    selectedLink.classList.add("active");
+  }
+
+  const titles = {
+    dashboard: "Tableau de bord",
+    referrals: "Parrainage",
+    tasks: "Tâches",
+    activities: "Activités",
+    wallet: "Portefeuille",
+    profile: "Mon profil"
+  };
+
+  document.getElementById("topbarTitle").textContent =
+    titles[pageId] || "GAEL TECH";
+
+  document.getElementById("sidebar").classList.remove("open");
 }
 
-function redirectToLogin() {
-  window.location.replace("login.html");
+// ======================================
+// NAVIGATION EVENTS
+// ======================================
+
+document.querySelectorAll(".nav-link[data-page]").forEach(link => {
+
+  link.addEventListener("click", () => {
+    showPage(link.dataset.page);
+  });
+
+});
+
+document.getElementById("mobileMenu").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+// ======================================
+// DISPLAY USER DATA
+// ======================================
+
+function displayUser(profile, user) {
+
+  currentProfile = profile;
+
+  const fullName =
+    safeText(profile.fullName) ||
+    safeText(profile.name) ||
+    "Membre";
+
+  const email =
+    safeText(profile.email) ||
+    safeText(user.email);
+
+  const phone = safeText(profile.phone);
+
+  const cash = numberValue(
+    profile.cashBalance ?? profile.balanceFc
+  );
+
+  const points = numberValue(
+    profile.pointsBalance ?? profile.entertainmentPoints
+  );
+
+  const referralEarnings = numberValue(
+    profile.referralEarnings ?? profile.referralBalance
+  );
+
+  const tasks = numberValue(profile.tasksToday);
+
+  const referralCode =
+    safeText(profile.referralCode) ||
+    safeText(profile.sponsorCode);
+
+  document.getElementById("welcomeName").textContent = fullName;
+
+  document.getElementById("topUserName").textContent = fullName;
+
+  document.getElementById("userAvatar").textContent =
+    fullName.charAt(0).toUpperCase();
+
+  document.getElementById("dashboardFullName").textContent = fullName;
+
+  document.getElementById("dashboardEmail").textContent = email || "-";
+
+  document.getElementById("dashboardPhone").textContent = phone || "-";
+
+  document.getElementById("cashBalance").textContent = formatFC(cash);
+
+  document.getElementById("pointsBalance").textContent =
+    points.toLocaleString("fr-FR");
+
+  document.getElementById("referralBalance").textContent =
+    formatFC(referralEarnings);
+
+  document.getElementById("tasksToday").textContent =
+    Math.min(tasks, 3) + " / 3";
+
+  document.getElementById("walletBalance").textContent = formatFC(cash);
+
+  document.getElementById("walletPoints").textContent =
+    points.toLocaleString("fr-FR");
+
+  document.getElementById("profileName").value = fullName;
+
+  document.getElementById("profileEmail").value = email;
+
+  document.getElementById("profilePhone").value = phone;
+
+  document.getElementById("profileReferral").value = referralCode;
+
+  document.getElementById("profileStatus").value =
+    safeText(profile.status);
+
+  document.getElementById("referralCode").value =
+    referralCode || "Code non disponible";
+
+  document.getElementById("accountStatus").textContent =
+    "● Compte actif";
 }
 
-function redirectToPayment() {
-  window.location.replace("payment.html");
+// ======================================
+// REFERRAL CODE COPY
+// ======================================
+
+document.getElementById("copyReferral").addEventListener("click", async () => {
+
+  const code = document.getElementById("referralCode").value;
+
+  if (!code || code === "Code non disponible") {
+    alert("Votre code de parrainage n'est pas disponible.");
+    return;
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(code);
+
+    alert("Code de parrainage copié !");
+
+  } catch (error) {
+
+    alert("Impossible de copier le code.");
+
+  }
+
+});
+
+// ======================================
+// LOAD USER PROFILE
+// ======================================
+
+async function loadUserProfile(user) {
+
+  const userRef = db.collection("users").doc(user.uid);
+
+  const snapshot = await userRef.get();
+
+  if (!snapshot.exists) {
+    throw new Error("Votre profil utilisateur est introuvable.");
+  }
+
+  const profile = snapshot.data();
+
+  if (!hasApprovedAccess(profile)) {
+
+    alert("Votre compte n'est pas encore activé.");
+
+    window.location.replace("payment.html");
+
+    return false;
+  }
+
+  displayUser(profile, user);
+
+  return true;
 }
 
+    </script><script>
 
-/* =====================================
-   AUTHENTICATION
-===================================== */
+// ======================================
+// AUTHENTICATION
+// ======================================
 
-auth.onAuthStateChanged(async function(user) {
+auth.onAuthStateChanged(async (user) => {
 
   if (!user) {
-    redirectToLogin();
+    window.location.replace("login.html");
     return;
   }
 
   currentUser = user;
 
-  // Administrator must use the admin panel.
+  // ADMIN REDIRECTION
   if (
     String(user.email || "").toLowerCase() ===
     ADMIN_EMAIL.toLowerCase()
@@ -2120,497 +1328,120 @@ auth.onAuthStateChanged(async function(user) {
 
   try {
 
+    // LOAD FIRESTORE PROFILE
     const userRef = db.collection("users").doc(user.uid);
-    const userSnapshot = await userRef.get();
 
-    if (!userSnapshot.exists) {
+    const snapshot = await userRef.get();
+
+    if (!snapshot.exists) {
+      alert("Profil utilisateur introuvable.");
       await auth.signOut();
-      redirectToLogin();
+      window.location.replace("login.html");
       return;
     }
 
-    currentProfile = userSnapshot.data() || {};
+    const profile = snapshot.data();
 
-    if (isAccountBlocked(currentProfile)) {
-      await auth.signOut();
-      redirectToLogin();
+    // ONLY ACTIVE STATUS IS REQUIRED
+    if (!hasApprovedAccess(profile)) {
+
+      alert("Votre compte n'est pas encore activé.");
+
+      window.location.replace("payment.html");
+
       return;
     }
 
-    if (!hasApprovedAccess(currentProfile)) {
-      redirectToPayment();
-      return;
+    // DISPLAY DASHBOARD
+    displayUser(profile, user);
+
+    // REAL-TIME PROFILE UPDATES
+    if (profileUnsubscribe) {
+      profileUnsubscribe();
     }
 
-    renderDashboard(currentProfile, user);
+    profileUnsubscribe = userRef.onSnapshot(
+      (updatedSnapshot) => {
 
-    // Listen for account status changes.
-    if (unsubscribeProfile) {
-      unsubscribeProfile();
-    }
-
-    unsubscribeProfile = userRef.onSnapshot(
-      async function(snapshot) {
-
-        if (!snapshot.exists) {
-          await auth.signOut();
-          redirectToLogin();
+        if (!updatedSnapshot.exists) {
+          auth.signOut();
+          window.location.replace("login.html");
           return;
         }
 
-        const updatedProfile = snapshot.data() || {};
+        const updatedProfile = updatedSnapshot.data();
 
-        if (isAccountBlocked(updatedProfile)) {
-          await auth.signOut();
-          redirectToLogin();
-          return;
-        }
-
+        // If admin suspends the account, block access.
         if (!hasApprovedAccess(updatedProfile)) {
-          redirectToPayment();
+          window.location.replace("payment.html");
           return;
         }
 
-        currentProfile = updatedProfile;
-
-        renderDashboard(updatedProfile, user);
+        displayUser(updatedProfile, user);
 
       },
-      function(error) {
+      (error) => {
         console.error("Profile listener error:", error);
       }
     );
 
   } catch (error) {
 
-    console.error("Dashboard authentication error:", error);
+    console.error("GAEL TECH dashboard error:", error);
 
-    showMessage(
-      "Impossible de charger votre compte. Vérifiez votre connexion Internet et réessayez."
+    alert(
+      "Impossible de charger votre espace membre. " +
+      "Vérifiez votre connexion et les autorisations Firebase."
     );
 
   }
 
 });
 
+// ======================================
+// LOGOUT
+// ======================================
 
-/* =====================================
-   RENDER DASHBOARD
-===================================== */
+document.getElementById("logoutButton").addEventListener("click", async () => {
 
-function renderDashboard(profile, user) {
-
-  const name = getMemberName(profile, user);
-
-  const email = user.email || profile.email || "—";
-
-  const phone = profile.phone || profile.telephone || "—";
-
-  const referralCode = profile.referralCode || "—";
-
-  // Support known balance field names.
-  const cashBalance = getNumber(
-    profile.cashBalance ?? profile.balanceFc ?? 0
+  const confirmation = confirm(
+    "Voulez-vous vraiment vous déconnecter ?"
   );
 
-  const points = getNumber(
-    profile.entertainmentPoints ?? profile.pointsBalance ?? 0
-  );
+  if (!confirmation) return;
 
-  const referralBalance = getNumber(
-    profile.referralEarnings ?? profile.referralBalance ?? 0
-  );
+  try {
 
-  const referralCount = getNumber(
-    profile.totalReferrals ?? profile.referralCount ?? 0
-  );
-
-  const directCount = getNumber(
-    profile.directReferrals ?? 0
-  );
-
-  const activeCount = getNumber(
-    profile.activeReferrals ?? 0
-  );
-
-  /* TOPBAR */
-
-  setText("topbarName", name);
-  setText("memberAvatar", getInitials(name));
-
-  /* DASHBOARD BALANCES */
-
-  setText("cashBalance", formatFC(cashBalance));
-  setText("pointsBalance", formatPoints(points));
-  setText("referralBalance", formatFC(referralBalance));
-
-  setText("walletBalance", formatFC(cashBalance));
-  setText("walletCash", formatFC(cashBalance));
-  setText("walletPoints", formatPoints(points));
-  setText("walletReferrals", formatFC(referralBalance));
-
-  /* REFERRALS */
-
-  setText("directReferrals", formatPoints(directCount));
-  setText("totalReferrals", formatPoints(referralCount));
-  setText("activeReferrals", formatPoints(activeCount));
-
-  setText(
-    "referralCode",
-    referralCode === "—" ? "Non disponible" : referralCode
-  );
-
-  if (referralCode !== "—") {
-
-    const referralURL =
-      window.location.origin +
-      window.location.pathname.replace(/[^/]*$/, "") +
-      "register.html?ref=" +
-      encodeURIComponent(referralCode);
-
-    const referralInput = document.getElementById("referralLink");
-
-    if (referralInput) {
-      referralInput.value = referralURL;
+    if (profileUnsubscribe) {
+      profileUnsubscribe();
+      profileUnsubscribe = null;
     }
 
+    await auth.signOut();
+
+    window.location.replace("login.html");
+
+  } catch (error) {
+
+    console.error("Logout error:", error);
+
+    alert("Erreur lors de la déconnexion.");
+
   }
-
-  /* PROFILE */
-
-  setText("profileName", name);
-  setText("profileEmail", email);
-  setText("detailName", name);
-  setText("detailEmail", email);
-  setText("detailPhone", phone);
-  setText("detailReferral", referralCode);
-  setText("detailStatus", "Actif");
-  setText("profileStatus", "Compte actif");
-
-  const avatar = document.getElementById("profileAvatar");
-
-  if (avatar) {
-    avatar.textContent = getInitials(name);
-  }
-
-  const createdAt = profile.createdAt;
-
-  if (createdAt && typeof createdAt.toDate === "function") {
-    setText(
-      "detailDate",
-      createdAt.toDate().toLocaleDateString("fr-FR")
-    );
-  } else {
-    setText("detailDate", "—");
-  }
-
-  /* ACCOUNT STATUS */
-
-  setText("accountStatus", "Compte actif");
-
-  /* LOADING */
-
-  const loadingScreen = document.getElementById("loadingScreen");
-
-  if (loadingScreen) {
-    loadingScreen.style.display = "none";
-  }
-
-  document.body.classList.add("dashboard-loaded");
-
-}
-
-
-/* =====================================
-   PAGE NAVIGATION
-===================================== */
-
-function showPage(pageName) {
-
-  const sections = document.querySelectorAll(".page-section");
-
-  sections.forEach(section => {
-    section.classList.remove("active");
-  });
-
-  const selectedPage = document.getElementById("page-" + pageName);
-
-  if (selectedPage) {
-    selectedPage.classList.add("active");
-  }
-
-  document.querySelectorAll("[data-page]").forEach(button => {
-
-    button.classList.toggle(
-      "active",
-      button.dataset.page === pageName
-    );
-
-  });
-
-  const titles = {
-    dashboard: "Tableau de bord",
-    referrals: "Parrainage",
-    tasks: "Tâches",
-    activities: "Mes activités",
-    wallet: "Mon portefeuille",
-    profile: "Mon profil"
-  };
-
-  setText("pageTitle", titles[pageName] || "GAEL TECH");
-
-  // Close mobile sidebar after selection.
-  const sidebar = document.getElementById("sidebar");
-
-  if (sidebar) {
-    sidebar.classList.remove("open");
-  }
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-}
-
-
-/* =====================================
-   NAVIGATION BUTTONS
-===================================== */
-
-document.querySelectorAll("[data-page]").forEach(button => {
-
-  button.addEventListener("click", function() {
-
-    const page = this.dataset.page;
-
-    if (page) {
-      showPage(page);
-    }
-
-  });
 
 });
 
+// ======================================
+// PREVENT BACK BUTTON AFTER LOGOUT
+// ======================================
 
-/* =====================================
-   MOBILE MENU
-===================================== */
+window.addEventListener("pageshow", (event) => {
 
-const menuToggle = document.getElementById("menuToggle");
-
-if (menuToggle) {
-
-  menuToggle.addEventListener("click", function() {
-
-    const sidebar = document.getElementById("sidebar");
-
-    if (sidebar) {
-      sidebar.classList.toggle("open");
-    }
-
-  });
-
-}
-
-
-/* =====================================
-   REFERRAL LINK COPY
-===================================== */
-
-const copyReferral = document.getElementById("copyReferral");
-
-if (copyReferral) {
-
-  copyReferral.addEventListener("click", async function() {
-
-    const referralInput = document.getElementById("referralLink");
-
-    if (!referralInput || !referralInput.value) {
-      showMessage("Votre lien de parrainage n'est pas encore disponible.");
-      return;
-    }
-
-    try {
-
-      await navigator.clipboard.writeText(referralInput.value);
-
-      setText("copyMessage", "Lien copié avec succès !");
-
-    } catch (error) {
-
-      referralInput.select();
-
-      const copied = document.execCommand("copy");
-
-      setText(
-        "copyMessage",
-        copied ? "Lien copié avec succès !" : "Impossible de copier le lien."
-      );
-
-    }
-
-  });
-
-}
-
-
-/* =====================================
-   TASK FILTERS
-===================================== */
-
-document.querySelectorAll("[data-filter]").forEach(button => {
-
-  button.addEventListener("click", function() {
-
-    const filter = this.dataset.filter;
-
-    document.querySelectorAll("[data-filter]").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    this.classList.add("active");
-
-    document.querySelectorAll("[data-category]").forEach(task => {
-
-      const category = task.dataset.category;
-
-      task.style.display =
-        filter === "all" || category === filter
-          ? ""
-          : "none";
-
-    });
-
-  });
+  if (event.persisted && !auth.currentUser) {
+    window.location.replace("login.html");
+  }
 
 });
-
-
-/* =====================================
-   TASK ACTIONS
-===================================== */
-
-document.querySelectorAll("[data-task]").forEach(button => {
-
-  button.addEventListener("click", function() {
-
-    showMessage(
-      "La validation sécurisée de cette tâche n'est pas encore connectée. Aucun point n'a été ajouté à votre compte."
-    );
-
-  });
-
-});
-
-
-/* =====================================
-   RECENT ACTIVITIES
-===================================== */
-
-function showNoActivities() {
-
-  const container = document.getElementById("activitiesList");
-
-  if (!container) return;
-
-  container.innerHTML = `
-    <div class="empty-state">
-      <span>◷</span>
-      <p>Aucune activité disponible pour le moment.</p>
-    </div>
-  `;
-
-}
-
-
-/* =====================================
-   PASSWORD RESET
-===================================== */
-
-const changePasswordButton =
-  document.getElementById("changePasswordButton");
-
-if (changePasswordButton) {
-
-  changePasswordButton.addEventListener("click", async function() {
-
-    const user = auth.currentUser;
-
-    if (!user || !user.email) {
-      showMessage("Impossible de trouver votre adresse e-mail.");
-      return;
-    }
-
-    try {
-
-      await auth.sendPasswordResetEmail(user.email);
-
-      showMessage(
-        "Un lien de réinitialisation a été envoyé à votre adresse e-mail."
-      );
-
-    } catch (error) {
-
-      console.error("Password reset error:", error);
-
-      showMessage(
-        "Impossible d'envoyer le lien. Veuillez réessayer."
-      );
-
-    }
-
-  });
-
-}
-
-
-/* =====================================
-   LOGOUT
-===================================== */
-
-const logoutButton = document.getElementById("logoutButton");
-
-if (logoutButton) {
-
-  logoutButton.addEventListener("click", async function() {
-
-    const confirmed = confirm(
-      "Voulez-vous vraiment vous déconnecter ?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-
-      if (unsubscribeProfile) {
-        unsubscribeProfile();
-        unsubscribeProfile = null;
-      }
-
-      await auth.signOut();
-
-      window.location.replace("login.html");
-
-    } catch (error) {
-
-      console.error("Logout error:", error);
-
-      showMessage("Erreur pendant la déconnexion.");
-
-    }
-
-  });
-
-}
-
-
-/* =====================================
-   INITIAL PAGE
-===================================== */
-
-showNoActivities();
-showPage("dashboard");
 
 </script>
 
