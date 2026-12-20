@@ -1210,6 +1210,16 @@ auth.onAuthStateChanged(async function(user) {
     );
   }
 });
+  // AUTOMATIC REFERRAL CODE
+document.addEventListener("DOMContentLoaded", function () {
+  const referralInput = document.getElementById("referralCode");
+  const params = new URLSearchParams(window.location.search);
+  const referralCode = params.get("ref");
+
+  if (referralInput && referralCode) {
+    referralInput.value = referralCode.trim().toUpperCase();
+  }
+});
 </script>
 </body>
 </html>
