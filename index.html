@@ -1564,51 +1564,45 @@ function normalizeStatus(value) {
 }
 
 function checkMemberAccess(user, profile) {
-  const email = normalizeStatus(user.email);
-  const role = normalizeStatus(profile.role);
+  const email = String(user.email || "").trim().toLowerCase();
+  const role = String(profile.role || "").trim().toLowerCase();
 
+  // Administrator access
   if (email === ADMIN_EMAIL || role === "admin") {
     window.location.replace("admin.html");
     return false;
   }
 
-  if (!user.emailVerified) {
-    showError(
-      "Votre adresse e-mail n'est pas encore vérifiée. " +
-      "Vérifiez votre boîte e-mail puis reconnectez-vous."
-    );
+  // Keep account status consistent with login.html
+  const accountStatus = String(
+    profile.status || profile.accountStatus || ""
+  ).trim().toLowerCase();
 
-    auth.signOut();
-    return false;
-  }
+  const paymentStatus = String(
+    profile.paymentStatus || ""
+  ).trim().toLowerCase();
 
-  const accountStatus = normalizeStatus(
-    profile.accountStatus || profile.status
-  );
+  const registrationStatus = String(
+    profile.registrationStatus || ""
+  ).trim().toLowerCase();
 
-  if (
-    accountStatus === "suspended" ||
-    accountStatus === "blocked" ||
-    accountStatus === "banned"
-  ) {
+  // Block suspended accounts
+  if (["suspended", "blocked", "disabled", "banned"].includes(accountStatus)) {
     window.location.replace("login.html");
     return false;
   }
 
-  const paymentStatus = normalizeStatus(profile.paymentStatus);
-  const registrationStatus = normalizeStatus(
-    profile.registrationStatus
-  );
-
+  // Require account and payment approval
   if (
+    accountStatus !== "active" ||
     paymentStatus !== "approved" ||
-    registrationStatus !== "approved" ||
-    accountStatus !== "active"
+    registrationStatus !== "approved"
   ) {
     window.location.replace("payment.html");
     return false;
   }
 
+  // Email verification is not required by this frontend check
   return true;
 }
 
