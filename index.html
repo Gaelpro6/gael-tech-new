@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,598 +11,533 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --bg:#f3f6fc;
-  --white:#fff;
-  --blue:#2563eb;
-  --blue2:#1d4ed8;
-  --blue-light:#eff6ff;
-  --dark:#172033;
-  --text:#475569;
-  --muted:#94a3b8;
-  --border:#e5eaf2;
-  --green:#16a34a;
-  --red:#dc2626;
-  --radius:18px;
-  --shadow:0 8px 25px rgba(15,23,42,.06);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{
-  font-family:Inter,sans-serif;
-  background:var(--bg);
-  color:var(--dark);
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #eff6ff;
+  --bg: #f4f7fb;
+  --white: #ffffff;
+  --text: #172033;
+  --muted: #718096;
+  --border: #e5eaf2;
+  --green: #16a34a;
+  --red: #dc2626;
+  --shadow: 0 5px 22px rgba(20, 40, 80, .07);
 }
 
-button,input,select{font-family:inherit}
-button{cursor:pointer}
-a{text-decoration:none}
-
-.loading-screen{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:15px;
+body {
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
 
-.spinner{
-  width:42px;
-  height:42px;
-  border:4px solid #dbeafe;
-  border-top-color:var(--blue);
-  border-radius:50%;
-  animation:spin .8s linear infinite;
+button, input, select {
+  font: inherit;
 }
 
-@keyframes spin{to{transform:rotate(360deg)}}
+button {
+  cursor: pointer;
+}
 
-.app{min-height:100vh}
+.app {
+  min-height: 100vh;
+}
 
 /* SIDEBAR */
 
-.sidebar{
-  position:fixed;
-  top:0;
-  left:0;
-  bottom:0;
-  width:250px;
-  background:white;
-  border-right:1px solid var(--border);
-  padding:25px 16px;
-  z-index:1000;
-  overflow-y:auto;
-  transition:.25s;
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 255px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 22px 16px;
+  z-index: 1100;
+  overflow-y: auto;
+  transition: transform .3s ease;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:0 10px 30px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 8px 25px;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--blue);
 }
 
-.brand-icon{
-  width:43px;
-  height:43px;
-  background:linear-gradient(135deg,#2563eb,#60a5fa);
-  color:white;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-weight:800;
-  box-shadow:0 5px 14px rgba(37,99,235,.22);
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
 }
 
-.brand h2{font-size:19px;font-weight:800}
-.brand small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:3px;
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  background: var(--blue-light);
+  border-radius: 14px;
+  margin-bottom: 24px;
 }
 
-.nav-label{
-  padding:12px 12px 9px;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:1px;
+.sidebar-profile img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #dbeafe;
 }
 
-.nav-button{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  padding:13px 14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  border-radius:12px;
-  margin-bottom:5px;
-  text-align:left;
-  font-size:13px;
-  font-weight:600;
-  transition:.2s;
+.sidebar-profile strong {
+  display: block;
+  font-size: 13px;
 }
 
-.nav-button:hover,
-.nav-button.active{
-  background:var(--blue-light);
-  color:var(--blue);
+.sidebar-profile small {
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.nav-icon{
-  width:23px;
-  text-align:center;
-  font-size:18px;
+.menu-label {
+  color: #9aa5b5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 12px 10px;
 }
 
-.sidebar-bottom{
-  margin-top:25px;
-  padding-top:18px;
-  border-top:1px solid var(--border);
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 12px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: .2s;
 }
 
-.customer-link{
-  display:block;
-  padding:12px 14px;
-  color:var(--blue);
-  font-size:13px;
-  font-weight:600;
+.nav-link:hover,
+.nav-link.active {
+  background: var(--blue-light);
+  color: var(--blue);
 }
 
-.logout-button{
-  width:100%;
-  padding:13px;
-  border:0;
-  background:#fef2f2;
-  color:var(--red);
-  border-radius:11px;
-  font-weight:700;
-  margin-top:10px;
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
 }
 
-/* MAIN */
-
-.main{
-  margin-left:250px;
-  min-height:100vh;
+.sidebar-bottom {
+  margin-top: 25px;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
 }
 
-.topbar{
-  height:76px;
-  background:rgba(255,255,255,.96);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 30px;
-  position:sticky;
-  top:0;
-  z-index:500;
-  backdrop-filter:blur(12px);
+.logout-btn {
+  color: var(--red);
 }
 
-.topbar-left{
-  display:flex;
-  align-items:center;
-  gap:15px;
+/* MAIN AREA */
+
+.main {
+  margin-left: 255px;
+  min-height: 100vh;
 }
 
-.topbar h2{font-size:18px}
-
-.topbar-user{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:700;
+.topbar {
+  height: 75px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 500;
 }
 
-.user-avatar{
-  width:40px;
-  height:40px;
-  background:var(--blue-light);
-  color:var(--blue);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-weight:800;
-  border:2px solid #dbeafe;
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-.mobile-menu{
-  display:none;
-  background:var(--blue-light);
-  color:var(--blue);
-  border:0;
-  border-radius:10px;
-  padding:9px 12px;
-  font-size:20px;
+.topbar h2 {
+  font-size: 17px;
 }
 
-.content{
-  padding:28px;
-  max-width:1550px;
-  margin:auto;
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.topbar-user img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 23px;
+}
+
+.content {
+  padding: 27px;
+  max-width: 1500px;
+  margin: auto;
 }
 
 /* SECTIONS */
 
-.page-section{display:none}
-.page-section.active{display:block}
-
-.section-header{margin-bottom:22px}
-.section-header h2{
-  font-size:23px;
-  margin-bottom:7px;
-}
-.section-header p{
-  font-size:13px;
-  color:var(--text);
+.section {
+  display: none;
 }
 
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:22px;
-  margin-bottom:20px;
-  box-shadow:var(--shadow);
+.section.active {
+  display: block;
 }
 
-.card h3{
-  font-size:16px;
-  margin-bottom:12px;
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 27px 0 16px;
 }
 
-.card p{
-  color:var(--text);
-  font-size:13px;
-  line-height:1.7;
+.section-heading h2 {
+  font-size: 19px;
 }
 
-.info-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  margin-bottom:22px;
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
 }
 
-.info-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  box-shadow:0 4px 15px rgba(15,23,42,.025);
+/* CARDS */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 19px;
+  box-shadow: var(--shadow);
 }
 
-.info-card h3{
-  font-size:12px;
-  color:var(--text);
-  margin-bottom:12px;
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 22px;
 }
 
-.info-card p{
-  font-size:22px;
-  font-weight:800;
-  color:var(--dark);
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
-.info-card small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:7px;
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: var(--blue-light);
 }
 
-/* BUTTONS AND FORMS */
-
-.btn{
-  border:0;
-  border-radius:10px;
-  padding:12px 18px;
-  font-size:12px;
-  font-weight:700;
-  transition:.2s;
+.stat-card small {
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.btn-primary{
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
-  color:white;
-  box-shadow:0 5px 12px rgba(37,99,235,.17);
-}
-
-.btn-primary:hover{transform:translateY(-1px)}
-
-.btn-secondary{
-  background:#e2e8f0;
-  color:#64748b;
-}
-
-.btn:disabled{
-  opacity:.65;
-  cursor:not-allowed;
-}
-
-.form-group{margin:17px 0}
-
-.form-group label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:8px;
-}
-
-.form-control{
-  width:100%;
-  border:1px solid var(--border);
-  background:#f8fafc;
-  border-radius:10px;
-  padding:13px;
-  font-size:13px;
-  outline:none;
-  color:var(--dark);
-}
-
-.form-control:focus{
-  border-color:var(--blue);
-  background:white;
-  box-shadow:0 0 0 3px rgba(37,99,235,.08);
-}
-
-.notice{
-  padding:14px;
-  background:#eff6ff;
-  color:#1d4ed8;
-  border-radius:11px;
-  font-size:12px;
-  line-height:1.7;
-  margin-top:15px;
-}
-
-.table-responsive{width:100%;overflow-x:auto}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:500px;
-}
-
-th,td{
-  padding:14px 12px;
-  text-align:left;
-  border-bottom:1px solid var(--border);
-  font-size:12px;
-}
-
-th{
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-}
-
-td{color:var(--text)}
-
-/* GOJO PROFILE - KEEP COMPACT */
-
-.gojo-hero{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:20px;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  margin-bottom:25px;
-  box-shadow:var(--shadow);
-}
-
-.gojo-photo{
-  width:76px;
-  height:76px;
-  min-width:76px;
-  border-radius:50%;
-  overflow:hidden;
-  border:3px solid var(--blue);
-  background:var(--blue-light);
-}
-
-.gojo-art{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center top;
-  display:block;
-}
-
-.gojo-tag{
-  color:var(--blue);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.7px;
-}
-
-.gojo-content h1{
-  font-size:19px;
-  margin:6px 0;
-}
-
-.gojo-content p{
-  color:var(--text);
-  font-size:12px;
-  line-height:1.6;
+.stat-card strong {
+  display: block;
+  font-size: 19px;
+  margin-top: 6px;
 }
 
 /* PHOTO BANNERS */
 
-.photo-banner{
-  min-height:175px;
-  border-radius:18px;
-  overflow:hidden;
-  position:relative;
-  margin-bottom:20px;
-  background-size:cover;
-  background-position:center;
-  display:flex;
-  align-items:flex-end;
-  padding:24px;
-  color:white;
+.photo-banner {
+  min-height: 190px;
+  border-radius: 17px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 28px;
+  color: white;
 }
 
-.photo-banner:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,rgba(15,23,42,.82),rgba(15,23,42,.15));
+.photo-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,35,90,.88), rgba(10,35,90,.25));
 }
 
-.photo-banner-content{
-  position:relative;
-  z-index:1;
-  max-width:480px;
+.photo-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 550px;
 }
 
-.photo-banner h2{
-  font-size:22px;
-  margin-bottom:8px;
-}
-
-.photo-banner p{
-  font-size:12px;
-  line-height:1.6;
-  color:#e2e8f0;
-}
-
-.photo-banner .btn{
-  margin-top:13px;
-  background:white;
-  color:var(--blue);
-}
-
-/* TASK CARDS */
-
-.task-card{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:17px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.task-card:last-child{border-bottom:0}
-
-.task-card h4{
-  font-size:14px;
-  margin-bottom:6px;
-}
-
-.task-card p{
-  font-size:12px;
-  color:var(--text);
-}
-
-/* STATUS LABELS */
-
-.status-pill{
-  display:inline-block;
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:700;
-}
-
-.status-pending{
-  color:#92400e;
-  background:#fef3c7;
-}
-
-.status-approved{
-  color:#166534;
-  background:#dcfce7;
-}
-
-.status-rejected{
-  color:#991b1b;
-  background:#fee2e2;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:900px){
-  .sidebar{
-    transform:translateX(-100%);
-  }
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0}
-  .mobile-menu{display:block}
-  .content{padding:20px}
-}
-
-@media(max-width:600px){
-  .topbar{
-    padding:0 15px;
-    height:65px;
-  }
-  .topbar h2{font-size:15px}
-  .topbar-user{font-size:11px}
-  .content{padding:15px}
-  .info-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-  .info-card{padding:15px}
-  .info-card p{font-size:18px}
-  .gojo-hero{padding:14px;gap:12px}
-  .gojo-photo{
-    width:62px;
-    height:62px;
-    min-width:62px;
-  }
-  .gojo-content h1{font-size:15px}
-  .gojo-content p{font-size:11px}
-  .section-header h2{font-size:20px}
-  .card{padding:16px}
-  .task-card{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  .photo-banner{
-    min-height:155px;
-    padding:18px;
-  }
-  .photo-banner h2{font-size:19px}
-}
-  .sidebar {
-  transition: transform 0.3s ease;
-  z-index: 1000;
-}
-
-.menu-toggle {
-  display: block;
-  cursor: pointer;
-  border: none;
-  background: transparent;
+.photo-banner h2 {
   font-size: 25px;
-  padding: 8px;
+  margin: 10px 0;
 }
 
-@media (max-width: 768px) {
+.photo-banner p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.banner-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.primary-btn:hover {
+  background: var(--blue-dark);
+}
+
+.secondary-btn {
+  background: var(--blue-light);
+  color: var(--blue);
+  border: none;
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* TABLES */
+
+.table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th, td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 12px;
+}
+
+th {
+  color: var(--muted);
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+td {
+  color: #475569;
+}
+
+/* FORMS */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--blue);
+}
+
+.message {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.message.success {
+  color: var(--green);
+}
+
+.message.error {
+  color: var(--red);
+}
+
+/* PROFILE */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.profile-avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-header-info h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.info-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.info-card strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.profile-security-card {
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.contact-card {
+  margin-top: 18px;
+}
+
+.contact-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.contact-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+/* LOADING */
+
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* MOBILE SIDEBAR FIX */
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
   .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 270px;
     transform: translateX(-100%);
     visibility: hidden;
   }
@@ -612,563 +546,681 @@ td{color:var(--text)}
     transform: translateX(0);
     visibility: visible;
   }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    z-index: 1050;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content {
+    padding: 17px;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-card strong {
+    font-size: 15px;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-banner {
+    min-height: 165px;
+    padding: 20px;
+  }
+
+  .photo-banner h2 {
+    font-size: 21px;
+  }
+
+  .contact-card-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar-user span {
+    display: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="loading-screen" id="loadingScreen">
-  <div class="spinner"></div>
-  <strong>GAEL TECH</strong>
-  <p>Chargement de votre espace...</p>
+<div id="loadingScreen">
+  Chargement de votre espace...
 </div>
 
 <div class="app">
 
-<aside class="sidebar">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <div class="brand">
-    <div class="brand-icon">GT</div>
-    <div>
-      <h2>GAEL TECH</h2>
-      <small>Espace membre</small>
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">G</div>
+      GAEL TECH
     </div>
-  </div>
 
-  <div class="nav-label">Menu principal</div>
-
-  <button class="nav-button active" data-page="dashboard">
-    <span class="nav-icon">⌂</span> Tableau de bord
-  </button>
-
-  <button class="nav-button" data-page="referrals">
-    <span class="nav-icon">♧</span> Parrainage
-  </button>
-
-  <button class="nav-button" data-page="tasks">
-    <span class="nav-icon">✓</span> Tâches
-  </button>
-
-  <button class="nav-button" data-page="activities">
-    <span class="nav-icon">◷</span> Activités
-  </button>
-
-  <button class="nav-button" data-page="wallet">
-    <span class="nav-icon">▣</span> Portefeuille
-  </button>
-
-  <button class="nav-button" data-page="withdraw">
-    <span class="nav-icon">↗</span> Demande de retrait
-  </button>
-
-  <button class="nav-button" data-page="profile">
-    <span class="nav-icon">◎</span> Mes informations
-  </button>
-
-  <div class="sidebar-bottom">
-    <a class="customer-link"
-       href="https://wa.me/243844127359"
-       target="_blank" rel="noopener">
-      ☎ Service client
-    </a>
-
-    <button class="logout-button" id="logoutButton">
-      ↪ Déconnexion
-    </button>
-  </div>
-
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-  <div class="topbar-left">
-    <button class="mobile-menu" id="mobileMenu">☰</button>
-    <h2 id="topbarTitle">Tableau de bord</h2>
-  </div>
-
-  <div class="topbar-user">
-    <span id="topUserName">Membre GAEL TECH</span>
-    <div class="user-avatar" id="userAvatar">G</div>
-  </div>
-</header>
-
-<div class="content">
-
-<!-- PART 2 STARTS HERE -->
-<!-- DASHBOARD -->
-
-<section class="page-section active" id="dashboard">
-
-  <div class="gojo-hero">
-    <div class="gojo-photo">
+    <div class="sidebar-profile">
       <img
-        class="gojo-art"
         src="https://jujutsukaisen.jp/images/chara_category6/chara_detail1_2nd.png"
-        alt="Satoru Gojo"
-        loading="eager"
+        alt="Gojo"
       >
+      <div>
+        <strong id="sideUserName">Membre GAEL TECH</strong>
+        <small>Espace membre</small>
+      </div>
     </div>
 
-    <div class="gojo-content">
-      <span class="gojo-tag">BIENVENUE SUR GAEL TECH</span>
-      <h1>Bonjour, <span id="welcomeName">Membre</span> !</h1>
-      <p>Apprenez, participez et gagnez des récompenses avec GAEL TECH.</p>
+    <div class="menu-label">MENU PRINCIPAL</div>
+
+    <button class="nav-link active" data-page="dashboard">
+      <span class="nav-icon">⌂</span> Tableau de bord
+    </button>
+
+    <button class="nav-link" data-page="referrals">
+      <span class="nav-icon">👥</span> Parrainage
+    </button>
+
+    <button class="nav-link" data-page="tasks">
+      <span class="nav-icon">✓</span> Tâches
+    </button>
+
+    <button class="nav-link" data-page="activities">
+      <span class="nav-icon">▤</span> Activités
+    </button>
+
+    <button class="nav-link" data-page="wallet">
+      <span class="nav-icon">💰</span> Portefeuille
+    </button>
+
+    <button class="nav-link" data-page="withdraw">
+      <span class="nav-icon">↗</span> Retrait
+    </button>
+
+    <button class="nav-link" data-page="profile">
+      <span class="nav-icon">◉</span> Mes informations
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-link logout-btn" id="logoutBtn">
+        <span class="nav-icon">⇥</span> Déconnexion
+      </button>
     </div>
-  </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+        >☰</button>
+
+        <h2>Mon espace</h2>
+      </div>
+
+      <div class="topbar-user">
+        <img
+          id="userAvatar"
+          src="https://jujutsukaisen.jp/images/chara_category6/chara_detail1_2nd.png"
+          alt="Profil"
+        >
+        <span id="topUserName">Membre GAEL TECH</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+<!-- PART 2 STARTS HERE --><!-- =========================
+     DASHBOARD
+========================= -->
+
+<section class="section active" id="dashboard">
 
   <div class="photo-banner"
        style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=85')">
+
     <div class="photo-banner-content">
-      <h2>Bienvenue dans votre espace membre</h2>
-      <p>Suivez vos activités, développez votre réseau et consultez vos récompenses en un seul endroit.</p>
-      <button class="btn" onclick="showPage('tasks')">
-        Découvrir les tâches
-      </button>
+      <span class="banner-tag">BIENVENUE SUR GAEL TECH</span>
+      <h2>Bonjour, <span id="welcomeName">Membre</span> !</h2>
+      <p>Gérez votre compte, suivez vos activités et développez votre réseau.</p>
+    </div>
+
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="card stat-card">
+      <div class="stat-icon">💰</div>
+      <div>
+        <small>Solde disponible</small>
+        <strong id="cashBalance">0 FC</strong>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">⭐</div>
+      <div>
+        <small>Points de divertissement</small>
+        <strong id="pointsBalance">0</strong>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">👥</div>
+      <div>
+        <small>Gains de parrainage</small>
+        <strong id="referralBalance">0 FC</strong>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">✓</div>
+      <div>
+        <small>Tâches aujourd'hui</small>
+        <strong id="tasksToday">0 / 3</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Accès rapide</h2>
+      <p>Accédez rapidement aux différentes fonctionnalités.</p>
     </div>
   </div>
 
-  <div class="section-header">
-    <h2>Tableau de bord</h2>
-    <p>Voici un aperçu de votre compte GAEL TECH.</p>
+  <div class="stats-grid">
+
+    <div class="card">
+      <div class="stat-icon">👥</div>
+      <h3>Parrainage</h3>
+      <p style="font-size:12px;color:#718096;margin:10px 0">
+        Invitez vos amis et développez votre réseau.
+      </p>
+      <button class="primary-btn" data-page="referrals">Voir mon réseau</button>
+    </div>
+
+    <div class="card">
+      <div class="stat-icon">✓</div>
+      <h3>Tâches</h3>
+      <p style="font-size:12px;color:#718096;margin:10px 0">
+        Découvrez les tâches disponibles.
+      </p>
+      <button class="primary-btn" data-page="tasks">Voir les tâches</button>
+    </div>
+
+    <div class="card">
+      <div class="stat-icon">💳</div>
+      <h3>Portefeuille</h3>
+      <p style="font-size:12px;color:#718096;margin:10px 0">
+        Consultez vos soldes.
+      </p>
+      <button class="primary-btn" data-page="wallet">Mon portefeuille</button>
+    </div>
+
+    <div class="card">
+      <div class="stat-icon">↗</div>
+      <h3>Retrait</h3>
+      <p style="font-size:12px;color:#718096;margin:10px 0">
+        Consultez les conditions de retrait.
+      </p>
+      <button class="primary-btn" data-page="withdraw">Demander un retrait</button>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Informations importantes</h2>
+      <p>Règles du programme GAEL TECH.</p>
+    </div>
   </div>
 
   <div class="card">
-    <h3>État du compte</h3>
-    <p id="accountStatus">Chargement du statut...</p>
-  </div>
-
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Solde disponible</h3>
-      <p id="cashBalance">0 FC</p>
-      <small>Votre solde en francs congolais</small>
-    </div>
-
-    <div class="info-card">
-      <h3>Points de divertissement</h3>
-      <p id="pointsBalance">0</p>
-      <small>Points obtenus grâce aux tâches</small>
-    </div>
-
-    <div class="info-card">
-      <h3>Gains de parrainage</h3>
-      <p id="referralBalance">0 FC</p>
-      <small>Commissions de parrainage</small>
-    </div>
-
-    <div class="info-card">
-      <h3>Tâches aujourd'hui</h3>
-      <p id="tasksToday">0</p>
-      <small>Activités enregistrées aujourd'hui</small>
-    </div>
-
-  </div>
-
-  <div class="photo-banner"
-       style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85')">
-    <div class="photo-banner-content">
-      <h2>Développez votre réseau</h2>
-      <p>Invitez vos proches et suivez les commissions de votre programme de parrainage.</p>
-      <button class="btn" onclick="showPage('referrals')">
-        Mon parrainage
-      </button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Comment gagner des récompenses ?</h3>
-
-    <p>
-      <strong>Tâches :</strong> obtenez 50 points pour chaque tâche approuvée,
-      dans la limite de 3 tâches par jour.
+    <h3>Récompenses des tâches</h3>
+    <p style="font-size:13px;color:#718096;line-height:1.8;margin-top:10px">
+      Chaque tâche approuvée rapporte 50 points de divertissement.
+      Vous pouvez effectuer au maximum 3 tâches par jour.
+      Les points ne constituent pas de l'argent et ne peuvent pas être retirés.
     </p>
+  </div>
 
-    <br>
-
-    <p>
-      <strong>Parrainage :</strong> recevez des commissions selon
-      les conditions de validation du programme.
-    </p>
-
-    <br>
-
-    <p>
+  <div class="card" style="margin-top:15px">
+    <h3>Commissions de parrainage</h3>
+    <p style="font-size:13px;color:#718096;line-height:1.8;margin-top:10px">
       Niveau 1 : 1 500 FC<br>
       Niveau 2 : 750 FC<br>
       Niveau 3 : 300 FC
     </p>
   </div>
 
-  <div class="card">
-    <h3>Accès rapide</h3>
-
-    <div class="info-grid">
-
-      <div class="info-card">
-        <h3>Mes tâches</h3>
-        <p>✓</p>
-        <small>Consulter les activités</small>
-        <br><br>
-        <button class="btn btn-primary" onclick="showPage('tasks')">
-          Ouvrir
-        </button>
-      </div>
-
-      <div class="info-card">
-        <h3>Mon portefeuille</h3>
-        <p>▣</p>
-        <small>Consulter votre solde</small>
-        <br><br>
-        <button class="btn btn-primary" onclick="showPage('wallet')">
-          Ouvrir
-        </button>
-      </div>
-
-      <div class="info-card">
-        <h3>Mes informations</h3>
-        <p>◎</p>
-        <small>Consulter votre profil</small>
-        <br><br>
-        <button class="btn btn-primary" onclick="showPage('profile')">
-          Ouvrir
-        </button>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Besoin d'aide ?</h3>
-    <p>Notre service client peut vous aider concernant votre compte et l'utilisation de GAEL TECH.</p>
-    <br>
-    <a href="https://wa.me/243844127359"
-       target="_blank"
-       rel="noopener"
-       class="btn btn-primary"
-       style="display:inline-block">
-      Contacter le service client
-    </a>
-  </div>
-
 </section>
 
-<!-- REFERRAL SECTION -->
 
-<section class="page-section" id="referrals">
+<!-- =========================
+     REFERRALS
+========================= -->
+
+<section class="section" id="referrals">
 
   <div class="photo-banner"
        style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85')">
+
     <div class="photo-banner-content">
-      <h2>Parrainage GAEL TECH</h2>
-      <p>Partagez votre code et développez votre réseau de membres.</p>
+      <span class="banner-tag">DÉVELOPPEZ VOTRE RÉSEAU</span>
+      <h2>Programme de parrainage</h2>
+      <p>Partagez votre code et invitez de nouveaux membres à rejoindre GAEL TECH.</p>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Mon code de parrainage</h2>
+      <p>Partagez votre code avec vos proches.</p>
     </div>
   </div>
 
-  <div class="section-header">
-    <h2>Mon parrainage</h2>
-    <p>Invitez de nouveaux membres et suivez vos commissions.</p>
-  </div>
-
   <div class="card">
-    <h3>Votre code de parrainage</h3>
-    <p>Partagez votre code avec les personnes que vous invitez.</p>
 
     <div class="form-group">
+      <label>Votre code personnel</label>
       <input
         type="text"
         id="referralCode"
-        class="form-control"
         readonly
-        placeholder="Chargement de votre code..."
+        placeholder="Chargement du code..."
       >
     </div>
 
-    <button class="btn btn-primary" id="copyReferral" type="button">
+    <button class="primary-btn" id="copyReferral" type="button">
       Copier mon code
     </button>
-  </div>
-
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Niveau 1</h3>
-      <p>1 500 FC</p>
-      <small>Parrainage direct</small>
-    </div>
-
-    <div class="info-card">
-      <h3>Niveau 2</h3>
-      <p>750 FC</p>
-      <small>Deuxième niveau</small>
-    </div>
-
-    <div class="info-card">
-      <h3>Niveau 3</h3>
-      <p>300 FC</p>
-      <small>Troisième niveau</small>
-    </div>
 
   </div>
 
-  <div class="card">
-    <h3>Historique des commissions</h3>
-
-    <div class="table-responsive">
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Membre</th>
-            <th>Niveau</th>
-            <th>Commission</th>
-            <th>Statut</th>
-          </tr>
-        </thead>
-
-        <tbody id="referralsTable">
-          <tr>
-            <td colspan="5">Aucune commission disponible.</td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="section-heading">
+    <div>
+      <h2>Commissions</h2>
+      <p>Structure des récompenses de parrainage.</p>
     </div>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="card">
+      <div class="stat-icon">🥇</div>
+      <small>Niveau 1</small>
+      <h2 style="margin-top:8px">1 500 FC</h2>
+    </div>
+
+    <div class="card">
+      <div class="stat-icon">🥈</div>
+      <small>Niveau 2</small>
+      <h2 style="margin-top:8px">750 FC</h2>
+    </div>
+
+    <div class="card">
+      <div class="stat-icon">🥉</div>
+      <small>Niveau 3</small>
+      <h2 style="margin-top:8px">300 FC</h2>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Mes filleuls</h2>
+      <p>Liste des membres associés à votre parrainage.</p>
+    </div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Membre</th>
+          <th>Niveau</th>
+          <th>Statut</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody id="referralsTable">
+        <tr>
+          <td colspan="4">Chargement...</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
 </section>
 
-<!-- PART 3 STARTS HERE -->
-<!-- TASKS SECTION -->
+<!-- PART 3 STARTS HERE --><!-- =========================
+     TASKS
+========================= -->
 
-<section class="page-section" id="tasks">
+<section class="section" id="tasks">
 
   <div class="photo-banner"
        style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85')">
+
     <div class="photo-banner-content">
-      <h2>Activités et récompenses</h2>
-      <p>Participez aux activités disponibles et suivez vos points.</p>
+      <span class="banner-tag">ESPACE RÉCOMPENSES</span>
+      <h2>Mes tâches</h2>
+      <p>Accomplissez les activités disponibles et gagnez des points.</p>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Vos récompenses</h2>
+      <p>50 points par tâche approuvée. Maximum 3 tâches par jour.</p>
     </div>
   </div>
 
-  <div class="section-header">
-    <h2>Mes tâches</h2>
-    <p>Participez aux activités proposées sur GAEL TECH.</p>
+  <div class="stats-grid">
+
+    <div class="card stat-card">
+      <div class="stat-icon">⭐</div>
+      <div>
+        <small>Points disponibles</small>
+        <strong id="taskPoints">0</strong>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">✓</div>
+      <div>
+        <small>Tâches quotidiennes</small>
+        <strong id="taskCounter">0 / 3</strong>
+      </div>
+    </div>
+
   </div>
 
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Récompense par tâche</h3>
-      <p>50 points</p>
-      <small>Après approbation</small>
+  <div class="section-heading">
+    <div>
+      <h2>Tâches disponibles</h2>
+      <p>Les tâches sont validées par le système sécurisé.</p>
     </div>
+  </div>
 
-    <div class="info-card">
-      <h3>Limite quotidienne</h3>
-      <p>3 tâches</p>
-      <small>Maximum par jour</small>
+  <div class="card" style="margin-bottom:15px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="stat-icon">📅</div>
+      <div style="flex:1">
+        <h3 style="font-size:14px">Connexion quotidienne</h3>
+        <p style="font-size:12px;color:#718096;margin-top:6px">
+          Récompense : 50 points après validation.
+        </p>
+      </div>
+      <button class="primary-btn" id="dailyLoginTask" type="button">
+        Valider
+      </button>
     </div>
+    <p id="taskMessage" class="message"></p>
+  </div>
 
+  <div class="card" style="margin-bottom:15px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="stat-icon">🎥</div>
+      <div>
+        <h3 style="font-size:14px">Découvrir une vidéo</h3>
+        <p style="font-size:12px;color:#718096;margin-top:6px">
+          Bientôt disponible.
+        </p>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h3>Activités disponibles</h3>
-
-    <div class="task-card">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="stat-icon">📱</div>
       <div>
-        <h4>Connexion quotidienne</h4>
-        <p>Connectez-vous régulièrement à votre espace membre.</p>
+        <h3 style="font-size:14px">Réseaux sociaux</h3>
+        <p style="font-size:12px;color:#718096;margin-top:6px">
+          Bientôt disponible.
+        </p>
       </div>
-
-      <button class="btn btn-primary"
-              id="dailyLoginTask"
-              type="button">
-        Participer
-      </button>
-    </div>
-
-    <div class="task-card">
-      <div>
-        <h4>Découvrir les nouveautés</h4>
-        <p>Découvrez les nouvelles informations de GAEL TECH.</p>
-      </div>
-
-      <button class="btn btn-secondary" disabled>
-        Bientôt disponible
-      </button>
-    </div>
-
-    <div class="task-card">
-      <div>
-        <h4>Réseaux sociaux</h4>
-        <p>Les activités liées aux réseaux sociaux seront annoncées ici.</p>
-      </div>
-
-      <button class="btn btn-secondary" disabled>
-        Bientôt disponible
-      </button>
-    </div>
-
-    <div class="notice">
-      Chaque tâche approuvée rapporte 50 points.
-      Le maximum est de 3 tâches par jour.
-      Les points ne sont pas directement de l'argent.
-    </div>
-
-    <p id="taskMessage" style="margin-top:14px;font-weight:600;"></p>
-  </div>
-
-</section>
-
-<!-- ACTIVITIES SECTION -->
-
-<section class="page-section" id="activities">
-
-  <div class="section-header">
-    <h2>Mes activités</h2>
-    <p>Consultez l'historique de vos activités.</p>
-  </div>
-
-  <div class="card">
-    <h3>Historique</h3>
-
-    <div class="table-responsive">
-      <table>
-        <thead>
-          <tr>
-            <th>Activité</th>
-            <th>Date</th>
-            <th>Récompense</th>
-            <th>Statut</th>
-          </tr>
-        </thead>
-
-        <tbody id="activitiesTable">
-          <tr>
-            <td colspan="4">Aucune activité disponible.</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </div>
 
 </section>
 
-<!-- WALLET SECTION -->
 
-<section class="page-section" id="wallet">
+<!-- =========================
+     ACTIVITIES
+========================= -->
+
+<section class="section" id="activities">
+
+  <div class="photo-banner"
+       style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85')">
+
+    <div class="photo-banner-content">
+      <span class="banner-tag">HISTORIQUE</span>
+      <h2>Mes activités</h2>
+      <p>Consultez l'historique des opérations de votre compte.</p>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <h2>Historique des activités</h2>
+      <p>Vos opérations et mouvements enregistrés.</p>
+    </div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Activité</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody id="activitiesTable">
+        <tr>
+          <td colspan="4">Chargement des activités...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+
+<!-- =========================
+     WALLET
+========================= -->
+
+<section class="section" id="wallet">
 
   <div class="photo-banner"
        style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85')">
+
     <div class="photo-banner-content">
-      <h2>Votre portefeuille</h2>
-      <p>Suivez vos soldes et consultez vos opérations financières.</p>
-      <button class="btn" onclick="showPage('withdraw')">
-        Demander un retrait
-      </button>
+      <span class="banner-tag">GESTION FINANCIÈRE</span>
+      <h2>Mon portefeuille</h2>
+      <p>Suivez votre solde et vos points GAEL TECH.</p>
     </div>
+
   </div>
 
-  <div class="section-header">
-    <h2>Mon portefeuille</h2>
-    <p>Suivez votre argent et vos points de récompense.</p>
+  <div class="stats-grid">
+
+    <div class="card stat-card">
+      <div class="stat-icon">💰</div>
+      <div>
+        <small>Solde disponible</small>
+        <strong id="walletBalance">0 FC</strong>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">⭐</div>
+      <div>
+        <small>Points</small>
+        <strong id="walletPoints">0</strong>
+      </div>
+    </div>
+
   </div>
 
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Solde disponible</h3>
-      <p id="walletBalance">0 FC</p>
-      <small>Francs congolais</small>
+  <div class="section-heading">
+    <div>
+      <h2>Conversion des points</h2>
+      <p>Les points ne sont pas de l'argent retirable.</p>
     </div>
-
-    <div class="info-card">
-      <h3>Mes points</h3>
-      <p id="walletPoints">0</p>
-      <small>Points de divertissement</small>
-    </div>
-
   </div>
 
   <div class="card">
-    <h3>Conversion des points</h3>
+    <h3>Règle de conversion indicative</h3>
 
-    <div style="background:#eff6ff;padding:20px;border-radius:12px;margin:15px 0;">
-      <p style="font-weight:700;color:#2563eb;">
-        20 000 points = 10 000 FC
-      </p>
-      <p style="margin-top:7px;">
-        Consultez le taux de conversion prévu pour vos points.
-      </p>
-    </div>
+    <p style="font-size:13px;color:#718096;line-height:1.8;margin-top:10px">
+      20 000 points = 10 000 FC.
+      <br>
+      La conversion automatique n'est pas encore activée.
+    </p>
 
-    <button class="btn btn-secondary" disabled>
-      Conversion bientôt disponible
+    <button class="secondary-btn" type="button" disabled style="margin-top:15px;opacity:.6">
+      Conversion indisponible
     </button>
+  </div>
 
-    <div class="notice">
-      Les points de divertissement sont distincts de votre solde en FC.
-      Ils ne peuvent pas être retirés directement.
+  <div class="section-heading">
+    <div>
+      <h2>Retraits</h2>
+      <p>Le montant minimum de retrait est de 10 000 FC.</p>
     </div>
   </div>
 
   <div class="card">
-    <h3>Retraits</h3>
-    <p>Le montant minimum prévu pour une demande de retrait est de 10 000 FC.</p>
-    <br>
-    <button class="btn btn-primary" onclick="showPage('withdraw')">
-      Faire une demande de retrait
+    <p style="font-size:13px;color:#718096;line-height:1.8">
+      Les demandes de retrait sont soumises à vérification.
+      Aucun transfert automatique n'est effectué.
+    </p>
+
+    <button class="primary-btn" data-page="withdraw" style="margin-top:15px">
+      Accéder aux retraits
     </button>
   </div>
 
 </section>
 
-<!-- WITHDRAWAL REQUEST SECTION -->
+<!-- PART 4 STARTS HERE --><!-- =========================
+     WITHDRAWAL PAGE
+========================= -->
 
-<section class="page-section" id="withdraw">
+<section class="section" id="withdraw">
 
   <div class="photo-banner"
        style="background-image:url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1400&q=85')">
+
     <div class="photo-banner-content">
+      <span class="banner-tag">PORTEFEUILLE GAEL TECH</span>
       <h2>Demande de retrait</h2>
-      <p>Soumettez une demande de paiement depuis votre portefeuille GAEL TECH.</p>
+      <p>Consultez votre solde et les conditions de retrait.</p>
     </div>
+
   </div>
 
-  <div class="section-header">
-    <h2>Retirer mes gains</h2>
-    <p>Remplissez les informations de votre demande.</p>
+  <div class="stats-grid">
+
+    <div class="card stat-card">
+      <div class="stat-icon">💰</div>
+      <div>
+        <small>Solde disponible</small>
+        <strong id="withdrawBalance">0 FC</strong>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-icon">📌</div>
+      <div>
+        <small>Retrait minimum</small>
+        <strong>10 000 FC</strong>
+      </div>
+    </div>
+
   </div>
 
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Solde disponible</h3>
-      <p id="withdrawBalance">0 FC</p>
-      <small>Solde actuel de votre compte</small>
+  <div class="section-heading">
+    <div>
+      <h2>Informations de retrait</h2>
+      <p>Remplissez les informations nécessaires.</p>
     </div>
-
-    <div class="info-card">
-      <h3>Retrait minimum</h3>
-      <p>10 000 FC</p>
-      <small>Montant minimum autorisé</small>
-    </div>
-
   </div>
 
   <div class="card">
-    <h3>Informations de paiement</h3>
 
     <form id="withdrawalForm">
+
+      <div class="form-group">
+        <label for="withdrawName">Nom du bénéficiaire</label>
+        <input
+          type="text"
+          id="withdrawName"
+          placeholder="Votre nom complet"
+          required
+        >
+      </div>
 
       <div class="form-group">
         <label for="withdrawAmount">Montant à retirer (FC)</label>
         <input
           type="number"
           id="withdrawAmount"
-          class="form-control"
           min="10000"
           step="1"
           placeholder="Exemple : 10000"
@@ -1178,7 +1230,7 @@ td{color:var(--text)}
 
       <div class="form-group">
         <label for="withdrawMethod">Méthode de paiement</label>
-        <select id="withdrawMethod" class="form-control" required>
+        <select id="withdrawMethod" required>
           <option value="">Choisir une méthode</option>
           <option value="Airtel Money">Airtel Money</option>
           <option value="M-Pesa">M-Pesa</option>
@@ -1188,111 +1240,108 @@ td{color:var(--text)}
       </div>
 
       <div class="form-group">
-        <label for="withdrawPhone">Numéro du compte mobile money</label>
+        <label for="withdrawPhone">Numéro de téléphone</label>
         <input
           type="tel"
           id="withdrawPhone"
-          class="form-control"
           placeholder="+243..."
           required
         >
       </div>
 
-      <div class="form-group">
-        <label for="withdrawName">Nom du titulaire du compte</label>
-        <input
-          type="text"
-          id="withdrawName"
-          class="form-control"
-          placeholder="Nom complet"
-          required
-        >
-      </div>
-
-      <div class="notice">
-        Votre demande sera soumise à vérification.
-        Une demande n'est pas un transfert automatique.
-        Ne soumettez pas une demande plusieurs fois.
-      </div>
-
-      <p id="withdrawMessage" style="margin:15px 0;font-size:13px;font-weight:600;"></p>
-
-      <button type="submit"
-              class="btn btn-primary"
-              id="withdrawSubmit">
-        Envoyer ma demande
+      <button
+        type="submit"
+        class="primary-btn"
+        id="withdrawSubmit"
+      >
+        Envoyer la demande
       </button>
 
+      <p id="withdrawMessage" class="message"></p>
+
     </form>
+
+    <p style="font-size:11px;color:#718096;line-height:1.7;margin-top:15px">
+      Minimum : 10 000 FC. Les demandes doivent être vérifiées
+      par l'administration. Aucun transfert automatique n'est garanti.
+    </p>
+
   </div>
 
-  <div class="card">
-    <h3>Historique de mes retraits</h3>
-
-    <div class="table-responsive">
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Montant</th>
-            <th>Méthode</th>
-            <th>Numéro</th>
-            <th>Statut</th>
-          </tr>
-        </thead>
-
-        <tbody id="withdrawalsTable">
-          <tr>
-            <td colspan="5">Aucune demande de retrait.</td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="section-heading">
+    <div>
+      <h2>Historique des retraits</h2>
+      <p>Suivez le statut de vos demandes.</p>
     </div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Montant</th>
+          <th>Méthode</th>
+          <th>Statut</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody id="withdrawalsTable">
+        <tr>
+          <td colspan="4">Chargement...</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
 </section>
 
-<!-- PART 4 STARTS HERE -->
+
 <!-- =========================
-     PART 4/5 — MEMBER PROFILE
+     MEMBER PROFILE
 ========================= -->
 
 <section class="section" id="profile">
+
   <div class="photo-banner"
        style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85')">
+
     <div class="photo-banner-content">
-      <span class="banner-tag">MON ESPACE PERSONNEL</span>
+      <span class="banner-tag">ESPACE PERSONNEL</span>
       <h2>Mes informations</h2>
-      <p>Consultez les informations liées à votre compte GAEL TECH.</p>
+      <p>Consultez les informations de votre compte GAEL TECH.</p>
     </div>
+
   </div>
 
   <div class="profile-header card">
-    <div class="profile-avatar-wrap">
-      <img
-        id="profileAvatar"
-        src="https://jujutsukaisen.jp/images/chara_category6/chara_detail1_2nd.png"
-        alt="Photo de profil"
-        class="profile-avatar"
-        onerror="this.style.display='none';"
-      >
-    </div>
+
+    <img
+      id="profileAvatar"
+      class="profile-avatar"
+      src="https://jujutsukaisen.jp/images/chara_category6/chara_detail1_2nd.png"
+      alt="Photo de profil"
+    >
 
     <div class="profile-header-info">
       <h2 id="profileDisplayName">Membre GAEL TECH</h2>
-      <p id="profileStatusText">Vérification du statut...</p>
+      <p id="profileStatusText" style="font-size:12px;color:#718096;margin-bottom:8px">
+        Chargement du statut...
+      </p>
       <span class="status-pill" id="profileStatus">En attente</span>
     </div>
+
   </div>
 
   <div class="section-heading">
     <div>
       <h2>Informations personnelles</h2>
-      <p>Vos informations de compte enregistrées.</p>
+      <p>Informations associées à votre compte.</p>
     </div>
   </div>
 
   <div class="info-grid">
+
     <div class="info-card card">
       <span class="info-label">Nom complet</span>
       <strong id="profileName">—</strong>
@@ -1314,24 +1363,26 @@ td{color:var(--text)}
     </div>
 
     <div class="info-card card">
-      <span class="info-label">Identifiant du compte</span>
-      <strong id="profileUid">Chargement...</strong>
+      <span class="info-label">Identifiant membre</span>
+      <strong id="profileUid">—</strong>
     </div>
 
     <div class="info-card card">
       <span class="info-label">Pays</span>
       <strong id="profileCountry">—</strong>
     </div>
+
   </div>
 
   <div class="section-heading">
     <div>
       <h2>État du compte</h2>
-      <p>Informations relatives à votre inscription et à votre activation.</p>
+      <p>Statut de votre inscription et de votre compte.</p>
     </div>
   </div>
 
   <div class="info-grid">
+
     <div class="info-card card">
       <span class="info-label">Statut du compte</span>
       <strong id="profileAccountStatus">—</strong>
@@ -1343,7 +1394,7 @@ td{color:var(--text)}
     </div>
 
     <div class="info-card card">
-      <span class="info-label">Inscription</span>
+      <span class="info-label">Statut d'inscription</span>
       <strong id="profileRegistrationStatus">—</strong>
     </div>
 
@@ -1358,49 +1409,45 @@ td{color:var(--text)}
     </div>
 
     <div class="info-card card">
-      <span class="info-label">Parrain</span>
+      <span class="info-label">Code du parrain</span>
       <strong id="profileSponsor">—</strong>
     </div>
+
   </div>
 
   <div class="card profile-security-card">
-    <div class="security-icon">🔐</div>
-    <div>
-      <h3>Sécurité de votre compte</h3>
-      <p>
-        Ne partagez jamais votre mot de passe ni vos codes de connexion.
-        GAEL TECH ne vous demandera jamais votre mot de passe par téléphone
-        ou par message.
-      </p>
-    </div>
+    <h3>🔐 Sécurité du compte</h3>
+    <p style="font-size:12px;color:#718096;margin-top:10px">
+      Ne partagez jamais votre mot de passe ni vos codes de connexion.
+      GAEL TECH ne vous demandera jamais votre mot de passe.
+    </p>
   </div>
 
   <div class="card contact-card">
     <div class="contact-card-content">
       <div>
-        <span class="banner-tag">ASSISTANCE</span>
         <h3>Besoin d'aide ?</h3>
-        <p>Contactez notre équipe pour toute question concernant votre compte.</p>
+        <p>Contactez notre équipe d'assistance.</p>
       </div>
 
       <a
-        class="primary-btn"
         href="https://wa.me/243844127359"
         target="_blank"
         rel="noopener noreferrer"
+        class="primary-btn"
       >
         Contacter le support
       </a>
     </div>
   </div>
+
 </section>
 
-<!-- PART 5 STARTS HERE -->
-  
-<!-- =========================
+<!-- PART 5 STARTS HERE --><!-- =========================
      PART 5/5 — JAVASCRIPT
 ========================= -->
 
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1424,8 +1471,9 @@ const firebaseConfig = {
 };
 
 const ADMIN_EMAIL = "gaelmpango080@gmail.com";
-const WORKER_URL = "https://gael-tech-admin-v4.gaelmpango080.workers.dev";
-const MIN_WITHDRAWAL = 10000;
+
+const WORKER_URL =
+  "https://gael-tech-admin-v4.gaelmpango080.workers.dev";
 
 if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
@@ -1436,673 +1484,752 @@ const db = firebase.firestore();
 
 let currentUser = null;
 let currentProfile = {};
-let unsubscribeProfile = null;
+let profileListener = null;
+
 
 /* =========================
    GENERAL HELPERS
 ========================= */
 
-function getElement(id) {
+function element(id) {
   return document.getElementById(id);
 }
 
 function setText(id, value) {
-  const element = getElement(id);
-  if (element) element.textContent = value ?? "—";
+  const node = element(id);
+  if (node) node.textContent = value ?? "—";
 }
 
 function formatFC(value) {
   const amount = Number(value || 0);
+
   return amount.toLocaleString("fr-FR") + " FC";
 }
 
-function formatNumber(value) {
-  return Number(value || 0).toLocaleString("fr-FR");
-}
-
-function safeText(value) {
-  return String(value ?? "")
-    .replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-}
-
 function formatDate(value) {
-  if (!value) return "Non disponible";
+  if (!value) return "—";
 
   let date = value;
 
   if (value && typeof value.toDate === "function") {
     date = value.toDate();
-  } else if (typeof value === "number") {
-    date = new Date(value);
-  } else if (typeof value === "string") {
+  } else {
     date = new Date(value);
   }
 
-  if (!(date instanceof Date) || isNaN(date.getTime())) {
-    return "Non disponible";
-  }
+  if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("fr-FR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
+  return date.toLocaleDateString("fr-FR");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => {
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return replacements[character];
   });
 }
 
-function setMessage(id, message, type = "") {
-  const element = getElement(id);
-  if (!element) return;
+function showMessage(id, message, type = "info") {
+  const node = element(id);
 
-  element.textContent = message;
-  element.classList.remove("success", "error");
+  if (!node) return;
 
-  if (type) element.classList.add(type);
+  node.textContent = message;
+  node.className = "message " + type;
+  node.style.display = "block";
 }
 
-/* =========================
-   LOADING SCREEN
-========================= */
+function hideMessage(id) {
+  const node = element(id);
 
-function hideLoading() {
-  const loader = getElement("loadingScreen");
-  if (loader) loader.style.display = "none";
+  if (node) {
+    node.textContent = "";
+    node.style.display = "none";
+  }
 }
 
+
 /* =========================
-   NAVIGATION + MOBILE MENU
+   MOBILE MENU
 ========================= */
 
-const menuButton = document.getElementById("menuToggle");
-const sidebar = document.querySelector(".sidebar");
+const menuButton = element("menuToggle");
+const sidebar = element("sidebar");
+const sidebarOverlay = element("sidebarOverlay");
 
-function showPage(page) {
-  const validPages = [
-    "dashboard",
-    "referrals",
-    "tasks",
-    "activities",
-    "wallet",
-    "withdraw",
-    "profile"
-  ];
+function closeMobileMenu() {
+  if (sidebar) sidebar.classList.remove("open");
 
-  if (!validPages.includes(page)) return;
-
-  document.querySelectorAll(".section").forEach(section => {
-    section.style.display = "none";
-  });
-
-  const selectedSection = document.getElementById(page);
-
-  if (selectedSection) {
-    selectedSection.style.display = "block";
+  if (sidebarOverlay) {
+    sidebarOverlay.classList.remove("show");
   }
 
-  document.querySelectorAll("[data-page]").forEach(link => {
-    link.classList.toggle(
+  if (menuButton) {
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+}
+
+function toggleMobileMenu() {
+  if (!sidebar) return;
+
+  const isOpen = sidebar.classList.toggle("open");
+
+  if (sidebarOverlay) {
+    sidebarOverlay.classList.toggle("show", isOpen);
+  }
+
+  if (menuButton) {
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  }
+}
+
+if (menuButton) {
+  menuButton.addEventListener("click", toggleMobileMenu);
+}
+
+if (sidebarOverlay) {
+  sidebarOverlay.addEventListener("click", closeMobileMenu);
+}
+
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+function showPage(pageName) {
+  const sections = document.querySelectorAll(".section");
+
+  sections.forEach(section => {
+    section.classList.toggle("active", section.id === pageName);
+  });
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle(
       "active",
-      link.getAttribute("data-page") === page
+      button.dataset.page === pageName
     );
   });
 
-  if (sidebar) sidebar.classList.remove("open");
-}
+  closeMobileMenu();
 
-window.showPage = showPage;
-
-if (menuButton && sidebar) {
-  menuButton.addEventListener("click", function (event) {
-    event.preventDefault();
-    sidebar.classList.toggle("open");
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
 }
 
-document.querySelectorAll("[data-page]").forEach(link => {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-    showPage(this.getAttribute("data-page"));
-  });
-});
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    const pageName = button.dataset.page;
 
-
-
-/* =========================
-   LOGOUT
-========================= */
-
-async function logoutUser() {
-  try {
-    if (unsubscribeProfile) unsubscribeProfile();
-
-    await auth.signOut();
-    window.location.href = "login.html";
-  } catch (error) {
-    alert("Impossible de se déconnecter. Réessayez.");
-    console.error("Logout error:", error);
-  }
-}
-
-document.addEventListener("click", event => {
-  if (
-    event.target.closest("#logoutBtn") ||
-    event.target.closest("#logoutButton") ||
-    event.target.closest(".logout-btn")
-  ) {
-    event.preventDefault();
-    logoutUser();
-  }
-});
-
-/* =========================
-   REFERRAL CODE
-========================= */
-
-async function copyReferralCode() {
-  const input = getElement("referralCode");
-  const code = input ? input.value : "";
-
-  if (!code) {
-    alert("Votre code de parrainage n'est pas disponible.");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(code);
-    alert("Code de parrainage copié !");
-  } catch (error) {
-    if (input) {
-      input.select();
-      document.execCommand("copy");
-      alert("Code copié !");
+    if (pageName) {
+      showPage(pageName);
     }
-  }
-}
+  });
+});
 
-const copyReferralButton = getElement("copyReferral");
-
-if (copyReferralButton) {
-  copyReferralButton.addEventListener("click", copyReferralCode);
-}
 
 /* =========================
-   DISPLAY MEMBER PROFILE
+   USER PROFILE
 ========================= */
 
-function displayUser(user, profile) {
+function displayUser(user, data = {}) {
+  currentProfile = data;
+
   const fullName =
-    profile.fullName ||
-    profile.name ||
+    data.fullName ||
+    data.name ||
     user.displayName ||
     "Membre GAEL TECH";
 
-  const email = profile.email || user.email || "—";
-  const phone = profile.phone || profile.telephone || "—";
+  const cashBalance =
+    data.cashBalance ?? data.balanceFc ?? 0;
+
+  const pointsBalance =
+    data.pointsBalance ?? data.entertainmentPoints ?? 0;
+
+  const referralBalance =
+    data.referralEarnings ?? data.referralBalance ?? 0;
 
   const referralCode =
-    profile.referralCode ||
-    profile.sponsorCode ||
-    profile.code ||
-    "—";
+    data.referralCode ||
+    data.sponsorCode ||
+    data.code ||
+    "Non disponible";
 
-  const cashBalance = Number(
-    profile.cashBalance ?? profile.balanceFc ?? 0
-  );
+  const accountStatus =
+    data.accountStatus ||
+    data.status ||
+    "pending";
 
-  const pointsBalance = Number(
-    profile.pointsBalance ?? profile.entertainmentPoints ?? 0
-  );
+  const paymentStatus =
+    data.paymentStatus || "pending";
 
-  const referralBalance = Number(
-    profile.referralEarnings ?? profile.referralBalance ?? 0
-  );
+  const registrationStatus =
+    data.registrationStatus || "pending";
 
-  const status = profile.status || "unknown";
-  const paymentStatus = profile.paymentStatus || "unknown";
-  const registrationStatus = profile.registrationStatus || "unknown";
+  /* Dashboard balances */
 
-  /* Header */
-  setText("topUserName", fullName);
-  setText("welcomeName", fullName);
-  setText("profileDisplayName", fullName);
-
-  /* Profile information */
-  setText("profileName", fullName);
-  setText("profileEmail", email);
-  setText("profilePhone", phone);
-  setText("profileReferral", referralCode);
-  setText("profileUid", user.uid);
-  setText("profileCountry", profile.country || "République démocratique du Congo");
-  setText("profileSponsor", profile.sponsorCode || profile.referredBy || "—");
-
-  setText("profileAccountStatus", status);
-  setText("profilePaymentStatus", paymentStatus);
-  setText("profileRegistrationStatus", registrationStatus);
-  setText("profileEmailVerified", user.emailVerified ? "Vérifié" : "Non vérifié");
-  setText("profileCreatedAt", formatDate(profile.createdAt || profile.registrationDate));
-
-  /* Status display */
-  setText("profileStatus", status);
-  setText("profileStatusText",
-    status === "active"
-      ? "Votre compte est actif."
-      : "Le statut de votre compte doit être vérifié."
-  );
-
-  setText("accountStatus", status === "active" ? "Actif" : status);
-
-  /* Balances */
   setText("cashBalance", formatFC(cashBalance));
-  setText("walletBalance", formatFC(cashBalance));
-  setText("withdrawBalance", formatFC(cashBalance));
-
-  setText("pointsBalance", formatNumber(pointsBalance));
-  setText("walletPoints", formatNumber(pointsBalance));
-
+  setText("pointsBalance", Number(pointsBalance).toLocaleString("fr-FR"));
   setText("referralBalance", formatFC(referralBalance));
 
-  /* Referral code */
-  const referralInput = getElement("referralCode");
-  if (referralInput) referralInput.value = referralCode;
+  setText("walletBalance", formatFC(cashBalance));
+  setText("walletPoints", Number(pointsBalance).toLocaleString("fr-FR"));
+  setText("withdrawBalance", formatFC(cashBalance));
 
-  /* Avatar */
-  const avatarUrl =
-    "https://jujutsukaisen.jp/images/chara_category6/chara_detail1_2nd.png";
+  /* Dashboard identity */
 
-  ["userAvatar", "profileAvatar"].forEach(id => {
-    const avatar = getElement(id);
-    if (avatar) avatar.src = avatarUrl;
-  });
-}
+  setText("profileDisplayName", fullName);
+  setText("profileName", fullName);
+  setText("profileEmail", user.email || data.email || "—");
+  setText("profilePhone", data.phone || "—");
+  setText("profileReferral", referralCode);
+  setText("profileUid", user.uid);
+  setText("profileCountry", data.country || "—");
 
-/* =========================
-   REFERRALS TABLE
-========================= */
+  /* Profile status */
 
-function renderReferrals(records) {
-  const table = getElement("referralsTable");
-  if (!table) return;
+  setText("profileAccountStatus", accountStatus);
+  setText("profilePaymentStatus", paymentStatus);
+  setText("profileRegistrationStatus", registrationStatus);
 
-  if (!records.length) {
-    table.innerHTML =
-      '<tr><td colspan="4">Aucun filleul enregistré.</td></tr>';
-    return;
+  setText(
+    "profileEmailVerified",
+    user.emailVerified ? "Vérifié" : "Non vérifié"
+  );
+
+  setText(
+    "profileCreatedAt",
+    formatDate(data.createdAt || data.registrationDate)
+  );
+
+  setText(
+    "profileSponsor",
+    data.sponsorCode || data.referredBy || "—"
+  );
+
+  setText("referralCode", referralCode);
+
+  const statusNode = element("profileStatus");
+
+  if (statusNode) {
+    statusNode.textContent = accountStatus;
   }
 
-  table.innerHTML = records.map(record => {
-    const name = safeText(
-      record.fullName || record.name || record.userId || "Membre"
-    );
+  setText(
+    "profileStatusText",
+    "Statut de votre compte : " + accountStatus
+  );
 
-    const status = safeText(record.status || "En attente");
-    const level = safeText(record.level || "—");
-    const date = safeText(formatDate(record.createdAt));
+  const avatar = element("profileAvatar");
 
-    return `
-      <tr>
-        <td>${name}</td>
-        <td>${level}</td>
-        <td>${status}</td>
-        <td>${date}</td>
-      </tr>
-    `;
-  }).join("");
+  if (avatar && user.photoURL) {
+    avatar.src = user.photoURL;
+  }
+
+  /* Task counter */
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  const taskCount =
+    data.tasksTodayDate === today
+      ? Number(data.tasksToday || 0)
+      : 0;
+
+  setText("tasksToday", taskCount + "/3");
+
+  setText("taskCounter", taskCount + "/3");
+  setText("taskPoints", Number(pointsBalance).toLocaleString("fr-FR"));
 }
+
+
+/* =========================
+   LOAD USER PROFILE
+========================= */
+
+function listenToUserProfile(user) {
+  if (profileListener) {
+    profileListener();
+    profileListener = null;
+  }
+
+  profileListener = db
+    .collection("users")
+    .doc(user.uid)
+    .onSnapshot(
+      snapshot => {
+        if (!snapshot.exists) {
+          console.error("User profile does not exist.");
+          return;
+        }
+
+        const data = snapshot.data() || {};
+
+        displayUser(user, data);
+
+        const cashBalance =
+          data.cashBalance ?? data.balanceFc ?? 0;
+
+        setText("withdrawBalance", formatFC(cashBalance));
+      },
+      error => {
+        console.error("Profile loading error:", error);
+      }
+    );
+}
+
+
+/* =========================
+   REFERRAL HISTORY
+========================= */
 
 async function loadReferrals(user) {
-  try {
-    const snapshot = await db.collection("referrals")
-      .where("sponsorId", "==", user.uid)
-      .limit(100)
-      .get();
+  const table = element("referralsTable");
 
-    renderReferrals(snapshot.docs.map(doc => doc.data()));
-  } catch (error) {
-    console.warn("Referrals unavailable:", error);
-    renderReferrals([]);
-  }
-}
-
-/* =========================
-   ACTIVITIES TABLE
-========================= */
-
-function renderActivities(records) {
-  const table = getElement("activitiesTable");
   if (!table) return;
 
-  if (!records.length) {
-    table.innerHTML =
-      '<tr><td colspan="4">Aucune activité disponible.</td></tr>';
-    return;
-  }
+  table.innerHTML =
+    '<tr><td colspan="4">Chargement...</td></tr>';
 
-  table.innerHTML = records.map(record => {
-    const description = safeText(
-      record.description || record.title || record.type || "Activité"
-    );
-
-    const status = safeText(record.status || "—");
-    const date = safeText(formatDate(record.createdAt));
-
-    const amount = record.amount != null
-      ? safeText(formatFC(record.amount))
-      : "—";
-
-    return `
-      <tr>
-        <td>${description}</td>
-        <td>${amount}</td>
-        <td>${status}</td>
-        <td>${date}</td>
-      </tr>
-    `;
-  }).join("");
-}
-
-async function loadActivities(user) {
   try {
-    const snapshot = await db.collection("transactions")
-      .where("userId", "==", user.uid)
+    const snapshot = await db
+      .collection("referrals")
+      .where("sponsorId", "==", user.uid)
       .limit(50)
       .get();
 
-    renderActivities(snapshot.docs.map(doc => doc.data()));
+    if (snapshot.empty) {
+      table.innerHTML =
+        '<tr><td colspan="4">Aucun filleul pour le moment.</td></tr>';
+      return;
+    }
+
+    table.innerHTML = "";
+
+    snapshot.forEach(document => {
+      const item = document.data();
+
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${escapeHTML(item.fullName || item.name || "Membre")}</td>
+        <td>${escapeHTML(item.status || "En attente")}</td>
+        <td>${formatFC(item.commission || 0)}</td>
+        <td>${formatDate(item.createdAt)}</td>
+      `;
+
+      table.appendChild(row);
+    });
+
   } catch (error) {
-    console.warn("Activities unavailable:", error);
-    renderActivities([]);
+    console.error("Referral loading error:", error);
+
+    table.innerHTML =
+      '<tr><td colspan="4">Historique indisponible.</td></tr>';
   }
 }
+
+
+/* =========================
+   ACTIVITIES
+========================= */
+
+async function loadActivities(user) {
+  const table = element("activitiesTable");
+
+  if (!table) return;
+
+  table.innerHTML =
+    '<tr><td colspan="4">Chargement...</td></tr>';
+
+  try {
+    const snapshot = await db
+      .collection("transactions")
+      .where("userId", "==", user.uid)
+      .limit(30)
+      .get();
+
+    if (snapshot.empty) {
+      table.innerHTML =
+        '<tr><td colspan="4">Aucune activité disponible.</td></tr>';
+      return;
+    }
+
+    table.innerHTML = "";
+
+    const records = [];
+
+    snapshot.forEach(document => {
+      records.push(document.data());
+    });
+
+    records.sort((a, b) => {
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+
+      return dateB - dateA;
+    });
+
+    records.forEach(item => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${escapeHTML(item.description || item.type || "Activité")}</td>
+        <td>${formatFC(item.amount || 0)}</td>
+        <td>${escapeHTML(item.status || "—")}</td>
+        <td>${formatDate(item.createdAt)}</td>
+      `;
+
+      table.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error("Activity loading error:", error);
+
+    table.innerHTML =
+      '<tr><td colspan="4">Activités indisponibles.</td></tr>';
+  }
+}
+
 
 /* =========================
    WITHDRAWAL HISTORY
 ========================= */
 
-function renderWithdrawals(records) {
-  const table = getElement("withdrawalsTable");
+async function loadWithdrawals(user) {
+  const table = element("withdrawalsTable");
+
   if (!table) return;
 
-  if (!records.length) {
-    table.innerHTML =
-      '<tr><td colspan="4">Aucune demande de retrait.</td></tr>';
-    return;
-  }
+  table.innerHTML =
+    '<tr><td colspan="4">Chargement...</td></tr>';
 
-  table.innerHTML = records.map(record => {
-    return `
-      <tr>
-        <td>${safeText(formatFC(record.amount))}</td>
-        <td>${safeText(record.method || "—")}</td>
-        <td>${safeText(record.status || "En attente")}</td>
-        <td>${safeText(formatDate(record.createdAt))}</td>
-      </tr>
-    `;
-  }).join("");
-}
-
-async function loadWithdrawals(user) {
   try {
-    const snapshot = await db.collection("withdrawals")
+    const snapshot = await db
+      .collection("withdrawals")
       .where("userId", "==", user.uid)
-      .limit(50)
+      .limit(30)
       .get();
 
-    renderWithdrawals(snapshot.docs.map(doc => doc.data()));
+    if (snapshot.empty) {
+      table.innerHTML =
+        '<tr><td colspan="4">Aucune demande de retrait.</td></tr>';
+      return;
+    }
+
+    table.innerHTML = "";
+
+    snapshot.forEach(document => {
+      const item = document.data();
+
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${formatFC(item.amount || 0)}</td>
+        <td>${escapeHTML(item.method || "—")}</td>
+        <td>${escapeHTML(item.status || "En attente")}</td>
+        <td>${formatDate(item.createdAt)}</td>
+      `;
+
+      table.appendChild(row);
+    });
+
   } catch (error) {
-    console.warn("Withdrawal history unavailable:", error);
-    renderWithdrawals([]);
+    console.error("Withdrawal loading error:", error);
+
+    table.innerHTML =
+      '<tr><td colspan="4">Historique indisponible.</td></tr>';
   }
 }
+
+
+/* =========================
+   COPY REFERRAL CODE
+========================= */
+
+const copyButton = element("copyReferral");
+
+if (copyButton) {
+  copyButton.addEventListener("click", async () => {
+    const code = currentProfile.referralCode ||
+      currentProfile.sponsorCode ||
+      currentProfile.code;
+
+    if (!code) {
+      alert("Votre code de parrainage n'est pas disponible.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(code);
+      copyButton.textContent = "Copié !";
+
+      setTimeout(() => {
+        copyButton.textContent = "Copier";
+      }, 2000);
+
+    } catch (error) {
+      alert("Impossible de copier le code.");
+    }
+  });
+}
+
 
 /* =========================
    DAILY TASK
 ========================= */
 
-const dailyTaskButton = getElement("dailyLoginTask");
+const dailyTaskButton = element("dailyLoginTask");
 
 if (dailyTaskButton) {
   dailyTaskButton.addEventListener("click", async () => {
     if (!currentUser) return;
 
     dailyTaskButton.disabled = true;
-    setMessage("taskMessage", "Validation de votre tâche...");
+
+    showMessage(
+      "taskMessage",
+      "Validation de votre tâche...",
+      "info"
+    );
 
     try {
       const token = await currentUser.getIdToken();
 
-      const response = await fetch(WORKER_URL + "/tasks/complete", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify({
-          taskId: "daily_login"
-        })
-      });
+      const response = await fetch(
+        WORKER_URL + "/tasks/complete",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({
+            taskId: "daily_login"
+          })
+        }
+      );
 
-      const result = await response.json().catch(() => ({}));
+      const result = await response.json();
 
       if (!response.ok || result.success === false) {
         throw new Error(
-          result.message || result.error || "La tâche n'a pas été validée."
+          result.error || result.message || "Tâche non validée."
         );
       }
 
-      setMessage(
+      showMessage(
         "taskMessage",
-        result.message || "Votre tâche a été traitée par le serveur.",
+        result.message || "Tâche validée avec succès.",
         "success"
       );
 
+      dailyTaskButton.textContent = "Tâche terminée";
+
+      if (result.pointsAwarded) {
+        showMessage(
+          "taskMessage",
+          "Tâche validée ! +" +
+            result.pointsAwarded +
+            " points.",
+          "success"
+        );
+      }
+
       /* Refresh profile data */
-      await loadCurrentProfile();
+
+      const profileSnapshot = await db
+        .collection("users")
+        .doc(currentUser.uid)
+        .get();
+
+      if (profileSnapshot.exists) {
+        displayUser(currentUser, profileSnapshot.data());
+      }
 
     } catch (error) {
       console.error("Task error:", error);
 
-      setMessage(
+      showMessage(
         "taskMessage",
-        error.message || "Erreur pendant la validation.",
+        error.message || "Impossible de valider cette tâche.",
         "error"
       );
-    } finally {
+
       dailyTaskButton.disabled = false;
     }
   });
 }
 
+
 /* =========================
    WITHDRAWAL FORM
-   Backend endpoint is not
-   implemented in Worker v4.
 ========================= */
 
-const withdrawalForm = getElement("withdrawalForm");
+/*
+  IMPORTANT:
+  The currently deployed Worker v4 does not yet provide
+  a secure member withdrawal-request endpoint.
+
+  This form therefore does not write directly to Firestore
+  and does not pretend that a withdrawal was submitted.
+*/
+
+const withdrawalForm = element("withdrawalForm");
 
 if (withdrawalForm) {
   withdrawalForm.addEventListener("submit", event => {
     event.preventDefault();
 
-    const amount = Number(
-      getElement("withdrawAmount")?.value || 0
-    );
-
-    if (!Number.isFinite(amount) || amount < MIN_WITHDRAWAL) {
-      setMessage(
-        "withdrawMessage",
-        "Le montant minimum de retrait est de 10 000 FC.",
-        "error"
-      );
-      return;
-    }
-
-    setMessage(
+    showMessage(
       "withdrawMessage",
-      "Le service de demande de retrait est temporairement indisponible. Aucune demande n'a été envoyée. Veuillez réessayer lorsque le service sécurisé sera activé.",
+      "Le service de retrait est temporairement indisponible. Aucune demande n'a été envoyée.",
       "error"
     );
   });
 }
 
+
 /* =========================
-   LOAD CURRENT PROFILE
+   LOGOUT
 ========================= */
 
-async function loadCurrentProfile() {
-  if (!currentUser) return;
+document.querySelectorAll("#logoutButton, .logout-button").forEach(button => {
+  button.addEventListener("click", async () => {
+    try {
+      if (profileListener) {
+        profileListener();
+        profileListener = null;
+      }
 
-  try {
-    const snapshot = await db.collection("users")
-      .doc(currentUser.uid)
-      .get();
+      await auth.signOut();
 
-    if (!snapshot.exists) {
-      throw new Error("Profil membre introuvable.");
+      window.location.href = "login.html";
+
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Impossible de vous déconnecter.");
     }
+  });
+});
 
-    const profile = snapshot.data() || {};
-    currentProfile = profile;
-
-    displayUser(currentUser, profile);
-
-  } catch (error) {
-    console.error("Profile loading error:", error);
-    throw error;
-  }
-}
 
 /* =========================
    AUTHENTICATION
 ========================= */
 
 auth.onAuthStateChanged(async user => {
-  if (unsubscribeProfile) {
-    unsubscribeProfile();
-    unsubscribeProfile = null;
-  }
-
   if (!user) {
-    window.location.replace("login.html");
+    window.location.href = "login.html";
     return;
   }
 
   currentUser = user;
 
-  if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-    window.location.replace("admin.html");
+  /* Administrator routing */
+
+  if (
+    user.email &&
+    user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+  ) {
+    window.location.href = "admin.html";
     return;
   }
 
   try {
-    const profileRef = db.collection("users").doc(user.uid);
+    const snapshot = await db
+      .collection("users")
+      .doc(user.uid)
+      .get();
 
-    const firstSnapshot = await profileRef.get();
-
-    if (!firstSnapshot.exists) {
-      alert("Votre profil membre est introuvable.");
-      await auth.signOut();
-      window.location.replace("login.html");
+    if (!snapshot.exists) {
+      window.location.href = "payment.html";
       return;
     }
 
-    const profile = firstSnapshot.data() || {};
+    const data = snapshot.data() || {};
+
+    const accountStatus = String(
+      data.accountStatus || data.status || ""
+    ).toLowerCase();
+
+    const paymentStatus = String(
+      data.paymentStatus || ""
+    ).toLowerCase();
+
+    const registrationStatus = String(
+      data.registrationStatus || ""
+    ).toLowerCase();
+
+    /* Blocked or suspended accounts */
 
     if (
-      profile.status === "suspended" ||
-      profile.status === "blocked"
+      accountStatus === "suspended" ||
+      accountStatus === "blocked"
     ) {
-      alert("Votre compte est suspendu. Contactez le support.");
       await auth.signOut();
-      window.location.replace("login.html");
+      window.location.href = "login.html";
       return;
     }
+
+    /* Only approved and active members enter the dashboard */
+
+    const paymentApproved = paymentStatus === "approved";
+
+    const registrationApproved =
+      registrationStatus === "approved";
+
+    const accountActive = accountStatus === "active";
 
     if (
-      profile.status !== "active" ||
-      (
-        profile.paymentStatus &&
-        profile.paymentStatus !== "approved"
-      )
+      !paymentApproved ||
+      !registrationApproved ||
+      !accountActive
     ) {
-      window.location.replace("payment.html");
+      window.location.href = "payment.html";
       return;
     }
 
-    displayUser(user, profile);
+    /* Display dashboard */
 
-    /* Load related member information */
-    await Promise.allSettled([
-      loadReferrals(user),
-      loadActivities(user),
-      loadWithdrawals(user)
-    ]);
+    displayUser(user, data);
 
-    /* Listen for account and balance changes */
-    unsubscribeProfile = profileRef.onSnapshot(snapshot => {
-      if (!snapshot.exists) return;
+    listenToUserProfile(user);
 
-      const updatedProfile = snapshot.data() || {};
-      currentProfile = updatedProfile;
-
-      if (
-        updatedProfile.status === "suspended" ||
-        updatedProfile.status === "blocked"
-      ) {
-        alert("Votre compte a été suspendu.");
-        auth.signOut().then(() => {
-          window.location.replace("login.html");
-        });
-        return;
-      }
-
-      if (
-        updatedProfile.status !== "active" ||
-        (
-          updatedProfile.paymentStatus &&
-          updatedProfile.paymentStatus !== "approved"
-        )
-      ) {
-        window.location.replace("payment.html");
-        return;
-      }
-
-      displayUser(user, updatedProfile);
-    }, error => {
-      console.error("Profile listener error:", error);
-    });
+    loadReferrals(user);
+    loadActivities(user);
+    loadWithdrawals(user);
 
     showPage("dashboard");
-    hideLoading();
 
   } catch (error) {
     console.error("Authentication/profile error:", error);
 
     alert(
-      "Impossible de charger votre espace membre. Vérifiez votre connexion et réessayez."
+      "Impossible de charger votre espace membre. Vérifiez votre connexion et les règles Firestore."
     );
-
-    hideLoading();
   }
 });
 
+
 /* =========================
-   INITIAL TABLE CONTENT
+   DEFAULT PAGE
 ========================= */
 
-renderReferrals([]);
-renderActivities([]);
-renderWithdrawals([]);
+showPage("dashboard");
 
 </script>
 
-</div>
 </main>
 </div>
+
 </body>
 </html>
