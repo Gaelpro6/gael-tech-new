@@ -2125,22 +2125,16 @@ document.querySelectorAll("#logoutButton, .logout-button").forEach(button => {
 /* =========================
    AUTHENTICATION
 ========================= */
-
 auth.onAuthStateChanged(async user => {
   if (!user) {
-    window.location.href = "login.html";
+    window.location.replace("login.html");
     return;
   }
 
   currentUser = user;
 
-  /* Administrator routing */
-
-  if (
-    user.email &&
-    user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-  ) {
-    window.location.href = "admin.html";
+  if (user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+    window.location.replace("admin.html");
     return;
   }
 
@@ -2151,11 +2145,14 @@ auth.onAuthStateChanged(async user => {
       .get();
 
     if (!snapshot.exists) {
-      window.location.href = "payment.html";
+      console.error("User document not found:", user.uid);
+      alert("Your member profile was not found in Firestore.");
       return;
     }
 
     const data = snapshot.data() || {};
+
+    console.log("GAEL TECH PROFILE:", data);
 
     const accountStatus = String(
       data.accountStatus || data.status || ""
@@ -2169,39 +2166,28 @@ auth.onAuthStateChanged(async user => {
       data.registrationStatus || ""
     ).toLowerCase();
 
-    /* Blocked or suspended accounts */
-
-    if (
-      accountStatus === "suspended" ||
-      accountStatus === "blocked"
-    ) {
+    if (["suspended", "blocked"].includes(accountStatus)) {
       await auth.signOut();
-      window.location.href = "login.html";
+      window.location.replace("login.html");
       return;
     }
-
-    /* Only approved and active members enter the dashboard */
-
-    const paymentApproved = paymentStatus === "approved";
-
-    const registrationApproved =
-      registrationStatus === "approved";
-
-    const accountActive = accountStatus === "active";
 
     if (
-      !paymentApproved ||
-      !registrationApproved ||
-      !accountActive
+      paymentStatus !== "approved" ||
+      registrationStatus !== "approved" ||
+      accountStatus !== "active"
     ) {
-      window.location.href = "payment.html";
+      console.log("Account not activated:", {
+        accountStatus,
+        paymentStatus,
+        registrationStatus
+      });
+
+      window.location.replace("payment.html");
       return;
     }
-
-    /* Display dashboard */
 
     displayUser(user, data);
-
     listenToUserProfile(user);
 
     loadReferrals(user);
@@ -2211,14 +2197,11 @@ auth.onAuthStateChanged(async user => {
     showPage("dashboard");
 
   } catch (error) {
-    console.error("Authentication/profile error:", error);
+    console.error("Dashboard loading failed:", error);
 
-    alert(
-      "Impossible de charger votre espace membre. Vérifiez votre connexion et les règles Firestore."
-    );
+    alert("Dashboard error: " + error.message);
   }
 });
-
 
 /* =========================
    DEFAULT PAGE
