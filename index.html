@@ -1515,8 +1515,11 @@ function hideLoading() {
 }
 
 /* =========================
-   NAVIGATION
+   NAVIGATION + MOBILE MENU
 ========================= */
+
+const menuButton = document.getElementById("menuToggle");
+const sidebar = document.querySelector(".sidebar");
 
 function showPage(page) {
   const validPages = [
@@ -1535,7 +1538,7 @@ function showPage(page) {
     section.style.display = "none";
   });
 
-  const selectedSection = getElement(page);
+  const selectedSection = document.getElementById(page);
 
   if (selectedSection) {
     selectedSection.style.display = "block";
@@ -1548,29 +1551,26 @@ function showPage(page) {
     );
   });
 
-  const sidebar = document.querySelector(".sidebar");
   if (sidebar) sidebar.classList.remove("open");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 window.showPage = showPage;
 
-document.addEventListener("click", event => {
-  const navigation = event.target.closest("[data-page]");
-
-  if (navigation) {
+if (menuButton && sidebar) {
+  menuButton.addEventListener("click", function (event) {
     event.preventDefault();
-    showPage(navigation.getAttribute("data-page"));
-  }
+    sidebar.classList.toggle("open");
+  });
+}
 
-  const menuButton = event.target.closest("#menuToggle, .menu-toggle");
-
-  if (menuButton) {
-    const sidebar = document.querySelector(".sidebar");
-    if (sidebar) sidebar.classList.toggle("open");
-  }
+document.querySelectorAll("[data-page]").forEach(link => {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    showPage(this.getAttribute("data-page"));
+  });
 });
+
+
 
 /* =========================
    LOGOUT
