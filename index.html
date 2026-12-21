@@ -1731,14 +1731,15 @@ function displayUser(user, data = {}) {
 
   currentProfile = data;
 
-  const fullname =
-  profile.fullName ||
-  profile.name ||
-  user.displayName ||
-  "Membre";
+  const welcomeName = document.getElementById("welcomeName");
 
-document.getElementById("welcomeName").textContent = name;
-
+if (welcomeName) {
+  welcomeName.textContent =
+    profile.fullName ||
+    profile.name ||
+    user.displayName ||
+    "Membre";
+}
   const cashBalance =
     data.cashBalance ?? data.balanceFc ?? 0;
 
