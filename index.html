@@ -687,6 +687,209 @@ td {
     display: none;
   }
 }
+  /* =================================
+   MOBILE RESPONSIVE FIX
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app,
+.main,
+.content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.content {
+  padding: 16px;
+}
+
+.card,
+.task-card,
+.profile-header {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 13px;
+}
+
+.stat-card strong {
+  font-size: clamp(13px, 4vw, 19px);
+  overflow-wrap: anywhere;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.task-card {
+  padding: 14px;
+}
+
+.task-card h3 {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.task-card p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.primary-btn,
+.secondary-btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  min-width: 550px;
+  width: 100%;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.profile-avatar {
+  width: 65px !important;
+  height: 65px !important;
+  flex-shrink: 0;
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 480px) {
+
+  .content {
+    padding: 12px;
+  }
+
+  .topbar {
+    padding: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .section-heading p {
+    font-size: 11px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .task-card {
+    padding: 15px;
+  }
+
+  .profile-header {
+    gap: 12px;
+  }
+
+  .profile-header h3 {
+    font-size: 16px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* PREVENT SIDEBAR FROM BREAKING MOBILE */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    max-width: 85vw;
+    width: 270px;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 999;
+  }
+
+  .main {
+    width: 100%;
+    margin-left: 0;
+  }
+}
 </style>
 </head>
 
