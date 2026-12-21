@@ -1317,10 +1317,9 @@ td {
   <div class="profile-header card">
 
     <img
-      id="profileAvatar"
-      <img id="profileAvatar"
-      src="https://p1-tt.byteimg.com/origin/pgc-image/bec849542492403789cdbbd295decb60" alt="Satoru Gojo">
-      alt="Photo de profil"
+  id="profileAvatar"
+  src="https://p1-tt.byteimg.com/origin/pgc-image/bec849542492403789cdbbd295decb60"
+  alt="Satoru Gojo"
     >
 
     <div class="profile-header-info">
@@ -1732,11 +1731,13 @@ function displayUser(user, data = {}) {
 
   currentProfile = data;
 
-  const fullName =
-    data.fullName ||
-    data.name ||
-    user.displayName ||
-    "Membre GAEL TECH";
+  const name =
+  profile.fullName ||
+  profile.name ||
+  user.displayName ||
+  "Membre";
+
+document.getElementById("welcomeName").textContent = name;
 
   const cashBalance =
     data.cashBalance ?? data.balanceFc ?? 0;
