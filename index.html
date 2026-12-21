@@ -1443,11 +1443,10 @@ td {
 
 </section>
 
-<!-- PART 5 STARTS HERE --><!-- =========================
-     PART 5/5 — JAVASCRIPT
-========================= -->
+<!-- PART 5 STARTS HERE --><!-- =========================================
+     PART 5/5 — FIREBASE AND DASHBOARD SYSTEM
+========================================= -->
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1455,9 +1454,9 @@ td {
 <script>
 "use strict";
 
-/* =========================
-   FIREBASE CONFIGURATION
-========================= */
+/* =========================================
+   1. FIREBASE CONFIGURATION
+========================================= */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCgNAYXZJ0tlQtpvEQpvoY6t-UytmFP-mI",
@@ -1485,59 +1484,57 @@ const db = firebase.firestore();
 let currentUser = null;
 let currentProfile = {};
 let profileListener = null;
+let authenticationStarted = false;
 
 
-/* =========================
-   GENERAL HELPERS
-========================= */
+/* =========================================
+   2. GENERAL HELPERS
+========================================= */
 
-function element(id) {
+function el(id) {
   return document.getElementById(id);
 }
 
 function setText(id, value) {
-  const node = element(id);
-  if (node) node.textContent = value ?? "—";
+  const node = el(id);
+
+  if (node) {
+    node.textContent = value ?? "—";
+  }
 }
 
 function formatFC(value) {
-  const amount = Number(value || 0);
-
-  return amount.toLocaleString("fr-FR") + " FC";
+  return Number(value || 0).toLocaleString("fr-FR") + " FC";
 }
 
 function formatDate(value) {
   if (!value) return "—";
 
-  let date = value;
+  let date;
 
-  if (value && typeof value.toDate === "function") {
+  if (typeof value.toDate === "function") {
     date = value.toDate();
   } else {
     date = new Date(value);
   }
 
-  if (Number.isNaN(date.getTime())) return "—";
+  if (isNaN(date.getTime())) return "—";
 
   return date.toLocaleDateString("fr-FR");
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => {
-    const replacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return replacements[character];
-  });
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
 function showMessage(id, message, type = "info") {
-  const node = element(id);
+  const node = el(id);
 
   if (!node) return;
 
@@ -1547,7 +1544,7 @@ function showMessage(id, message, type = "info") {
 }
 
 function hideMessage(id) {
-  const node = element(id);
+  const node = el(id);
 
   if (node) {
     node.textContent = "";
@@ -1556,16 +1553,94 @@ function hideMessage(id) {
 }
 
 
-/* =========================
-   MOBILE MENU
-========================= */
+/* =========================================
+   3. LOADING SCREEN FIX
+========================================= */
 
-const menuButton = element("menuToggle");
-const sidebar = element("sidebar");
-const sidebarOverlay = element("sidebarOverlay");
+function revealDashboard() {
+
+  const loadingElements = [
+    "loadingScreen",
+    "loading",
+    "loader",
+    "loadingOverlay"
+  ];
+
+  loadingElements.forEach(id => {
+    const node = el(id);
+
+    if (node) {
+      node.style.display = "none";
+      node.style.visibility = "hidden";
+      node.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  const appElements = [
+    "app",
+    "dashboardApp",
+    "appContainer"
+  ];
+
+  appElements.forEach(id => {
+    const node = el(id);
+
+    if (node) {
+      node.classList.remove("hidden");
+      node.style.visibility = "visible";
+      node.removeAttribute("aria-hidden");
+    }
+  });
+
+  document.querySelectorAll(".loading-screen, .loading-overlay").forEach(node => {
+    node.style.display = "none";
+  });
+
+  document.body.classList.remove("loading");
+  document.body.classList.add("dashboard-ready");
+}
+
+function showLoadingError(message) {
+
+  revealDashboard();
+
+  const errorBox = document.createElement("div");
+
+  errorBox.style.cssText = `
+    margin:20px;
+    padding:18px;
+    border-radius:12px;
+    background:#fff0f0;
+    color:#991b1b;
+    font-size:14px;
+    line-height:1.6;
+  `;
+
+  errorBox.textContent = message;
+
+  const main = document.querySelector("main");
+
+  if (main) {
+    main.prepend(errorBox);
+  } else {
+    document.body.prepend(errorBox);
+  }
+}
+
+
+/* =========================================
+   4. MOBILE SIDEBAR
+========================================= */
+
+const menuButton = el("menuToggle");
+const sidebar = el("sidebar");
+const sidebarOverlay = el("sidebarOverlay");
 
 function closeMobileMenu() {
-  if (sidebar) sidebar.classList.remove("open");
+
+  if (sidebar) {
+    sidebar.classList.remove("open");
+  }
 
   if (sidebarOverlay) {
     sidebarOverlay.classList.remove("show");
@@ -1577,16 +1652,23 @@ function closeMobileMenu() {
 }
 
 function toggleMobileMenu() {
-  if (!sidebar) return;
 
-  const isOpen = sidebar.classList.toggle("open");
+  if (!sidebar) {
+    console.error("Sidebar element not found.");
+    return;
+  }
+
+  const opened = sidebar.classList.toggle("open");
 
   if (sidebarOverlay) {
-    sidebarOverlay.classList.toggle("show", isOpen);
+    sidebarOverlay.classList.toggle("show", opened);
   }
 
   if (menuButton) {
-    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-expanded",
+      String(opened)
+    );
   }
 }
 
@@ -1599,15 +1681,17 @@ if (sidebarOverlay) {
 }
 
 
-/* =========================
-   PAGE NAVIGATION
-========================= */
+/* =========================================
+   5. PAGE NAVIGATION
+========================================= */
 
 function showPage(pageName) {
-  const sections = document.querySelectorAll(".section");
 
-  sections.forEach(section => {
-    section.classList.toggle("active", section.id === pageName);
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.toggle(
+      "active",
+      section.id === pageName
+    );
   });
 
   document.querySelectorAll("[data-page]").forEach(button => {
@@ -1626,21 +1710,26 @@ function showPage(pageName) {
 }
 
 document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    const pageName = button.dataset.page;
 
-    if (pageName) {
-      showPage(pageName);
+  button.addEventListener("click", () => {
+
+    const page = button.dataset.page;
+
+    if (page) {
+      showPage(page);
     }
+
   });
+
 });
 
 
-/* =========================
-   USER PROFILE
-========================= */
+/* =========================================
+   6. DISPLAY MEMBER INFORMATION
+========================================= */
 
 function displayUser(user, data = {}) {
+
   currentProfile = data;
 
   const fullName =
@@ -1664,19 +1753,6 @@ function displayUser(user, data = {}) {
     data.code ||
     "Non disponible";
 
-  const accountStatus =
-    data.accountStatus ||
-    data.status ||
-    "pending";
-
-  const paymentStatus =
-    data.paymentStatus || "pending";
-
-  const registrationStatus =
-    data.registrationStatus || "pending";
-
-  /* Dashboard balances */
-
   setText("cashBalance", formatFC(cashBalance));
   setText("pointsBalance", Number(pointsBalance).toLocaleString("fr-FR"));
   setText("referralBalance", formatFC(referralBalance));
@@ -1684,8 +1760,6 @@ function displayUser(user, data = {}) {
   setText("walletBalance", formatFC(cashBalance));
   setText("walletPoints", Number(pointsBalance).toLocaleString("fr-FR"));
   setText("withdrawBalance", formatFC(cashBalance));
-
-  /* Dashboard identity */
 
   setText("profileDisplayName", fullName);
   setText("profileName", fullName);
@@ -1695,11 +1769,12 @@ function displayUser(user, data = {}) {
   setText("profileUid", user.uid);
   setText("profileCountry", data.country || "—");
 
-  /* Profile status */
+  const accountStatus =
+    data.accountStatus || data.status || "active";
 
   setText("profileAccountStatus", accountStatus);
-  setText("profilePaymentStatus", paymentStatus);
-  setText("profileRegistrationStatus", registrationStatus);
+  setText("profilePaymentStatus", data.paymentStatus || "—");
+  setText("profileRegistrationStatus", data.registrationStatus || "—");
 
   setText(
     "profileEmailVerified",
@@ -1718,44 +1793,38 @@ function displayUser(user, data = {}) {
 
   setText("referralCode", referralCode);
 
-  const statusNode = element("profileStatus");
-
-  if (statusNode) {
-    statusNode.textContent = accountStatus;
-  }
-
   setText(
     "profileStatusText",
     "Statut de votre compte : " + accountStatus
   );
 
-  const avatar = element("profileAvatar");
+  setText("profileStatus", accountStatus);
+
+  const avatar = el("profileAvatar");
 
   if (avatar && user.photoURL) {
     avatar.src = user.photoURL;
   }
 
-  /* Task counter */
-
   const today = new Date().toISOString().slice(0, 10);
 
-  const taskCount =
+  const tasksToday =
     data.tasksTodayDate === today
       ? Number(data.tasksToday || 0)
       : 0;
 
-  setText("tasksToday", taskCount + "/3");
-
-  setText("taskCounter", taskCount + "/3");
+  setText("tasksToday", tasksToday + "/3");
+  setText("taskCounter", tasksToday + "/3");
   setText("taskPoints", Number(pointsBalance).toLocaleString("fr-FR"));
 }
 
 
-/* =========================
-   LOAD USER PROFILE
-========================= */
+/* =========================================
+   7. REAL-TIME PROFILE LISTENER
+========================================= */
 
 function listenToUserProfile(user) {
+
   if (profileListener) {
     profileListener();
     profileListener = null;
@@ -1764,35 +1833,30 @@ function listenToUserProfile(user) {
   profileListener = db
     .collection("users")
     .doc(user.uid)
-    .onSnapshot(
-      snapshot => {
-        if (!snapshot.exists) {
-          console.error("User profile does not exist.");
-          return;
-        }
+    .onSnapshot(snapshot => {
 
-        const data = snapshot.data() || {};
-
-        displayUser(user, data);
-
-        const cashBalance =
-          data.cashBalance ?? data.balanceFc ?? 0;
-
-        setText("withdrawBalance", formatFC(cashBalance));
-      },
-      error => {
-        console.error("Profile loading error:", error);
+      if (!snapshot.exists) {
+        console.error("Member profile disappeared.");
+        return;
       }
-    );
+
+      displayUser(user, snapshot.data() || {});
+
+    }, error => {
+
+      console.error("Profile listener error:", error);
+
+    });
 }
 
 
-/* =========================
-   REFERRAL HISTORY
-========================= */
+/* =========================================
+   8. REFERRALS
+========================================= */
 
 async function loadReferrals(user) {
-  const table = element("referralsTable");
+
+  const table = el("referralsTable");
 
   if (!table) return;
 
@@ -1800,6 +1864,7 @@ async function loadReferrals(user) {
     '<tr><td colspan="4">Chargement...</td></tr>';
 
   try {
+
     const snapshot = await db
       .collection("referrals")
       .where("sponsorId", "==", user.uid)
@@ -1814,8 +1879,9 @@ async function loadReferrals(user) {
 
     table.innerHTML = "";
 
-    snapshot.forEach(document => {
-      const item = document.data();
+    snapshot.forEach(doc => {
+
+      const item = doc.data();
 
       const row = document.createElement("tr");
 
@@ -1827,23 +1893,27 @@ async function loadReferrals(user) {
       `;
 
       table.appendChild(row);
+
     });
 
   } catch (error) {
-    console.error("Referral loading error:", error);
+
+    console.error("Referral error:", error);
 
     table.innerHTML =
       '<tr><td colspan="4">Historique indisponible.</td></tr>';
+
   }
 }
 
 
-/* =========================
-   ACTIVITIES
-========================= */
+/* =========================================
+   9. ACTIVITIES
+========================================= */
 
 async function loadActivities(user) {
-  const table = element("activitiesTable");
+
+  const table = el("activitiesTable");
 
   if (!table) return;
 
@@ -1851,6 +1921,7 @@ async function loadActivities(user) {
     '<tr><td colspan="4">Chargement...</td></tr>';
 
   try {
+
     const snapshot = await db
       .collection("transactions")
       .where("userId", "==", user.uid)
@@ -1863,12 +1934,10 @@ async function loadActivities(user) {
       return;
     }
 
-    table.innerHTML = "";
-
     const records = [];
 
-    snapshot.forEach(document => {
-      records.push(document.data());
+    snapshot.forEach(doc => {
+      records.push(doc.data());
     });
 
     records.sort((a, b) => {
@@ -1878,7 +1947,10 @@ async function loadActivities(user) {
       return dateB - dateA;
     });
 
+    table.innerHTML = "";
+
     records.forEach(item => {
+
       const row = document.createElement("tr");
 
       row.innerHTML = `
@@ -1889,23 +1961,27 @@ async function loadActivities(user) {
       `;
 
       table.appendChild(row);
+
     });
 
   } catch (error) {
-    console.error("Activity loading error:", error);
+
+    console.error("Activities error:", error);
 
     table.innerHTML =
       '<tr><td colspan="4">Activités indisponibles.</td></tr>';
+
   }
 }
 
 
-/* =========================
-   WITHDRAWAL HISTORY
-========================= */
+/* =========================================
+   10. WITHDRAWAL HISTORY
+========================================= */
 
 async function loadWithdrawals(user) {
-  const table = element("withdrawalsTable");
+
+  const table = el("withdrawalsTable");
 
   if (!table) return;
 
@@ -1913,6 +1989,7 @@ async function loadWithdrawals(user) {
     '<tr><td colspan="4">Chargement...</td></tr>';
 
   try {
+
     const snapshot = await db
       .collection("withdrawals")
       .where("userId", "==", user.uid)
@@ -1927,8 +2004,9 @@ async function loadWithdrawals(user) {
 
     table.innerHTML = "";
 
-    snapshot.forEach(document => {
-      const item = document.data();
+    snapshot.forEach(doc => {
+
+      const item = doc.data();
 
       const row = document.createElement("tr");
 
@@ -1940,36 +2018,44 @@ async function loadWithdrawals(user) {
       `;
 
       table.appendChild(row);
+
     });
 
   } catch (error) {
-    console.error("Withdrawal loading error:", error);
+
+    console.error("Withdrawal history error:", error);
 
     table.innerHTML =
       '<tr><td colspan="4">Historique indisponible.</td></tr>';
+
   }
 }
 
 
-/* =========================
-   COPY REFERRAL CODE
-========================= */
+/* =========================================
+   11. COPY REFERRAL CODE
+========================================= */
 
-const copyButton = element("copyReferral");
+const copyButton = el("copyReferral");
 
 if (copyButton) {
+
   copyButton.addEventListener("click", async () => {
-    const code = currentProfile.referralCode ||
+
+    const code =
+      currentProfile.referralCode ||
       currentProfile.sponsorCode ||
       currentProfile.code;
 
     if (!code) {
-      alert("Votre code de parrainage n'est pas disponible.");
+      alert("Code de parrainage indisponible.");
       return;
     }
 
     try {
+
       await navigator.clipboard.writeText(code);
+
       copyButton.textContent = "Copié !";
 
       setTimeout(() => {
@@ -1977,20 +2063,26 @@ if (copyButton) {
       }, 2000);
 
     } catch (error) {
+
       alert("Impossible de copier le code.");
+
     }
+
   });
+
 }
 
 
-/* =========================
-   DAILY TASK
-========================= */
+/* =========================================
+   12. DAILY TASK
+========================================= */
 
-const dailyTaskButton = element("dailyLoginTask");
+const dailyTaskButton = el("dailyLoginTask");
 
 if (dailyTaskButton) {
+
   dailyTaskButton.addEventListener("click", async () => {
+
     if (!currentUser) return;
 
     dailyTaskButton.disabled = true;
@@ -2002,6 +2094,7 @@ if (dailyTaskButton) {
     );
 
     try {
+
       const token = await currentUser.getIdToken();
 
       const response = await fetch(
@@ -2034,59 +2127,52 @@ if (dailyTaskButton) {
 
       dailyTaskButton.textContent = "Tâche terminée";
 
-      if (result.pointsAwarded) {
-        showMessage(
-          "taskMessage",
-          "Tâche validée ! +" +
-            result.pointsAwarded +
-            " points.",
-          "success"
-        );
-      }
-
-      /* Refresh profile data */
-
-      const profileSnapshot = await db
+      const snapshot = await db
         .collection("users")
         .doc(currentUser.uid)
         .get();
 
-      if (profileSnapshot.exists) {
-        displayUser(currentUser, profileSnapshot.data());
+      if (snapshot.exists) {
+        displayUser(currentUser, snapshot.data());
       }
 
     } catch (error) {
+
       console.error("Task error:", error);
 
       showMessage(
         "taskMessage",
-        error.message || "Impossible de valider cette tâche.",
+        error.message || "Impossible de valider la tâche.",
         "error"
       );
 
       dailyTaskButton.disabled = false;
+
     }
+
   });
+
 }
 
 
-/* =========================
-   WITHDRAWAL FORM
-========================= */
+/* =========================================
+   13. WITHDRAWAL FORM
+========================================= */
 
 /*
-  IMPORTANT:
-  The currently deployed Worker v4 does not yet provide
-  a secure member withdrawal-request endpoint.
+  The currently deployed Worker does not yet
+  provide a secure member withdrawal endpoint.
 
-  This form therefore does not write directly to Firestore
-  and does not pretend that a withdrawal was submitted.
+  Do not write withdrawal requests directly
+  from the browser.
 */
 
-const withdrawalForm = element("withdrawalForm");
+const withdrawalForm = el("withdrawalForm");
 
 if (withdrawalForm) {
+
   withdrawalForm.addEventListener("submit", event => {
+
     event.preventDefault();
 
     showMessage(
@@ -2094,17 +2180,24 @@ if (withdrawalForm) {
       "Le service de retrait est temporairement indisponible. Aucune demande n'a été envoyée.",
       "error"
     );
+
   });
+
 }
 
 
-/* =========================
-   LOGOUT
-========================= */
+/* =========================================
+   14. LOGOUT
+========================================= */
 
-document.querySelectorAll("#logoutButton, .logout-button").forEach(button => {
+document.querySelectorAll(
+  "#logoutButton, .logout-button"
+).forEach(button => {
+
   button.addEventListener("click", async () => {
+
     try {
+
       if (profileListener) {
         profileListener();
         profileListener = null;
@@ -2112,47 +2205,93 @@ document.querySelectorAll("#logoutButton, .logout-button").forEach(button => {
 
       await auth.signOut();
 
-      window.location.href = "login.html";
+      window.location.replace("login.html");
 
     } catch (error) {
+
       console.error("Logout error:", error);
+
       alert("Impossible de vous déconnecter.");
+
     }
+
   });
+
 });
 
 
-/* =========================
-   AUTHENTICATION
-========================= */
+/* =========================================
+   15. AUTHENTICATION AND DASHBOARD
+========================================= */
+
 auth.onAuthStateChanged(async user => {
+
+  if (authenticationStarted) return;
+
+  authenticationStarted = true;
+
   if (!user) {
+
     window.location.replace("login.html");
     return;
+
   }
 
   currentUser = user;
 
-  if (user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+  if (
+    user.email &&
+    user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+  ) {
+
     window.location.replace("admin.html");
     return;
+
   }
 
   try {
-    const snapshot = await db
+
+    /*
+      Prevent an endless loading screen if
+      Firestore does not respond.
+    */
+
+    const profilePromise = db
       .collection("users")
       .doc(user.uid)
       .get();
 
+    const timeoutPromise = new Promise((resolve, reject) => {
+
+      setTimeout(() => {
+        reject(new Error(
+          "Firestore took too long to respond. Check your connection and Firestore configuration."
+        ));
+      }, 15000);
+
+    });
+
+    const snapshot = await Promise.race([
+      profilePromise,
+      timeoutPromise
+    ]);
+
     if (!snapshot.exists) {
-      console.error("User document not found:", user.uid);
-      alert("Your member profile was not found in Firestore.");
+
+      revealDashboard();
+
+      showLoadingError(
+        "Votre profil membre est introuvable dans Firestore. Vérifiez votre inscription."
+      );
+
+      authenticationStarted = false;
       return;
+
     }
 
     const data = snapshot.data() || {};
 
-    console.log("GAEL TECH PROFILE:", data);
+    console.log("GAEL TECH MEMBER PROFILE:", data);
 
     const accountStatus = String(
       data.accountStatus || data.status || ""
@@ -2166,48 +2305,88 @@ auth.onAuthStateChanged(async user => {
       data.registrationStatus || ""
     ).toLowerCase();
 
-    if (["suspended", "blocked"].includes(accountStatus)) {
-      await auth.signOut();
-      window.location.replace("login.html");
-      return;
-    }
+    /*
+      Block suspended accounts.
+    */
 
     if (
-      paymentStatus !== "approved" ||
-      registrationStatus !== "approved" ||
-      accountStatus !== "active"
+      accountStatus === "suspended" ||
+      accountStatus === "blocked"
     ) {
-      console.log("Account not activated:", {
-        accountStatus,
-        paymentStatus,
-        registrationStatus
-      });
+
+      await auth.signOut();
+
+      window.location.replace("login.html");
+      return;
+
+    }
+
+    /*
+      Require the three approval statuses.
+    */
+
+    if (
+      accountStatus !== "active" ||
+      paymentStatus !== "approved" ||
+      registrationStatus !== "approved"
+    ) {
 
       window.location.replace("payment.html");
       return;
+
     }
 
+    /*
+      IMPORTANT:
+      Display member information first.
+      Then reveal the dashboard.
+    */
+
     displayUser(user, data);
+
+    revealDashboard();
+
+    showPage("dashboard");
+
+    /*
+      Start real-time updates.
+    */
+
     listenToUserProfile(user);
+
+    /*
+      Load optional dashboard data.
+      These functions have their own error handling.
+    */
 
     loadReferrals(user);
     loadActivities(user);
     loadWithdrawals(user);
 
-    showPage("dashboard");
+    console.log("GAEL TECH dashboard successfully loaded.");
 
   } catch (error) {
-    console.error("Dashboard loading failed:", error);
 
-    alert("Dashboard error: " + error.message);
+    console.error("GAEL TECH DASHBOARD ERROR:", error);
+
+    authenticationStarted = false;
+
+    revealDashboard();
+
+    showLoadingError(
+      "Dashboard loading failed: " + error.message
+    );
+
   }
+
 });
 
-/* =========================
-   DEFAULT PAGE
-========================= */
 
-showPage("dashboard");
+/* =========================================
+   16. INITIAL PAGE
+========================================= */
+
+closeMobileMenu();
 
 </script>
 
