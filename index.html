@@ -998,8 +998,7 @@ textarea.form-control {
   .referral-levels {
     gap: 7px;
   }
-
-  .referral-level {
+}  .referral-level {
     padding: 11px 6px;
   }
 
@@ -1054,8 +1053,6 @@ textarea.form-control {
 </div>
 
 <div id="sidebarOverlay" class="sidebar-overlay"></div>
-
-<!-- PART 1 ENDS HERE --><!-- PART 2 STARTS HERE -->
 
 <div class="app-container" id="appContainer">
 
@@ -1176,9 +1173,7 @@ textarea.form-control {
     </header>
 
 
-    <!-- =====================================
-         DASHBOARD PAGE
-    ====================================== -->
+    <!-- DASHBOARD PAGE -->
 
     <section class="page-section active" id="dashboard">
 
@@ -1207,74 +1202,58 @@ textarea.form-control {
       <div class="stats-grid">
 
         <div class="stat-card">
-
           <div class="stat-top">
             <span class="stat-label">Solde disponible</span>
             <div class="stat-icon">💰</div>
           </div>
 
-          <div class="stat-value" id="cashBalance">
-            0 FC
-          </div>
+          <div class="stat-value" id="cashBalance">0 FC</div>
 
           <div class="stat-note">
             Solde financier de votre compte
           </div>
-
         </div>
 
 
         <div class="stat-card">
-
           <div class="stat-top">
             <span class="stat-label">Points bonus</span>
             <div class="stat-icon">⭐</div>
           </div>
 
-          <div class="stat-value" id="pointsBalance">
-            0
-          </div>
+          <div class="stat-value" id="pointsBalance">0</div>
 
           <div class="stat-note">
             Points non monétaires
           </div>
-
         </div>
 
 
         <div class="stat-card">
-
           <div class="stat-top">
             <span class="stat-label">Commissions</span>
             <div class="stat-icon">🤝</div>
           </div>
 
-          <div class="stat-value" id="referralBalance">
-            0 FC
-          </div>
+          <div class="stat-value" id="referralBalance">0 FC</div>
 
           <div class="stat-note">
             Gains de parrainage enregistrés
           </div>
-
         </div>
 
 
         <div class="stat-card">
-
           <div class="stat-top">
             <span class="stat-label">Tâches approuvées</span>
             <div class="stat-icon">✓</div>
           </div>
 
-          <div class="stat-value" id="tasksToday">
-            0 / 3
-          </div>
+          <div class="stat-value" id="tasksToday">0 / 3</div>
 
           <div class="stat-note">
             Approbations aujourd'hui
           </div>
-
         </div>
 
       </div>
@@ -1288,10 +1267,7 @@ textarea.form-control {
 
           <div class="card-header">
             <div>
-              <h3 class="card-title">
-                Progression quotidienne
-              </h3>
-
+              <h3 class="card-title">Progression quotidienne</h3>
               <p class="card-description">
                 Suivez vos tâches approuvées aujourd'hui.
               </p>
@@ -1330,10 +1306,7 @@ textarea.form-control {
 
           <div class="card-header">
             <div>
-              <h3 class="card-title">
-                Informations importantes
-              </h3>
-
+              <h3 class="card-title">Informations importantes</h3>
               <p class="card-description">
                 Règles des récompenses GAEL TECH.
               </p>
@@ -1372,10 +1345,7 @@ textarea.form-control {
         <div class="card-header">
 
           <div>
-            <h3 class="card-title">
-              Activités récentes
-            </h3>
-
+            <h3 class="card-title">Activités récentes</h3>
             <p class="card-description">
               Vos dernières opérations enregistrées.
             </p>
@@ -1391,7 +1361,6 @@ textarea.form-control {
         </div>
 
         <div class="table-responsive">
-
           <table class="data-table">
 
             <thead>
@@ -1405,7 +1374,6 @@ textarea.form-control {
             </thead>
 
             <tbody id="dashboardRecentActivities">
-
               <tr>
                 <td colspan="5">
                   <div class="empty-state">
@@ -1413,11 +1381,9 @@ textarea.form-control {
                   </div>
                 </td>
               </tr>
-
             </tbody>
 
           </table>
-
         </div>
 
       </div>
@@ -1425,14 +1391,11 @@ textarea.form-control {
     </section>
 
 
-    <!-- =====================================
-         REFERRALS PAGE
-    ====================================== -->
+    <!-- REFERRALS PAGE -->
 
     <section class="page-section" id="referrals">
 
       <div class="section-heading">
-
         <div>
           <h2>Programme de parrainage</h2>
 
@@ -1441,7 +1404,6 @@ textarea.form-control {
             suivez les commissions générées par votre réseau.
           </p>
         </div>
-
       </div>
 
 
@@ -1451,10 +1413,7 @@ textarea.form-control {
 
           <div class="card-header">
             <div>
-              <h3 class="card-title">
-                Votre code personnel
-              </h3>
-
+              <h3 class="card-title">Votre code personnel</h3>
               <p class="card-description">
                 Partagez ce code avec vos invités.
               </p>
@@ -1466,13 +1425,9 @@ textarea.form-control {
           <div class="referral-code-box">
 
             <div>
-              <div class="stat-label">
-                CODE DE PARRAINAGE
-              </div>
+              <div class="stat-label">CODE DE PARRAINAGE</div>
 
-              <div
-                class="referral-code"
-                id="referralCode">
+              <div class="referral-code" id="referralCode">
                 Chargement...
               </div>
             </div>
@@ -1514,10 +1469,7 @@ textarea.form-control {
 
           </div>
 
-          <div
-            id="referralMessage"
-            class="message-box">
-          </div>
+          <div id="referralMessage" class="message-box"></div>
 
         </div>
 
@@ -1526,10 +1478,7 @@ textarea.form-control {
 
           <div class="card-header">
             <div>
-              <h3 class="card-title">
-                Structure des commissions
-              </h3>
-
+              <h3 class="card-title">Structure des commissions</h3>
               <p class="card-description">
                 Barème de parrainage par niveau.
               </p>
@@ -1586,9 +1535,7 @@ textarea.form-control {
             <div class="stat-icon">👥</div>
           </div>
 
-          <div class="stat-value" id="totalReferrals">
-            0
-          </div>
+          <div class="stat-value" id="totalReferrals">0</div>
 
           <div class="stat-note">
             Membres dans votre réseau
@@ -1602,9 +1549,7 @@ textarea.form-control {
             <div class="stat-icon">🟢</div>
           </div>
 
-          <div class="stat-value" id="activeReferrals">
-            0
-          </div>
+          <div class="stat-value" id="activeReferrals">0</div>
 
           <div class="stat-note">
             Membres activés
@@ -1618,9 +1563,7 @@ textarea.form-control {
             <div class="stat-icon">💰</div>
           </div>
 
-          <div class="stat-value" id="totalReferralCommissions">
-            0 FC
-          </div>
+          <div class="stat-value" id="totalReferralCommissions">0 FC</div>
 
           <div class="stat-note">
             Commissions enregistrées
@@ -1634,9 +1577,7 @@ textarea.form-control {
             <div class="stat-icon">⏳</div>
           </div>
 
-          <div class="stat-value" id="pendingReferralCommissions">
-            0 FC
-          </div>
+          <div class="stat-value" id="pendingReferralCommissions">0 FC</div>
 
           <div class="stat-note">
             En attente de validation
@@ -1651,17 +1592,12 @@ textarea.form-control {
       <div class="content-card">
 
         <div class="card-header">
-
           <div>
-            <h3 class="card-title">
-              Mon réseau
-            </h3>
-
+            <h3 class="card-title">Mon réseau</h3>
             <p class="card-description">
               Liste des membres associés à votre parrainage.
             </p>
           </div>
-
         </div>
 
         <div class="table-responsive">
@@ -1678,7 +1614,6 @@ textarea.form-control {
             </thead>
 
             <tbody id="referralMembersTable">
-
               <tr>
                 <td colspan="4">
                   <div class="empty-state">
@@ -1686,7 +1621,6 @@ textarea.form-control {
                   </div>
                 </td>
               </tr>
-
             </tbody>
 
           </table>
@@ -1695,11 +1629,7 @@ textarea.form-control {
 
       </div>
 
-    </section>
-
-<!-- PART 2 ENDS HERE --><!-- PART 3 STARTS HERE -->
-
-    <!-- =====================================
+    </section>    <!-- =====================================
          TASKS PAGE
     ====================================== -->
 
@@ -1754,7 +1684,9 @@ textarea.form-control {
         </div>
 
         <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;">
-          <strong style="font-size:12px;">Tâches approuvées aujourd'hui</strong>
+          <strong style="font-size:12px;">
+            Tâches approuvées aujourd'hui
+          </strong>
 
           <strong
             id="tasksPageProgressText"
@@ -1778,7 +1710,174 @@ textarea.form-control {
       </div>
 
 
-      <!-- TASK FILTERS -->
+      <!-- EXTERNAL EARNING PLATFORMS -->
+
+      <div class="content-card" style="margin-bottom:22px;">
+
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Plateformes de missions externes</h3>
+            <p class="card-description">
+              Découvrez d'autres plateformes proposant des sondages,
+              des missions numériques et des campagnes.
+            </p>
+          </div>
+
+          <span class="stat-icon">🌍</span>
+        </div>
+
+        <div class="notice notice-warning" style="margin-top:0;">
+          <span>ℹ️</span>
+          <div>
+            Ces plateformes sont indépendantes de GAEL TECH.
+            Les missions, les conditions d'accès et les paiements
+            dépendent de chaque plateforme. Vérifiez toujours
+            les conditions avant de vous inscrire.
+          </div>
+        </div>
+
+
+        <div class="tasks-grid" style="margin-top:18px;">
+
+          <!-- T A M T A M U G C -->
+
+          <div class="task-card">
+
+            <div class="task-card-top">
+              <span class="task-type">Création de contenu</span>
+              <span class="status status-active">Externe</span>
+            </div>
+
+            <h3 style="margin:12px 0 8px;font-size:17px;">
+              TamTam UGC
+            </h3>
+
+            <p class="card-description">
+              Découvrez des campagnes de création de vidéos
+              et des opportunités pour les créateurs de contenu.
+            </p>
+
+            <div style="margin-top:15px;">
+              <a
+                href="https://tamtamugc.com/mobile-money/rdc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width:100%;text-align:center;">
+                Découvrir TamTam UGC ↗
+              </a>
+            </div>
+
+          </div>
+
+
+          <!-- S A G A P O L L -->
+
+          <div class="task-card">
+
+            <div class="task-card-top">
+              <span class="task-type">Sondages</span>
+              <span class="status status-active">Externe</span>
+            </div>
+
+            <h3 style="margin:12px 0 8px;font-size:17px;">
+              SagaPoll
+            </h3>
+
+            <p class="card-description">
+              Découvrez des sondages et d'autres activités
+              proposées aux utilisateurs selon leur pays.
+            </p>
+
+            <div style="margin-top:15px;">
+              <a
+                href="https://sagapoll.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width:100%;text-align:center;">
+                Découvrir SagaPoll ↗
+              </a>
+            </div>
+
+          </div>
+
+
+          <!-- S A Y N A -->
+
+          <div class="task-card">
+
+            <div class="task-card-top">
+              <span class="task-type">Missions numériques</span>
+              <span class="status status-active">Externe</span>
+            </div>
+
+            <h3 style="margin:12px 0 8px;font-size:17px;">
+              SAYNA
+            </h3>
+
+            <p class="card-description">
+              Explorez des missions numériques et des activités
+              qui peuvent vous aider à développer vos compétences.
+            </p>
+
+            <div style="margin-top:15px;">
+              <a
+                href="https://sayna.io/en/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width:100%;text-align:center;">
+                Découvrir SAYNA ↗
+              </a>
+            </div>
+
+          </div>
+
+
+          <!-- M I C R O T A C H E S -->
+
+          <div class="task-card">
+
+            <div class="task-card-top">
+              <span class="task-type">Micro-tâches</span>
+              <span class="status status-active">Externe</span>
+            </div>
+
+            <h3 style="margin:12px 0 8px;font-size:17px;">
+              Microtaches
+            </h3>
+
+            <p class="card-description">
+              Consultez les petites missions en ligne et les
+              opportunités disponibles sur cette plateforme.
+            </p>
+
+            <div style="margin-top:15px;">
+              <a
+                href="https://microtaches.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width:100%;text-align:center;">
+                Découvrir Microtaches ↗
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="card-description" style="margin-top:16px;">
+          Conseil : consultez les règles, les pays acceptés,
+          les conditions de retrait et les éventuels frais de chaque
+          plateforme avant de commencer une mission.
+        </p>
+
+      </div>
+
+
+      <!-- GAEL TECH TASK FILTERS -->
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
 
@@ -1820,7 +1919,7 @@ textarea.form-control {
       </div>
 
 
-      <!-- TASK LIST -->
+      <!-- GAEL TECH TASK LIST -->
 
       <div
         class="tasks-grid"
@@ -1921,9 +2020,7 @@ textarea.form-control {
             <div class="stat-icon">📋</div>
           </div>
 
-          <div class="stat-value" id="activityTotal">
-            0
-          </div>
+          <div class="stat-value" id="activityTotal">0</div>
 
           <div class="stat-note">
             Historique disponible
@@ -1939,9 +2036,7 @@ textarea.form-control {
             <div class="stat-icon">✓</div>
           </div>
 
-          <div class="stat-value" id="activityCompleted">
-            0
-          </div>
+          <div class="stat-value" id="activityCompleted">0</div>
 
           <div class="stat-note">
             Opérations terminées
@@ -1957,9 +2052,7 @@ textarea.form-control {
             <div class="stat-icon">⏳</div>
           </div>
 
-          <div class="stat-value" id="activityPending">
-            0
-          </div>
+          <div class="stat-value" id="activityPending">0</div>
 
           <div class="stat-note">
             Opérations en traitement
@@ -1975,9 +2068,7 @@ textarea.form-control {
             <div class="stat-icon">⭐</div>
           </div>
 
-          <div class="stat-value" id="activityPoints">
-            0
-          </div>
+          <div class="stat-value" id="activityPoints">0</div>
 
           <div class="stat-note">
             Points approuvés
@@ -2089,11 +2180,7 @@ textarea.form-control {
 
       </div>
 
-    </section>
-
-<!-- PART 3 ENDS HERE --><!-- PART 4 STARTS HERE -->
-
-    <!-- =====================================
+    </section>    <!-- =====================================
          WALLET PAGE
     ====================================== -->
 
@@ -2668,17 +2755,13 @@ textarea.form-control {
 
       </div>
 
-    </section>
-
-
-<!-- PART 4 ENDS HERE --><!-- PART 5 STARTS HERE -->
-
-<!-- FIREBASE COMPAT SDK -->
+    </section><!-- FIREBASE COMPAT SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <script>
 "use strict";
+
 
 /* =========================================
    1. FIREBASE CONFIGURATION
@@ -2720,6 +2803,7 @@ try {
 
 } catch (error) {
   console.error("Firebase initialization error:", error);
+
   showFatalError(
     "Impossible d'initialiser Firebase. Vérifiez la configuration."
   );
@@ -3552,6 +3636,7 @@ function getTaskCategory(task) {
   if (value.includes("video")) return "video";
   if (value.includes("social") || value.includes("network")) return "social";
   if (value.includes("survey") || value.includes("sondage")) return "survey";
+
   return "daily";
 }
 
@@ -3564,15 +3649,18 @@ function getTaskTitle(task) {
 }
 
 function getTaskDescription(task) {
-  return task.description || task.instructions || "Consultez les instructions de cette tâche.";
+  return task.description || task.instructions ||
+    "Consultez les instructions de cette tâche.";
 }
 
 function isTaskAvailable(task) {
   const status = String(task.status || "active").toLowerCase();
+
   return task.active !== false &&
     task.enabled !== false &&
     !["disabled", "inactive", "closed", "paused"].includes(status);
 }
+
 
 function renderTasks() {
   const container = byId("tasksContainer");
@@ -3609,6 +3697,7 @@ function renderTasks() {
 
           <form class="task-submit-form" data-task-index="${index}">
             <label for="taskProof${index}">Preuve ou commentaire</label>
+
             <textarea
               id="taskProof${index}"
               name="proof"
@@ -3647,6 +3736,7 @@ function renderTasks() {
   });
 }
 
+
 async function loadTasks() {
   try {
     const result = await workerRequest("/tasks");
@@ -3672,10 +3762,12 @@ async function loadTasks() {
 
     renderTasks();
     renderTaskSubmissions();
+
   } catch (error) {
     console.error("Task loading error:", error);
 
     const container = byId("tasksContainer");
+
     if (container) {
       container.innerHTML = `
         <div class="content-card">
@@ -3689,6 +3781,7 @@ async function loadTasks() {
     }
   }
 }
+
 
 function renderTaskSubmissions() {
   const table = byId("taskSubmissionsTable");
@@ -3717,6 +3810,7 @@ function renderTaskSubmissions() {
   `).join("");
 }
 
+
 byId("tasksContainer")?.addEventListener("submit", async event => {
   const form = event.target.closest(".task-submit-form");
   if (!form) return;
@@ -3724,10 +3818,13 @@ byId("tasksContainer")?.addEventListener("submit", async event => {
   event.preventDefault();
 
   const index = Number(form.dataset.taskIndex);
-  const task = currentTasks.filter(item => {
+
+  const filteredTasks = currentTasks.filter(item => {
     if (currentTaskFilter === "all") return true;
     return getTaskCategory(item) === currentTaskFilter;
-  })[index];
+  });
+
+  const task = filteredTasks[index];
 
   if (!task) {
     showMessage("taskMessage", "Cette tâche n'est plus disponible.", "error");
@@ -3744,11 +3841,16 @@ byId("tasksContainer")?.addEventListener("submit", async event => {
   }
 
   if (approvedTasksToday >= 3) {
-    showMessage("taskMessage", "Vous avez atteint la limite de 3 tâches approuvées par jour.", "error");
+    showMessage(
+      "taskMessage",
+      "Vous avez atteint la limite de 3 tâches approuvées par jour.",
+      "error"
+    );
     return;
   }
 
   const button = form.querySelector("button[type='submit']");
+
   if (button) {
     button.disabled = true;
     button.textContent = "Envoi en cours...";
@@ -3818,6 +3920,7 @@ function renderReferralMembers() {
   `).join("");
 }
 
+
 async function copyText(value, messageId) {
   if (!value) {
     showMessage(messageId, "Aucune information à copier.", "error");
@@ -3827,17 +3930,21 @@ async function copyText(value, messageId) {
   try {
     await navigator.clipboard.writeText(value);
     showMessage(messageId, "Copié avec succès.", "success");
+
   } catch (error) {
     const input = document.createElement("textarea");
+
     input.value = value;
     input.style.position = "fixed";
     input.style.opacity = "0";
+
     document.body.appendChild(input);
     input.select();
 
     try {
       document.execCommand("copy");
       showMessage(messageId, "Copié avec succès.", "success");
+
     } catch {
       showMessage(messageId, "Copie impossible sur cet appareil.", "error");
     }
@@ -3846,6 +3953,7 @@ async function copyText(value, messageId) {
   }
 }
 
+
 byId("copyReferralCode")?.addEventListener("click", () => {
   copyText(
     byId("referralCode")?.textContent?.trim(),
@@ -3853,9 +3961,11 @@ byId("copyReferralCode")?.addEventListener("click", () => {
   );
 });
 
+
 byId("copyReferralLink")?.addEventListener("click", () => {
   copyText(
-    byId("referralLink")?.value || byId("referralLink")?.textContent?.trim(),
+    byId("referralLink")?.value ||
+    byId("referralLink")?.textContent?.trim(),
     "referralMessage"
   );
 });
@@ -3873,8 +3983,11 @@ function getActivityList() {
   return Array.isArray(memberLedger) ? memberLedger : [];
 }
 
+
 function getActivityType(item) {
-  const value = String(item.type || item.category || item.description || "").toLowerCase();
+  const value = String(
+    item.type || item.category || item.description || ""
+  ).toLowerCase();
 
   if (value.includes("withdraw")) return "withdrawal";
   if (value.includes("referral") || value.includes("parrain")) return "referral";
@@ -3883,6 +3996,7 @@ function getActivityType(item) {
 
   return "other";
 }
+
 
 function renderActivities() {
   const activities = getActivityList();
@@ -3939,26 +4053,32 @@ function renderActivities() {
   setText(
     "activityCompleted",
     String(activities.filter(item =>
-      ["approved", "completed", "success", "paid"].includes(normalizeStatus(item.status))
+      ["approved", "completed", "success", "paid"].includes(
+        normalizeStatus(item.status)
+      )
     ).length)
   );
 
   setText(
     "activityPending",
     String(activities.filter(item =>
-      ["pending", "processing", "review"].includes(normalizeStatus(item.status))
+      ["pending", "processing", "review"].includes(
+        normalizeStatus(item.status)
+      )
     ).length)
   );
 
-  setText(
-    "activityPoints",
-    formatNumber(getPointsBalance())
-  );
+  setText("activityPoints", formatNumber(getPointsBalance()));
 }
+
 
 byId("activityTypeFilter")?.addEventListener("change", renderActivities);
 byId("activityStatusFilter")?.addEventListener("change", renderActivities);
 
+
+// PART 6 ENDS HERE
+</script><!-- PART 7 STARTS HERE -->
+<script>
 
 // ================================================
 // WALLET TRANSACTION HISTORY
@@ -3990,7 +4110,7 @@ function renderWalletTransactions() {
 
 
 // ================================================
-// WITHDRAWALS
+// WITHDRAWAL HISTORY
 // ================================================
 
 function renderWithdrawals() {
@@ -4010,11 +4130,20 @@ function renderWithdrawals() {
       <td>${escapeHTML(formatFC(item.amountFc ?? item.amount ?? 0))}</td>
       <td>${escapeHTML(item.paymentMethod || item.method || "—")}</td>
       <td>${escapeHTML(item.phone || "—")}</td>
-      <td>${escapeHTML(getStatusLabel(item.status))}</td>
+      <td>
+        <span class="status ${getStatusClass(item.status)}">
+          ${escapeHTML(getStatusLabel(item.status))}
+        </span>
+      </td>
       <td>${escapeHTML(formatDate(item.createdAt || item.date))}</td>
     </tr>
   `).join("");
 }
+
+
+// ================================================
+// WITHDRAWAL REQUEST
+// ================================================
 
 byId("withdrawalForm")?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -4025,17 +4154,29 @@ byId("withdrawalForm")?.addEventListener("submit", async event => {
   const accountName = byId("withdrawalAccountName")?.value?.trim();
 
   if (!Number.isFinite(amountFc) || amountFc < 10000) {
-    showMessage("withdrawalMessage", "Le montant minimum de retrait est de 10 000 FC.", "error");
+    showMessage(
+      "withdrawalMessage",
+      "Le montant minimum de retrait est de 10 000 FC.",
+      "error"
+    );
     return;
   }
 
   if (amountFc > getCashBalance()) {
-    showMessage("withdrawalMessage", "Votre solde disponible est insuffisant.", "error");
+    showMessage(
+      "withdrawalMessage",
+      "Votre solde disponible est insuffisant.",
+      "error"
+    );
     return;
   }
 
   if (!paymentMethod || !phone || !accountName) {
-    showMessage("withdrawalMessage", "Veuillez remplir tous les champs.", "error");
+    showMessage(
+      "withdrawalMessage",
+      "Veuillez remplir tous les champs.",
+      "error"
+    );
     return;
   }
 
@@ -4086,7 +4227,7 @@ byId("withdrawalForm")?.addEventListener("submit", async event => {
 
 
 // ================================================
-// NAVIGATION
+// PAGE NAVIGATION
 // ================================================
 
 const pageTitles = {
@@ -4100,9 +4241,11 @@ const pageTitles = {
 };
 
 function showPage(pageName) {
-  const page = document.getElementById(pageName);
+  const page = byId(pageName);
 
-  if (!page || !page.classList.contains("page-section")) return;
+  if (!page || !page.classList.contains("page-section")) {
+    return;
+  }
 
   document.querySelectorAll(".page-section").forEach(section => {
     section.classList.remove("active");
@@ -4123,17 +4266,26 @@ function showPage(pageName) {
   byId("sidebarOverlay")?.classList.remove("show");
 }
 
+
+// Sidebar navigation
 document.querySelectorAll(".nav-item[data-page]").forEach(button => {
   button.addEventListener("click", () => {
     showPage(button.dataset.page);
   });
 });
 
+
+// Buttons that navigate to another section
 document.querySelectorAll("[data-goto]").forEach(button => {
   button.addEventListener("click", () => {
     showPage(button.dataset.goto);
   });
 });
+
+
+// ================================================
+// MOBILE SIDEBAR
+// ================================================
 
 byId("menuToggle")?.addEventListener("click", () => {
   byId("sidebar")?.classList.toggle("open");
@@ -4147,14 +4299,18 @@ byId("sidebarOverlay")?.addEventListener("click", () => {
 
 
 // ================================================
-// FILTER BUTTONS
+// TASK FILTER BUTTONS
+// Supports both data-task-filter and data-filter
 // ================================================
 
-document.querySelectorAll("[data-task-filter]").forEach(button => {
+document.querySelectorAll("[data-task-filter], [data-filter]").forEach(button => {
   button.addEventListener("click", () => {
-    currentTaskFilter = button.dataset.taskFilter || "all";
+    currentTaskFilter =
+      button.dataset.taskFilter ||
+      button.dataset.filter ||
+      "all";
 
-    document.querySelectorAll("[data-task-filter]").forEach(item => {
+    document.querySelectorAll("[data-task-filter], [data-filter]").forEach(item => {
       item.classList.toggle("active", item === button);
     });
 
@@ -4164,18 +4320,19 @@ document.querySelectorAll("[data-task-filter]").forEach(button => {
 
 
 // ================================================
-// REFRESH AND LOGOUT
+// REFRESH BUTTONS
 // ================================================
 
 byId("refreshButton")?.addEventListener("click", refreshMemberData);
 
-byId("refreshTasksButton")?.addEventListener("click", async () => {
-  await loadTasks();
-});
+byId("refreshTasksButton")?.addEventListener("click", loadTasks);
 
-byId("refreshActivitiesButton")?.addEventListener("click", async () => {
-  await refreshMemberData();
-});
+byId("refreshActivitiesButton")?.addEventListener("click", refreshMemberData);
+
+
+// ================================================
+// LOGOUT
+// ================================================
 
 byId("logoutButton")?.addEventListener("click", async () => {
   try {
@@ -4189,7 +4346,7 @@ byId("logoutButton")?.addEventListener("click", async () => {
 
 
 // ================================================
-// COMPLETE MEMBER PAGE RENDERING
+// RENDER ALL MEMBER SECTIONS
 // ================================================
 
 function renderAllMemberSections() {
@@ -4206,22 +4363,28 @@ function renderAllMemberSections() {
 }
 
 
-// Extend the existing member loader without creating
-// another Firebase authentication listener.
+// ================================================
+// EXTEND MEMBER LOADING
+// ================================================
 
 const originalLoadMemberData = loadMemberData;
 
 loadMemberData = async function() {
   await originalLoadMemberData();
 
-  if (currentUser && byId("appContainer")?.classList.contains("ready")) {
+  if (
+    currentUser &&
+    byId("appContainer")?.classList.contains("ready")
+  ) {
     await loadTasks();
     renderAllMemberSections();
   }
 };
 
 
-// Extend refresh so all member sections stay synchronized.
+// ================================================
+// EXTEND MEMBER REFRESH
+// ================================================
 
 const originalRefreshMemberData = refreshMemberData;
 
@@ -4236,12 +4399,19 @@ refreshMemberData = async function() {
 
 
 // ================================================
-// INITIAL PAGE STATE
+// INITIAL PAGE
 // ================================================
 
 showPage("dashboard");
 
+
+// ================================================
+// END OF GAEL TECH MEMBER APPLICATION
+// ================================================
+
 </script>
-<!-- PART 6 ENDS HERE -->
+
+<!-- PART 7 ENDS HERE -->
+
 </body>
   </html>
