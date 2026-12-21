@@ -862,6 +862,408 @@ td {
     min-width: 550px;
   }
 }
+  
+/* =================================
+   GAEL TECH HTML COMPATIBILITY FIX
+================================= */
+
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  margin-left: 255px;
+  min-height: 100vh;
+  min-width: 0;
+  width: calc(100% - 255px);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px 25px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--blue);
+  color: white;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.brand-text h2 {
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand-text span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  margin-bottom: 22px;
+  background: var(--blue-light);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+
+.user-avatar-small,
+.topbar-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.sidebar-user strong {
+  display: block;
+  font-size: 13px;
+}
+
+.sidebar-user small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-item span {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.sidebar-footer {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.logout-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: var(--red);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sidebar-footer small {
+  display: block;
+  margin-top: 15px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+}
+
+.main-content > .topbar {
+  height: 75px;
+}
+
+.topbar-title h2 {
+  font-size: 17px;
+}
+
+.topbar-title p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.page-section {
+  display: none;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 27px;
+  min-width: 0;
+}
+
+.page-section.active {
+  display: block;
+}
+
+.welcome-card {
+  min-height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 28px;
+  margin-bottom: 20px;
+  border-radius: 17px;
+  color: white;
+  background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+  box-shadow: var(--shadow);
+}
+
+.welcome-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  opacity: .85;
+}
+
+.welcome-card h1 {
+  margin: 10px 0;
+  font-size: 25px;
+}
+
+.welcome-card p {
+  font-size: 13px;
+  opacity: .9;
+  line-height: 1.6;
+}
+
+.welcome-icon {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 20px;
+  background: rgba(255,255,255,.15);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.stats-grid {
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  display: block;
+  padding: 19px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.stat-label {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.stat-value {
+  margin-top: 7px;
+  font-size: 20px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.content-card {
+  padding: 20px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.content-card h3 {
+  font-size: 15px;
+}
+
+.content-card .section-heading {
+  margin-top: 0;
+}
+
+.section-badge {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8eef8;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transition: width .3s ease;
+}
+
+.muted-text {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.empty-cell {
+  padding: 25px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.loading-screen {
+  flex-direction: column;
+  gap: 15px;
+}
+
+.loader {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #dbeafe;
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: gaelSpin .8s linear infinite;
+}
+
+@keyframes gaelSpin {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-error:not([hidden]) {
+  display: block;
+  margin: 20px;
+  padding: 15px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* MOBILE COMPATIBILITY */
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .page-section {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 500px) {
+  .page-section {
+    padding: 12px;
+  }
+
+  .welcome-card {
+    min-height: 150px;
+    padding: 19px;
+  }
+
+  .welcome-card h1 {
+    font-size: 20px;
+  }
+
+  .welcome-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 17px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 15px;
+  }
+
+  .content-card {
+    padding: 14px;
+  }
+
+  .section-badge {
+    white-space: normal;
+    text-align: center;
+  }
+}
+  
 </style>
 </head>
 <body>
